@@ -47,19 +47,19 @@ function M:EnablePopupAnimation(enable)
 end
 
 function M:GetBitmapDisabled()
-    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapDisabled(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapDisabled(self._ptr), true)
 end
 
 function M:GetBitmapHover()
-    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapHover(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapHover(self._ptr), true)
 end
 
 function M:GetBitmapNormal()
-    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapNormal(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapNormal(self._ptr), true)
 end
 
 function M:GetBitmapPressed()
-    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapPressed(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxComboCtrl_GetBitmapPressed(self._ptr), true)
 end
 
 function M:GetButtonSize()
@@ -255,6 +255,26 @@ end
 
 function M:UseAltPopupWindow(enable)
     C.wxComboCtrl_UseAltPopupWindow(self._ptr, _H.from_bool(enable))
+end
+
+function M:GetButton()
+    return _H.wrap("wxwindow_gen", C.wxComboCtrl_GetButton(self._ptr))
+end
+
+function M:IsCreated()
+    return _H.to_bool(C.wxComboCtrl_IsCreated(self._ptr))
+end
+
+function M:OnPopupDestroy()
+    C.wxComboCtrl_OnPopupDestroy(self._ptr)
+end
+
+function M:OnPopupDismiss(generateEvent)
+    C.wxComboCtrl_OnPopupDismiss(self._ptr, _H.from_bool(generateEvent))
+end
+
+function M:OnButtonClick()
+    C.wxComboCtrl_OnButtonClick(self._ptr)
 end
 
 return M

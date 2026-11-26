@@ -21,12 +21,28 @@ function M:IsDark()
     return _H.to_bool(C.wxSystemAppearance_IsDark(self._ptr))
 end
 
+function M:IsSystemDark()
+    return _H.to_bool(C.wxSystemAppearance_IsSystemDark(self._ptr))
+end
+
+function M:AreAppsDark()
+    return _H.to_bool(C.wxSystemAppearance_AreAppsDark(self._ptr))
+end
+
 function M:IsUsingDarkBackground()
     return _H.to_bool(C.wxSystemAppearance_IsUsingDarkBackground(self._ptr))
 end
 
 function M:GetName()
     return _H.wxs_to_str(C.wxSystemAppearance_GetName(self._ptr))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxSystemAppearance_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

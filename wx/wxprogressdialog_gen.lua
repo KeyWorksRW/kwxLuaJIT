@@ -62,6 +62,30 @@ function M:Pulse(message, skip)
     return _result
 end
 
+function M:GetMessage()
+    return _H.cstr_to_str(C.wxProgressDialog_GetMessage(self._ptr))
+end
+
+function M:GetRange()
+    return C.wxProgressDialog_GetRange(self._ptr)
+end
+
+function M:GetValue()
+    return C.wxProgressDialog_GetValue(self._ptr)
+end
+
+function M:SetRange(maximum)
+    C.wxProgressDialog_SetRange(self._ptr, maximum)
+end
+
+function M:WasCancelled()
+    return _H.to_bool(C.wxProgressDialog_WasCancelled(self._ptr))
+end
+
+function M:WasSkipped()
+    return _H.to_bool(C.wxProgressDialog_WasSkipped(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -382,6 +382,18 @@ function M:SetToolBitmapBundle(tool_id, bitmap)
     C.wxAuiToolBar_SetToolBitmapBundle(self._ptr, tool_id, _H.ptr(bitmap))
 end
 
+function M:CanStretch()
+    return _H.to_bool(C.wxAuiToolBar_CanStretch(self._ptr))
+end
+
+function M:GetToolTextDirection()
+    return C.wxAuiToolBar_GetToolTextDirection(self._ptr)
+end
+
+function M:IsToolTextVertical()
+    return _H.to_bool(C.wxAuiToolBar_IsToolTextVertical(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -75,4 +75,18 @@ function M.ToStringLongLong(value, style)
     return _H.cstr_to_str(C.wxNumberFormatter_ToStringLongLong(value, style))
 end
 
+function M.FromStringLongLong(s, value)
+    local _ws_s = _H.wxs(s)
+    local _result = _H.to_bool(C.wxNumberFormatter_FromStringLongLong(_ws_s, value))
+    _H.wxs_free(_ws_s)
+    return _result
+end
+
+function M.FromStringULongLong(s, value)
+    local _ws_s = _H.wxs(s)
+    local _result = _H.to_bool(C.wxNumberFormatter_FromStringULongLong(_ws_s, value))
+    _H.wxs_free(_ws_s)
+    return _result
+end
+
 return M

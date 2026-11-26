@@ -43,7 +43,7 @@ function M:SetFailureMessage(message)
 end
 
 function M:GetValue()
-    return _H.wrap("wxvariant_gen", C.wxPGValidationInfo_GetValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxPGValidationInfo_GetValue(self._ptr), true)
 end
 
 --- Delete the underlying C++ object.

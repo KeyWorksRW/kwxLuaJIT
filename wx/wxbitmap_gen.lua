@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -83,6 +83,20 @@ function M.CreateFromBase64(base64, len, bitmap_type)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxBitmap_CreateFromIcon
+function M.CreateFromIcon(icon)
+    local ptr = C.wxBitmap_CreateFromIcon(_H.ptr(icon))
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxBitmap_CreateFromXBMData
+function M.CreateFromXBMData(bits, width, height)
+    local ptr = C.wxBitmap_CreateFromXBMData(_H.ptr(bits), width, height)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Init(width, height, depth)
     return _H.to_bool(C.wxBitmap_Init(self._ptr, width, height, depth))
 end
@@ -120,15 +134,15 @@ function M:CreateScaled(width, height, depth, scale)
 end
 
 function M:ConvertToImage()
-    return _H.wrap("wximage_gen", C.wxBitmap_ConvertToImage(self._ptr))
+    return _H.wrap("wximage_gen", C.wxBitmap_ConvertToImage(self._ptr), true)
 end
 
 function M:ConvertToDisabled(brightness)
-    return _H.wrap("wxbitmap_gen", C.wxBitmap_ConvertToDisabled(self._ptr, brightness))
+    return _H.wrap("wxbitmap_gen", C.wxBitmap_ConvertToDisabled(self._ptr, brightness), true)
 end
 
 function M:GetPalette()
-    return _H.wrap("wxpalette_gen", C.wxBitmap_GetPalette(self._ptr))
+    return _H.wrap("wxpalette_gen", C.wxBitmap_GetPalette(self._ptr), true)
 end
 
 function M:SetPalette(palette)
@@ -152,7 +166,15 @@ function M:CopyFromIcon(icon)
 end
 
 function M.NewFromPNGData(data, size)
-    return _H.wrap("wxbitmap_gen", C.wxBitmap_NewFromPNGData(_H.ptr(data), size))
+    return _H.wrap("wxbitmap_gen", C.wxBitmap_NewFromPNGData(_H.ptr(data), size), true)
+end
+
+function M:Rescale(width, height)
+    C.wxBitmap_Rescale(self._ptr, width, height)
+end
+
+function M:CreateWithLogicalSize(width, height, scale)
+    return _H.to_bool(C.wxBitmap_CreateWithLogicalSize(self._ptr, width, height, scale))
 end
 
 function M.AddHandler(handler)
@@ -237,6 +259,26 @@ end
 
 function M:SetMask(mask)
     C.wxBitmap_SetMask(self._ptr, _H.ptr(mask))
+end
+
+function M:IsDIB()
+    return _H.to_bool(C.wxBitmap_IsDIB(self._ptr))
+end
+
+function M:GetScaledWidth()
+    return C.wxBitmap_GetScaledWidth(self._ptr)
+end
+
+function M:GetScaledHeight()
+    return C.wxBitmap_GetScaledHeight(self._ptr)
+end
+
+function M:GetScaledSize()
+    return _H.wrap("wxsize_gen", C.wxBitmap_GetScaledSize(self._ptr), true)
+end
+
+function M:GetSelectedInto()
+    return _H.wrap("wxdc_gen", C.wxBitmap_GetSelectedInto(self._ptr))
 end
 
 --- Delete the underlying C++ object.

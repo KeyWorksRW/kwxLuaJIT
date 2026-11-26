@@ -32,4 +32,8 @@ function M.Create(variantType, mode, align)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewBitmapRenderer_GetDefaultType())
+end
+
 return M

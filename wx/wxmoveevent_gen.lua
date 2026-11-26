@@ -18,8 +18,19 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxMoveEvent_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxMoveEvent_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetPosition()
     return _H.wrap("wxpoint_gen", C.wxMoveEvent_GetPosition(self._ptr), true)
+end
+
+function M:GetRect()
+    return _H.wrap("wxrect_gen", C.wxMoveEvent_GetRect(self._ptr), true)
 end
 
 return M

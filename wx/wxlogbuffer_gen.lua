@@ -33,6 +33,10 @@ function M:Flush()
     C.wxLogBuffer_Flush(self._ptr)
 end
 
+function M:Clear()
+    C.wxLogBuffer_Clear(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

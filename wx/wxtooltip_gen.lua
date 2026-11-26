@@ -61,4 +61,12 @@ function M:SetTip(tip)
     _H.wxs_free(_ws_tip)
 end
 
+function M.SetDarkOrLightMode()
+    C.wxToolTip_SetDarkOrLightMode()
+end
+
+function M.UpdateVisibility()
+    C.wxToolTip_UpdateVisibility()
+end
+
 return M

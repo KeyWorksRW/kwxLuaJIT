@@ -79,4 +79,24 @@ function M:GetNotebook()
     return _H.wrap("wxauinotebook_gen", C.wxAuiMDIParentFrame_GetNotebook(self._ptr))
 end
 
+function M:GetArtProvider()
+    return _H.wrap("wxauitabart_gen", C.wxAuiMDIParentFrame_GetArtProvider(self._ptr))
+end
+
+function M:GetClientWindow()
+    return _H.wrap("wxauimdiclientwindow_gen", C.wxAuiMDIParentFrame_GetClientWindow(self._ptr))
+end
+
+function M:GetWindowMenu()
+    return _H.wrap("wxmenu_gen", C.wxAuiMDIParentFrame_GetWindowMenu(self._ptr))
+end
+
+function M:ArrangeIcons()
+    C.wxAuiMDIParentFrame_ArrangeIcons(self._ptr)
+end
+
+function M:OnCreateClient()
+    return _H.wrap("wxauimdiclientwindow_gen", C.wxAuiMDIParentFrame_OnCreateClient(self._ptr))
+end
+
 return M

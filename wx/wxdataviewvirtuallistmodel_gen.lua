@@ -141,4 +141,12 @@ function M:GetItem(row, result)
     C.wxDataViewVirtualListModel_GetItem(self._ptr, row, _H.ptr(result))
 end
 
+function M:GetCount()
+    return C.wxDataViewVirtualListModel_GetCount(self._ptr)
+end
+
+function M:IsEnabledByRow(row, col)
+    return _H.to_bool(C.wxDataViewVirtualListModel_IsEnabledByRow(self._ptr, row, col))
+end
+
 return M

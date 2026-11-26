@@ -34,6 +34,34 @@ function M.wxs_to_str(ws_ptr)
     return str
 end
 
+--- Read a borrowed wxString pointer WITHOUT freeing it. A hook callback argument,
+--- or any wxString owned by another object, must be read this way:
+--- wxs_to_str() deletes its argument and would corrupt the heap here.
+--- @param ws_ptr cdata wxString pointer owned by the callee
+--- @return string
+function M.borrow_wxs(ws_ptr)
+    if ws_ptr == nil then return "" end
+    local buf = C.kwxUtf8Buffer_Create(ws_ptr)
+    local str = ffi.string(C.kwxUtf8Buffer_Data(buf))
+    C.kwxUtf8Buffer_Delete(buf)
+    return str
+end
+
+--- Borrow a wxString for the duration of fn and free it on every exit path.
+--- The pointer is valid only inside fn; do not store it.
+--- @param str string
+--- @param fn fun(ws: cdata): any
+--- @return any
+function M.with_wxs(str, fn)
+    local ws = M.wxs(str)
+    local ok, result = pcall(fn, ws)
+    M.wxs_free(ws)
+    if not ok then
+        error(result, 0)
+    end
+    return result
+end
+
 --- Convert a strdup'ed UTF-8 C string to a Lua string, then free it with the
 --- library allocator.
 --- @param ptr cdata char pointer returned by a C wrapper

@@ -18,6 +18,10 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M.CtorRange(minValue, maxValue)
+    return _H.wrap("wxgridcellnumberrenderer_gen", C.wxGridCellNumberRenderer_CtorRange(minValue, maxValue))
+end
+
 function M.Ctor()
     return _H.wrap("wxgridcellnumberrenderer_gen", C.wxGridCellNumberRenderer_Ctor())
 end

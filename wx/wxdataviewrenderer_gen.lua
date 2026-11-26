@@ -66,4 +66,39 @@ function M:GetAccessibleDescription()
     return _H.wxs_to_str(C.wxDataViewRenderer_GetAccessibleDescription(self._ptr))
 end
 
+function M:GetAttr()
+    return _H.wrap("wxdataviewitemattr_gen", C.wxDataViewRenderer_GetAttr(self._ptr))
+end
+
+function M:GetEnabled()
+    return _H.to_bool(C.wxDataViewRenderer_GetEnabled(self._ptr))
+end
+
+function M:SetState(state)
+    C.wxDataViewRenderer_SetState(self._ptr, state)
+end
+
+function M:IsCustomRenderer()
+    return _H.to_bool(C.wxDataViewRenderer_IsCustomRenderer(self._ptr))
+end
+
+function M:IsCompatibleVariantType(variantType)
+    local _ws_variantType = _H.wxs(variantType)
+    local _result = _H.to_bool(C.wxDataViewRenderer_IsCompatibleVariantType(self._ptr, _ws_variantType))
+    _H.wxs_free(_ws_variantType)
+    return _result
+end
+
+function M:HasEditorCtrl()
+    return _H.to_bool(C.wxDataViewRenderer_HasEditorCtrl(self._ptr))
+end
+
+function M:GetSize()
+    return _H.wrap("wxsize_gen", C.wxDataViewRenderer_GetSize(self._ptr), true)
+end
+
+function M:GetDC()
+    return _H.wrap("wxdc_gen", C.wxDataViewRenderer_GetDC(self._ptr))
+end
+
 return M

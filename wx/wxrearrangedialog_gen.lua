@@ -30,7 +30,7 @@ function M.Create(parent, message, title, order, items, x, y)
 end
 
 function M:GetOrder()
-    return _H.wrap("wxarrayint_gen", C.wxRearrangeDialog_GetOrder(self._ptr))
+    return _H.wrap("wxarrayint_gen", C.wxRearrangeDialog_GetOrder(self._ptr), true)
 end
 
 function M:GetList()

@@ -40,6 +40,14 @@ function M.CreateWithChoices(label, name, choices, value)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetIndexForValue(value)
+    return C.wxEnumProperty_GetIndexForValue(self._ptr, value)
+end
+
+function M:GetItemCount()
+    return C.wxEnumProperty_GetItemCount(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

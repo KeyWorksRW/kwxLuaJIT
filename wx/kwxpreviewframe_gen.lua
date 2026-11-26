@@ -26,7 +26,7 @@ function M.Create(pObject, init, createCanvas, createToolbar, preview, parent, t
 end
 
 function M:GetControlBar()
-    return C.kwxPreviewFrame_GetControlBar(self._ptr)
+    return _H.wrap("wxpreviewcontrolbar_gen", C.kwxPreviewFrame_GetControlBar(self._ptr))
 end
 
 function M:GetPreviewCanvas()

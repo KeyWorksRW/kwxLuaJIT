@@ -69,6 +69,130 @@ function M:HitTestColumnPosition(x, y, item)
     return C.wxDataViewCtrl_HitTestColumnPosition(self._ptr, x, y, _H.ptr(item))
 end
 
+function M:GetAlternateRowColour()
+    return _H.wrap("wxcolour_gen", C.wxDataViewCtrl_GetAlternateRowColour(self._ptr), true)
+end
+
+function M:GetBestColumnWidth(idx)
+    return C.wxDataViewCtrl_GetBestColumnWidth(self._ptr, idx)
+end
+
+function M:GetColumnAt(pos)
+    return _H.wrap("wxdataviewcolumn_gen", C.wxDataViewCtrl_GetColumnAt(self._ptr, pos))
+end
+
+function M:GetModelColumnIndex(model_column)
+    return C.wxDataViewCtrl_GetModelColumnIndex(self._ptr, model_column)
+end
+
+function M:OnColumnChange(idx)
+    C.wxDataViewCtrl_OnColumnChange(self._ptr, idx)
+end
+
+function M:OnColumnResized()
+    C.wxDataViewCtrl_OnColumnResized(self._ptr)
+end
+
+function M:OnColumnWidthChange(idx)
+    C.wxDataViewCtrl_OnColumnWidthChange(self._ptr, idx)
+end
+
+function M:OnColumnsCountChanged()
+    C.wxDataViewCtrl_OnColumnsCountChanged(self._ptr)
+end
+
+function M:GetDefaultBorder()
+    return C.wxDataViewCtrl_GetDefaultBorder(self._ptr)
+end
+
+function M:CalcScrolledPosition(x, y, xx, yy)
+    C.wxDataViewCtrl_CalcScrolledPosition(self._ptr, x, y, xx, yy)
+end
+
+function M:CalcUnscrolledPosition(x, y, xx, yy)
+    C.wxDataViewCtrl_CalcUnscrolledPosition(self._ptr, x, y, xx, yy)
+end
+
+function M:DisableAutoScrollOutside()
+    C.wxDataViewCtrl_DisableAutoScrollOutside(self._ptr)
+end
+
+function M:DisableAutoscrollWithoutCapture()
+    C.wxDataViewCtrl_DisableAutoscrollWithoutCapture(self._ptr)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxDataViewCtrl_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnableAutoscrollWithoutCapture()
+    C.wxDataViewCtrl_EnableAutoscrollWithoutCapture(self._ptr)
+end
+
+function M:EnableScrolling(x_scrolling, y_scrolling)
+    C.wxDataViewCtrl_EnableScrolling(self._ptr, _H.from_bool(x_scrolling), _H.from_bool(y_scrolling))
+end
+
+function M:GetScrollPixelsPerUnit(pixelsPerUnitX, pixelsPerUnitY)
+    C.wxDataViewCtrl_GetScrollPixelsPerUnit(self._ptr, pixelsPerUnitX, pixelsPerUnitY)
+end
+
+function M:GetTargetRect()
+    return _H.wrap("wxrect_gen", C.wxDataViewCtrl_GetTargetRect(self._ptr), true)
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxDataViewCtrl_GetTargetWindow(self._ptr))
+end
+
+function M:IsAutoScrolling()
+    return _H.to_bool(C.wxDataViewCtrl_IsAutoScrolling(self._ptr))
+end
+
+function M:IsScrollbarShown(orient)
+    return _H.to_bool(C.wxDataViewCtrl_IsScrollbarShown(self._ptr, orient))
+end
+
+function M:SetScale(xs, ys)
+    C.wxDataViewCtrl_SetScale(self._ptr, xs, ys)
+end
+
+function M:SetScrollPageSize(orient, pageSize)
+    C.wxDataViewCtrl_SetScrollPageSize(self._ptr, orient, pageSize)
+end
+
+function M:SetScrollRate(xstep, ystep)
+    C.wxDataViewCtrl_SetScrollRate(self._ptr, xstep, ystep)
+end
+
+function M:SetScrollbars(pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, noRefresh)
+    C.wxDataViewCtrl_SetScrollbars(self._ptr, pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, _H.from_bool(noRefresh))
+end
+
+function M:StopAutoScrolling()
+    C.wxDataViewCtrl_StopAutoScrolling(self._ptr)
+end
+
+function M:AdjustScrollbars()
+    C.wxDataViewCtrl_AdjustScrollbars(self._ptr)
+end
+
+function M:GetScaleX()
+    return C.wxDataViewCtrl_GetScaleX(self._ptr)
+end
+
+function M:GetScaleY()
+    return C.wxDataViewCtrl_GetScaleY(self._ptr)
+end
+
+function M:GetScrollLines(orient)
+    return C.wxDataViewCtrl_GetScrollLines(self._ptr, orient)
+end
+
+function M:GetScrollPageSize(orient)
+    return C.wxDataViewCtrl_GetScrollPageSize(self._ptr, orient)
+end
+
 function M:AssociateModel(model)
     return _H.to_bool(C.wxDataViewCtrl_AssociateModel(self._ptr, _H.ptr(model)))
 end

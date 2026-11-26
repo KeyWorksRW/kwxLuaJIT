@@ -84,7 +84,7 @@ function M:SetItemIcon(item, icon)
 end
 
 function M:GetItemIcon(item)
-    return _H.wrap("wxicon_gen", C.wxDataViewTreeStore_GetItemIcon(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxicon_gen", C.wxDataViewTreeStore_GetItemIcon(self._ptr, _H.ptr(item)), true)
 end
 
 function M:SetItemExpandedIcon(item, icon)
@@ -92,7 +92,7 @@ function M:SetItemExpandedIcon(item, icon)
 end
 
 function M:GetItemExpandedIcon(item)
-    return _H.wrap("wxicon_gen", C.wxDataViewTreeStore_GetItemExpandedIcon(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxicon_gen", C.wxDataViewTreeStore_GetItemExpandedIcon(self._ptr, _H.ptr(item)), true)
 end
 
 function M:SetItemData(item, data)

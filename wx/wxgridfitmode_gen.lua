@@ -45,6 +45,38 @@ function M.CreateEllipsize(ellipsizeMode)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.Clip()
+    return _H.wrap("wxgridfitmode_gen", C.wxGridFitMode_Clip(), true)
+end
+
+function M.Ellipsize(ellipsizeMode)
+    return _H.wrap("wxgridfitmode_gen", C.wxGridFitMode_Ellipsize(ellipsizeMode), true)
+end
+
+function M.Overflow()
+    return _H.wrap("wxgridfitmode_gen", C.wxGridFitMode_Overflow(), true)
+end
+
+function M.FromOverflowFlag(allow)
+    return _H.wrap("wxgridfitmode_gen", C.wxGridFitMode_FromOverflowFlag(_H.from_bool(allow)), true)
+end
+
+function M:GetEllipsizeMode()
+    return C.wxGridFitMode_GetEllipsizeMode(self._ptr)
+end
+
+function M:IsClip()
+    return _H.to_bool(C.wxGridFitMode_IsClip(self._ptr))
+end
+
+function M:IsOverflow()
+    return _H.to_bool(C.wxGridFitMode_IsOverflow(self._ptr))
+end
+
+function M:IsSpecified()
+    return _H.to_bool(C.wxGridFitMode_IsSpecified(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -33,4 +33,8 @@ function M:GetChoices()
     return _H.wrap("wxarraystring_gen", C.wxDataViewChoiceRenderer_GetChoices(self._ptr))
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewChoiceRenderer_GetDefaultType())
+end
+
 return M

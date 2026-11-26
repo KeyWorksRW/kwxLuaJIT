@@ -55,4 +55,22 @@ function M:IsOfType(type, wildcard)
     return _result
 end
 
+function M:ClearData()
+    C.wxMimeTypesManager_ClearData(self._ptr)
+end
+
+function M:Initialize(mailcapStyle, extraDir)
+    local _ws_extraDir = _H.wxs(extraDir)
+    C.wxMimeTypesManager_Initialize(self._ptr, mailcapStyle, _ws_extraDir)
+    _H.wxs_free(_ws_extraDir)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxMimeTypesManager_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

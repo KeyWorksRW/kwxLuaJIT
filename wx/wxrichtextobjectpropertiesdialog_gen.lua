@@ -27,6 +27,54 @@ function M.Create(obj, parent, id, caption, x, y, w, h, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AddPageId(id)
+    C.wxRichTextObjectPropertiesDialog_AddPageId(self._ptr, id)
+end
+
+function M.GetColourData(ref)
+    C.wxRichTextObjectPropertiesDialog_GetColourData(_H.ptr(ref))
+end
+
+function M:GetImageCount()
+    return C.wxRichTextObjectPropertiesDialog_GetImageCount(self._ptr)
+end
+
+function M:GetImageList()
+    return _H.wrap("wximagelist_gen", C.wxRichTextObjectPropertiesDialog_GetImageList(self._ptr))
+end
+
+function M.GetLastPage()
+    return C.wxRichTextObjectPropertiesDialog_GetLastPage()
+end
+
+function M.GetRestoreLastPage()
+    return C.wxRichTextObjectPropertiesDialog_GetRestoreLastPage()
+end
+
+function M:HasImages()
+    return _H.to_bool(C.wxRichTextObjectPropertiesDialog_HasImages(self._ptr))
+end
+
+function M.SetLastPage(lastPage)
+    C.wxRichTextObjectPropertiesDialog_SetLastPage(lastPage)
+end
+
+function M.SetRestoreLastPage(restore)
+    C.wxRichTextObjectPropertiesDialog_SetRestoreLastPage(_H.from_bool(restore))
+end
+
+function M.SetShowToolTips(show)
+    C.wxRichTextObjectPropertiesDialog_SetShowToolTips(_H.from_bool(show))
+end
+
+function M.ShowToolTips()
+    return _H.to_bool(C.wxRichTextObjectPropertiesDialog_ShowToolTips())
+end
+
+function M:TakeOwnership()
+    C.wxRichTextObjectPropertiesDialog_TakeOwnership(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

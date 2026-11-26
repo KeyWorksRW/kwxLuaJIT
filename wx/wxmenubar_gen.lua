@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxevthandler_gen")
+local _parent = require("wxwindow_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -41,6 +41,14 @@ function M:Detach()
     C.wxMenuBar_Detach(self._ptr)
 end
 
+function M:GetHMenu()
+    return C.wxMenuBar_GetHMenu(self._ptr)
+end
+
+function M:RebuildAccelTable()
+    C.wxMenuBar_RebuildAccelTable(self._ptr)
+end
+
 function M:Append(menu, title)
     local _ws_title = _H.wxs(title)
     local _result = C.wxMenuBar_Append(self._ptr, _H.ptr(menu), _ws_title)
@@ -57,7 +65,7 @@ function M:DeletePointer()
 end
 
 function M:Enable(enable)
-    return C.wxMenuBar_Enable(self._ptr, _H.from_bool(enable))
+    return _H.to_bool(C.wxMenuBar_Enable(self._ptr, _H.from_bool(enable)))
 end
 
 function M:EnableItem(id, enable)

@@ -28,6 +28,40 @@ function M.Create(parent, id, left, top, width, height, n, str, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AppendAndEnsureVisible(item)
+    local _ws_item = _H.wxs(item)
+    C.wxListBox_AppendAndEnsureVisible(self._ptr, _ws_item)
+    _H.wxs_free(_ws_item)
+end
+
+function M:Deselect(n)
+    C.wxListBox_Deselect(self._ptr, n)
+end
+
+function M:DeselectAll(itemToLeaveSelected)
+    C.wxListBox_DeselectAll(self._ptr, itemToLeaveSelected)
+end
+
+function M:HasMultipleSelection()
+    return _H.to_bool(C.wxListBox_HasMultipleSelection(self._ptr))
+end
+
+function M:RefreshItem(n)
+    return _H.to_bool(C.wxListBox_RefreshItem(self._ptr, n))
+end
+
+function M:SetFirstItemString(item)
+    local _ws_item = _H.wxs(item)
+    C.wxListBox_SetFirstItemString(self._ptr, _ws_item)
+    _H.wxs_free(_ws_item)
+end
+
+function M:SetHorizontalExtent(extent)
+    local _ws_extent = _H.wxs(extent)
+    C.wxListBox_SetHorizontalExtent(self._ptr, _ws_extent)
+    _H.wxs_free(_ws_extent)
+end
+
 function M:Append(item)
     local _ws_item = _H.wxs(item)
     C.wxListBox_Append(self._ptr, _ws_item)
@@ -35,7 +69,7 @@ function M:Append(item)
 end
 
 function M:GetItem(n)
-    return C.wxListBox_GetItem(self._ptr, n)
+    return _H.wrap("wxownerdrawn_gen", C.wxListBox_GetItem(self._ptr, n))
 end
 
 function M:SetFont(font)

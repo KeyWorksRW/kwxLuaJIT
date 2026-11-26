@@ -36,6 +36,24 @@ function M.CreateFor(str, delimiters, mode)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxStringTokenizer_CreateFromTokenizer
+function M.CreateFromTokenizer(src)
+    local ptr = C.wxStringTokenizer_CreateFromTokenizer(_H.ptr(src))
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxStringTokenizer_CreateRetDelims
+function M.CreateRetDelims(to_tokenize, delims, ret_delim)
+    local _ws_to_tokenize = _H.wxs(to_tokenize)
+    local _ws_delims = _H.wxs(delims)
+    local ptr = C.wxStringTokenizer_CreateRetDelims(_ws_to_tokenize, _ws_delims, _H.from_bool(ret_delim))
+    _H.wxs_free(_ws_to_tokenize)
+    _H.wxs_free(_ws_delims)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:SetString(str, delimiters, mode)
     local _ws_str = _H.wxs(str)
     local _ws_delimiters = _H.wxs(delimiters)
@@ -60,6 +78,14 @@ end
 
 function M:GetNextToken()
     return _H.wxs_to_str(C.wxStringTokenizer_GetNextToken(self._ptr))
+end
+
+function M:NextToken()
+    return _H.cstr_to_str(C.wxStringTokenizer_NextToken(self._ptr))
+end
+
+function M:UnShare()
+    C.wxStringTokenizer_UnShare(self._ptr)
 end
 
 function M:GetLastDelimiter()

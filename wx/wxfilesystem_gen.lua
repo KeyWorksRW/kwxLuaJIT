@@ -71,6 +71,28 @@ function M.AddHandler(handler)
     C.wxFileSystem_AddHandler(_H.ptr(handler))
 end
 
+function M:FindFileInPath(pStr, path, file)
+    local _ws_pStr = _H.wxs(pStr)
+    local _ws_path = _H.wxs(path)
+    local _ws_file = _H.wxs(file)
+    local _result = _H.to_bool(C.wxFileSystem_FindFileInPath(self._ptr, _ws_pStr, _ws_path, _ws_file))
+    _H.wxs_free(_ws_pStr)
+    _H.wxs_free(_ws_path)
+    _H.wxs_free(_ws_file)
+    return _result
+end
+
+function M.CleanUpHandlers()
+    C.wxFileSystem_CleanUpHandlers()
+end
+
+function M.HasHandlerForPath(location)
+    local _ws_location = _H.wxs(location)
+    local _result = _H.to_bool(C.wxFileSystem_HasHandlerForPath(_ws_location))
+    _H.wxs_free(_ws_location)
+    return _result
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

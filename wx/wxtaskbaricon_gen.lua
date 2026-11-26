@@ -25,6 +25,19 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.IsAvailable()
+    return _H.to_bool(C.wxTaskBarIcon_IsAvailable())
+end
+
+function M:ShowBalloon(title, text, msec, flags)
+    local _ws_title = _H.wxs(title)
+    local _ws_text = _H.wxs(text)
+    local _result = _H.to_bool(C.wxTaskBarIcon_ShowBalloon(self._ptr, _ws_title, _ws_text, msec, flags))
+    _H.wxs_free(_ws_title)
+    _H.wxs_free(_ws_text)
+    return _result
+end
+
 function M:IsIconInstalled()
     return _H.to_bool(C.wxTaskBarIcon_IsIconInstalled(self._ptr))
 end
@@ -46,6 +59,10 @@ function M:SetIcon(icon, text)
     local _result = _H.to_bool(C.wxTaskBarIcon_SetIcon(self._ptr, _H.ptr(icon), _ws_text))
     _H.wxs_free(_ws_text)
     return _result
+end
+
+function M:Destroy()
+    C.wxTaskBarIcon_Destroy(self._ptr)
 end
 
 --- Delete the underlying C++ object.

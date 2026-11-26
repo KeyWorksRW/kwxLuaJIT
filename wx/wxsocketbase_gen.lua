@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxSocketBase_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxSocketBase_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Close()
     return _H.to_bool(C.wxSocketBase_Close(self._ptr))
 end
@@ -208,6 +215,26 @@ end
 
 function M.IsInitialized()
     return _H.to_bool(C.wxSocketBase_IsInitialized())
+end
+
+function M:GetType()
+    return C.wxSocketBase_GetType(self._ptr)
+end
+
+function M:Init()
+    C.wxSocketBase_Init(self._ptr)
+end
+
+function M:IsNoWait()
+    return _H.to_bool(C.wxSocketBase_IsNoWait(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxSocketBase_Ok(self._ptr))
+end
+
+function M.GetBlockingFlagIfNeeded()
+    return C.wxSocketBase_GetBlockingFlagIfNeeded()
 end
 
 --- Delete the underlying C++ object.

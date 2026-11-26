@@ -39,6 +39,34 @@ function M.CreateInWindow(window, option, flag, border, userData)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:DetachWindow()
+    C.wxSizerItem_DetachWindow(self._ptr)
+end
+
+function M:GetId()
+    return C.wxSizerItem_GetId(self._ptr)
+end
+
+function M:SetId(id)
+    C.wxSizerItem_SetId(self._ptr, id)
+end
+
+function M:GetMaxSize()
+    return _H.wrap("wxsize_gen", C.wxSizerItem_GetMaxSize(self._ptr), true)
+end
+
+function M:GetMaxSizeWithBorder()
+    return _H.wrap("wxsize_gen", C.wxSizerItem_GetMaxSizeWithBorder(self._ptr), true)
+end
+
+function M:GetMinSizeWithBorder()
+    return _H.wrap("wxsize_gen", C.wxSizerItem_GetMinSizeWithBorder(self._ptr), true)
+end
+
+function M:InformFirstDirection(direction, size, availableOtherDir)
+    return _H.to_bool(C.wxSizerItem_InformFirstDirection(self._ptr, direction, size, availableOtherDir))
+end
+
 function M:CalcMin()
     return _H.wrap("wxsize_gen", C.wxSizerItem_CalcMin(self._ptr), true)
 end

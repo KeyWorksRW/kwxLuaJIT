@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxpgproperty_gen")
+local _parent = require("wxeditordialogproperty_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -49,6 +49,10 @@ function M.CreateWithChoices(label, name, choices, value)
     _H.wxs_free(_ws_name)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:GetValueAsArrayInt()
+    return _H.wrap("wxarrayint_gen", C.wxMultiChoiceProperty_GetValueAsArrayInt(self._ptr), true)
 end
 
 --- Delete the underlying C++ object.

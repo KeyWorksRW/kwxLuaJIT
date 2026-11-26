@@ -18,12 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetClientData()
+    return C.wxGridTableBase_GetClientData(self._ptr)
+end
+
+function M:GetClientObject()
+    return _H.wrap("wxclientdata_gen", C.wxGridTableBase_GetClientObject(self._ptr))
+end
+
 function M:GetNumberRows()
     return C.wxGridTableBase_GetNumberRows(self._ptr)
 end
 
 function M:GetAttrProvider()
-    return C.wxGridTableBase_GetAttrProvider(self._ptr)
+    return _H.wrap("wxgridcellattrprovider_gen", C.wxGridTableBase_GetAttrProvider(self._ptr))
 end
 
 function M:SetAttrProvider(attrProvider)

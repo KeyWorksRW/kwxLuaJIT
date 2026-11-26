@@ -17,6 +17,26 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxLocale_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxLocale_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxLocale_CreateFromName
+function M.CreateFromName(name, short_name, locale, load_default)
+    local _ws_name = _H.wxs(name)
+    local _ws_short_name = _H.wxs(short_name)
+    local _ws_locale = _H.wxs(locale)
+    local ptr = C.wxLocale_CreateFromName(_ws_name, _ws_short_name, _ws_locale, _H.from_bool(load_default))
+    _H.wxs_free(_ws_name)
+    _H.wxs_free(_ws_short_name)
+    _H.wxs_free(_ws_locale)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxLocale_Create
 function M.Create(name, flags)
     local ptr = C.wxLocale_Create(name, flags)
@@ -101,6 +121,21 @@ end
 
 function M.GetLanguageCanonicalName(language)
     return _H.wxs_to_str(C.wxLocale_GetLanguageCanonicalName(language))
+end
+
+function M.FindLanguageInfo(locale)
+    local _ws_locale = _H.wxs(locale)
+    local _result = C.wxLocale_FindLanguageInfo(_ws_locale)
+    _H.wxs_free(_ws_locale)
+    return _result
+end
+
+function M.GetLanguageInfo(language)
+    return C.wxLocale_GetLanguageInfo(language)
+end
+
+function M.DestroyLanguagesDB()
+    C.wxLocale_DestroyLanguagesDB()
 end
 
 function M:AddCatalog(szDomain, msgIdLanguage)

@@ -33,6 +33,18 @@ function M.CreateWithFlags(flags)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:UpdateLabel(str)
+    local _ws_str = _H.wxs(str)
+    C.wxBusyInfo_UpdateLabel(self._ptr, _ws_str)
+    _H.wxs_free(_ws_str)
+end
+
+function M:UpdateText(str)
+    local _ws_str = _H.wxs(str)
+    C.wxBusyInfo_UpdateText(self._ptr, _ws_str)
+    _H.wxs_free(_ws_str)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -48,6 +48,14 @@ function M:SetCommandInt2(command_int2)
     C.wxGridTableMessage_SetCommandInt2(self._ptr, command_int2)
 end
 
+function M:GetId()
+    return C.wxGridTableMessage_GetId(self._ptr)
+end
+
+function M:SetId(id)
+    C.wxGridTableMessage_SetId(self._ptr, id)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

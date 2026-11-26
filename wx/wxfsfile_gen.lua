@@ -39,7 +39,7 @@ function M:GetAnchor()
 end
 
 function M:GetModificationTime()
-    return _H.wrap("wxdatetime_gen", C.wxFSFile_GetModificationTime(self._ptr))
+    return _H.wrap("wxdatetime_gen", C.wxFSFile_GetModificationTime(self._ptr), true)
 end
 
 --- Delete the underlying C++ object.

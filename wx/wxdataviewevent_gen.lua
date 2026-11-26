@@ -114,4 +114,24 @@ function M:GetModel()
     return _H.wrap("wxdataviewmodel_gen", C.wxDataViewEvent_GetModel(self._ptr))
 end
 
+function M:Clone()
+    return _H.wrap("wxevent_gen", C.wxDataViewEvent_Clone(self._ptr))
+end
+
+function M:GetCacheFrom()
+    return C.wxDataViewEvent_GetCacheFrom(self._ptr)
+end
+
+function M:GetCacheTo()
+    return C.wxDataViewEvent_GetCacheTo(self._ptr)
+end
+
+function M:SetCache(from, to)
+    C.wxDataViewEvent_SetCache(self._ptr, from, to)
+end
+
+function M:SetColumn(col)
+    C.wxDataViewEvent_SetColumn(self._ptr, col)
+end
+
 return M

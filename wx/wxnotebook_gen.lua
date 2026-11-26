@@ -90,7 +90,7 @@ function M:GetTabOrientation()
 end
 
 function M:GetThemeBackgroundColour()
-    return _H.wrap("wxcolour_gen", C.wxNotebook_GetThemeBackgroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxNotebook_GetThemeBackgroundColour(self._ptr), true)
 end
 
 function M:SendPageChangingEvent(nPage)

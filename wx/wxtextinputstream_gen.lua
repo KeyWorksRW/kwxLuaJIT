@@ -30,6 +30,60 @@ function M:ReadLine()
     return _H.wxs_to_str(C.wxTextInputStream_ReadLine(self._ptr))
 end
 
+function M:GetInputStream()
+    return _H.wrap("wxinputstream_gen", C.wxTextInputStream_GetInputStream(self._ptr))
+end
+
+function M:GetStringSeparators()
+    return _H.cstr_to_str(C.wxTextInputStream_GetStringSeparators(self._ptr))
+end
+
+function M:SetStringSeparators(separators)
+    local _ws_separators = _H.wxs(separators)
+    C.wxTextInputStream_SetStringSeparators(self._ptr, _ws_separators)
+    _H.wxs_free(_ws_separators)
+end
+
+function M:Read16(base)
+    return C.wxTextInputStream_Read16(self._ptr, base)
+end
+
+function M:Read16S(base)
+    return C.wxTextInputStream_Read16S(self._ptr, base)
+end
+
+function M:Read32(base)
+    return C.wxTextInputStream_Read32(self._ptr, base)
+end
+
+function M:Read32S(base)
+    return C.wxTextInputStream_Read32S(self._ptr, base)
+end
+
+function M:Read64(base)
+    return C.wxTextInputStream_Read64(self._ptr, base)
+end
+
+function M:Read64S(base)
+    return C.wxTextInputStream_Read64S(self._ptr, base)
+end
+
+function M:Read8(base)
+    return C.wxTextInputStream_Read8(self._ptr, base)
+end
+
+function M:Read8S(base)
+    return C.wxTextInputStream_Read8S(self._ptr, base)
+end
+
+function M:ReadDouble()
+    return C.wxTextInputStream_ReadDouble(self._ptr)
+end
+
+function M:ReadWord()
+    return _H.cstr_to_str(C.wxTextInputStream_ReadWord(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

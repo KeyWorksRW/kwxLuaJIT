@@ -33,4 +33,12 @@ function M:GetOldSelection()
     return C.wxBookCtrlEvent_GetOldSelection(self._ptr)
 end
 
+function M:SetOldSelection(nOldSel)
+    C.wxBookCtrlEvent_SetOldSelection(self._ptr, nOldSel)
+end
+
+function M:SetSelection(nSel)
+    C.wxBookCtrlEvent_SetSelection(self._ptr, nSel)
+end
+
 return M

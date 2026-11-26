@@ -90,7 +90,7 @@ function M:GetRenderState()
 end
 
 function M:GetCurrentValue()
-    return _H.wrap("wxvariant_gen", C.wxDataViewCustomRenderer_GetCurrentValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxDataViewCustomRenderer_GetCurrentValue(self._ptr), true)
 end
 
 function M:GetEditorRect()
@@ -185,6 +185,10 @@ function M:SetAccessibleDescription(description)
     local _ws_description = _H.wxs(description)
     C.wxDataViewCustomRenderer_SetAccessibleDescription(self._ptr, _ws_description)
     _H.wxs_free(_ws_description)
+end
+
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewCustomRenderer_GetDefaultType())
 end
 
 return M

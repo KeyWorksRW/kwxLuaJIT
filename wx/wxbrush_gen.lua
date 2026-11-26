@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -84,6 +84,18 @@ end
 
 function M:SetStyle(style)
     C.wxBrush_SetStyle(self._ptr, style)
+end
+
+function M:IsHatch()
+    return _H.to_bool(C.wxBrush_IsHatch(self._ptr))
+end
+
+function M:IsTransparent()
+    return _H.to_bool(C.wxBrush_IsTransparent(self._ptr))
+end
+
+function M:IsNonTransparent()
+    return _H.to_bool(C.wxBrush_IsNonTransparent(self._ptr))
 end
 
 --- Delete the underlying C++ object.

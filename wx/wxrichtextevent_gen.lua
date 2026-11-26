@@ -82,4 +82,20 @@ function M:SetOldContainer(container)
     C.wxRichTextEvent_SetOldContainer(self._ptr, _H.ptr(container))
 end
 
+function M:Clone()
+    return _H.wrap("wxrichtextevent_gen", C.wxRichTextEvent_Clone(self._ptr), true)
+end
+
+function M:GetEventUserData()
+    return _H.wrap("wxobject_gen", C.wxRichTextEvent_GetEventUserData(self._ptr))
+end
+
+function M:GetPropagatedFrom()
+    return _H.wrap("wxevthandler_gen", C.wxRichTextEvent_GetPropagatedFrom(self._ptr))
+end
+
+function M:GetEventCategory()
+    return C.wxRichTextEvent_GetEventCategory(self._ptr)
+end
+
 return M

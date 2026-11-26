@@ -35,4 +35,28 @@ function M:SetCurrent(win)
     return _H.to_bool(C.wxGLContext_SetCurrent(self._ptr, _H.ptr(win)))
 end
 
+function M:IsOK()
+    return _H.to_bool(C.wxGLContext_IsOK(self._ptr))
+end
+
+function M:GetGLRC()
+    return C.wxGLContext_GetGLRC(self._ptr)
+end
+
+function M:UnShare()
+    C.wxGLContext_UnShare(self._ptr)
+end
+
+function M.ClearCurrent()
+    C.wxGLContext_ClearCurrent()
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxGLContext_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

@@ -77,6 +77,10 @@ function M:SetMinDouble(min_value)
     C.wxNumValidator_SetMinDouble(self._ptr, min_value)
 end
 
+function M:SetPrecision(precision)
+    C.wxNumValidator_SetPrecision(self._ptr, precision)
+end
+
 function M:SetRange(min_value, max_value)
     C.wxNumValidator_SetRange(self._ptr, min_value, max_value)
 end

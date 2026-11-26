@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxcontrol_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless

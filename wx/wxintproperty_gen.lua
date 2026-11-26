@@ -29,6 +29,18 @@ function M.Create(label, name, value)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AddSpinStepValue(step_scale)
+    return _H.wrap("wxvariant_gen", C.wxIntProperty_AddSpinStepValue(self._ptr, step_scale), true)
+end
+
+function M.GetClassValidator()
+    return _H.wrap("wxvalidator_gen", C.wxIntProperty_GetClassValidator(), true)
+end
+
+function M:UseSpinMotion()
+    return _H.to_bool(C.wxIntProperty_UseSpinMotion(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

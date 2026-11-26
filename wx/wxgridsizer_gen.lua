@@ -25,6 +25,13 @@ function M.Create(rows, cols, vgap, hgap)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxGridSizer_Create2
+function M.Create2(rows, cols, vgap, hgap)
+    local ptr = C.wxGridSizer_Create2(rows, cols, vgap, hgap)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetEffectiveColsCount()
     return C.wxGridSizer_GetEffectiveColsCount(self._ptr)
 end

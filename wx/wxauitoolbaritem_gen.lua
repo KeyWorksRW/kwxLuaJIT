@@ -197,6 +197,26 @@ function M:GetAlignment()
     return C.wxAuiToolBarItem_GetAlignment(self._ptr)
 end
 
+function M:CanBeToggled()
+    return _H.to_bool(C.wxAuiToolBarItem_CanBeToggled(self._ptr))
+end
+
+function M:GetBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxAuiToolBarItem_GetBitmapBundle(self._ptr))
+end
+
+function M:GetDisabledBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxAuiToolBarItem_GetDisabledBitmapBundle(self._ptr))
+end
+
+function M:GetHoverBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxAuiToolBarItem_GetHoverBitmapBundle(self._ptr))
+end
+
+function M:GetClientData()
+    return _H.wrap("wxobject_gen", C.wxAuiToolBarItem_GetClientData(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

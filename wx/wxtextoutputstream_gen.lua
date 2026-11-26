@@ -30,6 +30,22 @@ function M:WriteString(txt)
     _H.wxs_free(_ws_txt)
 end
 
+function M:Flush()
+    C.wxTextOutputStream_Flush(self._ptr)
+end
+
+function M:GetMode()
+    return C.wxTextOutputStream_GetMode(self._ptr)
+end
+
+function M:GetOutputStream()
+    return _H.wrap("wxoutputstream_gen", C.wxTextOutputStream_GetOutputStream(self._ptr))
+end
+
+function M:WriteDouble(value)
+    C.wxTextOutputStream_WriteDouble(self._ptr, value)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

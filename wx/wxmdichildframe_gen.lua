@@ -35,4 +35,8 @@ function M:GetMDIParent()
     return _H.wrap("wxmdiparentframe_gen", C.wxMDIChildFrame_GetMDIParent(self._ptr))
 end
 
+function M:GetMDIParentFrame()
+    return _H.wrap("wxmdiparentframe_gen", C.wxMDIChildFrame_GetMDIParentFrame(self._ptr))
+end
+
 return M

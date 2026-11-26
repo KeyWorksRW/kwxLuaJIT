@@ -76,19 +76,19 @@ function M:GetText()
 end
 
 function M:GetBitmap()
-    return _H.wrap("wxbitmapbundle_gen", C.wxPGCell_GetBitmap(self._ptr))
+    return _H.wrap("wxbitmapbundle_gen", C.wxPGCell_GetBitmap(self._ptr), true)
 end
 
 function M:GetFgCol()
-    return _H.wrap("wxcolour_gen", C.wxPGCell_GetFgCol(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPGCell_GetFgCol(self._ptr), true)
 end
 
 function M:GetBgCol()
-    return _H.wrap("wxcolour_gen", C.wxPGCell_GetBgCol(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPGCell_GetBgCol(self._ptr), true)
 end
 
 function M:GetFont()
-    return _H.wrap("wxfont_gen", C.wxPGCell_GetFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxPGCell_GetFont(self._ptr), true)
 end
 
 --- Delete the underlying C++ object.

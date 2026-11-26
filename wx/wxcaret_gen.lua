@@ -68,6 +68,22 @@ function M:Show()
     C.wxCaret_Show(self._ptr)
 end
 
+function M:GetPositionPoint()
+    return _H.wrap("wxpoint_gen", C.wxCaret_GetPositionPoint(self._ptr), true)
+end
+
+function M:GetSizeValue()
+    return _H.wrap("wxsize_gen", C.wxCaret_GetSizeValue(self._ptr), true)
+end
+
+function M:OnKillFocus()
+    C.wxCaret_OnKillFocus(self._ptr)
+end
+
+function M:OnSetFocus()
+    C.wxCaret_OnSetFocus(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

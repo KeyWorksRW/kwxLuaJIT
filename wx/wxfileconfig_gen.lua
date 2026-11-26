@@ -70,4 +70,30 @@ function M:DisableAutoSave()
     C.wxFileConfig_DisableAutoSave(self._ptr)
 end
 
+function M.MigrateLocalFile(name, new_style, old_style, old_path_out, new_path_out, error_out)
+    local _ws_name = _H.wxs(name)
+    local _ws_old_path_out = _H.wxs(old_path_out)
+    local _ws_new_path_out = _H.wxs(new_path_out)
+    local _ws_error_out = _H.wxs(error_out)
+    C.wxFileConfig_MigrateLocalFile(_ws_name, new_style, old_style, _ws_old_path_out, _ws_new_path_out, _ws_error_out)
+    _H.wxs_free(_ws_name)
+    _H.wxs_free(_ws_old_path_out)
+    _H.wxs_free(_ws_new_path_out)
+    _H.wxs_free(_ws_error_out)
+end
+
+function M.GetGlobalFile(szFile)
+    local _ws_szFile = _H.wxs(szFile)
+    local _result = _H.wrap("wxfilename_gen", C.wxFileConfig_GetGlobalFile(_ws_szFile), true)
+    _H.wxs_free(_ws_szFile)
+    return _result
+end
+
+function M.GetLocalFile(szFile, style)
+    local _ws_szFile = _H.wxs(szFile)
+    local _result = _H.wrap("wxfilename_gen", C.wxFileConfig_GetLocalFile(_ws_szFile, style), true)
+    _H.wxs_free(_ws_szFile)
+    return _result
+end
+
 return M

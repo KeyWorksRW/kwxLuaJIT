@@ -134,4 +134,27 @@ function M:GetExtraControl()
     return _H.wrap("wxwindow_gen", C.wxFileDialog_GetExtraControl(self._ptr))
 end
 
+function M:HasFdFlag(flag)
+    return _H.to_bool(C.wxFileDialog_HasFdFlag(self._ptr, flag))
+end
+
+function M:SetFilterIndexFromExt(ext)
+    local _ws_ext = _H.wxs(ext)
+    C.wxFileDialog_SetFilterIndexFromExt(self._ptr, _ws_ext)
+    _H.wxs_free(_ws_ext)
+end
+
+function M.AppendExtension(filePath, extensionList)
+    local _ws_filePath = _H.wxs(filePath)
+    local _ws_extensionList = _H.wxs(extensionList)
+    local _result = _H.cstr_to_str(C.wxFileDialog_AppendExtension(_ws_filePath, _ws_extensionList))
+    _H.wxs_free(_ws_filePath)
+    _H.wxs_free(_ws_extensionList)
+    return _result
+end
+
+function M:SupportsExtraControl()
+    return _H.to_bool(C.wxFileDialog_SupportsExtraControl(self._ptr))
+end
+
 return M

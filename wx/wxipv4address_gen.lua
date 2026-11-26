@@ -33,6 +33,49 @@ function M:BroadcastAddress()
     return _H.to_bool(C.wxIPV4address_BroadcastAddress(self._ptr))
 end
 
+function M:Hostname()
+    return _H.cstr_to_str(C.wxIPV4address_Hostname(self._ptr))
+end
+
+function M:HostnameSet(hostname)
+    local _ws_hostname = _H.wxs(hostname)
+    local _result = _H.to_bool(C.wxIPV4address_HostnameSet(self._ptr, _ws_hostname))
+    _H.wxs_free(_ws_hostname)
+    return _result
+end
+
+function M:Service()
+    return C.wxIPV4address_Service(self._ptr)
+end
+
+function M:ServiceSetPort(service)
+    return _H.to_bool(C.wxIPV4address_ServiceSetPort(self._ptr, service))
+end
+
+function M:IPAddress()
+    return _H.cstr_to_str(C.wxIPV4address_IPAddress(self._ptr))
+end
+
+function M:AnyAddress()
+    return _H.to_bool(C.wxIPV4address_AnyAddress(self._ptr))
+end
+
+function M:LocalHost()
+    return _H.to_bool(C.wxIPV4address_LocalHost(self._ptr))
+end
+
+function M:OrigHostname()
+    return _H.cstr_to_str(C.wxIPV4address_OrigHostname(self._ptr))
+end
+
+function M:IsLocalHost()
+    return _H.to_bool(C.wxIPV4address_IsLocalHost(self._ptr))
+end
+
+function M:Type()
+    return C.wxIPV4address_Type(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

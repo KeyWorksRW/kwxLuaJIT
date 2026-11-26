@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -166,35 +166,35 @@ function M:Scale(factor)
 end
 
 function M:Bold()
-    return _H.wrap("wxfont_gen", C.wxFont_Bold(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Bold(self._ptr), true)
 end
 
 function M:Italic()
-    return _H.wrap("wxfont_gen", C.wxFont_Italic(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Italic(self._ptr), true)
 end
 
 function M:Underlined()
-    return _H.wrap("wxfont_gen", C.wxFont_Underlined(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Underlined(self._ptr), true)
 end
 
 function M:Strikethrough()
-    return _H.wrap("wxfont_gen", C.wxFont_Strikethrough(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Strikethrough(self._ptr), true)
 end
 
 function M:Larger()
-    return _H.wrap("wxfont_gen", C.wxFont_Larger(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Larger(self._ptr), true)
 end
 
 function M:Smaller()
-    return _H.wrap("wxfont_gen", C.wxFont_Smaller(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_Smaller(self._ptr), true)
 end
 
 function M:Scaled(factor)
-    return _H.wrap("wxfont_gen", C.wxFont_Scaled(self._ptr, factor))
+    return _H.wrap("wxfont_gen", C.wxFont_Scaled(self._ptr, factor), true)
 end
 
 function M:GetBaseFont()
-    return _H.wrap("wxfont_gen", C.wxFont_GetBaseFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFont_GetBaseFont(self._ptr), true)
 end
 
 function M.AddPrivateFont(filename)
@@ -270,8 +270,9 @@ end
 
 function M:SetFaceName(faceName)
     local _ws_faceName = _H.wxs(faceName)
-    C.wxFont_SetFaceName(self._ptr, _ws_faceName)
+    local _result = _H.to_bool(C.wxFont_SetFaceName(self._ptr, _ws_faceName))
     _H.wxs_free(_ws_faceName)
+    return _result
 end
 
 function M:SetFamily(family)
@@ -292,6 +293,13 @@ end
 
 function M:SetWeight(weight)
     C.wxFont_SetWeight(self._ptr, weight)
+end
+
+function M.New(nativeFontDesc)
+    local _ws_nativeFontDesc = _H.wxs(nativeFontDesc)
+    local _result = _H.wrap("wxfont_gen", C.wxFont_New(_ws_nativeFontDesc), true)
+    _H.wxs_free(_ws_nativeFontDesc)
+    return _result
 end
 
 --- Delete the underlying C++ object.

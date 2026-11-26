@@ -131,4 +131,20 @@ function M:GetPathForItem(item)
     return _H.wxs_to_str(C.wxGenericDirCtrl_GetPathForItem(self._ptr, _H.ptr(item)))
 end
 
+function M:GetRootId()
+    return _H.wrap("wxtreeitemid_gen", C.wxGenericDirCtrl_GetRootId(self._ptr), true)
+end
+
+function M:GetShowHidden()
+    return _H.to_bool(C.wxGenericDirCtrl_GetShowHidden(self._ptr))
+end
+
+function M:Init()
+    C.wxGenericDirCtrl_Init(self._ptr)
+end
+
+function M:SetupSections()
+    C.wxGenericDirCtrl_SetupSections(self._ptr)
+end
+
 return M

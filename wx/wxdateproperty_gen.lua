@@ -29,6 +29,24 @@ function M.Create(label, name, value)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetDatePickerStyle()
+    return C.wxDateProperty_GetDatePickerStyle(self._ptr)
+end
+
+function M:GetDateValue()
+    return _H.wrap("wxdatetime_gen", C.wxDateProperty_GetDateValue(self._ptr), true)
+end
+
+function M:GetFormat()
+    return _H.wxs_to_str(C.wxDateProperty_GetFormat(self._ptr))
+end
+
+function M:SetFormat(format)
+    local _ws_format = _H.wxs(format)
+    C.wxDateProperty_SetFormat(self._ptr, _ws_format)
+    _H.wxs_free(_ws_format)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

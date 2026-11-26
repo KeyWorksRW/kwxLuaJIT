@@ -27,6 +27,72 @@ function M.Create(parent, id, label, icon, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetExpandedDummy()
+    return _H.wrap("wxribbonpanel_gen", C.wxRibbonPanel_GetExpandedDummy(self._ptr))
+end
+
+function M:GetExpandedPanel()
+    return _H.wrap("wxribbonpanel_gen", C.wxRibbonPanel_GetExpandedPanel(self._ptr))
+end
+
+function M:GetFlags()
+    return C.wxRibbonPanel_GetFlags(self._ptr)
+end
+
+function M:HideIfExpanded()
+    C.wxRibbonPanel_HideIfExpanded(self._ptr)
+end
+
+function M:HasExtButton()
+    return _H.to_bool(C.wxRibbonPanel_HasExtButton(self._ptr))
+end
+
+function M:SetKeyTip(keytip)
+    local _ws_keytip = _H.wxs(keytip)
+    C.wxRibbonPanel_SetKeyTip(self._ptr, _ws_keytip)
+    _H.wxs_free(_ws_keytip)
+end
+
+function M:GetKeyTip()
+    return _H.cstr_to_str(C.wxRibbonPanel_GetKeyTip(self._ptr))
+end
+
+function M:GetExtButtonKeyTip()
+    return _H.cstr_to_str(C.wxRibbonPanel_GetExtButtonKeyTip(self._ptr))
+end
+
+function M:GetExtButtonRect(x, y, width, height)
+    C.wxRibbonPanel_GetExtButtonRect(self._ptr, x, y, width, height)
+end
+
+function M:GetMinimisedIcon()
+    return _H.wrap("wxbitmap_gen", C.wxRibbonPanel_GetMinimisedIcon(self._ptr), true)
+end
+
+function M:GetMinimisedIconBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxRibbonPanel_GetMinimisedIconBundle(self._ptr), true)
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonPanel_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonPanel_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonPanel_FocusLastItem(self._ptr))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonPanel_ClearFocusedItem(self._ptr)
+end
+
+function M:ActivateFocusedItem(dropdown)
+    C.wxRibbonPanel_ActivateFocusedItem(self._ptr, _H.from_bool(dropdown))
+end
+
 function M:SetExtButtonKeyTip(keytip)
     local _ws_keytip = _H.wxs(keytip)
     C.wxRibbonPanel_SetExtButtonKeyTip(self._ptr, _ws_keytip)

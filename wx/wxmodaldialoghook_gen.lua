@@ -37,6 +37,10 @@ function M:Unregister()
     C.wxModalDialogHook_Unregister(self._ptr)
 end
 
+function M.GetOpenCount()
+    return C.wxModalDialogHook_GetOpenCount()
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

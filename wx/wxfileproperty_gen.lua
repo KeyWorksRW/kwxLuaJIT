@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxpgproperty_gen")
+local _parent = require("wxeditordialogproperty_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -29,6 +29,10 @@ function M.Create(label, name, value)
     _H.wxs_free(_ws_value)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:GetFileName()
+    return _H.wrap("wxfilename_gen", C.wxFileProperty_GetFileName(self._ptr), true)
 end
 
 function M.GetClassValidator()

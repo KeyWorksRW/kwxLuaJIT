@@ -18,7 +18,7 @@ end
 function M:Ptr() return self._ptr end
 
 function M.GetDefault()
-    return _H.wrap("wxsecretstore_gen", C.wxSecretStore_GetDefault())
+    return _H.wrap("wxsecretstore_gen", C.wxSecretStore_GetDefault(), true)
 end
 
 function M:IsOk()

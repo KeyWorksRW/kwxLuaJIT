@@ -25,6 +25,356 @@ function M.Create(parent, id, left, top, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AreHorzGridLinesClipped()
+    return _H.to_bool(C.wxGrid_AreHorzGridLinesClipped(self._ptr))
+end
+
+function M:AreVertGridLinesClipped()
+    return _H.to_bool(C.wxGrid_AreVertGridLinesClipped(self._ptr))
+end
+
+function M:CanDragCell()
+    return _H.to_bool(C.wxGrid_CanDragCell(self._ptr))
+end
+
+function M:CanDragColLabelSize()
+    return _H.to_bool(C.wxGrid_CanDragColLabelSize(self._ptr))
+end
+
+function M:CanDragColMove()
+    return _H.to_bool(C.wxGrid_CanDragColMove(self._ptr))
+end
+
+function M:CanDragGridColEdges()
+    return _H.to_bool(C.wxGrid_CanDragGridColEdges(self._ptr))
+end
+
+function M:CanDragGridRowEdges()
+    return _H.to_bool(C.wxGrid_CanDragGridRowEdges(self._ptr))
+end
+
+function M:CanDragRowLabelSize()
+    return _H.to_bool(C.wxGrid_CanDragRowLabelSize(self._ptr))
+end
+
+function M:CanDragRowMove()
+    return _H.to_bool(C.wxGrid_CanDragRowMove(self._ptr))
+end
+
+function M:CancelMouseCapture()
+    C.wxGrid_CancelMouseCapture(self._ptr)
+end
+
+function M:ClipHorzGridLines(clip)
+    C.wxGrid_ClipHorzGridLines(self._ptr, _H.from_bool(clip))
+end
+
+function M:ClipVertGridLines(clip)
+    C.wxGrid_ClipVertGridLines(self._ptr, _H.from_bool(clip))
+end
+
+function M:CopySelection()
+    return _H.to_bool(C.wxGrid_CopySelection(self._ptr))
+end
+
+function M:DisableColResize(col)
+    C.wxGrid_DisableColResize(self._ptr, col)
+end
+
+function M:DisableDragCell()
+    C.wxGrid_DisableDragCell(self._ptr)
+end
+
+function M:DisableDragColLabelSize()
+    C.wxGrid_DisableDragColLabelSize(self._ptr)
+end
+
+function M:DisableDragColMove()
+    C.wxGrid_DisableDragColMove(self._ptr)
+end
+
+function M:DisableDragRowLabelSize()
+    C.wxGrid_DisableDragRowLabelSize(self._ptr)
+end
+
+function M:DisableDragRowMove()
+    C.wxGrid_DisableDragRowMove(self._ptr)
+end
+
+function M:DisableHidingColumns()
+    C.wxGrid_DisableHidingColumns(self._ptr)
+end
+
+function M:EnableColResize(col)
+    C.wxGrid_EnableColResize(self._ptr, col)
+end
+
+function M:EnableRowResize(row)
+    C.wxGrid_EnableRowResize(self._ptr, row)
+end
+
+function M:GetCellFitMode(row, col)
+    return _H.wrap("wxgridfitmode_gen", C.wxGrid_GetCellFitMode(self._ptr, row, col), true)
+end
+
+function M:GetCellOverflow(row, col)
+    return _H.to_bool(C.wxGrid_GetCellOverflow(self._ptr, row, col))
+end
+
+function M:GetColLabelMinimalSize()
+    return C.wxGrid_GetColLabelMinimalSize(self._ptr)
+end
+
+function M:GetColLabelTextOrientation()
+    return C.wxGrid_GetColLabelTextOrientation(self._ptr)
+end
+
+function M:GetColMinimalAcceptableWidth()
+    return C.wxGrid_GetColMinimalAcceptableWidth(self._ptr)
+end
+
+function M:GetColSizes()
+    return _H.wrap("wxgridsizesinfo_gen", C.wxGrid_GetColSizes(self._ptr), true)
+end
+
+function M:GetCornerLabelValue()
+    return _H.cstr_to_str(C.wxGrid_GetCornerLabelValue(self._ptr))
+end
+
+function M:GetDefaultCellFitMode()
+    return _H.wrap("wxgridfitmode_gen", C.wxGrid_GetDefaultCellFitMode(self._ptr), true)
+end
+
+function M:GetDefaultCellOverflow()
+    return _H.to_bool(C.wxGrid_GetDefaultCellOverflow(self._ptr))
+end
+
+function M:GetFirstFullyVisibleColumn()
+    return C.wxGrid_GetFirstFullyVisibleColumn(self._ptr)
+end
+
+function M:GetFirstFullyVisibleRow()
+    return C.wxGrid_GetFirstFullyVisibleRow(self._ptr)
+end
+
+function M:GetFrozenColGridWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetFrozenColGridWindow(self._ptr))
+end
+
+function M:GetFrozenColLabelWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetFrozenColLabelWindow(self._ptr))
+end
+
+function M:GetFrozenCornerGridWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetFrozenCornerGridWindow(self._ptr))
+end
+
+function M:GetFrozenRowGridWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetFrozenRowGridWindow(self._ptr))
+end
+
+function M:GetFrozenRowLabelWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetFrozenRowLabelWindow(self._ptr))
+end
+
+function M:GetGridColHeader()
+    return _H.wrap("wxheaderctrl_gen", C.wxGrid_GetGridColHeader(self._ptr))
+end
+
+function M:GetGridColLabelWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetGridColLabelWindow(self._ptr))
+end
+
+function M:GetGridCornerLabelWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetGridCornerLabelWindow(self._ptr))
+end
+
+function M:GetGridCursorCoords()
+    return _H.wrap("wxgridcellcoords_gen", C.wxGrid_GetGridCursorCoords(self._ptr), true)
+end
+
+function M:GetGridFrozenBorderColour()
+    return _H.wrap("wxcolour_gen", C.wxGrid_GetGridFrozenBorderColour(self._ptr), true)
+end
+
+function M:GetGridFrozenBorderPenWidth()
+    return C.wxGrid_GetGridFrozenBorderPenWidth(self._ptr)
+end
+
+function M:GetGridRowLabelWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetGridRowLabelWindow(self._ptr))
+end
+
+function M:GetGridWindow()
+    return _H.wrap("wxwindow_gen", C.wxGrid_GetGridWindow(self._ptr))
+end
+
+function M:GetNumberFrozenCols()
+    return C.wxGrid_GetNumberFrozenCols(self._ptr)
+end
+
+function M:GetNumberFrozenRows()
+    return C.wxGrid_GetNumberFrozenRows(self._ptr)
+end
+
+function M:GetOrCreateCellAttr(row, col)
+    return _H.wrap("wxgridcellattr_gen", C.wxGrid_GetOrCreateCellAttr(self._ptr, row, col))
+end
+
+function M:GetRowHeight(row)
+    return C.wxGrid_GetRowHeight(self._ptr, row)
+end
+
+function M:GetRowLabelMinimalSize()
+    return C.wxGrid_GetRowLabelMinimalSize(self._ptr)
+end
+
+function M:GetRowMinimalAcceptableHeight()
+    return C.wxGrid_GetRowMinimalAcceptableHeight(self._ptr)
+end
+
+function M:GetRowSizes()
+    return _H.wrap("wxgridsizesinfo_gen", C.wxGrid_GetRowSizes(self._ptr), true)
+end
+
+function M:GetScrollLineX()
+    return C.wxGrid_GetScrollLineX(self._ptr)
+end
+
+function M:GetScrollLineY()
+    return C.wxGrid_GetScrollLineY(self._ptr)
+end
+
+function M:GetSelectedColBlocks()
+    return _H.wrap("wxgridblockcoordsarray_gen", C.wxGrid_GetSelectedColBlocks(self._ptr))
+end
+
+function M:GetSelectedRowBlocks()
+    return _H.wrap("wxgridblockcoordsarray_gen", C.wxGrid_GetSelectedRowBlocks(self._ptr))
+end
+
+function M:GoToCell(row, col)
+    C.wxGrid_GoToCell(self._ptr, row, col)
+end
+
+function M:HideColLabels()
+    C.wxGrid_HideColLabels(self._ptr)
+end
+
+function M:InvalidateOverlaySelection()
+    C.wxGrid_InvalidateOverlaySelection(self._ptr)
+end
+
+function M:IsColLabelHighlighted(col)
+    return _H.to_bool(C.wxGrid_IsColLabelHighlighted(self._ptr, col))
+end
+
+function M:IsColShown(col)
+    return _H.to_bool(C.wxGrid_IsColShown(self._ptr, col))
+end
+
+function M:IsRowLabelHighlighted(row)
+    return _H.to_bool(C.wxGrid_IsRowLabelHighlighted(self._ptr, row))
+end
+
+function M:IsRowShown(row)
+    return _H.to_bool(C.wxGrid_IsRowShown(self._ptr, row))
+end
+
+function M:IsUsingNativeHeader()
+    return _H.to_bool(C.wxGrid_IsUsingNativeHeader(self._ptr))
+end
+
+function M:RefreshArea(areas)
+    C.wxGrid_RefreshArea(self._ptr, areas)
+end
+
+function M:RefreshAttr(row, col)
+    C.wxGrid_RefreshAttr(self._ptr, row, col)
+end
+
+function M:RefreshBlock(topRow, leftCol, bottomRow, rightCol)
+    C.wxGrid_RefreshBlock(self._ptr, topRow, leftCol, bottomRow, rightCol)
+end
+
+function M:ResetRowPos()
+    C.wxGrid_ResetRowPos(self._ptr)
+end
+
+function M:SetColLabelMinimalSize(height)
+    C.wxGrid_SetColLabelMinimalSize(self._ptr, height)
+end
+
+function M:SetColLabelTextOrientation(textOrientation)
+    C.wxGrid_SetColLabelTextOrientation(self._ptr, textOrientation)
+end
+
+function M:SetColMinimalAcceptableWidth(width)
+    C.wxGrid_SetColMinimalAcceptableWidth(self._ptr, width)
+end
+
+function M:SetCornerLabelValue(value)
+    local _ws_value = _H.wxs(value)
+    C.wxGrid_SetCornerLabelValue(self._ptr, _ws_value)
+    _H.wxs_free(_ws_value)
+end
+
+function M:SetGridFrozenBorderPenWidth(width)
+    C.wxGrid_SetGridFrozenBorderPenWidth(self._ptr, width)
+end
+
+function M:SetRowLabelMinimalSize(width)
+    C.wxGrid_SetRowLabelMinimalSize(self._ptr, width)
+end
+
+function M:SetRowMinimalAcceptableHeight(width)
+    C.wxGrid_SetRowMinimalAcceptableHeight(self._ptr, width)
+end
+
+function M:SetRowPos(idx, pos)
+    C.wxGrid_SetRowPos(self._ptr, idx, pos)
+end
+
+function M:SetScrollLineX(xPos)
+    C.wxGrid_SetScrollLineX(self._ptr, xPos)
+end
+
+function M:SetScrollLineY(yPos)
+    C.wxGrid_SetScrollLineY(self._ptr, yPos)
+end
+
+function M:UnsetSortingColumn()
+    C.wxGrid_UnsetSortingColumn(self._ptr)
+end
+
+function M:UpdateGridWindows()
+    C.wxGrid_UpdateGridWindows(self._ptr)
+end
+
+function M:UsesOverlaySelection()
+    return _H.to_bool(C.wxGrid_UsesOverlaySelection(self._ptr))
+end
+
+function M:GetColGridLinePen(col)
+    return _H.wrap("wxpen_gen", C.wxGrid_GetColGridLinePen(self._ptr, col), true)
+end
+
+function M:GetRowGridLinePen(row)
+    return _H.wrap("wxpen_gen", C.wxGrid_GetRowGridLinePen(self._ptr, row), true)
+end
+
+function M:GetDefaultGridLinePen()
+    return _H.wrap("wxpen_gen", C.wxGrid_GetDefaultGridLinePen(self._ptr), true)
+end
+
+function M:CellToGridWindow(row, col)
+    return _H.wrap("wxwindow_gen", C.wxGrid_CellToGridWindow(self._ptr, row, col))
+end
+
+function M:DevicePosToGridWindow(xPos, yPos)
+    return _H.wrap("wxwindow_gen", C.wxGrid_DevicePosToGridWindow(self._ptr, xPos, yPos))
+end
+
 function M:AppendCols(numCols, updateLabels)
     return _H.to_bool(C.wxGrid_AppendCols(self._ptr, numCols, _H.from_bool(updateLabels)))
 end

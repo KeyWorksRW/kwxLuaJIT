@@ -31,6 +31,30 @@ function M.CreateDefault()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.GetFacenames(encoding, fixed_width_only)
+    return _H.wrap("wxarraystring_gen", C.wxFontEnumerator_GetFacenames(encoding, _H.from_bool(fixed_width_only)), true)
+end
+
+function M:SetOnFacename(pFunction)
+    C.wxFontEnumerator_SetOnFacename(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnFontEncoding(pFunction)
+    C.wxFontEnumerator_SetOnFontEncoding(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnFacenameWithData(pFunction, data)
+    C.wxFontEnumerator_SetOnFacenameWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnFontEncodingWithData(pFunction, data)
+    C.wxFontEnumerator_SetOnFontEncodingWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetHookResult(keepGoing)
+    C.wxFontEnumerator_SetHookResult(self._ptr, _H.from_bool(keepGoing))
+end
+
 function M:EnumerateEncodings(facename)
     local _ws_facename = _H.wxs(facename)
     local _result = _H.to_bool(C.wxFontEnumerator_EnumerateEncodings(self._ptr, _ws_facename))
@@ -50,6 +74,40 @@ function M:EnumerateEncodingsToArray(facename, out)
     local _ws_facename = _H.wxs(facename)
     local _result = C.wxFontEnumerator_EnumerateEncodingsToArray(self._ptr, _ws_facename, _H.ptr(out))
     _H.wxs_free(_ws_facename)
+    return _result
+end
+
+function M.GetEncodings(facename)
+    local _ws_facename = _H.wxs(facename)
+    local _result = _H.wrap("wxarraystring_gen", C.wxFontEnumerator_GetEncodings(_ws_facename), true)
+    _H.wxs_free(_ws_facename)
+    return _result
+end
+
+function M.InvalidateCache()
+    C.wxFontEnumerator_InvalidateCache()
+end
+
+function M.IsValidFacename(facename)
+    local _ws_facename = _H.wxs(facename)
+    local _result = _H.to_bool(C.wxFontEnumerator_IsValidFacename(_ws_facename))
+    _H.wxs_free(_ws_facename)
+    return _result
+end
+
+function M:OnFacename(facename)
+    local _ws_facename = _H.wxs(facename)
+    local _result = _H.to_bool(C.wxFontEnumerator_OnFacename(self._ptr, _ws_facename))
+    _H.wxs_free(_ws_facename)
+    return _result
+end
+
+function M:OnFontEncoding(facename, encoding)
+    local _ws_facename = _H.wxs(facename)
+    local _ws_encoding = _H.wxs(encoding)
+    local _result = _H.to_bool(C.wxFontEnumerator_OnFontEncoding(self._ptr, _ws_facename, _ws_encoding))
+    _H.wxs_free(_ws_facename)
+    _H.wxs_free(_ws_encoding)
     return _result
 end
 

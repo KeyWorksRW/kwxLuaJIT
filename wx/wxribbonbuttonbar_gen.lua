@@ -25,6 +25,48 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetButtonBitmap(image_index, large)
+    return _H.wrap("wxbitmap_gen", C.wxRibbonButtonBar_GetButtonBitmap(self._ptr, image_index, _H.from_bool(large)), true)
+end
+
+function M:GetButtonEnabled(button_id)
+    return _H.to_bool(C.wxRibbonButtonBar_GetButtonEnabled(self._ptr, button_id))
+end
+
+function M:GetItemDropdownRect(button_id, x, y, width, height)
+    C.wxRibbonButtonBar_GetItemDropdownRect(self._ptr, button_id, x, y, width, height)
+end
+
+function M:SetButtonTextMinWidthLabel(button_id, label)
+    local _ws_label = _H.wxs(label)
+    C.wxRibbonButtonBar_SetButtonTextMinWidthLabel(self._ptr, button_id, _ws_label)
+    _H.wxs_free(_ws_label)
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonButtonBar_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonButtonBar_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonButtonBar_FocusLastItem(self._ptr))
+end
+
+function M:FocusNextItem(forward)
+    return _H.to_bool(C.wxRibbonButtonBar_FocusNextItem(self._ptr, _H.from_bool(forward)))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonButtonBar_ClearFocusedItem(self._ptr)
+end
+
+function M:ActivateFocusedItem(dropdown)
+    C.wxRibbonButtonBar_ActivateFocusedItem(self._ptr, _H.from_bool(dropdown))
+end
+
 function M:SetButtonTextMinWidth(button_id, min_width_medium, min_width_large)
     C.wxRibbonButtonBar_SetButtonTextMinWidth(self._ptr, button_id, min_width_medium, min_width_large)
 end
@@ -48,7 +90,7 @@ end
 function M:AddButton(button_id, label, bitmap, help_string, kind, bitmap_small, bitmap_disabled, bitmap_small_disabled)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_AddButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_small), _H.ptr(bitmap_disabled), _H.ptr(bitmap_small_disabled))
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_AddButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_small), _H.ptr(bitmap_disabled), _H.ptr(bitmap_small_disabled)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -57,7 +99,7 @@ end
 function M:AddDropdownButton(button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_AddDropdownButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_AddDropdownButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -66,7 +108,7 @@ end
 function M:AddHybridButton(button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_AddHybridButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_AddHybridButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -75,7 +117,7 @@ end
 function M:AddToggleButton(button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_AddToggleButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_AddToggleButton(self._ptr, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -84,7 +126,7 @@ end
 function M:InsertButton(pos, button_id, label, bitmap, help_string, kind, bitmap_small, bitmap_disabled, bitmap_small_disabled)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_InsertButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_small), _H.ptr(bitmap_disabled), _H.ptr(bitmap_small_disabled))
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_InsertButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_small), _H.ptr(bitmap_disabled), _H.ptr(bitmap_small_disabled)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -93,7 +135,7 @@ end
 function M:InsertDropdownButton(pos, button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_InsertDropdownButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_InsertDropdownButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -102,7 +144,7 @@ end
 function M:InsertHybridButton(pos, button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_InsertHybridButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_InsertHybridButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -111,7 +153,7 @@ end
 function M:InsertToggleButton(pos, button_id, label, bitmap, help_string)
     local _ws_label = _H.wxs(label)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonButtonBar_InsertToggleButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_InsertToggleButton(self._ptr, pos, button_id, _ws_label, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_help_string)
     return _result
@@ -162,11 +204,11 @@ function M:GetButtonCount()
 end
 
 function M:GetItem(index)
-    return C.wxRibbonButtonBar_GetItem(self._ptr, index)
+    return _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_GetItem(self._ptr, index))
 end
 
 function M:GetItemById(button_id)
-    return C.wxRibbonButtonBar_GetItemById(self._ptr, button_id)
+    return _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_GetItemById(self._ptr, button_id))
 end
 
 function M:GetItemId(button)
@@ -178,11 +220,11 @@ function M:GetItemRect(button_id, x, y, width, height)
 end
 
 function M:GetActiveItem()
-    return C.wxRibbonButtonBar_GetActiveItem(self._ptr)
+    return _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_GetActiveItem(self._ptr))
 end
 
 function M:GetHoveredItem()
-    return C.wxRibbonButtonBar_GetHoveredItem(self._ptr)
+    return _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBar_GetHoveredItem(self._ptr))
 end
 
 function M:SetItemClientData(item, data)

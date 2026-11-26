@@ -45,4 +45,12 @@ function M:SetUpperDateLimit(date)
     return _H.to_bool(C.wxGenericCalendarCtrl_SetUpperDateLimit(self._ptr, _H.ptr(date)))
 end
 
+function M:GetMonthControl()
+    return _H.wrap("wxcontrol_gen", C.wxGenericCalendarCtrl_GetMonthControl(self._ptr))
+end
+
+function M:GetYearControl()
+    return _H.wrap("wxcontrol_gen", C.wxGenericCalendarCtrl_GetYearControl(self._ptr))
+end
+
 return M

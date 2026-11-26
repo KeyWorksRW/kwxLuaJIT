@@ -31,4 +31,32 @@ function M:WriteString(string)
     _H.wxs_free(_ws_string)
 end
 
+function M:BigEndianOrdered(beOrder)
+    C.wxDataOutputStream_BigEndianOrdered(self._ptr, _H.from_bool(beOrder))
+end
+
+function M:IsOk()
+    return _H.to_bool(C.wxDataOutputStream_IsOk(self._ptr))
+end
+
+function M:UseBasicPrecisions()
+    C.wxDataOutputStream_UseBasicPrecisions(self._ptr)
+end
+
+function M:Write32Buffer(buffer, size)
+    C.wxDataOutputStream_Write32Buffer(self._ptr, buffer, size)
+end
+
+function M:Write64Buffer(buffer, size)
+    C.wxDataOutputStream_Write64Buffer(self._ptr, buffer, size)
+end
+
+function M:Write8Buffer(buffer, size)
+    C.wxDataOutputStream_Write8Buffer(self._ptr, buffer, size)
+end
+
+function M:WriteDoubleBuffer(buffer, size)
+    C.wxDataOutputStream_WriteDoubleBuffer(self._ptr, buffer, size)
+end
+
 return M

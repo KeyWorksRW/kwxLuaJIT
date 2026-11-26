@@ -25,6 +25,10 @@ function M.Create(data, len)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetInputStreamBuffer()
+    return _H.wrap("wxstreambuffer_gen", C.wxMemoryInputStream_GetInputStreamBuffer(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

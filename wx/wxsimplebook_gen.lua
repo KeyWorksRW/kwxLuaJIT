@@ -25,6 +25,10 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetFocusIgnoringChildren()
+    C.wxSimplebook_SetFocusIgnoringChildren(self._ptr)
+end
+
 function M:AddPage(pPage, strText, bSelect, imageId)
     local _ws_strText = _H.wxs(strText)
     local _result = _H.to_bool(C.wxSimplebook_AddPage(self._ptr, _H.ptr(pPage), _ws_strText, _H.from_bool(bSelect), imageId))

@@ -25,6 +25,38 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:ToggleTool(tool_id, checked)
+    C.wxRibbonToolBar_ToggleTool(self._ptr, tool_id, _H.from_bool(checked))
+end
+
+function M:GetToolDropdownRect(tool_id, x, y, width, height)
+    C.wxRibbonToolBar_GetToolDropdownRect(self._ptr, tool_id, x, y, width, height)
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonToolBar_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonToolBar_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonToolBar_FocusLastItem(self._ptr))
+end
+
+function M:FocusNextItem(forward)
+    return _H.to_bool(C.wxRibbonToolBar_FocusNextItem(self._ptr, _H.from_bool(forward)))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonToolBar_ClearFocusedItem(self._ptr)
+end
+
+function M:ActivateFocusedItem(dropdown)
+    C.wxRibbonToolBar_ActivateFocusedItem(self._ptr, _H.from_bool(dropdown))
+end
+
 function M:SetDropdownKeyTip(tool_id, keytip)
     local _ws_keytip = _H.wxs(keytip)
     C.wxRibbonToolBar_SetDropdownKeyTip(self._ptr, tool_id, _ws_keytip)
@@ -39,66 +71,66 @@ end
 
 function M:AddTool(tool_id, bitmap, help_string, kind, bitmap_disabled, client_data)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_AddTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_disabled), _H.ptr(client_data))
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_AddTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_disabled), _H.ptr(client_data)))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:AddDropdownTool(tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_AddDropdownTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_AddDropdownTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:AddHybridTool(tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_AddHybridTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_AddHybridTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:AddToggleTool(tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_AddToggleTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_AddToggleTool(self._ptr, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:AddSeparator()
-    return C.wxRibbonToolBar_AddSeparator(self._ptr)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_AddSeparator(self._ptr))
 end
 
 function M:InsertTool(pos, tool_id, bitmap, help_string, kind, bitmap_disabled, client_data)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_InsertTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_disabled), _H.ptr(client_data))
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_InsertTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string, kind, _H.ptr(bitmap_disabled), _H.ptr(client_data)))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:InsertDropdownTool(pos, tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_InsertDropdownTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_InsertDropdownTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:InsertHybridTool(pos, tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_InsertHybridTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_InsertHybridTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:InsertToggleTool(pos, tool_id, bitmap, help_string)
     local _ws_help_string = _H.wxs(help_string)
-    local _result = C.wxRibbonToolBar_InsertToggleTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string)
+    local _result = _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_InsertToggleTool(self._ptr, pos, tool_id, _H.ptr(bitmap), _ws_help_string))
     _H.wxs_free(_ws_help_string)
     return _result
 end
 
 function M:InsertSeparator(pos)
-    return C.wxRibbonToolBar_InsertSeparator(self._ptr, pos)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_InsertSeparator(self._ptr, pos))
 end
 
 function M:ClearTools()
@@ -114,15 +146,15 @@ function M:DeleteToolByPos(pos)
 end
 
 function M:FindById(tool_id)
-    return C.wxRibbonToolBar_FindById(self._ptr, tool_id)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_FindById(self._ptr, tool_id))
 end
 
 function M:GetToolByPos(pos)
-    return C.wxRibbonToolBar_GetToolByPos(self._ptr, pos)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_GetToolByPos(self._ptr, pos))
 end
 
 function M:GetToolByPos_Coords(x, y)
-    return C.wxRibbonToolBar_GetToolByPos_Coords(self._ptr, x, y)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_GetToolByPos_Coords(self._ptr, x, y))
 end
 
 function M:GetToolCount()
@@ -134,7 +166,7 @@ function M:GetToolId(tool)
 end
 
 function M:GetActiveTool()
-    return C.wxRibbonToolBar_GetActiveTool(self._ptr)
+    return _H.wrap("wxribbontoolbartoolbase_gen", C.wxRibbonToolBar_GetActiveTool(self._ptr))
 end
 
 function M:GetToolPos(tool_id)

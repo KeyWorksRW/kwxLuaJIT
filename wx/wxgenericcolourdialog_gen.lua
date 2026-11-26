@@ -29,6 +29,22 @@ function M:GetColourData(ref)
     C.wxGenericColourDialog_GetColourData(self._ptr, _H.ptr(ref))
 end
 
+function M:CalculateMeasurements()
+    C.wxGenericColourDialog_CalculateMeasurements(self._ptr)
+end
+
+function M:InitializeColours()
+    C.wxGenericColourDialog_InitializeColours(self._ptr)
+end
+
+function M:OnBasicColourClick(which)
+    C.wxGenericColourDialog_OnBasicColourClick(self._ptr, which)
+end
+
+function M:OnCustomColourClick(which)
+    C.wxGenericColourDialog_OnCustomColourClick(self._ptr, which)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

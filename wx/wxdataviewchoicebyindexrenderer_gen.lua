@@ -25,4 +25,8 @@ function M.Create(choices, mode, align)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewChoiceByIndexRenderer_GetDefaultType())
+end
+
 return M

@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxpgproperty_gen")
+local _parent = require("wxeditordialogproperty_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -27,6 +27,10 @@ function M.Create(label, name, value)
     _H.wxs_free(_ws_name)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:ChildChanged(thisValue, childIndex, childValue)
+    return _H.wrap("wxvariant_gen", C.wxFontProperty_ChildChanged(self._ptr, _H.ptr(thisValue), childIndex, _H.ptr(childValue)), true)
 end
 
 --- Delete the underlying C++ object.

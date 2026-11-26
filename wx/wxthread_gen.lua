@@ -96,6 +96,45 @@ function M:SetOnExit(pFunction)
     C.wxThread_SetOnExit(self._ptr, _H.ptr(pFunction))
 end
 
+function M:GetKind()
+    return C.wxThread_GetKind(self._ptr)
+end
+
+function M:IsDetached()
+    return _H.to_bool(C.wxThread_IsDetached(self._ptr))
+end
+
+function M:Kill()
+    return C.wxThread_Kill(self._ptr)
+end
+
+function M:MSWGetHandle()
+    return C.wxThread_MSWGetHandle(self._ptr)
+end
+
+function M.IsMain()
+    return _H.to_bool(C.wxThread_IsMain())
+end
+
+function M.SetConcurrency(level)
+    return _H.to_bool(C.wxThread_SetConcurrency(level))
+end
+
+function M.SetNameForCurrent(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxThread_SetNameForCurrent(_ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.This()
+    return _H.wrap("wxthread_gen", C.wxThread_This())
+end
+
+function M.Yield()
+    C.wxThread_Yield()
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

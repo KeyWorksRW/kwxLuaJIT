@@ -24,6 +24,18 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:Role(role)
+    local _ws_role = _H.wxs(role)
+    C.wxSVGAttributes_Role(self._ptr, _ws_role)
+    _H.wxs_free(_ws_role)
+end
+
+function M:AriaLabel(label)
+    local _ws_label = _H.wxs(label)
+    C.wxSVGAttributes_AriaLabel(self._ptr, _ws_label)
+    _H.wxs_free(_ws_label)
+end
+
 function M:SetRole(role)
     local _ws_role = _H.wxs(role)
     C.wxSVGAttributes_SetRole(self._ptr, _ws_role)
@@ -133,6 +145,46 @@ end
 
 function M:IsEmpty()
     return _H.to_bool(C.wxSVGAttributes_IsEmpty(self._ptr))
+end
+
+function M:AriaDescribedBy(id)
+    local _ws_id = _H.wxs(id)
+    C.wxSVGAttributes_AriaDescribedBy(self._ptr, _ws_id)
+    _H.wxs_free(_ws_id)
+end
+
+function M:AriaDetails(id)
+    local _ws_id = _H.wxs(id)
+    C.wxSVGAttributes_AriaDetails(self._ptr, _ws_id)
+    _H.wxs_free(_ws_id)
+end
+
+function M:AriaHidden(hidden)
+    C.wxSVGAttributes_AriaHidden(self._ptr, _H.from_bool(hidden))
+end
+
+function M:AriaLabelledBy(id)
+    local _ws_id = _H.wxs(id)
+    C.wxSVGAttributes_AriaLabelledBy(self._ptr, _ws_id)
+    _H.wxs_free(_ws_id)
+end
+
+function M:AriaRoleDescription(desc)
+    local _ws_desc = _H.wxs(desc)
+    C.wxSVGAttributes_AriaRoleDescription(self._ptr, _ws_desc)
+    _H.wxs_free(_ws_desc)
+end
+
+function M:Class(className)
+    local _ws_className = _H.wxs(className)
+    C.wxSVGAttributes_Class(self._ptr, _ws_className)
+    _H.wxs_free(_ws_className)
+end
+
+function M:Id(id)
+    local _ws_id = _H.wxs(id)
+    C.wxSVGAttributes_Id(self._ptr, _ws_id)
+    _H.wxs_free(_ws_id)
 end
 
 --- Delete the underlying C++ object.

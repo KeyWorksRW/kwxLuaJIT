@@ -53,4 +53,8 @@ function M:ShowSortIndicator(idx, ascending)
     C.wxHeaderCtrlSimple_ShowSortIndicator(self._ptr, idx, _H.from_bool(ascending))
 end
 
+function M:DeleteAllColumns()
+    C.wxHeaderCtrlSimple_DeleteAllColumns(self._ptr)
+end
+
 return M

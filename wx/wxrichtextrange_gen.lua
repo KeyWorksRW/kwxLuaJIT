@@ -17,6 +17,48 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRichTextRange_Create
+function M.Create()
+    local ptr = C.wxRichTextRange_Create()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxRichTextRange_CreateRange
+function M.CreateRange(start, end_)
+    local ptr = C.wxRichTextRange_CreateRange(start, end_)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:Contains(pos)
+    return _H.to_bool(C.wxRichTextRange_Contains(self._ptr, pos))
+end
+
+function M:FromInternal()
+    return _H.wrap("wxrichtextrange_gen", C.wxRichTextRange_FromInternal(self._ptr), true)
+end
+
+function M:SetEnd(end_)
+    C.wxRichTextRange_SetEnd(self._ptr, end_)
+end
+
+function M:SetRange(start, end_)
+    C.wxRichTextRange_SetRange(self._ptr, start, end_)
+end
+
+function M:SetStart(start)
+    C.wxRichTextRange_SetStart(self._ptr, start)
+end
+
+function M:Swap()
+    C.wxRichTextRange_Swap(self._ptr)
+end
+
+function M:ToInternal()
+    return _H.wrap("wxrichtextrange_gen", C.wxRichTextRange_ToInternal(self._ptr), true)
+end
+
 function M:GetStart()
     return C.wxRichTextRange_GetStart(self._ptr)
 end
@@ -27,6 +69,14 @@ end
 
 function M:GetLength()
     return C.wxRichTextRange_GetLength(self._ptr)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRichTextRange_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

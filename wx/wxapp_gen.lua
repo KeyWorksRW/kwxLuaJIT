@@ -18,6 +18,105 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M.CheckBuildOptions(options_signature, component_name)
+    return _H.to_bool(C.wxApp_CheckBuildOptions(options_signature, component_name))
+end
+
+function M.GetInstance()
+    return _H.wrap("wxappconsole_gen", C.wxApp_GetInstance())
+end
+
+function M:GetClassName()
+    return _H.cstr_to_str(C.wxApp_GetClassName(self._ptr))
+end
+
+function M:GetVendorDisplayName()
+    return _H.cstr_to_str(C.wxApp_GetVendorDisplayName(self._ptr))
+end
+
+function M:SetClassName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxApp_SetClassName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetVendorDisplayName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxApp_SetVendorDisplayName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:GetErrorExitCode()
+    return C.wxApp_GetErrorExitCode(self._ptr)
+end
+
+function M:GetMainLoop()
+    return _H.wrap("wxeventloopbase_gen", C.wxApp_GetMainLoop(self._ptr))
+end
+
+function M:HasPendingEvents()
+    return _H.to_bool(C.wxApp_HasPendingEvents(self._ptr))
+end
+
+function M:SuspendProcessingOfPendingEvents()
+    C.wxApp_SuspendProcessingOfPendingEvents(self._ptr)
+end
+
+function M:ResumeProcessingOfPendingEvents()
+    C.wxApp_ResumeProcessingOfPendingEvents(self._ptr)
+end
+
+function M:CallOnExit()
+    return C.wxApp_CallOnExit(self._ptr)
+end
+
+function M.GetFatalErrorExitCode()
+    return C.wxApp_GetFatalErrorExitCode()
+end
+
+function M.SetFatalErrorExitCode(code)
+    C.wxApp_SetFatalErrorExitCode(code)
+end
+
+function M.GetTraitsIfExists()
+    return _H.wrap("wxapptraits_gen", C.wxApp_GetTraitsIfExists())
+end
+
+function M.IsMainLoopRunning()
+    return _H.to_bool(C.wxApp_IsMainLoopRunning())
+end
+
+function M:GetUseBestVisual()
+    return _H.to_bool(C.wxApp_GetUseBestVisual(self._ptr))
+end
+
+function M:SetUseBestVisual(flag, force_true_colour)
+    C.wxApp_SetUseBestVisual(self._ptr, _H.from_bool(flag), _H.from_bool(force_true_colour))
+end
+
+function M:MSWProcessPendingEventsIfNeeded()
+    C.wxApp_MSWProcessPendingEventsIfNeeded(self._ptr)
+end
+
+function M.GetGUIInstance()
+    return _H.wrap("wxapp_gen", C.wxApp_GetGUIInstance())
+end
+
+function M.GetMainTopWindow()
+    return _H.wrap("wxwindow_gen", C.wxApp_GetMainTopWindow())
+end
+
+function M.IsRegisteredClassName(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxApp_IsRegisteredClassName(_ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.UnregisterWindowClasses()
+    C.wxApp_UnregisterWindowClasses()
+end
+
 function M.GetApp()
     return _H.wrap("wxapp_gen", C.wxApp_GetApp())
 end
@@ -86,6 +185,42 @@ end
 
 function M:ExitMainLoop()
     C.wxApp_ExitMainLoop(self._ptr)
+end
+
+function M:OnInit()
+    return _H.to_bool(C.wxApp_OnInit(self._ptr))
+end
+
+function M:OnExit()
+    return C.wxApp_OnExit(self._ptr)
+end
+
+function M:OnRun()
+    return C.wxApp_OnRun(self._ptr)
+end
+
+function M:OnCmdLineParsed(parser)
+    return _H.to_bool(C.wxApp_OnCmdLineParsed(self._ptr, _H.ptr(parser)))
+end
+
+function M:OnInitCmdLine(parser)
+    C.wxApp_OnInitCmdLine(self._ptr, _H.ptr(parser))
+end
+
+function M:FilterEvent(event)
+    return C.wxApp_FilterEvent(self._ptr, _H.ptr(event))
+end
+
+function M:OnAssertFailure(file, line, func, cond, msg)
+    C.wxApp_OnAssertFailure(self._ptr, file, line, func, cond, msg)
+end
+
+function M:SetOnOnInit(pFunction)
+    C.wxApp_SetOnOnInit(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnOnRun(pFunction)
+    C.wxApp_SetOnOnRun(self._ptr, _H.ptr(pFunction))
 end
 
 function M:SetOnOnCmdLineParsed(pFunction)

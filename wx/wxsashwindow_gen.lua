@@ -93,4 +93,16 @@ function M:SetSashVisible(edge, sash)
     C.wxSashWindow_SetSashVisible(self._ptr, edge, _H.from_bool(sash))
 end
 
+function M:SashHitTest(x, y, tolerance)
+    return C.wxSashWindow_SashHitTest(self._ptr, x, y, tolerance)
+end
+
+function M:SizeWindows()
+    C.wxSashWindow_SizeWindows(self._ptr)
+end
+
+function M:InitColours()
+    C.wxSashWindow_InitColours(self._ptr)
+end
+
 return M

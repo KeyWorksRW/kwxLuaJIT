@@ -25,6 +25,122 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AreKeyTipsShown()
+    return _H.to_bool(C.wxRibbonBar_AreKeyTipsShown(self._ptr))
+end
+
+function M:ShowKeyTips()
+    return _H.to_bool(C.wxRibbonBar_ShowKeyTips(self._ptr))
+end
+
+function M:HideKeyTips()
+    C.wxRibbonBar_HideKeyTips(self._ptr)
+end
+
+function M:SetKeyTipsTriggerKey(key_code, modifiers)
+    C.wxRibbonBar_SetKeyTipsTriggerKey(self._ptr, key_code, modifiers)
+end
+
+function M:AddKeyTipsTriggerKey(key_code, modifiers)
+    C.wxRibbonBar_AddKeyTipsTriggerKey(self._ptr, key_code, modifiers)
+end
+
+function M:ClearKeyTipsTriggerKeys()
+    C.wxRibbonBar_ClearKeyTipsTriggerKeys(self._ptr)
+end
+
+function M:GetDisplayMode()
+    return C.wxRibbonBar_GetDisplayMode(self._ptr)
+end
+
+function M:HidePanels()
+    C.wxRibbonBar_HidePanels(self._ptr)
+end
+
+function M:IsPageShown(page)
+    return _H.to_bool(C.wxRibbonBar_IsPageShown(self._ptr, page))
+end
+
+function M:IsPageHighlighted(page)
+    return _H.to_bool(C.wxRibbonBar_IsPageHighlighted(self._ptr, page))
+end
+
+function M:RemovePageHighlight(page)
+    C.wxRibbonBar_RemovePageHighlight(self._ptr, page)
+end
+
+function M:SetActivePageIndex(page)
+    return _H.to_bool(C.wxRibbonBar_SetActivePageIndex(self._ptr, page))
+end
+
+function M:ShowBackstage(show)
+    C.wxRibbonBar_ShowBackstage(self._ptr, _H.from_bool(show))
+end
+
+function M:IsBackstageShown()
+    return _H.to_bool(C.wxRibbonBar_IsBackstageShown(self._ptr))
+end
+
+function M:StyleBackstageTab(style)
+    C.wxRibbonBar_StyleBackstageTab(self._ptr, _H.from_bool(style))
+end
+
+function M:IsBackstageTabStyled()
+    return _H.to_bool(C.wxRibbonBar_IsBackstageTabStyled(self._ptr))
+end
+
+function M:GetBackstageTabColour()
+    return _H.wrap("wxcolour_gen", C.wxRibbonBar_GetBackstageTabColour(self._ptr), true)
+end
+
+function M:UpdateBackstageColours()
+    C.wxRibbonBar_UpdateBackstageColours(self._ptr)
+end
+
+function M:GetBackstagePage()
+    return _H.wrap("wxribbonpage_gen", C.wxRibbonBar_GetBackstagePage(self._ptr))
+end
+
+function M:SetBackstagePage(page)
+    C.wxRibbonBar_SetBackstagePage(self._ptr, _H.ptr(page))
+end
+
+function M:SetBackstage(backstage, content)
+    C.wxRibbonBar_SetBackstage(self._ptr, _H.ptr(backstage), _H.ptr(content))
+end
+
+function M:IsToggleButtonHovered()
+    return _H.to_bool(C.wxRibbonBar_IsToggleButtonHovered(self._ptr))
+end
+
+function M:IsHelpButtonHovered()
+    return _H.to_bool(C.wxRibbonBar_IsHelpButtonHovered(self._ptr))
+end
+
+function M:IsTabRowFocused()
+    return _H.to_bool(C.wxRibbonBar_IsTabRowFocused(self._ptr))
+end
+
+function M:HideIfExpanded()
+    C.wxRibbonBar_HideIfExpanded(self._ptr)
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonBar_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonBar_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonBar_FocusLastItem(self._ptr))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonBar_ClearFocusedItem(self._ptr)
+end
+
 function M:AddPageHighlight(page, highlight)
     C.wxRibbonBar_AddPageHighlight(self._ptr, page, _H.from_bool(highlight))
 end

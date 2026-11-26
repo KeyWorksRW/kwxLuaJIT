@@ -18,6 +18,50 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:Clone()
+    return _H.wrap("wxevent_gen", C.wxGridEvent_Clone(self._ptr))
+end
+
+function M:CmdDown()
+    return _H.to_bool(C.wxGridEvent_CmdDown(self._ptr))
+end
+
+function M:GetModifiers()
+    return C.wxGridEvent_GetModifiers(self._ptr)
+end
+
+function M:HasAnyModifiers()
+    return _H.to_bool(C.wxGridEvent_HasAnyModifiers(self._ptr))
+end
+
+function M:HasModifiers()
+    return _H.to_bool(C.wxGridEvent_HasModifiers(self._ptr))
+end
+
+function M:RawControlDown()
+    return _H.to_bool(C.wxGridEvent_RawControlDown(self._ptr))
+end
+
+function M:SetAltDown(down)
+    C.wxGridEvent_SetAltDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetControlDown(down)
+    C.wxGridEvent_SetControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMetaDown(down)
+    C.wxGridEvent_SetMetaDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRawControlDown(down)
+    C.wxGridEvent_SetRawControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetShiftDown(down)
+    C.wxGridEvent_SetShiftDown(self._ptr, _H.from_bool(down))
+end
+
 function M:AltDown()
     return _H.to_bool(C.wxGridEvent_AltDown(self._ptr))
 end

@@ -67,4 +67,12 @@ function M:Tile(orient)
     C.wxMDIParentFrame_Tile(self._ptr, orient)
 end
 
+function M:MSWGetCurrentWindowMenuLabel()
+    return _H.cstr_to_str(C.wxMDIParentFrame_MSWGetCurrentWindowMenuLabel(self._ptr))
+end
+
+function M.IsTDI()
+    return _H.to_bool(C.wxMDIParentFrame_IsTDI())
+end
+
 return M

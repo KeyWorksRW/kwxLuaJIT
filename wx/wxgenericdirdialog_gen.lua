@@ -53,6 +53,10 @@ function M:SetPath(pth)
     _H.wxs_free(_ws_pth)
 end
 
+function M:GetInputCtrl()
+    return _H.wrap("wxtextctrl_gen", C.wxGenericDirDialog_GetInputCtrl(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

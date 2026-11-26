@@ -74,6 +74,22 @@ function M:SetContainingWindow(window)
     C.wxSizer_SetContainingWindow(self._ptr, _H.ptr(window))
 end
 
+function M:DetachItem(index)
+    return _H.wrap("wxsizeritem_gen", C.wxSizer_DetachItem(self._ptr, index), true)
+end
+
+function M:GetClientObject()
+    return _H.wrap("wxclientdata_gen", C.wxSizer_GetClientObject(self._ptr))
+end
+
+function M:GetClientData()
+    return C.wxSizer_GetClientData(self._ptr)
+end
+
+function M:CalcMinSizeFromKnownDirection(direction, size, availableOtherDir)
+    return _H.wrap("wxsize_gen", C.wxSizer_CalcMinSizeFromKnownDirection(self._ptr, direction, size, availableOtherDir), true)
+end
+
 function M:Add(width, height, option, flag, border, userData)
     C.wxSizer_Add(self._ptr, width, height, option, flag, border, _H.ptr(userData))
 end

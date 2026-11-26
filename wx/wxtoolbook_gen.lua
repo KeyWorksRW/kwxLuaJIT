@@ -106,4 +106,16 @@ function M:SetSelection(nPage)
     return C.wxToolbook_SetSelection(self._ptr, nPage)
 end
 
+function M:EnablePage(page, enable)
+    return _H.to_bool(C.wxToolbook_EnablePage(self._ptr, page, _H.from_bool(enable)))
+end
+
+function M:Realize()
+    C.wxToolbook_Realize(self._ptr)
+end
+
+function M:SetFocusIgnoringChildren()
+    C.wxToolbook_SetFocusIgnoringChildren(self._ptr)
+end
+
 return M

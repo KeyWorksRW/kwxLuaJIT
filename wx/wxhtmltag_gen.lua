@@ -18,6 +18,24 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetName()
+    return _H.wxs_to_str(C.wxHtmlTag_GetName(self._ptr))
+end
+
+function M:GetParamAsInt(par, value)
+    local _ws_par = _H.wxs(par)
+    local _result = _H.to_bool(C.wxHtmlTag_GetParamAsInt(self._ptr, _ws_par, value))
+    _H.wxs_free(_ws_par)
+    return _result
+end
+
+function M:ScanParam(parameter, format, param)
+    local _ws_parameter = _H.wxs(parameter)
+    local _result = C.wxHtmlTag_ScanParam(self._ptr, _ws_parameter, format, _H.ptr(param))
+    _H.wxs_free(_ws_parameter)
+    return _result
+end
+
 function M:GetParam(par, with_quotes)
     local _ws_par = _H.wxs(par)
     local _result = _H.wxs_to_str(C.wxHtmlTag_GetParam(self._ptr, _ws_par, _H.from_bool(with_quotes)))

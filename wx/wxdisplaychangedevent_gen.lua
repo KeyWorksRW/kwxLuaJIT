@@ -18,4 +18,11 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxDisplayChangedEvent_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxDisplayChangedEvent_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 return M

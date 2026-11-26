@@ -27,6 +27,42 @@ function M.Create(parent, id, label, icon, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetIcon()
+    return _H.wrap("wxbitmap_gen", C.wxRibbonPage_GetIcon(self._ptr), true)
+end
+
+function M:GetIconBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxRibbonPage_GetIconBundle(self._ptr), true)
+end
+
+function M:GetMajorAxis()
+    return C.wxRibbonPage_GetMajorAxis(self._ptr)
+end
+
+function M:ScrollSections(sections)
+    return _H.to_bool(C.wxRibbonPage_ScrollSections(self._ptr, sections))
+end
+
+function M:HideIfExpanded()
+    C.wxRibbonPage_HideIfExpanded(self._ptr)
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonPage_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonPage_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonPage_FocusLastItem(self._ptr))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonPage_ClearFocusedItem(self._ptr)
+end
+
 function M:GetPanel(n)
     return C.wxRibbonPage_GetPanel(self._ptr, n)
 end

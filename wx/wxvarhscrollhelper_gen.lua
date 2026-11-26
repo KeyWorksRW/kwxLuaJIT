@@ -21,4 +21,64 @@ function M:SetOnOnGetColumnWidth(pFunction)
     C.wxVarHScrollHelper_SetOnOnGetColumnWidth(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetOnOnGetColumnWidthWithData(pFunction, data)
+    C.wxVarHScrollHelper_SetOnOnGetColumnWidthWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetColumnWidthResult(result)
+    C.wxVarHScrollHelper_SetOnGetColumnWidthResult(self._ptr, result)
+end
+
+function M:GetPendingColumn()
+    return C.wxVarHScrollHelper_GetPendingColumn(self._ptr)
+end
+
+function M:SetColumnCount(columnCount)
+    C.wxVarHScrollHelper_SetColumnCount(self._ptr, columnCount)
+end
+
+function M:GetColumnCount()
+    return C.wxVarHScrollHelper_GetColumnCount(self._ptr)
+end
+
+function M:GetVisibleBegin()
+    return C.wxVarHScrollHelper_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxVarHScrollHelper_GetVisibleEnd(self._ptr)
+end
+
+function M:IsColumnVisible(column)
+    return _H.to_bool(C.wxVarHScrollHelper_IsColumnVisible(self._ptr, column))
+end
+
+function M:RefreshColumn(column)
+    C.wxVarHScrollHelper_RefreshColumn(self._ptr, column)
+end
+
+function M:RefreshColumns(from, to)
+    C.wxVarHScrollHelper_RefreshColumns(self._ptr, from, to)
+end
+
+function M:ScrollColumns(columns)
+    return _H.to_bool(C.wxVarHScrollHelper_ScrollColumns(self._ptr, columns))
+end
+
+function M:ScrollColumnPages(pages)
+    return _H.to_bool(C.wxVarHScrollHelper_ScrollColumnPages(self._ptr, pages))
+end
+
+function M:ScrollToColumn(column)
+    return _H.to_bool(C.wxVarHScrollHelper_ScrollToColumn(self._ptr, column))
+end
+
+function M:RefreshAll()
+    C.wxVarHScrollHelper_RefreshAll(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxVarHScrollHelper_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
 return M

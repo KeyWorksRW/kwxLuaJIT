@@ -85,6 +85,14 @@ function M:SetShowHelp(flag)
     C.wxFontData_SetShowHelp(self._ptr, _H.from_bool(flag))
 end
 
+function M:GetRestrictSelection()
+    return _H.to_bool(C.wxFontData_GetRestrictSelection(self._ptr))
+end
+
+function M:RestrictSelection(flags)
+    C.wxFontData_RestrictSelection(self._ptr, flags)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

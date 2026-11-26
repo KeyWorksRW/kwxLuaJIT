@@ -18,6 +18,17 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxPropertyCategory_CreateWithName
+function M.CreateWithName(label, name)
+    local _ws_label = _H.wxs(label)
+    local _ws_name = _H.wxs(name)
+    local ptr = C.wxPropertyCategory_CreateWithName(_ws_label, _ws_name)
+    _H.wxs_free(_ws_label)
+    _H.wxs_free(_ws_name)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxPropertyCategory_Create
 function M.Create(label)
     local _ws_label = _H.wxs(label)

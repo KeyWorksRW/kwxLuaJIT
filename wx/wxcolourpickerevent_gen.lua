@@ -26,7 +26,7 @@ function M.Create(generator, id, colour, command_type)
 end
 
 function M:GetColour()
-    return _H.wrap("wxcolour_gen", C.wxColourPickerEvent_GetColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxColourPickerEvent_GetColour(self._ptr), true)
 end
 
 function M:SetColour(colour)

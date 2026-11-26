@@ -18,6 +18,50 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetControllerSize()
+    return _H.wrap("wxsize_gen", C.wxBookCtrlBase_GetControllerSize(self._ptr), true)
+end
+
+function M:GetControlMargin()
+    return C.wxBookCtrlBase_GetControlMargin(self._ptr)
+end
+
+function M:GetControlSizer()
+    return _H.wrap("wxsizer_gen", C.wxBookCtrlBase_GetControlSizer(self._ptr))
+end
+
+function M:GetFitToCurrentPage()
+    return _H.to_bool(C.wxBookCtrlBase_GetFitToCurrentPage(self._ptr))
+end
+
+function M:GetInternalBorder()
+    return C.wxBookCtrlBase_GetInternalBorder(self._ptr)
+end
+
+function M:GetPageBitmapBundle(index)
+    return _H.wrap("wxbitmapbundle_gen", C.wxBookCtrlBase_GetPageBitmapBundle(self._ptr, index), true)
+end
+
+function M:IsVertical()
+    return _H.to_bool(C.wxBookCtrlBase_IsVertical(self._ptr))
+end
+
+function M:SetControlMargin(margin)
+    C.wxBookCtrlBase_SetControlMargin(self._ptr, margin)
+end
+
+function M:SetFitToCurrentPage(fit)
+    C.wxBookCtrlBase_SetFitToCurrentPage(self._ptr, _H.from_bool(fit))
+end
+
+function M:SetInternalBorder(border)
+    C.wxBookCtrlBase_SetInternalBorder(self._ptr, border)
+end
+
+function M:TakeOwnership()
+    C.wxBookCtrlBase_TakeOwnership(self._ptr)
+end
+
 function M:CreateFromDefault(parent, winid, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
     local _result = _H.to_bool(C.wxBookCtrlBase_CreateFromDefault(self._ptr, _H.ptr(parent), winid, x, y, width, height, style, _ws_name))
@@ -139,7 +183,7 @@ function M:HasImages()
 end
 
 function M:GetImage(iconIndex)
-    return _H.wrap("wxicon_gen", C.wxBookCtrlBase_GetImage(self._ptr, iconIndex))
+    return _H.wrap("wxicon_gen", C.wxBookCtrlBase_GetImage(self._ptr, iconIndex), true)
 end
 
 return M

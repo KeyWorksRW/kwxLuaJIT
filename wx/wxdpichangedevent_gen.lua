@@ -26,4 +26,12 @@ function M:GetNewDPI()
     return _H.wrap("wxsize_gen", C.wxDPIChangedEvent_GetNewDPI(self._ptr), true)
 end
 
+function M:ScaleX(x)
+    return C.wxDPIChangedEvent_ScaleX(self._ptr, x)
+end
+
+function M:ScaleY(y)
+    return C.wxDPIChangedEvent_ScaleY(self._ptr, y)
+end
+
 return M

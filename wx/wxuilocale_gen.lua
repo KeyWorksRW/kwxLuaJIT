@@ -28,7 +28,7 @@ end
 
 function M.FromTag(tag)
     local _ws_tag = _H.wxs(tag)
-    local _result = _H.wrap("wxuilocale_gen", C.wxUILocale_FromTag(_ws_tag))
+    local _result = _H.wrap("wxuilocale_gen", C.wxUILocale_FromTag(_ws_tag), true)
     _H.wxs_free(_ws_tag)
     return _result
 end
@@ -38,7 +38,7 @@ function M.GetLanguageInfo(lang)
 end
 
 function M.GetCurrent()
-    return _H.wrap("wxuilocale_gen", C.wxUILocale_GetCurrent())
+    return _H.wrap("wxuilocale_gen", C.wxUILocale_GetCurrent(), true)
 end
 
 function M.UseLocaleName(locale_name)
@@ -123,6 +123,73 @@ end
 
 function M.GetLanguageCanonicalName(language)
     return _H.wxs_to_str(C.wxUILocale_GetLanguageCanonicalName(language))
+end
+
+function M.GetPreferredUILanguages()
+    return _H.wrap("wxarraystring_gen", C.wxUILocale_GetPreferredUILanguages(), true)
+end
+
+function M.FindLanguageInfo(locale)
+    local _ws_locale = _H.wxs(locale)
+    local _result = C.wxUILocale_FindLanguageInfo(_ws_locale)
+    _H.wxs_free(_ws_locale)
+    return _result
+end
+
+function M:GetLocaleIdName()
+    return _H.cstr_to_str(C.wxUILocale_GetLocaleIdName(self._ptr))
+end
+
+function M:GetLocaleIdTag()
+    return _H.cstr_to_str(C.wxUILocale_GetLocaleIdTag(self._ptr))
+end
+
+function M.GetSystemLocaleIdName()
+    return _H.cstr_to_str(C.wxUILocale_GetSystemLocaleIdName())
+end
+
+function M.GetSystemLocaleIdTag()
+    return _H.cstr_to_str(C.wxUILocale_GetSystemLocaleIdTag())
+end
+
+function M:GetNumberFormattingGroupSeparator()
+    return _H.cstr_to_str(C.wxUILocale_GetNumberFormattingGroupSeparator(self._ptr))
+end
+
+function M:GetNumberFormattingDecimalSeparator()
+    return _H.cstr_to_str(C.wxUILocale_GetNumberFormattingDecimalSeparator(self._ptr))
+end
+
+function M:GetNumberFormattingFractionalDigits()
+    return C.wxUILocale_GetNumberFormattingFractionalDigits(self._ptr)
+end
+
+function M:GetNumberFormattingGroupingCount()
+    return C.wxUILocale_GetNumberFormattingGroupingCount(self._ptr)
+end
+
+function M:GetNumberFormattingGroupingAt(index)
+    return C.wxUILocale_GetNumberFormattingGroupingAt(self._ptr, index)
+end
+
+function M:GetCurrencyInfoGroupSeparator()
+    return _H.cstr_to_str(C.wxUILocale_GetCurrencyInfoGroupSeparator(self._ptr))
+end
+
+function M:GetCurrencyInfoDecimalSeparator()
+    return _H.cstr_to_str(C.wxUILocale_GetCurrencyInfoDecimalSeparator(self._ptr))
+end
+
+function M:GetCurrencyInfoFractionalDigits()
+    return C.wxUILocale_GetCurrencyInfoFractionalDigits(self._ptr)
+end
+
+function M:GetCurrencyInfoGroupingCount()
+    return C.wxUILocale_GetCurrencyInfoGroupingCount(self._ptr)
+end
+
+function M:GetCurrencyInfoGroupingAt(index)
+    return C.wxUILocale_GetCurrencyInfoGroupingAt(self._ptr, index)
 end
 
 function M.GetInfo(index, category)

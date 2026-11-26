@@ -29,6 +29,10 @@ function M:GetFontData(ref)
     C.wxGenericFontDialog_GetFontData(self._ptr, _H.ptr(ref))
 end
 
+function M:InitializeFont()
+    C.wxGenericFontDialog_InitializeFont(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

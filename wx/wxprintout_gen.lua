@@ -62,6 +62,10 @@ function M:IsPreview()
     return _H.to_bool(C.wxPrintout_IsPreview(self._ptr))
 end
 
+function M:OnBeginDocument(startPage, endPage)
+    return _H.to_bool(C.wxPrintout_OnBeginDocument(self._ptr, startPage, endPage))
+end
+
 function M:SetDC(dc)
     C.wxPrintout_SetDC(self._ptr, _H.ptr(dc))
 end
@@ -80,6 +84,30 @@ end
 
 function M:SetPPIScreen(x, y)
     C.wxPrintout_SetPPIScreen(self._ptr, x, y)
+end
+
+function M:GetLogicalPageRect()
+    return _H.wrap("wxrect_gen", C.wxPrintout_GetLogicalPageRect(self._ptr), true)
+end
+
+function M:GetLogicalPaperRect()
+    return _H.wrap("wxrect_gen", C.wxPrintout_GetLogicalPaperRect(self._ptr), true)
+end
+
+function M:GetPaperRectPixels()
+    return _H.wrap("wxrect_gen", C.wxPrintout_GetPaperRectPixels(self._ptr), true)
+end
+
+function M:GetPreview()
+    return _H.wrap("wxprintpreview_gen", C.wxPrintout_GetPreview(self._ptr))
+end
+
+function M:MapScreenSizeToDevice()
+    C.wxPrintout_MapScreenSizeToDevice(self._ptr)
+end
+
+function M:MapScreenSizeToPaper()
+    C.wxPrintout_MapScreenSizeToPaper(self._ptr)
 end
 
 return M

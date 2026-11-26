@@ -26,4 +26,22 @@ function M:SetOnOpenFile(pFunction)
     C.wxFileSystemHandler_SetOnOpenFile(self._ptr, _H.ptr(pFunction))
 end
 
+function M.GetMimeTypeFromExt(location)
+    local _ws_location = _H.wxs(location)
+    local _result = _H.cstr_to_str(C.wxFileSystemHandler_GetMimeTypeFromExt(_ws_location))
+    _H.wxs_free(_ws_location)
+    return _result
+end
+
+function M:FindFirst(spec, flags)
+    local _ws_spec = _H.wxs(spec)
+    local _result = _H.wxs_to_str(C.wxFileSystemHandler_FindFirst(self._ptr, _ws_spec, flags))
+    _H.wxs_free(_ws_spec)
+    return _result
+end
+
+function M:FindNext()
+    return _H.wxs_to_str(C.wxFileSystemHandler_FindNext(self._ptr))
+end
+
 return M

@@ -72,4 +72,8 @@ function M:SetProperties(props)
     C.wxRichTextStyleDefinition_SetProperties(self._ptr, _H.ptr(props))
 end
 
+function M:Clone()
+    return _H.wrap("wxrichtextstyledefinition_gen", C.wxRichTextStyleDefinition_Clone(self._ptr), true)
+end
+
 return M

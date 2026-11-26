@@ -32,6 +32,10 @@ function M:Clone()
     return _H.wrap("wxtreelistitem_gen", C.wxTreeListItem_Clone(self._ptr))
 end
 
+function M:Unset()
+    C.wxTreeListItem_Unset(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

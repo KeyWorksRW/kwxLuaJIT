@@ -24,6 +24,22 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxCmdLineParser_CreateFromArgv
+function M.CreateFromArgv(argc, argv)
+    local ptr = C.wxCmdLineParser_CreateFromArgv(argc, argv)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxCmdLineParser_CreateFromString
+function M.CreateFromString(cmdline)
+    local _ws_cmdline = _H.wxs(cmdline)
+    local ptr = C.wxCmdLineParser_CreateFromString(_ws_cmdline)
+    _H.wxs_free(_ws_cmdline)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:AddLongOption(lng, desc, type, flags)
     local _ws_lng = _H.wxs(lng)
     local _ws_desc = _H.wxs(desc)
@@ -136,6 +152,81 @@ function M:GetOptionLong(name, default_value)
     local _result = C.wxCmdLineParser_GetOptionLong(self._ptr, _ws_name, default_value)
     _H.wxs_free(_ws_name)
     return _result
+end
+
+function M:AddLongSwitch(long_name, desc, flags)
+    local _ws_long_name = _H.wxs(long_name)
+    local _ws_desc = _H.wxs(desc)
+    C.wxCmdLineParser_AddLongSwitch(self._ptr, _ws_long_name, _ws_desc, flags)
+    _H.wxs_free(_ws_long_name)
+    _H.wxs_free(_ws_desc)
+end
+
+function M:AreLongOptionsEnabled()
+    return _H.to_bool(C.wxCmdLineParser_AreLongOptionsEnabled(self._ptr))
+end
+
+function M:DisableLongOptions()
+    C.wxCmdLineParser_DisableLongOptions(self._ptr)
+end
+
+function M:EnableLongOptions(enable)
+    C.wxCmdLineParser_EnableLongOptions(self._ptr, _H.from_bool(enable))
+end
+
+function M:FoundDouble(name, value)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxCmdLineParser_FoundDouble(self._ptr, _ws_name, value))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:FoundLong(name, value)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxCmdLineParser_FoundLong(self._ptr, _ws_name, value))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:FoundStr(name, value)
+    local _ws_name = _H.wxs(name)
+    local _ws_value = _H.wxs(value)
+    local _result = _H.to_bool(C.wxCmdLineParser_FoundStr(self._ptr, _ws_name, _ws_value))
+    _H.wxs_free(_ws_name)
+    _H.wxs_free(_ws_value)
+    return _result
+end
+
+function M:Reset()
+    C.wxCmdLineParser_Reset(self._ptr)
+end
+
+function M:SetCmdLine(cmdline)
+    local _ws_cmdline = _H.wxs(cmdline)
+    C.wxCmdLineParser_SetCmdLine(self._ptr, _ws_cmdline)
+    _H.wxs_free(_ws_cmdline)
+end
+
+function M:SetCmdLineArgv(argc, argv)
+    C.wxCmdLineParser_SetCmdLineArgv(self._ptr, argc, argv)
+end
+
+function M:SetLogo(logo)
+    local _ws_logo = _H.wxs(logo)
+    C.wxCmdLineParser_SetLogo(self._ptr, _ws_logo)
+    _H.wxs_free(_ws_logo)
+end
+
+function M:SetSwitchChars(switch_chars)
+    local _ws_switch_chars = _H.wxs(switch_chars)
+    C.wxCmdLineParser_SetSwitchChars(self._ptr, _ws_switch_chars)
+    _H.wxs_free(_ws_switch_chars)
+end
+
+function M:SetUsageSynopsis(synopsis)
+    local _ws_synopsis = _H.wxs(synopsis)
+    C.wxCmdLineParser_SetUsageSynopsis(self._ptr, _ws_synopsis)
+    _H.wxs_free(_ws_synopsis)
 end
 
 --- Delete the underlying C++ object.

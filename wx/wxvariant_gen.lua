@@ -218,7 +218,7 @@ function M:GetWxObjectPtr()
 end
 
 function M:GetArrayString()
-    return _H.wrap("wxarraystring_gen", C.wxVariant_GetArrayString(self._ptr))
+    return _H.wrap("wxarraystring_gen", C.wxVariant_GetArrayString(self._ptr), true)
 end
 
 function M:GetCount()
@@ -258,15 +258,62 @@ function M:ConvertToBool(value)
 end
 
 function M:Item(index)
-    return _H.wrap("wxvariant_gen", C.wxVariant_Item(self._ptr, index))
+    return _H.wrap("wxvariant_gen", C.wxVariant_Item(self._ptr, index), true)
 end
 
 function M:GetFont()
-    return _H.wrap("wxfont_gen", C.wxVariant_GetFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxVariant_GetFont(self._ptr), true)
+end
+
+function M:ConvertToChar(value)
+    return _H.to_bool(C.wxVariant_ConvertToChar(self._ptr, value))
+end
+
+function M:ConvertToInt64(value)
+    return _H.to_bool(C.wxVariant_ConvertToInt64(self._ptr, value))
+end
+
+function M:ConvertToUInt64(value)
+    return _H.to_bool(C.wxVariant_ConvertToUInt64(self._ptr, value))
+end
+
+function M:ConvertToString(value)
+    local _ws_value = _H.wxs(value)
+    local _result = _H.to_bool(C.wxVariant_ConvertToString(self._ptr, _ws_value))
+    _H.wxs_free(_ws_value)
+    return _result
+end
+
+function M:GetAny()
+    return _H.wrap("wxany_gen", C.wxVariant_GetAny(self._ptr), true)
+end
+
+function M:GetDateTime()
+    return _H.wrap("wxdatetime_gen", C.wxVariant_GetDateTime(self._ptr), true)
+end
+
+function M:GetLongLong()
+    return C.wxVariant_GetLongLong(self._ptr)
+end
+
+function M:GetULongLong()
+    return C.wxVariant_GetULongLong(self._ptr)
+end
+
+function M:GetInteger()
+    return C.wxVariant_GetInteger(self._ptr)
+end
+
+function M:Unshare()
+    return _H.to_bool(C.wxVariant_Unshare(self._ptr))
+end
+
+function M:UnShare()
+    C.wxVariant_UnShare(self._ptr)
 end
 
 function M.GetColourPropertyValue(variant)
-    return _H.wrap("wxcolourpropertyvalue_gen", C.wxVariant_GetColourPropertyValue(_H.ptr(variant)))
+    return _H.wrap("wxcolourpropertyvalue_gen", C.wxVariant_GetColourPropertyValue(_H.ptr(variant)), true)
 end
 
 function M:GetType()

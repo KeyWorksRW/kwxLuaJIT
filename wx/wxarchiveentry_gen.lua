@@ -76,6 +76,10 @@ function M:SetName(entry_name, path_format)
     _H.wxs_free(_ws_entry_name)
 end
 
+function M:UnsetNotifier()
+    C.wxArchiveEntry_UnsetNotifier(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

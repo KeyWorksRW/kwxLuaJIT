@@ -33,6 +33,24 @@ function M:SetOnHandleTag(pFunction)
     C.kwxHtmlTagHandler_SetOnHandleTag(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetSupportedTags(tags)
+    local _ws_tags = _H.wxs(tags)
+    C.kwxHtmlTagHandler_SetSupportedTags(self._ptr, _ws_tags)
+    _H.wxs_free(_ws_tags)
+end
+
+function M:SetOnHandleTagWithData(pFunction, data)
+    C.kwxHtmlTagHandler_SetOnHandleTagWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetHandleTagResult(result)
+    C.kwxHtmlTagHandler_SetHandleTagResult(self._ptr, result)
+end
+
+function M:GetParser()
+    return C.kwxHtmlTagHandler_GetParser(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -22,7 +22,7 @@ function M:Clone()
 end
 
 function M:GetColor(id)
-    return _H.wrap("wxcolour_gen", C.wxRibbonArtProvider_GetColor(self._ptr, id))
+    return _H.wrap("wxcolour_gen", C.wxRibbonArtProvider_GetColor(self._ptr, id), true)
 end
 
 function M:GetColourScheme(primary, secondary, tertiary)
@@ -38,11 +38,11 @@ function M:SetColourScheme(primary, secondary, tertiary)
 end
 
 function M:GetColour(id)
-    return _H.wrap("wxcolour_gen", C.wxRibbonArtProvider_GetColour(self._ptr, id))
+    return _H.wrap("wxcolour_gen", C.wxRibbonArtProvider_GetColour(self._ptr, id), true)
 end
 
 function M:GetFont(id)
-    return _H.wrap("wxfont_gen", C.wxRibbonArtProvider_GetFont(self._ptr, id))
+    return _H.wrap("wxfont_gen", C.wxRibbonArtProvider_GetFont(self._ptr, id), true)
 end
 
 function M:SetColour(id, colour)
@@ -51,6 +51,26 @@ end
 
 function M:SetFont(id, font)
     C.wxRibbonArtProvider_SetFont(self._ptr, id, _H.ptr(font))
+end
+
+function M:GetFlags()
+    return C.wxRibbonArtProvider_GetFlags(self._ptr)
+end
+
+function M:GetMetric(id)
+    return C.wxRibbonArtProvider_GetMetric(self._ptr, id)
+end
+
+function M:SetFlags(flags)
+    C.wxRibbonArtProvider_SetFlags(self._ptr, flags)
+end
+
+function M:SetMetric(id, new_value)
+    C.wxRibbonArtProvider_SetMetric(self._ptr, id, new_value)
+end
+
+function M:UpdateColoursFromSystem()
+    C.wxRibbonArtProvider_UpdateColoursFromSystem(self._ptr)
 end
 
 --- Delete the underlying C++ object.

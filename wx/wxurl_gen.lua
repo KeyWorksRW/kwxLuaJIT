@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxuri_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 

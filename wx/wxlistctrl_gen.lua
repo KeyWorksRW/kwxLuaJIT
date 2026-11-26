@@ -70,7 +70,7 @@ function M:GetItemPtrData(item)
 end
 
 function M:GetItemTextColour(item)
-    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetItemTextColour(self._ptr, item))
+    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetItemTextColour(self._ptr, item), true)
 end
 
 function M:SetItemTextColour(item, col)
@@ -78,7 +78,7 @@ function M:SetItemTextColour(item, col)
 end
 
 function M:GetItemBackgroundColour(item)
-    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetItemBackgroundColour(self._ptr, item))
+    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetItemBackgroundColour(self._ptr, item), true)
 end
 
 function M:SetItemBackgroundColour(item, col)
@@ -117,7 +117,7 @@ function M:SetAlternateRowColour(colour)
 end
 
 function M:GetAlternateRowColour()
-    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetAlternateRowColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxListCtrl_GetAlternateRowColour(self._ptr), true)
 end
 
 function M:ExtendRulesAndAlternateColour(extend)
@@ -130,6 +130,46 @@ end
 
 function M:GetUpdatedAscendingSortIndicator(col)
     return _H.to_bool(C.wxListCtrl_GetUpdatedAscendingSortIndicator(self._ptr, col))
+end
+
+function M:EnableSystemTheme(enable)
+    C.wxListCtrl_EnableSystemTheme(self._ptr, _H.from_bool(enable))
+end
+
+function M:IsSystemThemeDisabled()
+    return _H.to_bool(C.wxListCtrl_IsSystemThemeDisabled(self._ptr))
+end
+
+function M:GetColumnsOrder()
+    return _H.wrap("wxarrayint_gen", C.wxListCtrl_GetColumnsOrder(self._ptr), true)
+end
+
+function M:OnGetItemText(item, column)
+    return _H.cstr_to_str(C.wxListCtrl_OnGetItemText(self._ptr, item, column))
+end
+
+function M:OnGetItemAttr(item)
+    return _H.wrap("wxitemattr_gen", C.wxListCtrl_OnGetItemAttr(self._ptr, item))
+end
+
+function M:OnGetItemIsChecked(item)
+    return _H.to_bool(C.wxListCtrl_OnGetItemIsChecked(self._ptr, item))
+end
+
+function M:OnGetItemColumnImage(item, column)
+    return C.wxListCtrl_OnGetItemColumnImage(self._ptr, item, column)
+end
+
+function M:SetNormalImages(images)
+    C.wxListCtrl_SetNormalImages(self._ptr, _H.ptr(images))
+end
+
+function M:SetSmallImages(images)
+    C.wxListCtrl_SetSmallImages(self._ptr, _H.ptr(images))
+end
+
+function M:SetColumnsOrder(order)
+    return _H.to_bool(C.wxListCtrl_SetColumnsOrder(self._ptr, _H.ptr(order)))
 end
 
 function M:Arrange(flag)
@@ -220,7 +260,7 @@ function M:GetItemData(item)
 end
 
 function M:GetItemFont(item)
-    return _H.wrap("wxfont_gen", C.wxListCtrl_GetItemFont(self._ptr, item))
+    return _H.wrap("wxfont_gen", C.wxListCtrl_GetItemFont(self._ptr, item), true)
 end
 
 function M:GetItemPosition(item)

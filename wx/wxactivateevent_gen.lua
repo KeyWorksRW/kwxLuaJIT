@@ -22,4 +22,8 @@ function M:GetActive()
     return _H.to_bool(C.wxActivateEvent_GetActive(self._ptr))
 end
 
+function M:GetActivationReason()
+    return C.wxActivateEvent_GetActivationReason(self._ptr)
+end
+
 return M

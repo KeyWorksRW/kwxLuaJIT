@@ -25,6 +25,34 @@ function M.Create(style, parentWindow)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:FindTopLevelWindow()
+    return _H.wrap("wxwindow_gen", C.wxHtmlHelpController_FindTopLevelWindow(self._ptr))
+end
+
+function M:GetParentWindow()
+    return _H.wrap("wxwindow_gen", C.wxHtmlHelpController_GetParentWindow(self._ptr))
+end
+
+function M:GetDialog()
+    return C.wxHtmlHelpController_GetDialog(self._ptr)
+end
+
+function M:GetHelpData()
+    return _H.wrap("wxhtmlhelpdata_gen", C.wxHtmlHelpController_GetHelpData(self._ptr))
+end
+
+function M:GetHelpWindow()
+    return _H.wrap("wxhtmlhelpwindow_gen", C.wxHtmlHelpController_GetHelpWindow(self._ptr))
+end
+
+function M:MakeModalIfNeeded()
+    C.wxHtmlHelpController_MakeModalIfNeeded(self._ptr)
+end
+
+function M:SetHelpWindow(help_window)
+    C.wxHtmlHelpController_SetHelpWindow(self._ptr, _H.ptr(help_window))
+end
+
 function M:AddBook(book, show_wait_msg)
     return _H.to_bool(C.wxHtmlHelpController_AddBook(self._ptr, _H.ptr(book), show_wait_msg))
 end

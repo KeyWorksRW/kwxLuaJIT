@@ -128,6 +128,42 @@ function M:IsEqualTo(other)
     return _H.to_bool(C.wxDateSpan_IsEqualTo(self._ptr, _H.ptr(other)))
 end
 
+function M.Day()
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Day(), true)
+end
+
+function M.Days(days)
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Days(days), true)
+end
+
+function M.Month()
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Month(), true)
+end
+
+function M.Months(months)
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Months(months), true)
+end
+
+function M.Week()
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Week(), true)
+end
+
+function M.Weeks(weeks)
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Weeks(weeks), true)
+end
+
+function M.Year()
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Year(), true)
+end
+
+function M.Years(years)
+    return _H.wrap("wxdatespan_gen", C.wxDateSpan_Years(years), true)
+end
+
+function M:Neg()
+    C.wxDateSpan_Neg(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

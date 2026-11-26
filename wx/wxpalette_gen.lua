@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -50,6 +50,10 @@ end
 
 function M:IsOk()
     return _H.to_bool(C.wxPalette_IsOk(self._ptr))
+end
+
+function M:GetColoursCount()
+    return C.wxPalette_GetColoursCount(self._ptr)
 end
 
 --- Delete the underlying C++ object.

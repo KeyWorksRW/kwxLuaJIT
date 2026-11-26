@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxvscrolledwindow_gen")
+local _parent = require("wxvscrolledcanvas_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -115,6 +115,118 @@ end
 
 function M:SetOnOnMeasureItem(pFunction)
     C.wxVListBox_SetOnOnMeasureItem(self._ptr, _H.ptr(pFunction))
+end
+
+function M:CalcScrolledPosition(coord)
+    return C.wxVListBox_CalcScrolledPosition(self._ptr, coord)
+end
+
+function M:CalcUnscrolledPosition(coord)
+    return C.wxVListBox_CalcUnscrolledPosition(self._ptr, coord)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxVListBox_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxVListBox_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
+function M:GetCurrent()
+    return C.wxVListBox_GetCurrent(self._ptr)
+end
+
+function M:SetCurrent(current)
+    C.wxVListBox_SetCurrent(self._ptr, current)
+end
+
+function M:GetMargins()
+    return _H.wrap("wxpoint_gen", C.wxVListBox_GetMargins(self._ptr), true)
+end
+
+function M:GetRowCount()
+    return C.wxVListBox_GetRowCount(self._ptr)
+end
+
+function M:SetRowCount(rowCount)
+    C.wxVListBox_SetRowCount(self._ptr, rowCount)
+end
+
+function M:GetVisibleBegin()
+    return C.wxVListBox_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxVListBox_GetVisibleEnd(self._ptr)
+end
+
+function M:GetVisibleRowsBegin()
+    return C.wxVListBox_GetVisibleRowsBegin(self._ptr)
+end
+
+function M:GetVisibleRowsEnd()
+    return C.wxVListBox_GetVisibleRowsEnd(self._ptr)
+end
+
+function M:IsRowVisible(row)
+    return _H.to_bool(C.wxVListBox_IsRowVisible(self._ptr, row))
+end
+
+function M:IsVisible(unit)
+    return _H.to_bool(C.wxVListBox_IsVisible(self._ptr, unit))
+end
+
+function M:ScrollToRow(row)
+    return _H.to_bool(C.wxVListBox_ScrollToRow(self._ptr, row))
+end
+
+function M:ScrollRows(rows)
+    return _H.to_bool(C.wxVListBox_ScrollRows(self._ptr, rows))
+end
+
+function M:ScrollRowPages(pages)
+    return _H.to_bool(C.wxVListBox_ScrollRowPages(self._ptr, pages))
+end
+
+function M:RefreshRow(row)
+    C.wxVListBox_RefreshRow(self._ptr, row)
+end
+
+function M:RefreshRows(from, to)
+    C.wxVListBox_RefreshRows(self._ptr, from, to)
+end
+
+function M:RefreshSelected()
+    C.wxVListBox_RefreshSelected(self._ptr)
+end
+
+function M:RefreshAll()
+    C.wxVListBox_RefreshAll(self._ptr)
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxVListBox_GetTargetWindow(self._ptr))
+end
+
+function M:RemoveScrollbar()
+    C.wxVListBox_RemoveScrollbar(self._ptr)
+end
+
+function M:GetOrientationTargetSize()
+    return C.wxVListBox_GetOrientationTargetSize(self._ptr)
+end
+
+function M:GetNonOrientationTargetSize()
+    return C.wxVListBox_GetNonOrientationTargetSize(self._ptr)
+end
+
+function M:GetOrientation()
+    return C.wxVListBox_GetOrientation(self._ptr)
+end
+
+function M:UpdateScrollbar()
+    C.wxVListBox_UpdateScrollbar(self._ptr)
 end
 
 return M

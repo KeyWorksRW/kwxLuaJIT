@@ -162,6 +162,46 @@ function M:SetWebSite(url, desc)
     _H.wxs_free(_ws_desc)
 end
 
+function M:GetArtists()
+    return _H.wrap("wxarraystring_gen", C.wxAboutDialogInfo_GetArtists(self._ptr))
+end
+
+function M:GetCopyrightToDisplay()
+    return _H.cstr_to_str(C.wxAboutDialogInfo_GetCopyrightToDisplay(self._ptr))
+end
+
+function M:GetDescriptionAndCredits()
+    return _H.cstr_to_str(C.wxAboutDialogInfo_GetDescriptionAndCredits(self._ptr))
+end
+
+function M:GetDevelopers()
+    return _H.wrap("wxarraystring_gen", C.wxAboutDialogInfo_GetDevelopers(self._ptr))
+end
+
+function M:GetDocWriters()
+    return _H.wrap("wxarraystring_gen", C.wxAboutDialogInfo_GetDocWriters(self._ptr))
+end
+
+function M:GetTranslators()
+    return _H.wrap("wxarraystring_gen", C.wxAboutDialogInfo_GetTranslators(self._ptr))
+end
+
+function M:HasCopyright()
+    return _H.to_bool(C.wxAboutDialogInfo_HasCopyright(self._ptr))
+end
+
+function M:HasDescription()
+    return _H.to_bool(C.wxAboutDialogInfo_HasDescription(self._ptr))
+end
+
+function M:HasVersion()
+    return _H.to_bool(C.wxAboutDialogInfo_HasVersion(self._ptr))
+end
+
+function M:IsSimple()
+    return _H.to_bool(C.wxAboutDialogInfo_IsSimple(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

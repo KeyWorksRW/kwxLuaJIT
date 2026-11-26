@@ -47,6 +47,10 @@ function M:IsOk()
     return _H.to_bool(C.wxTreeItemId_IsOk(self._ptr))
 end
 
+function M:GetID()
+    return C.wxTreeItemId_GetID(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

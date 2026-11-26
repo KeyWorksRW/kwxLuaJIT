@@ -60,6 +60,14 @@ function M:Show()
     return _H.to_bool(C.wxDragImage_Show(self._ptr))
 end
 
+function M:GetCursorHIMAGELIST()
+    return C.wxDragImage_GetCursorHIMAGELIST(self._ptr)
+end
+
+function M:GetHIMAGELIST()
+    return C.wxDragImage_GetHIMAGELIST(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

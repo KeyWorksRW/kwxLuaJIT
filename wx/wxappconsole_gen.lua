@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxappconsolebase_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -17,8 +18,40 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:SetOnOnInit(pFunction)
+    C.wxAppConsole_SetOnOnInit(self._ptr, _H.ptr(pFunction))
+end
+
 function M:SetOnOnCmdLineParsed(pFunction)
     C.wxAppConsole_SetOnOnCmdLineParsed(self._ptr, _H.ptr(pFunction))
+end
+
+function M:OnInit()
+    return C.wxAppConsole_OnInit(self._ptr)
+end
+
+function M:OnExit()
+    return C.wxAppConsole_OnExit(self._ptr)
+end
+
+function M:OnRun()
+    return C.wxAppConsole_OnRun(self._ptr)
+end
+
+function M:OnCmdLineParsed(parser)
+    return C.wxAppConsole_OnCmdLineParsed(self._ptr, _H.ptr(parser))
+end
+
+function M:OnInitCmdLine(parser)
+    C.wxAppConsole_OnInitCmdLine(self._ptr, _H.ptr(parser))
+end
+
+function M:FilterEvent(event)
+    return C.wxAppConsole_FilterEvent(self._ptr, _H.ptr(event))
+end
+
+function M:OnAssertFailure(file, line, func, cond, msg)
+    C.wxAppConsole_OnAssertFailure(self._ptr, file, line, func, cond, msg)
 end
 
 function M:SetOnOnInitCmdLine(pFunction)

@@ -40,6 +40,14 @@ function M:SetFileName(file_name)
     _H.wxs_free(_ws_file_name)
 end
 
+function M:GetIndex()
+    return C.wxIconLocation_GetIndex(self._ptr)
+end
+
+function M:SetIndex(index)
+    C.wxIconLocation_SetIndex(self._ptr, index)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

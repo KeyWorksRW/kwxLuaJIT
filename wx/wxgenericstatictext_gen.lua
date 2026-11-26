@@ -31,4 +31,8 @@ function M:Wrap(width)
     C.wxGenericStaticText_Wrap(self._ptr, width)
 end
 
+function M:IsEllipsized()
+    return _H.to_bool(C.wxGenericStaticText_IsEllipsized(self._ptr))
+end
+
 return M

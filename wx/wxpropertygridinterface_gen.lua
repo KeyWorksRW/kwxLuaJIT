@@ -186,7 +186,7 @@ function M:RefreshProperty(property)
 end
 
 function M:GetPropertyValue(id)
-    return _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyValue(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyValue(self._ptr, _H.ptr(id)), true)
 end
 
 function M:GetPropertyValueAsString(id)
@@ -350,7 +350,7 @@ end
 
 function M:GetPropertyAttribute(id, attrName)
     local _ws_attrName = _H.wxs(attrName)
-    local _result = _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyAttribute(self._ptr, _H.ptr(id), _ws_attrName))
+    local _result = _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyAttribute(self._ptr, _H.ptr(id), _ws_attrName), true)
     _H.wxs_free(_ws_attrName)
     return _result
 end
@@ -379,7 +379,7 @@ end
 
 function M:GetPropertyValues(listname, baseparent, flags)
     local _ws_listname = _H.wxs(listname)
-    local _result = _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyValues(self._ptr, _ws_listname, _H.ptr(baseparent), flags))
+    local _result = _H.wrap("wxvariant_gen", C.wxPropertyGridInterface_GetPropertyValues(self._ptr, _ws_listname, _H.ptr(baseparent), flags), true)
     _H.wxs_free(_ws_listname)
     return _result
 end
@@ -401,11 +401,11 @@ function M:SetPropertyColoursToDefault(id, flags)
 end
 
 function M:GetPropertyBackgroundColour(id)
-    return _H.wrap("wxcolour_gen", C.wxPropertyGridInterface_GetPropertyBackgroundColour(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGridInterface_GetPropertyBackgroundColour(self._ptr, _H.ptr(id)), true)
 end
 
 function M:GetPropertyTextColour(id)
-    return _H.wrap("wxcolour_gen", C.wxPropertyGridInterface_GetPropertyTextColour(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGridInterface_GetPropertyTextColour(self._ptr, _H.ptr(id)), true)
 end
 
 function M:SetPropertyMaxLength(id, maxLen)
@@ -425,15 +425,15 @@ function M:GetPropertyValueAsLongLong(id)
 end
 
 function M:GetPropertyValueAsArrayString(id)
-    return _H.wrap("wxarraystring_gen", C.wxPropertyGridInterface_GetPropertyValueAsArrayString(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxarraystring_gen", C.wxPropertyGridInterface_GetPropertyValueAsArrayString(self._ptr, _H.ptr(id)), true)
 end
 
 function M:GetPropertyValueAsArrayInt(id)
-    return _H.wrap("wxarrayint_gen", C.wxPropertyGridInterface_GetPropertyValueAsArrayInt(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxarrayint_gen", C.wxPropertyGridInterface_GetPropertyValueAsArrayInt(self._ptr, _H.ptr(id)), true)
 end
 
 function M:GetPropertyValueAsDateTime(id)
-    return _H.wrap("wxdatetime_gen", C.wxPropertyGridInterface_GetPropertyValueAsDateTime(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxdatetime_gen", C.wxPropertyGridInterface_GetPropertyValueAsDateTime(self._ptr, _H.ptr(id)), true)
 end
 
 function M.GetEditorByName(name)
@@ -453,6 +453,26 @@ function M.SetBoolChoices(trueChoice, falseChoice)
     C.wxPropertyGridInterface_SetBoolChoices(_ws_trueChoice, _ws_falseChoice)
     _H.wxs_free(_ws_trueChoice)
     _H.wxs_free(_ws_falseChoice)
+end
+
+function M:GetPropertyByNameSub(name, subname)
+    local _ws_name = _H.wxs(name)
+    local _ws_subname = _H.wxs(subname)
+    local _result = _H.wrap("wxpgproperty_gen", C.wxPropertyGridInterface_GetPropertyByNameSub(self._ptr, _ws_name, _ws_subname))
+    _H.wxs_free(_ws_name)
+    _H.wxs_free(_ws_subname)
+    return _result
+end
+
+function M:GetPropertyByNameA(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxpgproperty_gen", C.wxPropertyGridInterface_GetPropertyByNameA(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetVIterator(flags)
+    return _H.wrap("wxpgviterator_gen", C.wxPropertyGridInterface_GetVIterator(self._ptr, flags), true)
 end
 
 return M

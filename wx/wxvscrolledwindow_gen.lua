@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxVScrolledWindow_CreateWithHooks
+function M.CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+    local ptr = C.wxVScrolledWindow_CreateWithHooks(_H.ptr(pObject), _H.ptr(parent), id, x, y, width, height, style)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Create(parent, id, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
     local _result = _H.to_bool(C.wxVScrolledWindow_Create(self._ptr, _H.ptr(parent), id, x, y, width, height, style, _ws_name))
@@ -63,6 +70,78 @@ end
 
 function M:SetRowCount(rowCount)
     C.wxVScrolledWindow_SetRowCount(self._ptr, rowCount)
+end
+
+function M:SetOnOnGetRowHeight(pFunction)
+    C.wxVScrolledWindow_SetOnOnGetRowHeight(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnOnGetRowHeightWithData(pFunction, data)
+    C.wxVScrolledWindow_SetOnOnGetRowHeightWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetRowHeightResult(result)
+    C.wxVScrolledWindow_SetOnGetRowHeightResult(self._ptr, result)
+end
+
+function M:GetPendingRow()
+    return C.wxVScrolledWindow_GetPendingRow(self._ptr)
+end
+
+function M:GetVisibleBegin()
+    return C.wxVScrolledWindow_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxVScrolledWindow_GetVisibleEnd(self._ptr)
+end
+
+function M:CalcScrolledPosition(coord)
+    return C.wxVScrolledWindow_CalcScrolledPosition(self._ptr, coord)
+end
+
+function M:CalcUnscrolledPosition(coord)
+    return C.wxVScrolledWindow_CalcUnscrolledPosition(self._ptr, coord)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxVScrolledWindow_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxVScrolledWindow_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxVScrolledWindow_GetTargetWindow(self._ptr))
+end
+
+function M:IsVisible(unit)
+    return _H.to_bool(C.wxVScrolledWindow_IsVisible(self._ptr, unit))
+end
+
+function M:RemoveScrollbar()
+    C.wxVScrolledWindow_RemoveScrollbar(self._ptr)
+end
+
+function M:GetOrientationTargetSize()
+    return C.wxVScrolledWindow_GetOrientationTargetSize(self._ptr)
+end
+
+function M:GetNonOrientationTargetSize()
+    return C.wxVScrolledWindow_GetNonOrientationTargetSize(self._ptr)
+end
+
+function M:GetOrientation()
+    return C.wxVScrolledWindow_GetOrientation(self._ptr)
+end
+
+function M:RefreshAll()
+    C.wxVScrolledWindow_RefreshAll(self._ptr)
+end
+
+function M:UpdateScrollbar()
+    C.wxVScrolledWindow_UpdateScrollbar(self._ptr)
 end
 
 return M

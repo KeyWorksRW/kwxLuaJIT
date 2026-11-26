@@ -36,4 +36,8 @@ function M:Allow3rdStateForUser(allow)
     C.wxDataViewCheckIconTextRenderer_Allow3rdStateForUser(self._ptr, _H.from_bool(allow))
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewCheckIconTextRenderer_GetDefaultType())
+end
+
 return M

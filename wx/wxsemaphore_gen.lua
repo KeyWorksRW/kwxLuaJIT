@@ -36,6 +36,14 @@ function M:Post()
     return C.wxSemaphore_Post(self._ptr)
 end
 
+function M:IsOk()
+    return _H.to_bool(C.wxSemaphore_IsOk(self._ptr))
+end
+
+function M:TryWait()
+    return C.wxSemaphore_TryWait(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -24,6 +24,10 @@ function M.Create(id)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:Unset()
+    C.wxDataViewItem_Unset(self._ptr)
+end
+
 function M:GetID()
     return C.wxDataViewItem_GetID(self._ptr)
 end
@@ -32,12 +36,8 @@ function M:IsOk()
     return _H.to_bool(C.wxDataViewItem_IsOk(self._ptr))
 end
 
---- Delete the underlying C++ object.
-function M:Delete()
-    if self._ptr ~= nil and not self._borrowed then
-        C.wxDataViewItem_Delete(self._ptr)
-        self._ptr = nil
-    end
+function M.Delete(item)
+    C.wxDataViewItem_Delete(_H.ptr(item))
 end
 
 return M

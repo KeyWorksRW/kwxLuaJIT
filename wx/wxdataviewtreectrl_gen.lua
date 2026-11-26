@@ -92,7 +92,7 @@ function M:SetItemText(item, text)
 end
 
 function M:GetItemIcon(item)
-    return _H.wrap("wxicon_gen", C.wxDataViewTreeCtrl_GetItemIcon(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxicon_gen", C.wxDataViewTreeCtrl_GetItemIcon(self._ptr, _H.ptr(item)), true)
 end
 
 function M:SetItemIcon(item, icon)
@@ -100,7 +100,7 @@ function M:SetItemIcon(item, icon)
 end
 
 function M:GetItemExpandedIcon(item)
-    return _H.wrap("wxicon_gen", C.wxDataViewTreeCtrl_GetItemExpandedIcon(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxicon_gen", C.wxDataViewTreeCtrl_GetItemExpandedIcon(self._ptr, _H.ptr(item)), true)
 end
 
 function M:SetItemExpandedIcon(item, icon)
@@ -153,6 +153,18 @@ end
 
 function M:SetImages(images)
     C.wxDataViewTreeCtrl_SetImages(self._ptr, _H.ptr(images))
+end
+
+function M:GetImageCount()
+    return C.wxDataViewTreeCtrl_GetImageCount(self._ptr)
+end
+
+function M:HasImages()
+    return _H.to_bool(C.wxDataViewTreeCtrl_HasImages(self._ptr))
+end
+
+function M:TakeOwnership()
+    C.wxDataViewTreeCtrl_TakeOwnership(self._ptr)
 end
 
 return M

@@ -80,21 +80,21 @@ end
 
 function M.DirName(dir, format)
     local _ws_dir = _H.wxs(dir)
-    local _result = _H.wrap("wxfilename_gen", C.wxFileName_DirName(_ws_dir, format))
+    local _result = _H.wrap("wxfilename_gen", C.wxFileName_DirName(_ws_dir, format), true)
     _H.wxs_free(_ws_dir)
     return _result
 end
 
 function M.FileName(file, format)
     local _ws_file = _H.wxs(file)
-    local _result = _H.wrap("wxfilename_gen", C.wxFileName_FileName(_ws_file, format))
+    local _result = _H.wrap("wxfilename_gen", C.wxFileName_FileName(_ws_file, format), true)
     _H.wxs_free(_ws_file)
     return _result
 end
 
 function M.URLToFileName(url)
     local _ws_url = _H.wxs(url)
-    local _result = _H.wrap("wxfilename_gen", C.wxFileName_URLToFileName(_ws_url))
+    local _result = _H.wrap("wxfilename_gen", C.wxFileName_URLToFileName(_ws_url), true)
     _H.wxs_free(_ws_url)
     return _result
 end
@@ -348,7 +348,7 @@ function M:DontFollowLink()
 end
 
 function M:ResolveLink()
-    return _H.wrap("wxfilename_gen", C.wxFileName_ResolveLink(self._ptr))
+    return _H.wrap("wxfilename_gen", C.wxFileName_ResolveLink(self._ptr), true)
 end
 
 function M:Mkdir(perm, flags)
@@ -372,7 +372,7 @@ function M:GetTimes(access_time, mod_time, create_time)
 end
 
 function M:GetModificationTime()
-    return _H.wrap("wxdatetime_gen", C.wxFileName_GetModificationTime(self._ptr))
+    return _H.wrap("wxdatetime_gen", C.wxFileName_GetModificationTime(self._ptr), true)
 end
 
 function M:GetSize()
@@ -502,6 +502,55 @@ end
 
 function M.IsCaseSensitive(format)
     return _H.to_bool(C.wxFileName_IsCaseSensitive(format))
+end
+
+function M:AssignTempFileName(prefix)
+    local _ws_prefix = _H.wxs(prefix)
+    C.wxFileName_AssignTempFileName(self._ptr, _ws_prefix)
+    _H.wxs_free(_ws_prefix)
+end
+
+function M:AssignTempDirName(prefix)
+    local _ws_prefix = _H.wxs(prefix)
+    C.wxFileName_AssignTempDirName(self._ptr, _ws_prefix)
+    _H.wxs_free(_ws_prefix)
+end
+
+function M:GetShortPath()
+    return _H.cstr_to_str(C.wxFileName_GetShortPath(self._ptr))
+end
+
+function M:GetLongPath()
+    return _H.cstr_to_str(C.wxFileName_GetLongPath(self._ptr))
+end
+
+function M:GetShortcutTarget(shortcut_path, target_filename, arguments)
+    local _ws_shortcut_path = _H.wxs(shortcut_path)
+    local _ws_target_filename = _H.wxs(target_filename)
+    local _ws_arguments = _H.wxs(arguments)
+    local _result = _H.to_bool(C.wxFileName_GetShortcutTarget(self._ptr, _ws_shortcut_path, _ws_target_filename, _ws_arguments))
+    _H.wxs_free(_ws_shortcut_path)
+    _H.wxs_free(_ws_target_filename)
+    _H.wxs_free(_ws_arguments)
+    return _result
+end
+
+function M.GetSizeForPath(file)
+    local _ws_file = _H.wxs(file)
+    local _result = C.wxFileName_GetSizeForPath(_ws_file)
+    _H.wxs_free(_ws_file)
+    return _result
+end
+
+function M.GetVolumeString(drive, flags)
+    return _H.cstr_to_str(C.wxFileName_GetVolumeString(drive, flags))
+end
+
+function M.SetCwd(cwd_path)
+    local _ws_cwd_path = _H.wxs(cwd_path)
+    local _result = _H.to_bool(C.wxFileName_SetCwd(_ws_cwd_path))
+    _H.wxs_free(_ws_cwd_path)
+    return _result
 end
 
 --- Delete the underlying C++ object.

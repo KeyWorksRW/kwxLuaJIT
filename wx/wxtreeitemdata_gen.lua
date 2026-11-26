@@ -26,7 +26,7 @@ function M.Create()
 end
 
 function M:GetId()
-    return _H.wrap("wxtreeitemid_gen", C.wxTreeItemData_GetId(self._ptr))
+    return _H.wrap("wxtreeitemid_gen", C.wxTreeItemData_GetId(self._ptr), true)
 end
 
 function M:SetId(id)

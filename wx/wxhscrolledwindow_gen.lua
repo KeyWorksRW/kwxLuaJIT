@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxpanel_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -16,6 +17,13 @@ end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
+
+--- Constructor: wxHScrolledWindow_CreateWithHooks
+function M.CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+    local ptr = C.wxHScrolledWindow_CreateWithHooks(_H.ptr(pObject), _H.ptr(parent), id, x, y, width, height, style)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
 
 function M:Create(parent, id, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
@@ -62,6 +70,78 @@ end
 
 function M:SetColumnCount(columnCount)
     C.wxHScrolledWindow_SetColumnCount(self._ptr, columnCount)
+end
+
+function M:SetOnOnGetColumnWidth(pFunction)
+    C.wxHScrolledWindow_SetOnOnGetColumnWidth(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnOnGetColumnWidthWithData(pFunction, data)
+    C.wxHScrolledWindow_SetOnOnGetColumnWidthWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetColumnWidthResult(result)
+    C.wxHScrolledWindow_SetOnGetColumnWidthResult(self._ptr, result)
+end
+
+function M:GetPendingColumn()
+    return C.wxHScrolledWindow_GetPendingColumn(self._ptr)
+end
+
+function M:GetVisibleBegin()
+    return C.wxHScrolledWindow_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxHScrolledWindow_GetVisibleEnd(self._ptr)
+end
+
+function M:CalcScrolledPosition(coord)
+    return C.wxHScrolledWindow_CalcScrolledPosition(self._ptr, coord)
+end
+
+function M:CalcUnscrolledPosition(coord)
+    return C.wxHScrolledWindow_CalcUnscrolledPosition(self._ptr, coord)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxHScrolledWindow_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxHScrolledWindow_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxHScrolledWindow_GetTargetWindow(self._ptr))
+end
+
+function M:IsVisible(unit)
+    return _H.to_bool(C.wxHScrolledWindow_IsVisible(self._ptr, unit))
+end
+
+function M:RemoveScrollbar()
+    C.wxHScrolledWindow_RemoveScrollbar(self._ptr)
+end
+
+function M:GetOrientationTargetSize()
+    return C.wxHScrolledWindow_GetOrientationTargetSize(self._ptr)
+end
+
+function M:GetNonOrientationTargetSize()
+    return C.wxHScrolledWindow_GetNonOrientationTargetSize(self._ptr)
+end
+
+function M:GetOrientation()
+    return C.wxHScrolledWindow_GetOrientation(self._ptr)
+end
+
+function M:RefreshAll()
+    C.wxHScrolledWindow_RefreshAll(self._ptr)
+end
+
+function M:UpdateScrollbar()
+    C.wxHScrolledWindow_UpdateScrollbar(self._ptr)
 end
 
 return M

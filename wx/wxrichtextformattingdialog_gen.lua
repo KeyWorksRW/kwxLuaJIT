@@ -95,6 +95,54 @@ function M:TransferDataFromWindow()
     return _H.to_bool(C.wxRichTextFormattingDialog_TransferDataFromWindow(self._ptr))
 end
 
+function M:AddPageId(id)
+    C.wxRichTextFormattingDialog_AddPageId(self._ptr, id)
+end
+
+function M.GetColourData(ref)
+    C.wxRichTextFormattingDialog_GetColourData(_H.ptr(ref))
+end
+
+function M:GetImageCount()
+    return C.wxRichTextFormattingDialog_GetImageCount(self._ptr)
+end
+
+function M:GetImageList()
+    return _H.wrap("wximagelist_gen", C.wxRichTextFormattingDialog_GetImageList(self._ptr))
+end
+
+function M.GetLastPage()
+    return C.wxRichTextFormattingDialog_GetLastPage()
+end
+
+function M.GetRestoreLastPage()
+    return C.wxRichTextFormattingDialog_GetRestoreLastPage()
+end
+
+function M:HasImages()
+    return _H.to_bool(C.wxRichTextFormattingDialog_HasImages(self._ptr))
+end
+
+function M.SetLastPage(lastPage)
+    C.wxRichTextFormattingDialog_SetLastPage(lastPage)
+end
+
+function M.SetRestoreLastPage(restore)
+    C.wxRichTextFormattingDialog_SetRestoreLastPage(_H.from_bool(restore))
+end
+
+function M.SetShowToolTips(show)
+    C.wxRichTextFormattingDialog_SetShowToolTips(_H.from_bool(show))
+end
+
+function M.ShowToolTips()
+    return _H.to_bool(C.wxRichTextFormattingDialog_ShowToolTips())
+end
+
+function M:TakeOwnership()
+    C.wxRichTextFormattingDialog_TakeOwnership(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

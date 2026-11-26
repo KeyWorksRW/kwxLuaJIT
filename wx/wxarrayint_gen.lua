@@ -17,6 +17,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxArrayInt_CreateCount
+function M.CreateCount(count)
+    local ptr = C.wxArrayInt_CreateCount(count)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxArrayInt_Create
 function M.Create()
     local ptr = C.wxArrayInt_Create()
@@ -42,6 +49,46 @@ end
 
 function M:IsEmpty()
     return _H.to_bool(C.wxArrayInt_IsEmpty(self._ptr))
+end
+
+function M:Alloc(count)
+    C.wxArrayInt_Alloc(self._ptr, count)
+end
+
+function M:Count()
+    return C.wxArrayInt_Count(self._ptr)
+end
+
+function M:Empty()
+    C.wxArrayInt_Empty(self._ptr)
+end
+
+function M:Shrink()
+    C.wxArrayInt_Shrink(self._ptr)
+end
+
+function M:Insert(item, index)
+    C.wxArrayInt_Insert(self._ptr, item, index)
+end
+
+function M:RemoveAt(index, count)
+    C.wxArrayInt_RemoveAt(self._ptr, index, count)
+end
+
+function M:Remove(item)
+    C.wxArrayInt_Remove(self._ptr, item)
+end
+
+function M:SetCount(count, value)
+    C.wxArrayInt_SetCount(self._ptr, count, value)
+end
+
+function M:Last()
+    return C.wxArrayInt_Last(self._ptr)
+end
+
+function M:Index(item)
+    return C.wxArrayInt_Index(self._ptr, item)
 end
 
 --- Delete the underlying C++ object.

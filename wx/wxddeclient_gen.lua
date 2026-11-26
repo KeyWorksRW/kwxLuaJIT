@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxclientbase_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxDDEClient_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxDDEClient_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:MakeConnection(host, server, topic)
     local _ws_host = _H.wxs(host)
     local _ws_server = _H.wxs(server)
@@ -27,6 +34,17 @@ function M:MakeConnection(host, server, topic)
     _H.wxs_free(_ws_server)
     _H.wxs_free(_ws_topic)
     return _result
+end
+
+function M:ValidHost(host)
+    local _ws_host = _H.wxs(host)
+    local _result = _H.to_bool(C.wxDDEClient_ValidHost(self._ptr, _ws_host))
+    _H.wxs_free(_ws_host)
+    return _result
+end
+
+function M:OnMakeConnection()
+    return _H.wrap("wxconnectionbase_gen", C.wxDDEClient_OnMakeConnection(self._ptr))
 end
 
 return M

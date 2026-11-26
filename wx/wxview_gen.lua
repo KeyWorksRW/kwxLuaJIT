@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetDocumentManager()
+    return _H.wrap("wxdocmanager_gen", C.wxView_GetDocumentManager(self._ptr))
+end
+
+function M:GetViewName()
+    return _H.cstr_to_str(C.wxView_GetViewName(self._ptr))
+end
+
+function M:SetViewName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxView_SetViewName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
 function M:SetOnOnDraw(pFunction)
     C.wxView_SetOnOnDraw(self._ptr, _H.ptr(pFunction))
 end
@@ -48,6 +62,18 @@ end
 
 function M:SetOnCloseResult(result)
     C.wxView_SetOnCloseResult(self._ptr, _H.from_bool(result))
+end
+
+function M:OnClose(deleteWindow)
+    return _H.to_bool(C.wxView_OnClose(self._ptr, _H.from_bool(deleteWindow)))
+end
+
+function M:OnCreate(document, flags)
+    return _H.to_bool(C.wxView_OnCreate(self._ptr, _H.ptr(document), flags))
+end
+
+function M:OnUpdate(sender, hint)
+    C.wxView_OnUpdate(self._ptr, _H.ptr(sender), _H.ptr(hint))
 end
 
 function M:Activate(activate)

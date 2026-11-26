@@ -23,7 +23,200 @@ function M:SetChoices(choices)
 end
 
 function M:GetChoices()
-    return _H.wrap("wxpgchoices_gen", C.wxPGProperty_GetChoices(self._ptr))
+    return _H.wrap("wxpgchoices_gen", C.wxPGProperty_GetChoices(self._ptr), true)
+end
+
+function M:DeleteChildren()
+    C.wxPGProperty_DeleteChildren(self._ptr)
+end
+
+function M:FixIndicesOfChildren(start_here)
+    C.wxPGProperty_FixIndicesOfChildren(self._ptr, start_here)
+end
+
+function M:GenerateComposedValue()
+    return _H.wxs_to_str(C.wxPGProperty_GenerateComposedValue(self._ptr))
+end
+
+function M:GetAttribute(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxvariant_gen", C.wxPGProperty_GetAttribute(self._ptr, _ws_name), true)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetAttributeStr(name, default_value)
+    local _ws_name = _H.wxs(name)
+    local _ws_default_value = _H.wxs(default_value)
+    local _result = _H.wxs_to_str(C.wxPGProperty_GetAttributeStr(self._ptr, _ws_name, _ws_default_value))
+    _H.wxs_free(_ws_name)
+    _H.wxs_free(_ws_default_value)
+    return _result
+end
+
+function M:GetAttributeAsDouble(name, default_value)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxPGProperty_GetAttributeAsDouble(self._ptr, _ws_name, default_value)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetAttributeAsLong(name, default_value)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxPGProperty_GetAttributeAsLong(self._ptr, _ws_name, default_value)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetAttributesAsList()
+    return _H.wrap("wxvariant_gen", C.wxPGProperty_GetAttributesAsList(self._ptr), true)
+end
+
+function M:GetChildrenHeight(line_height, max_children)
+    return C.wxPGProperty_GetChildrenHeight(self._ptr, line_height, max_children)
+end
+
+function M:GetClientData()
+    return C.wxPGProperty_GetClientData(self._ptr)
+end
+
+function M:GetColumnEditor(column)
+    return _H.wrap("wxpgeditor_gen", C.wxPGProperty_GetColumnEditor(self._ptr, column))
+end
+
+function M:GetCommonValue()
+    return C.wxPGProperty_GetCommonValue(self._ptr)
+end
+
+function M:GetDefaultValue()
+    return _H.wrap("wxvariant_gen", C.wxPGProperty_GetDefaultValue(self._ptr), true)
+end
+
+function M:GetDepth()
+    return C.wxPGProperty_GetDepth(self._ptr)
+end
+
+function M:GetEditorClass()
+    return _H.wrap("wxpgeditor_gen", C.wxPGProperty_GetEditorClass(self._ptr))
+end
+
+function M:GetHelpString()
+    return _H.wxs_to_str(C.wxPGProperty_GetHelpString(self._ptr))
+end
+
+function M:GetImageOffset(image_width)
+    return C.wxPGProperty_GetImageOffset(self._ptr, image_width)
+end
+
+function M:GetItemAtY(y)
+    return _H.wrap("wxpgproperty_gen", C.wxPGProperty_GetItemAtY(self._ptr, y))
+end
+
+function M:GetItemAtYWithLineHeight(y, line_height, next_item_y)
+    return _H.wrap("wxpgproperty_gen", C.wxPGProperty_GetItemAtYWithLineHeight(self._ptr, y, line_height, next_item_y))
+end
+
+function M:GetLastVisibleSubItem()
+    return _H.wrap("wxpgproperty_gen", C.wxPGProperty_GetLastVisibleSubItem(self._ptr))
+end
+
+function M:GetMaxLength()
+    return C.wxPGProperty_GetMaxLength(self._ptr)
+end
+
+function M:GetOrCreateCell(column)
+    return _H.wrap("wxpgcell_gen", C.wxPGProperty_GetOrCreateCell(self._ptr, column))
+end
+
+function M:GetParentState()
+    return _H.wrap("wxpropertygridpagestate_gen", C.wxPGProperty_GetParentState(self._ptr))
+end
+
+function M:GetPropertyByName(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxpgproperty_gen", C.wxPGProperty_GetPropertyByName(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetValidator()
+    return _H.wrap("wxvalidator_gen", C.wxPGProperty_GetValidator(self._ptr))
+end
+
+function M:GetValueImage()
+    return _H.wrap("wxbitmap_gen", C.wxPGProperty_GetValueImage(self._ptr))
+end
+
+function M:GetValuePlain()
+    return _H.wrap("wxvariant_gen", C.wxPGProperty_GetValuePlain(self._ptr), true)
+end
+
+function M:HasVisibleChildren()
+    return _H.to_bool(C.wxPGProperty_HasVisibleChildren(self._ptr))
+end
+
+function M:IsRoot()
+    return _H.to_bool(C.wxPGProperty_IsRoot(self._ptr))
+end
+
+function M:IsSubProperty()
+    return _H.to_bool(C.wxPGProperty_IsSubProperty(self._ptr))
+end
+
+function M:IsTextEditable()
+    return _H.to_bool(C.wxPGProperty_IsTextEditable(self._ptr))
+end
+
+function M:IsVisible()
+    return _H.to_bool(C.wxPGProperty_IsVisible(self._ptr))
+end
+
+function M:Last()
+    return _H.wrap("wxpgproperty_gen", C.wxPGProperty_Last(self._ptr))
+end
+
+function M:RecreateEditor()
+    return _H.to_bool(C.wxPGProperty_RecreateEditor(self._ptr))
+end
+
+function M:SetCommonValue(common_value)
+    C.wxPGProperty_SetCommonValue(self._ptr, common_value)
+end
+
+function M:SetEditor(editor_name)
+    local _ws_editor_name = _H.wxs(editor_name)
+    C.wxPGProperty_SetEditor(self._ptr, _ws_editor_name)
+    _H.wxs_free(_ws_editor_name)
+end
+
+function M:SetFlagsFromString(flags)
+    local _ws_flags = _H.wxs(flags)
+    C.wxPGProperty_SetFlagsFromString(self._ptr, _ws_flags)
+    _H.wxs_free(_ws_flags)
+end
+
+function M:SetMaxLength(max_length)
+    return _H.to_bool(C.wxPGProperty_SetMaxLength(self._ptr, max_length))
+end
+
+function M:SetModifiedStatus(modified)
+    C.wxPGProperty_SetModifiedStatus(self._ptr, _H.from_bool(modified))
+end
+
+function M:SetValueToUnspecified()
+    C.wxPGProperty_SetValueToUnspecified(self._ptr)
+end
+
+function M:SetWasModified(was_modified)
+    C.wxPGProperty_SetWasModified(self._ptr, _H.from_bool(was_modified))
+end
+
+function M:UpdateParentValues()
+    return _H.wrap("wxpgproperty_gen", C.wxPGProperty_UpdateParentValues(self._ptr))
+end
+
+function M:UsesAutoUnspecified()
+    return _H.to_bool(C.wxPGProperty_UsesAutoUnspecified(self._ptr))
 end
 
 function M:GetBaseName()
@@ -54,7 +247,7 @@ function M:EnableCommonValue(enable)
 end
 
 function M:GetCell(column)
-    return _H.wrap("wxpgcell_gen", C.wxPGProperty_GetCell(self._ptr, column))
+    return _H.wrap("wxpgcell_gen", C.wxPGProperty_GetCell(self._ptr, column), true)
 end
 
 function M:GetDisplayedString()
@@ -115,7 +308,7 @@ function M:GetY()
 end
 
 function M:GetValue()
-    return _H.wrap("wxvariant_gen", C.wxPGProperty_GetValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxPGProperty_GetValue(self._ptr), true)
 end
 
 function M:GetHintText()
@@ -176,6 +369,10 @@ function M:SetName(name)
     local _ws_name = _H.wxs(name)
     C.wxPGProperty_SetName(self._ptr, _ws_name)
     _H.wxs_free(_ws_name)
+end
+
+function M:SetValue(value)
+    C.wxPGProperty_SetValue(self._ptr, _H.ptr(value))
 end
 
 function M:GetLabel()

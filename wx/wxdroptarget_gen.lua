@@ -29,4 +29,20 @@ function M:SetDataObject(dataObject)
     C.wxDropTarget_SetDataObject(self._ptr, _H.ptr(dataObject))
 end
 
+function M:OnDrop(x_coord, y_coord)
+    return _H.to_bool(C.wxDropTarget_OnDrop(self._ptr, x_coord, y_coord))
+end
+
+function M:GetDefaultAction()
+    return C.wxDropTarget_GetDefaultAction(self._ptr)
+end
+
+function M:GetMatchingPair()
+    return _H.wrap("wxdataformat_gen", C.wxDropTarget_GetMatchingPair(self._ptr), true)
+end
+
+function M:OnLeave()
+    C.wxDropTarget_OnLeave(self._ptr)
+end
+
 return M

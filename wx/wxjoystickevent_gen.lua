@@ -82,4 +82,8 @@ function M:SetZPosition(zPos)
     C.wxJoystickEvent_SetZPosition(self._ptr, zPos)
 end
 
+function M:GetButtonOrdinal()
+    return C.wxJoystickEvent_GetButtonOrdinal(self._ptr)
+end
+
 return M

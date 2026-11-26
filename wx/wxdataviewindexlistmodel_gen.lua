@@ -141,4 +141,12 @@ function M:GetItem(row, result)
     C.wxDataViewIndexListModel_GetItem(self._ptr, row, _H.ptr(result))
 end
 
+function M:GetCount()
+    return C.wxDataViewIndexListModel_GetCount(self._ptr)
+end
+
+function M:IsEnabledByRow(row, col)
+    return _H.to_bool(C.wxDataViewIndexListModel_IsEnabledByRow(self._ptr, row, col))
+end
+
 return M

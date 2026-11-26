@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -32,6 +32,20 @@ function M.CreateFromRect(x, y, width, height)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxRegion_CreateFromBitmap
+function M.CreateFromBitmap(bmp, transColour, tolerance)
+    local ptr = C.wxRegion_CreateFromBitmap(_H.ptr(bmp), _H.ptr(transColour), tolerance)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxRegion_CreateFromBitmapMask
+function M.CreateFromBitmapMask(bmp)
+    local ptr = C.wxRegion_CreateFromBitmapMask(_H.ptr(bmp))
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Assign(region)
     C.wxRegion_Assign(self._ptr, _H.ptr(region))
 end
@@ -50,6 +64,10 @@ end
 
 function M:IsEmpty()
     return _H.to_bool(C.wxRegion_IsEmpty(self._ptr))
+end
+
+function M:Offset(x, y)
+    return _H.to_bool(C.wxRegion_Offset(self._ptr, x, y))
 end
 
 function M:GetBox(x, y, width, height)
@@ -86,6 +104,14 @@ end
 
 function M:XorRegion(region)
     return _H.to_bool(C.wxRegion_XorRegion(self._ptr, _H.ptr(region)))
+end
+
+function M:ConvertToBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxRegion_ConvertToBitmap(self._ptr), true)
+end
+
+function M:Empty()
+    return _H.to_bool(C.wxRegion_Empty(self._ptr))
 end
 
 --- Delete the underlying C++ object.

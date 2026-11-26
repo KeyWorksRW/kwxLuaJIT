@@ -91,6 +91,18 @@ function M:GetContentWindow()
     return _H.wrap("wxwindow_gen", C.wxDialog_GetContentWindow(self._ptr))
 end
 
+function M:GetParentForModalDialog()
+    return _H.wrap("wxwindow_gen", C.wxDialog_GetParentForModalDialog(self._ptr))
+end
+
+function M:SetFocusIgnoringChildren()
+    C.wxDialog_SetFocusIgnoringChildren(self._ptr)
+end
+
+function M:GetMainButtonIds(ids, count)
+    return C.wxDialog_GetMainButtonIds(self._ptr, ids, count)
+end
+
 function M:EndModal(retCode)
     C.wxDialog_EndModal(self._ptr, retCode)
 end

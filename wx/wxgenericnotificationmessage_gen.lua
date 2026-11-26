@@ -29,4 +29,8 @@ function M.Create(title, message, parent)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.SetDefaultTimeout(timeout)
+    C.wxGenericNotificationMessage_SetDefaultTimeout(timeout)
+end
+
 return M

@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxgdiobject_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -116,6 +116,22 @@ end
 
 function M:SetWidth(width)
     C.wxPen_SetWidth(self._ptr, width)
+end
+
+function M:GetQuality()
+    return C.wxPen_GetQuality(self._ptr)
+end
+
+function M:GetDashCount()
+    return C.wxPen_GetDashCount(self._ptr)
+end
+
+function M:IsTransparent()
+    return _H.to_bool(C.wxPen_IsTransparent(self._ptr))
+end
+
+function M:IsNonTransparent()
+    return _H.to_bool(C.wxPen_IsNonTransparent(self._ptr))
 end
 
 --- Delete the underlying C++ object.

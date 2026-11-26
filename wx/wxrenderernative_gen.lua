@@ -25,4 +25,109 @@ function M:SetOnGetVersion(pFunction)
     C.wxRendererNative_SetOnGetVersion(self._ptr, _H.ptr(pFunction))
 end
 
+function M:DrawHeaderButton(win, dc, left, top, width, height, flags, sortArrow, params)
+    return C.wxRendererNative_DrawHeaderButton(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags, sortArrow, _H.ptr(params))
+end
+
+function M:GetHeaderButtonHeight(win)
+    return C.wxRendererNative_GetHeaderButtonHeight(self._ptr, _H.ptr(win))
+end
+
+function M:DrawTreeItemButton(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawTreeItemButton(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawCheckBox(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawCheckBox(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawCheckMark(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawCheckMark(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:GetCheckBoxSize(win, flags)
+    return _H.wrap("wxsize_gen", C.wxRendererNative_GetCheckBoxSize(self._ptr, _H.ptr(win), flags), true)
+end
+
+function M:GetCheckMarkSize(win)
+    return _H.wrap("wxsize_gen", C.wxRendererNative_GetCheckMarkSize(self._ptr, _H.ptr(win)), true)
+end
+
+function M:GetExpanderSize(win)
+    return _H.wrap("wxsize_gen", C.wxRendererNative_GetExpanderSize(self._ptr, _H.ptr(win)), true)
+end
+
+function M:DrawCollapseButton(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawCollapseButton(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:GetCollapseButtonSize(win, dc)
+    return _H.wrap("wxsize_gen", C.wxRendererNative_GetCollapseButtonSize(self._ptr, _H.ptr(win), _H.ptr(dc)), true)
+end
+
+function M:DrawItemSelectionRect(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawItemSelectionRect(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawChoice(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawChoice(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawTextCtrl(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawTextCtrl(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawRadioBitmap(win, dc, left, top, width, height, flags)
+    C.wxRendererNative_DrawRadioBitmap(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags)
+end
+
+function M:DrawTitleBarBitmap(win, dc, left, top, width, height, button, flags)
+    C.wxRendererNative_DrawTitleBarBitmap(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, button, flags)
+end
+
+function M:DrawGauge(win, dc, left, top, width, height, value, maxValue, flags)
+    C.wxRendererNative_DrawGauge(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, value, maxValue, flags)
+end
+
+function M:DrawItemText(win, dc, text, left, top, width, height, align, flags, ellipsizeMode)
+    local _ws_text = _H.wxs(text)
+    C.wxRendererNative_DrawItemText(self._ptr, _H.ptr(win), _H.ptr(dc), _ws_text, left, top, width, height, align, flags, ellipsizeMode)
+    _H.wxs_free(_ws_text)
+end
+
+function M.Get()
+    return _H.wrap("wxrenderernative_gen", C.wxRendererNative_Get())
+end
+
+function M.GetGeneric()
+    return _H.wrap("wxrenderernative_gen", C.wxRendererNative_GetGeneric())
+end
+
+function M.GetDefault()
+    return _H.wrap("wxrenderernative_gen", C.wxRendererNative_GetDefault())
+end
+
+function M.Load(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxrenderernative_gen", C.wxRendererNative_Load(_ws_name), true)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.Set(renderer)
+    return _H.wrap("wxrenderernative_gen", C.wxRendererNative_Set(_H.ptr(renderer)), true)
+end
+
+function M:GetVersion()
+    return _H.wrap("wxrendererversion_gen", C.wxRendererNative_GetVersion(self._ptr), true)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRendererNative_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

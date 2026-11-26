@@ -29,6 +29,18 @@ function M.Create(name, ext, type)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.ClearNodeToClassMap()
+    C.wxRichTextXMLHandler_ClearNodeToClassMap()
+end
+
+function M.RegisterNodeName(nodeName, className)
+    local _ws_nodeName = _H.wxs(nodeName)
+    local _ws_className = _H.wxs(className)
+    C.wxRichTextXMLHandler_RegisterNodeName(_ws_nodeName, _ws_className)
+    _H.wxs_free(_ws_nodeName)
+    _H.wxs_free(_ws_className)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

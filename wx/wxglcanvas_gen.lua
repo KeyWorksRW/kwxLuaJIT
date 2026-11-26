@@ -50,4 +50,24 @@ function M:SwapBuffers()
     return _H.to_bool(C.wxGLCanvas_SwapBuffers(self._ptr))
 end
 
+function M:GetSwapInterval()
+    return C.wxGLCanvas_GetSwapInterval(self._ptr)
+end
+
+function M:SetSwapInterval(interval)
+    return C.wxGLCanvas_SetSwapInterval(self._ptr, interval)
+end
+
+function M:GetGLCTXAttrs()
+    return _H.wrap("wxglcontextattrs_gen", C.wxGLCanvas_GetGLCTXAttrs(self._ptr))
+end
+
+function M:GetHDC()
+    return C.wxGLCanvas_GetHDC(self._ptr)
+end
+
+function M.IsExtensionInList(list, extension)
+    return _H.to_bool(C.wxGLCanvas_IsExtensionInList(list, extension))
+end
+
 return M

@@ -27,6 +27,13 @@ function M.Create(filePath)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxMetafileDC_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxMetafileDC_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxMetafileDC_CreateWithExtent
 function M.CreateWithExtent(filePath, xext, yext, xorg, yorg)
     local _ws_filePath = _H.wxs(filePath)

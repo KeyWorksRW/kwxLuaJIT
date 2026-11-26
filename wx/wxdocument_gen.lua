@@ -25,6 +25,42 @@ function M.CreateWithParent(pObject, parent)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:Activate()
+    C.wxDocument_Activate(self._ptr)
+end
+
+function M:GetDocumentName()
+    return _H.cstr_to_str(C.wxDocument_GetDocumentName(self._ptr))
+end
+
+function M:GetDocumentSaved()
+    return _H.to_bool(C.wxDocument_GetDocumentSaved(self._ptr))
+end
+
+function M:GetTitle()
+    return _H.cstr_to_str(C.wxDocument_GetTitle(self._ptr))
+end
+
+function M:IsChildDocument()
+    return _H.to_bool(C.wxDocument_IsChildDocument(self._ptr))
+end
+
+function M:SetDocumentName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxDocument_SetDocumentName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetDocumentSaved(saved)
+    C.wxDocument_SetDocumentSaved(self._ptr, _H.from_bool(saved))
+end
+
+function M:SetTitle(title)
+    local _ws_title = _H.wxs(title)
+    C.wxDocument_SetTitle(self._ptr, _ws_title)
+    _H.wxs_free(_ws_title)
+end
+
 function M:DeleteContents()
     return _H.to_bool(C.wxDocument_DeleteContents(self._ptr))
 end
@@ -151,6 +187,14 @@ function M:SetOnOpenDocumentResult(result)
     C.wxDocument_SetOnOpenDocumentResult(self._ptr, _H.from_bool(result))
 end
 
+function M:SetOnLoadObjectWithData(pFunction, data)
+    C.wxDocument_SetOnLoadObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnSaveObjectWithData(pFunction, data)
+    C.wxDocument_SetOnSaveObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
 function M:OnCreateBase(path, flags)
     local _ws_path = _H.wxs(path)
     local _result = _H.to_bool(C.wxDocument_OnCreateBase(self._ptr, _ws_path, flags))
@@ -171,6 +215,32 @@ end
 
 function M:ModifyBase(modified)
     C.wxDocument_ModifyBase(self._ptr, _H.from_bool(modified))
+end
+
+function M:OnCreate(path, flags)
+    local _ws_path = _H.wxs(path)
+    local _result = _H.to_bool(C.wxDocument_OnCreate(self._ptr, _ws_path, flags))
+    _H.wxs_free(_ws_path)
+    return _result
+end
+
+function M:OnOpenDocument(filename)
+    local _ws_filename = _H.wxs(filename)
+    local _result = _H.to_bool(C.wxDocument_OnOpenDocument(self._ptr, _ws_filename))
+    _H.wxs_free(_ws_filename)
+    return _result
+end
+
+function M:Modify(modified)
+    C.wxDocument_Modify(self._ptr, _H.from_bool(modified))
+end
+
+function M:LoadObject(stream)
+    return C.wxDocument_LoadObject(self._ptr, _H.ptr(stream))
+end
+
+function M:SaveObject(stream)
+    return C.wxDocument_SaveObject(self._ptr, _H.ptr(stream))
 end
 
 return M

@@ -25,6 +25,26 @@ function M.Create(parent, id, left, top, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetRange(minVal, maxVal)
+    C.wxSpinButton_GetRange(self._ptr, minVal, maxVal)
+end
+
+function M:IsVertical()
+    return _H.to_bool(C.wxSpinButton_IsVertical(self._ptr))
+end
+
+function M:GetIncrement()
+    return C.wxSpinButton_GetIncrement(self._ptr)
+end
+
+function M:SetMin(minVal)
+    C.wxSpinButton_SetMin(self._ptr, minVal)
+end
+
+function M:SetMax(maxVal)
+    C.wxSpinButton_SetMax(self._ptr, maxVal)
+end
+
 function M:SetIncrement(value)
     C.wxSpinButton_SetIncrement(self._ptr, value)
 end

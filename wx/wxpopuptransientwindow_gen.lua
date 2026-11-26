@@ -49,4 +49,12 @@ function M:SetOnOnDismiss(pFunction)
     C.wxPopupTransientWindow_SetOnOnDismiss(self._ptr, _H.ptr(pFunction))
 end
 
+function M:ProcessLeftDown(event)
+    return _H.to_bool(C.wxPopupTransientWindow_ProcessLeftDown(self._ptr, _H.ptr(event)))
+end
+
+function M:CanDismiss()
+    return _H.to_bool(C.wxPopupTransientWindow_CanDismiss(self._ptr))
+end
+
 return M

@@ -91,6 +91,32 @@ function M:SetNormalTextFontName(fontName)
     _H.wxs_free(_ws_fontName)
 end
 
+function M:GetBitmapResource(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxbitmap_gen", C.wxSymbolPickerDialog_GetBitmapResource(self._ptr, _ws_name), true)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetIconResource(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxicon_gen", C.wxSymbolPickerDialog_GetIconResource(self._ptr, _ws_name), true)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:UpdateSymbolDisplay(updateSymbolList, showAtSubset)
+    C.wxSymbolPickerDialog_UpdateSymbolDisplay(self._ptr, _H.from_bool(updateSymbolList), _H.from_bool(showAtSubset))
+end
+
+function M.SetShowToolTips(show)
+    C.wxSymbolPickerDialog_SetShowToolTips(_H.from_bool(show))
+end
+
+function M.ShowToolTips()
+    return _H.to_bool(C.wxSymbolPickerDialog_ShowToolTips())
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxpanel_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -16,6 +17,13 @@ end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
+
+--- Constructor: wxHVScrolledWindow_CreateWithHooks
+function M.CreateWithHooks(pObject, parent, id, x, y, width, height, style)
+    local ptr = C.wxHVScrolledWindow_CreateWithHooks(_H.ptr(pObject), _H.ptr(parent), id, x, y, width, height, style)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
 
 function M:Create(parent, id, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
@@ -34,6 +42,194 @@ end
 
 function M:ScrollToRowColumn(row, column)
     return _H.to_bool(C.wxHVScrolledWindow_ScrollToRowColumn(self._ptr, row, column))
+end
+
+function M:SetOnOnGetRowHeight(pFunction)
+    C.wxHVScrolledWindow_SetOnOnGetRowHeight(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnOnGetRowHeightWithData(pFunction, data)
+    C.wxHVScrolledWindow_SetOnOnGetRowHeightWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetRowHeightResult(result)
+    C.wxHVScrolledWindow_SetOnGetRowHeightResult(self._ptr, result)
+end
+
+function M:GetPendingRow()
+    return C.wxHVScrolledWindow_GetPendingRow(self._ptr)
+end
+
+function M:SetOnOnGetColumnWidth(pFunction)
+    C.wxHVScrolledWindow_SetOnOnGetColumnWidth(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnOnGetColumnWidthWithData(pFunction, data)
+    C.wxHVScrolledWindow_SetOnOnGetColumnWidthWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetColumnWidthResult(result)
+    C.wxHVScrolledWindow_SetOnGetColumnWidthResult(self._ptr, result)
+end
+
+function M:GetPendingColumn()
+    return C.wxHVScrolledWindow_GetPendingColumn(self._ptr)
+end
+
+function M:SetRowColumnCount(rowCount, columnCount)
+    C.wxHVScrolledWindow_SetRowColumnCount(self._ptr, rowCount, columnCount)
+end
+
+function M:SetRowCount(rowCount)
+    C.wxHVScrolledWindow_SetRowCount(self._ptr, rowCount)
+end
+
+function M:SetColumnCount(columnCount)
+    C.wxHVScrolledWindow_SetColumnCount(self._ptr, columnCount)
+end
+
+function M:GetRowCount()
+    return C.wxHVScrolledWindow_GetRowCount(self._ptr)
+end
+
+function M:GetColumnCount()
+    return C.wxHVScrolledWindow_GetColumnCount(self._ptr)
+end
+
+function M:GetVisibleRowsBegin()
+    return C.wxHVScrolledWindow_GetVisibleRowsBegin(self._ptr)
+end
+
+function M:GetVisibleRowsEnd()
+    return C.wxHVScrolledWindow_GetVisibleRowsEnd(self._ptr)
+end
+
+function M:GetVisibleColumnsBegin()
+    return C.wxHVScrolledWindow_GetVisibleColumnsBegin(self._ptr)
+end
+
+function M:GetVisibleColumnsEnd()
+    return C.wxHVScrolledWindow_GetVisibleColumnsEnd(self._ptr)
+end
+
+function M:IsRowVisible(row)
+    return _H.to_bool(C.wxHVScrolledWindow_IsRowVisible(self._ptr, row))
+end
+
+function M:IsColumnVisible(column)
+    return _H.to_bool(C.wxHVScrolledWindow_IsColumnVisible(self._ptr, column))
+end
+
+function M:RefreshRow(row)
+    C.wxHVScrolledWindow_RefreshRow(self._ptr, row)
+end
+
+function M:RefreshColumn(column)
+    C.wxHVScrolledWindow_RefreshColumn(self._ptr, column)
+end
+
+function M:ScrollRows(rows)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollRows(self._ptr, rows))
+end
+
+function M:ScrollColumns(columns)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollColumns(self._ptr, columns))
+end
+
+function M:ScrollToRow(row)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollToRow(self._ptr, row))
+end
+
+function M:ScrollToColumn(column)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollToColumn(self._ptr, column))
+end
+
+function M:CalcScrolledPosition(coord)
+    return C.wxHVScrolledWindow_CalcScrolledPosition(self._ptr, coord)
+end
+
+function M:CalcUnscrolledPosition(coord)
+    return C.wxHVScrolledWindow_CalcUnscrolledPosition(self._ptr, coord)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxHVScrolledWindow_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxHVScrolledWindow_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
+function M:EnablePhysicalScrollingBoth(vscrolling, hscrolling)
+    C.wxHVScrolledWindow_EnablePhysicalScrollingBoth(self._ptr, _H.from_bool(vscrolling), _H.from_bool(hscrolling))
+end
+
+function M:GetRowColumnCount()
+    return _H.wrap("wxsize_gen", C.wxHVScrolledWindow_GetRowColumnCount(self._ptr), true)
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxHVScrolledWindow_GetTargetWindow(self._ptr))
+end
+
+function M:GetVisibleBegin()
+    return C.wxHVScrolledWindow_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxHVScrolledWindow_GetVisibleEnd(self._ptr)
+end
+
+function M:IsVisible(unit)
+    return _H.to_bool(C.wxHVScrolledWindow_IsVisible(self._ptr, unit))
+end
+
+function M:IsVisibleCell(row, column)
+    return _H.to_bool(C.wxHVScrolledWindow_IsVisibleCell(self._ptr, row, column))
+end
+
+function M:RemoveScrollbar()
+    C.wxHVScrolledWindow_RemoveScrollbar(self._ptr)
+end
+
+function M:ScrollLayout()
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollLayout(self._ptr))
+end
+
+function M:GetOrientationTargetSize()
+    return C.wxHVScrolledWindow_GetOrientationTargetSize(self._ptr)
+end
+
+function M:GetNonOrientationTargetSize()
+    return C.wxHVScrolledWindow_GetNonOrientationTargetSize(self._ptr)
+end
+
+function M:GetOrientation()
+    return C.wxHVScrolledWindow_GetOrientation(self._ptr)
+end
+
+function M:RefreshAll()
+    C.wxHVScrolledWindow_RefreshAll(self._ptr)
+end
+
+function M:RefreshColumns(from, to)
+    C.wxHVScrolledWindow_RefreshColumns(self._ptr, from, to)
+end
+
+function M:RefreshRows(from, to)
+    C.wxHVScrolledWindow_RefreshRows(self._ptr, from, to)
+end
+
+function M:ScrollColumnPages(pages)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollColumnPages(self._ptr, pages))
+end
+
+function M:ScrollRowPages(pages)
+    return _H.to_bool(C.wxHVScrolledWindow_ScrollRowPages(self._ptr, pages))
+end
+
+function M:UpdateScrollbar()
+    C.wxHVScrolledWindow_UpdateScrollbar(self._ptr)
 end
 
 return M

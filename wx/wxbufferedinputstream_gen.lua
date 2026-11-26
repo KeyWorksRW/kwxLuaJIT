@@ -22,4 +22,8 @@ function M:TellI()
     return C.wxBufferedInputStream_TellI(self._ptr)
 end
 
+function M:GetInputStreamBuffer()
+    return _H.wrap("wxstreambuffer_gen", C.wxBufferedInputStream_GetInputStreamBuffer(self._ptr))
+end
+
 return M

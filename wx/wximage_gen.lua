@@ -103,39 +103,39 @@ function M:Clear(value)
 end
 
 function M:Size(width, height, x, y, r, g, b)
-    return _H.wrap("wximage_gen", C.wxImage_Size(self._ptr, width, height, x, y, r, g, b))
+    return _H.wrap("wximage_gen", C.wxImage_Size(self._ptr, width, height, x, y, r, g, b), true)
 end
 
 function M:ResampleNearest(width, height)
-    return _H.wrap("wximage_gen", C.wxImage_ResampleNearest(self._ptr, width, height))
+    return _H.wrap("wximage_gen", C.wxImage_ResampleNearest(self._ptr, width, height), true)
 end
 
 function M:ResampleBox(width, height)
-    return _H.wrap("wximage_gen", C.wxImage_ResampleBox(self._ptr, width, height))
+    return _H.wrap("wximage_gen", C.wxImage_ResampleBox(self._ptr, width, height), true)
 end
 
 function M:ResampleBilinear(width, height)
-    return _H.wrap("wximage_gen", C.wxImage_ResampleBilinear(self._ptr, width, height))
+    return _H.wrap("wximage_gen", C.wxImage_ResampleBilinear(self._ptr, width, height), true)
 end
 
 function M:ResampleBicubic(width, height)
-    return _H.wrap("wximage_gen", C.wxImage_ResampleBicubic(self._ptr, width, height))
+    return _H.wrap("wximage_gen", C.wxImage_ResampleBicubic(self._ptr, width, height), true)
 end
 
 function M:Blur(radius)
-    return _H.wrap("wximage_gen", C.wxImage_Blur(self._ptr, radius))
+    return _H.wrap("wximage_gen", C.wxImage_Blur(self._ptr, radius), true)
 end
 
 function M:BlurHorizontal(radius)
-    return _H.wrap("wximage_gen", C.wxImage_BlurHorizontal(self._ptr, radius))
+    return _H.wrap("wximage_gen", C.wxImage_BlurHorizontal(self._ptr, radius), true)
 end
 
 function M:BlurVertical(radius)
-    return _H.wrap("wximage_gen", C.wxImage_BlurVertical(self._ptr, radius))
+    return _H.wrap("wximage_gen", C.wxImage_BlurVertical(self._ptr, radius), true)
 end
 
 function M:ShrinkBy(xFactor, yFactor)
-    return _H.wrap("wximage_gen", C.wxImage_ShrinkBy(self._ptr, xFactor, yFactor))
+    return _H.wrap("wximage_gen", C.wxImage_ShrinkBy(self._ptr, xFactor, yFactor), true)
 end
 
 function M:Resize(width, height, x, y, r, g, b)
@@ -143,27 +143,27 @@ function M:Resize(width, height, x, y, r, g, b)
 end
 
 function M:Rotate180()
-    return _H.wrap("wximage_gen", C.wxImage_Rotate180(self._ptr))
+    return _H.wrap("wximage_gen", C.wxImage_Rotate180(self._ptr), true)
 end
 
 function M:ConvertToGreyscale()
-    return _H.wrap("wximage_gen", C.wxImage_ConvertToGreyscale(self._ptr))
+    return _H.wrap("wximage_gen", C.wxImage_ConvertToGreyscale(self._ptr), true)
 end
 
 function M:ConvertToGreyscaleEx(weightR, weightG, weightB)
-    return _H.wrap("wximage_gen", C.wxImage_ConvertToGreyscaleEx(self._ptr, weightR, weightG, weightB))
+    return _H.wrap("wximage_gen", C.wxImage_ConvertToGreyscaleEx(self._ptr, weightR, weightG, weightB), true)
 end
 
 function M:ConvertToMono(r, g, b)
-    return _H.wrap("wximage_gen", C.wxImage_ConvertToMono(self._ptr, r, g, b))
+    return _H.wrap("wximage_gen", C.wxImage_ConvertToMono(self._ptr, r, g, b), true)
 end
 
 function M:ConvertToDisabled(brightness)
-    return _H.wrap("wximage_gen", C.wxImage_ConvertToDisabled(self._ptr, brightness))
+    return _H.wrap("wximage_gen", C.wxImage_ConvertToDisabled(self._ptr, brightness), true)
 end
 
 function M:ChangeLightness(alpha)
-    return _H.wrap("wximage_gen", C.wxImage_ChangeLightness(self._ptr, alpha))
+    return _H.wrap("wximage_gen", C.wxImage_ChangeLightness(self._ptr, alpha), true)
 end
 
 function M:SetRGBRect(x, y, width, height, r, g, b)
@@ -294,7 +294,7 @@ function M:HasPalette()
 end
 
 function M:GetPalette()
-    return _H.wrap("wxpalette_gen", C.wxImage_GetPalette(self._ptr))
+    return _H.wrap("wxpalette_gen", C.wxImage_GetPalette(self._ptr), true)
 end
 
 function M:SetPalette(palette)
@@ -461,7 +461,7 @@ end
 
 function M:GetOptionInt(name)
     local _ws_name = _H.wxs(name)
-    local _result = _H.to_bool(C.wxImage_GetOptionInt(self._ptr, _ws_name))
+    local _result = C.wxImage_GetOptionInt(self._ptr, _ws_name)
     _H.wxs_free(_ws_name)
     return _result
 end
@@ -471,6 +471,14 @@ function M:HasOption(name)
     local _result = _H.to_bool(C.wxImage_HasOption(self._ptr, _ws_name))
     _H.wxs_free(_ws_name)
     return _result
+end
+
+function M.HSVtoRGB(hue, saturation, value, red, green, blue)
+    C.wxImage_HSVtoRGB(hue, saturation, value, red, green, blue)
+end
+
+function M.RGBtoHSV(red, green, blue, hue, saturation, value)
+    C.wxImage_RGBtoHSV(red, green, blue, hue, saturation, value)
 end
 
 function M:Initialize(width, height, clear)
@@ -498,6 +506,10 @@ end
 
 function M:IsOk()
     return _H.to_bool(C.wxImage_IsOk(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxImage_Ok(self._ptr))
 end
 
 function M:Paste(image, x, y, alphaBlend)

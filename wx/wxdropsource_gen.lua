@@ -35,6 +35,10 @@ function M:DoDragDrop(flags)
     return C.wxDropSource_DoDragDrop(self._ptr, flags)
 end
 
+function M:GetDataObject()
+    return _H.wrap("wxdataobject_gen", C.wxDropSource_GetDataObject(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -48,6 +48,10 @@ function M.CreateFromXPMString(xpm)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetHotSpot()
+    return _H.wrap("wxpoint_gen", C.wxCursor_GetHotSpot(self._ptr), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -137,6 +137,50 @@ function M:GetBuffer()
     return _H.wrap("wxrichtextbuffer_gen", C.wxRichTextParagraphLayoutBox_GetBuffer(self._ptr))
 end
 
+function M:GetFloatingObjectCount()
+    return C.wxRichTextParagraphLayoutBox_GetFloatingObjectCount(self._ptr)
+end
+
+function M:GetInvalidRange(wholeParagraphs)
+    return _H.wrap("wxrichtextrange_gen", C.wxRichTextParagraphLayoutBox_GetInvalidRange(self._ptr, _H.from_bool(wholeParagraphs)), true)
+end
+
+function M:IsDirty()
+    return _H.to_bool(C.wxRichTextParagraphLayoutBox_IsDirty(self._ptr))
+end
+
+function M:GetLineAtPosition(pos, caretPosition)
+    return C.wxRichTextParagraphLayoutBox_GetLineAtPosition(self._ptr, pos, _H.from_bool(caretPosition))
+end
+
+function M:GetLineAtYPosition(y)
+    return C.wxRichTextParagraphLayoutBox_GetLineAtYPosition(self._ptr, y)
+end
+
+function M:GetLineCount()
+    return C.wxRichTextParagraphLayoutBox_GetLineCount(self._ptr)
+end
+
+function M:GetLineForVisibleLineNumber(lineNumber)
+    return C.wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(self._ptr, lineNumber)
+end
+
+function M:GetLineSizeAtPosition(pos, caretPosition)
+    return _H.wrap("wxsize_gen", C.wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(self._ptr, pos, _H.from_bool(caretPosition)), true)
+end
+
+function M:GetParagraphAtLine(paragraphNumber)
+    return _H.wrap("wxrichtextparagraph_gen", C.wxRichTextParagraphLayoutBox_GetParagraphAtLine(self._ptr, paragraphNumber))
+end
+
+function M:GetParagraphAtPosition(pos, caretPosition)
+    return _H.wrap("wxrichtextparagraph_gen", C.wxRichTextParagraphLayoutBox_GetParagraphAtPosition(self._ptr, pos, _H.from_bool(caretPosition)))
+end
+
+function M:GetVisibleLineNumber(pos, caretPosition, startOfLine)
+    return C.wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self._ptr, pos, _H.from_bool(caretPosition), _H.from_bool(startOfLine))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

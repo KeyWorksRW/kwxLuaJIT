@@ -25,6 +25,13 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxWindow_CreateWithBackgroundStyle
+function M.CreateWithBackgroundStyle(parent, id, x, y, width, height, style, backgroundStyle)
+    local ptr = C.wxWindow_CreateWithBackgroundStyle(_H.ptr(parent), id, x, y, width, height, style, backgroundStyle)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:SetAccessible(accessible)
     C.wxWindow_SetAccessible(self._ptr, _H.ptr(accessible))
 end
@@ -88,6 +95,10 @@ end
 
 function M:IsTransparentBackgroundSupported(reason)
     return _H.to_bool(C.wxWindow_IsTransparentBackgroundSupported(self._ptr, _H.ptr(reason)))
+end
+
+function M:GetTransparentBackgroundReason()
+    return _H.cstr_to_str(C.wxWindow_GetTransparentBackgroundReason(self._ptr))
 end
 
 function M:PostSizeEvent()
@@ -569,7 +580,7 @@ function M:CanSetTransparent()
 end
 
 function M:GetPalette()
-    return _H.wrap("wxpalette_gen", C.wxWindow_GetPalette(self._ptr))
+    return _H.wrap("wxpalette_gen", C.wxWindow_GetPalette(self._ptr), true)
 end
 
 function M:SetPalette(palette)
@@ -638,6 +649,113 @@ end
 
 function M:IsTopNavigationDomain(kind)
     return _H.to_bool(C.wxWindow_IsTopNavigationDomain(self._ptr, kind))
+end
+
+function M:AsWindow()
+    return _H.wrap("wxwindow_gen", C.wxWindow_AsWindow(self._ptr))
+end
+
+function M.GetCapture()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetCapture())
+end
+
+function M:GetGrandParent()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetGrandParent(self._ptr))
+end
+
+function M:GetNextSibling()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetNextSibling(self._ptr))
+end
+
+function M:GetPrevSibling()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetPrevSibling(self._ptr))
+end
+
+function M:GetAncestorWithCustomPalette()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetAncestorWithCustomPalette(self._ptr))
+end
+
+function M:GetMainWindowOfCompositeControl()
+    return _H.wrap("wxwindow_gen", C.wxWindow_GetMainWindowOfCompositeControl(self._ptr))
+end
+
+function M:FindWindowForName(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxwindow_gen", C.wxWindow_FindWindowForName(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetScrollHelper()
+    return C.wxWindow_GetScrollHelper(self._ptr)
+end
+
+function M:GetClientObject()
+    return _H.wrap("wxclientdata_gen", C.wxWindow_GetClientObject(self._ptr))
+end
+
+function M:GetCursorBundle()
+    return _H.wrap("wxcursorbundle_gen", C.wxWindow_GetCursorBundle(self._ptr), true)
+end
+
+function M:GetBorderDefault()
+    return C.wxWindow_GetBorderDefault(self._ptr)
+end
+
+function M:GetBestSizeWH(width, height)
+    C.wxWindow_GetBestSizeWH(self._ptr, width, height)
+end
+
+function M:GetClientSizeWH(width, height)
+    C.wxWindow_GetClientSizeWH(self._ptr, width, height)
+end
+
+function M:GetSizeWH(width, height)
+    C.wxWindow_GetSizeWH(self._ptr, width, height)
+end
+
+function M:GetVirtualSizeWH(width, height)
+    C.wxWindow_GetVirtualSizeWH(self._ptr, width, height)
+end
+
+function M:GetPositionXY(x, y)
+    C.wxWindow_GetPositionXY(self._ptr, x, y)
+end
+
+function M:GetScreenPositionPoint()
+    return _H.wrap("wxpoint_gen", C.wxWindow_GetScreenPositionPoint(self._ptr), true)
+end
+
+function M:GetViewStartPixels(x, y)
+    C.wxWindow_GetViewStartPixels(self._ptr, x, y)
+end
+
+function M:GetViewStartPixelsPoint()
+    return _H.wrap("wxpoint_gen", C.wxWindow_GetViewStartPixelsPoint(self._ptr), true)
+end
+
+function M:IsExposedArea(x, y, width, height)
+    return _H.to_bool(C.wxWindow_IsExposedArea(self._ptr, x, y, width, height))
+end
+
+function M:GetDefaultAttributes(font, foreground, background)
+    C.wxWindow_GetDefaultAttributes(self._ptr, _H.ptr(font), _H.ptr(foreground), _H.ptr(background))
+end
+
+function M:IsUnlinked()
+    return _H.to_bool(C.wxWindow_IsUnlinked(self._ptr))
+end
+
+function M:InformFirstDirection(direction, size, availableOtherDir)
+    return _H.to_bool(C.wxWindow_InformFirstDirection(self._ptr, direction, size, availableOtherDir))
+end
+
+function M:OnInternalIdle()
+    C.wxWindow_OnInternalIdle(self._ptr)
+end
+
+function M:PostSizeEventToParent()
+    C.wxWindow_PostSizeEventToParent(self._ptr)
 end
 
 function M:AddChild(child)
@@ -760,7 +878,7 @@ function M:GetClientSize()
 end
 
 function M:GetCursor()
-    return _H.wrap("wxcursor_gen", C.wxWindow_GetCursor(self._ptr))
+    return _H.wrap("wxcursor_gen", C.wxWindow_GetCursor(self._ptr), true)
 end
 
 function M:GetDropTarget()
@@ -851,6 +969,13 @@ function M:GetTextExtent(string, x, y, descent, externalLeading, theFont)
     local _ws_string = _H.wxs(string)
     C.wxWindow_GetTextExtent(self._ptr, _ws_string, x, y, descent, externalLeading, _H.ptr(theFont))
     _H.wxs_free(_ws_string)
+end
+
+function M:GetTextExtentSize(string, theFont)
+    local _ws_string = _H.wxs(string)
+    local _result = _H.wrap("wxsize_gen", C.wxWindow_GetTextExtentSize(self._ptr, _ws_string, _H.ptr(theFont)), true)
+    _H.wxs_free(_ws_string)
+    return _result
 end
 
 function M:GetToolTip()
@@ -1003,6 +1128,10 @@ end
 
 function M:SetCursor(cursor)
     return C.wxWindow_SetCursor(self._ptr, _H.ptr(cursor))
+end
+
+function M:SetCursorBundle(bundle)
+    C.wxWindow_SetCursorBundle(self._ptr, _H.ptr(bundle))
 end
 
 function M:SetDropTarget(dropTarget)

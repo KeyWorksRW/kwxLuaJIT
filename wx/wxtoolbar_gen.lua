@@ -56,11 +56,23 @@ function M:GetDirection()
 end
 
 function M:GetToolByPos(pos)
-    return C.wxToolBar_GetToolByPos(self._ptr, pos)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_GetToolByPos(self._ptr, pos))
 end
 
 function M:SetRows(nRows)
     C.wxToolBar_SetRows(self._ptr, nRows)
+end
+
+function M:OnLeftClick(toolid, toggleDown)
+    return _H.to_bool(C.wxToolBar_OnLeftClick(self._ptr, toolid, _H.from_bool(toggleDown)))
+end
+
+function M:OnRightClick(toolid, x, y)
+    C.wxToolBar_OnRightClick(self._ptr, toolid, x, y)
+end
+
+function M:OnMouseEnter(toolid)
+    C.wxToolBar_OnMouseEnter(self._ptr, toolid)
 end
 
 function M:AddControl(ctrl)
@@ -68,14 +80,14 @@ function M:AddControl(ctrl)
 end
 
 function M:AddSeparator()
-    return C.wxToolBar_AddSeparator(self._ptr)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddSeparator(self._ptr))
 end
 
 function M:AddTool(toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp, data)
     local _ws_label = _H.wxs(label)
     local _ws_shortHelp = _H.wxs(shortHelp)
     local _ws_longHelp = _H.wxs(longHelp)
-    local _result = C.wxToolBar_AddTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(data))
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(data)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_shortHelp)
     _H.wxs_free(_ws_longHelp)
@@ -95,7 +107,7 @@ function M:EnableTool(id, enable)
 end
 
 function M:GetMargins()
-    return _H.wrap("wxpoint_gen", C.wxToolBar_GetMargins(self._ptr), true)
+    return _H.wrap("wxsize_gen", C.wxToolBar_GetMargins(self._ptr), true)
 end
 
 function M:GetToolBitmapSize()
@@ -143,7 +155,7 @@ function M:Realize()
 end
 
 function M:RemoveTool(id)
-    return C.wxToolBar_RemoveTool(self._ptr, id)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_RemoveTool(self._ptr, id))
 end
 
 function M:SetMargins(x, y)
@@ -203,11 +215,11 @@ function M:AddRadioTool(toolid, label, bitmap, bmpDisabled, shortHelp, longHelp)
 end
 
 function M:AddStretchableSpace()
-    return C.wxToolBar_AddStretchableSpace(self._ptr)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddStretchableSpace(self._ptr))
 end
 
 function M:InsertStretchableSpace(pos)
-    return C.wxToolBar_InsertStretchableSpace(self._ptr, pos)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_InsertStretchableSpace(self._ptr, pos))
 end
 
 function M:InsertTool(pos, toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp)
@@ -233,7 +245,7 @@ function M:FindToolForPosition(x, y)
 end
 
 function M:FindById(id)
-    return C.wxToolBar_FindById(self._ptr, id)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_FindById(self._ptr, id))
 end
 
 function M:GetToolPos(id)

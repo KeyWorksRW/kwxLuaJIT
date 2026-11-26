@@ -42,6 +42,49 @@ function M:InsertPageObject(index, label, bitmap, page)
     return _result
 end
 
+function M:EnableCategories(enable)
+    return _H.to_bool(C.wxPropertyGridManager_EnableCategories(self._ptr, _H.from_bool(enable)))
+end
+
+function M:GetPageByLabel(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxpropertygridpage_gen", C.wxPropertyGridManager_GetPageByLabel(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetPageRoot(index)
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGridManager_GetPageRoot(self._ptr, index))
+end
+
+function M:GetSelectedProperty()
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGridManager_GetSelectedProperty(self._ptr))
+end
+
+function M:SetDescription(label, content)
+    local _ws_label = _H.wxs(label)
+    local _ws_content = _H.wxs(content)
+    C.wxPropertyGridManager_SetDescription(self._ptr, _ws_label, _ws_content)
+    _H.wxs_free(_ws_label)
+    _H.wxs_free(_ws_content)
+end
+
+function M:SetPageSplitterLeft(page, sub_props)
+    C.wxPropertyGridManager_SetPageSplitterLeft(self._ptr, page, _H.from_bool(sub_props))
+end
+
+function M:SetPageSplitterPosition(page, position, column)
+    C.wxPropertyGridManager_SetPageSplitterPosition(self._ptr, page, position, column)
+end
+
+function M:SetSplitterLeft(sub_props, all_pages)
+    C.wxPropertyGridManager_SetSplitterLeft(self._ptr, _H.from_bool(sub_props), _H.from_bool(all_pages))
+end
+
+function M:SetSplitterPosition(position, column)
+    C.wxPropertyGridManager_SetSplitterPosition(self._ptr, position, column)
+end
+
 function M:GetColumnCount(page)
     return C.wxPropertyGridManager_GetColumnCount(self._ptr, page)
 end

@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxdc_gen")
+local _parent = require("wxbuffereddc_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -30,6 +30,18 @@ function M.CreateWithBitmap(window, bitmap, style)
     local ptr = C.wxBufferedPaintDC_CreateWithBitmap(_H.ptr(window), _H.ptr(bitmap), style)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:GetStyle()
+    return C.wxBufferedPaintDC_GetStyle(self._ptr)
+end
+
+function M:SetStyle(style)
+    C.wxBufferedPaintDC_SetStyle(self._ptr, style)
+end
+
+function M:UnMask()
+    C.wxBufferedPaintDC_UnMask(self._ptr)
 end
 
 --- Delete the underlying C++ object.

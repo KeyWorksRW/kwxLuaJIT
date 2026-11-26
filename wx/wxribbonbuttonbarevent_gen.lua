@@ -23,7 +23,7 @@ function M:GetBar()
 end
 
 function M:GetButton()
-    return C.wxRibbonButtonBarEvent_GetButton(self._ptr)
+    return _H.wrap("wxribbonbuttonbarbuttonbase_gen", C.wxRibbonButtonBarEvent_GetButton(self._ptr))
 end
 
 function M:PopupMenu(menu)

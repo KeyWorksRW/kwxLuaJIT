@@ -25,6 +25,14 @@ function M.Create(parent, id)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetId()
+    return C.wxTimer_GetId(self._ptr)
+end
+
+function M:GetOwner()
+    return _H.wrap("wxevthandler_gen", C.wxTimer_GetOwner(self._ptr))
+end
+
 function M:SetOwner(owner, timerid)
     C.wxTimer_SetOwner(self._ptr, _H.ptr(owner), timerid)
 end

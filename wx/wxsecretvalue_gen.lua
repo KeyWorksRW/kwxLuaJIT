@@ -51,6 +51,10 @@ function M:GetAsString()
     return _H.wxs_to_str(C.wxSecretValue_GetAsString(self._ptr))
 end
 
+function M.Wipe(size, data)
+    C.wxSecretValue_Wipe(size, _H.ptr(data))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -26,7 +26,7 @@ function M.Create(parent, data)
 end
 
 function M:GetPageSetupDialogData()
-    return _H.wrap("wxpagesetupdialogdata_gen", C.wxPageSetupDialog_GetPageSetupDialogData(self._ptr))
+    return _H.wrap("wxpagesetupdialogdata_gen", C.wxPageSetupDialog_GetPageSetupDialogData(self._ptr), true)
 end
 
 function M:GetPageSetupData(ref)

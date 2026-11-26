@@ -33,7 +33,7 @@ function M:GetCount()
 end
 
 function M:GetStartColour()
-    return _H.wrap("wxcolour_gen", C.wxGraphicsGradientStops_GetStartColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxGraphicsGradientStops_GetStartColour(self._ptr), true)
 end
 
 function M:SetStartColour(colour)
@@ -41,7 +41,7 @@ function M:SetStartColour(colour)
 end
 
 function M:GetEndColour()
-    return _H.wrap("wxcolour_gen", C.wxGraphicsGradientStops_GetEndColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxGraphicsGradientStops_GetEndColour(self._ptr), true)
 end
 
 function M:SetEndColour(colour)

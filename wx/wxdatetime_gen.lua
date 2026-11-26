@@ -510,6 +510,42 @@ function M.wxDateTime(hi_long, lo_long)
     return C.wxDateTime_wxDateTime(hi_long, lo_long)
 end
 
+function M:GetJDN()
+    return C.wxDateTime_GetJDN(self._ptr)
+end
+
+function M:GetMJD()
+    return C.wxDateTime_GetMJD(self._ptr)
+end
+
+function M:ParseDateStr(date)
+    return _H.cstr_to_str(C.wxDateTime_ParseDateStr(self._ptr, date))
+end
+
+function M:ParseDateTimeStr(datetime)
+    return _H.cstr_to_str(C.wxDateTime_ParseDateTimeStr(self._ptr, datetime))
+end
+
+function M:ParseRfc822DateStr(date)
+    return _H.cstr_to_str(C.wxDateTime_ParseRfc822DateStr(self._ptr, date))
+end
+
+function M:ParseTimeStr(time)
+    return _H.cstr_to_str(C.wxDateTime_ParseTimeStr(self._ptr, time))
+end
+
+function M.GetAmPmStrings(am_string, pm_string)
+    local _ws_am_string = _H.wxs(am_string)
+    local _ws_pm_string = _H.wxs(pm_string)
+    C.wxDateTime_GetAmPmStrings(_ws_am_string, _ws_pm_string)
+    _H.wxs_free(_ws_am_string)
+    _H.wxs_free(_ws_pm_string)
+end
+
+function M.SetToWeekOfYear(year, num_week, weekday)
+    return _H.wrap("wxdatetime_gen", C.wxDateTime_SetToWeekOfYear(year, num_week, weekday), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

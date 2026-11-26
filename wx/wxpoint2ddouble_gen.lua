@@ -55,6 +55,26 @@ function M:Subtract(dx, dy)
     C.wxPoint2DDouble_Subtract(self._ptr, dx, dy)
 end
 
+function M:GetRounded()
+    return _H.wrap("wxpoint_gen", C.wxPoint2DDouble_GetRounded(self._ptr), true)
+end
+
+function M:GetFloor()
+    return _H.wrap("wxpoint_gen", C.wxPoint2DDouble_GetFloor(self._ptr), true)
+end
+
+function M:GetVectorAngle()
+    return C.wxPoint2DDouble_GetVectorAngle(self._ptr)
+end
+
+function M:GetVectorLength()
+    return C.wxPoint2DDouble_GetVectorLength(self._ptr)
+end
+
+function M:Normalize()
+    C.wxPoint2DDouble_Normalize(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -24,6 +24,14 @@ function M.Create(pObject, add_custom_controls_func, update_custom_controls_func
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:TransferDataFromCustomControls()
+    C.wxFileDialogCustomizeHook_TransferDataFromCustomControls(self._ptr)
+end
+
+function M:UpdateCustomControls()
+    C.wxFileDialogCustomizeHook_UpdateCustomControls(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

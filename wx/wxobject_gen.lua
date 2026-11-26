@@ -25,6 +25,10 @@ function M:GetClassInfo()
     return _H.wrap("wxclassinfo_gen", C.wxObject_GetClassInfo(self._ptr))
 end
 
+function M:UnShare()
+    C.wxObject_UnShare(self._ptr)
+end
+
 function M:GetClientClosure()
     return _H.wrap("wxclosure_gen", C.wxObject_GetClientClosure(self._ptr))
 end

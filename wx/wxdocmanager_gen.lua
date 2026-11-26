@@ -32,6 +32,31 @@ function M.CreateDefault()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:FindDocumentByPath(path)
+    local _ws_path = _H.wxs(path)
+    local _result = _H.wrap("wxdocument_gen", C.wxDocManager_FindDocumentByPath(self._ptr, _ws_path))
+    _H.wxs_free(_ws_path)
+    return _result
+end
+
+function M:GetAnyUsableView()
+    return _H.wrap("wxview_gen", C.wxDocManager_GetAnyUsableView(self._ptr))
+end
+
+function M:GetLastDirectory()
+    return _H.cstr_to_str(C.wxDocManager_GetLastDirectory(self._ptr))
+end
+
+function M:SetLastDirectory(dir)
+    local _ws_dir = _H.wxs(dir)
+    C.wxDocManager_SetLastDirectory(self._ptr, _ws_dir)
+    _H.wxs_free(_ws_dir)
+end
+
+function M:GetDocumentsVector()
+    return _H.wrap("kwxdocvector_gen", C.wxDocManager_GetDocumentsVector(self._ptr), true)
+end
+
 function M:AddDocument(doc)
     C.wxDocManager_AddDocument(self._ptr, _H.ptr(doc))
 end

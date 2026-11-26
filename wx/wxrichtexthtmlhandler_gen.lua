@@ -62,6 +62,14 @@ function M:GetFontSizeMapping()
     return _H.wrap("wxarrayint_gen", C.wxRichTextHTMLHandler_GetFontSizeMapping(self._ptr), true)
 end
 
+function M:GetTemporaryImageLocations(locations)
+    C.wxRichTextHTMLHandler_GetTemporaryImageLocations(self._ptr, _H.ptr(locations))
+end
+
+function M.SetFileCounter(counter)
+    C.wxRichTextHTMLHandler_SetFileCounter(counter)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -149,6 +149,328 @@ function M:GetTabs()
     return _H.wrap("wxarrayint_gen", C.wxTextAttr_GetTabs(self._ptr), true)
 end
 
+function M:AddFlag(flag)
+    C.wxTextAttr_AddFlag(self._ptr, flag)
+end
+
+function M:GetBulletFont()
+    return _H.cstr_to_str(C.wxTextAttr_GetBulletFont(self._ptr))
+end
+
+function M:GetBulletName()
+    return _H.cstr_to_str(C.wxTextAttr_GetBulletName(self._ptr))
+end
+
+function M:GetBulletNumber()
+    return C.wxTextAttr_GetBulletNumber(self._ptr)
+end
+
+function M:GetBulletStyle()
+    return C.wxTextAttr_GetBulletStyle(self._ptr)
+end
+
+function M:GetBulletText()
+    return _H.cstr_to_str(C.wxTextAttr_GetBulletText(self._ptr))
+end
+
+function M:GetCharacterStyleName()
+    return _H.cstr_to_str(C.wxTextAttr_GetCharacterStyleName(self._ptr))
+end
+
+function M:GetFlags()
+    return C.wxTextAttr_GetFlags(self._ptr)
+end
+
+function M:GetFontEncoding()
+    return C.wxTextAttr_GetFontEncoding(self._ptr)
+end
+
+function M:GetFontFaceName()
+    return _H.cstr_to_str(C.wxTextAttr_GetFontFaceName(self._ptr))
+end
+
+function M:GetFontFamily()
+    return C.wxTextAttr_GetFontFamily(self._ptr)
+end
+
+function M:GetFontSize()
+    return C.wxTextAttr_GetFontSize(self._ptr)
+end
+
+function M:GetFontStrikethrough()
+    return _H.to_bool(C.wxTextAttr_GetFontStrikethrough(self._ptr))
+end
+
+function M:GetFontStyle()
+    return C.wxTextAttr_GetFontStyle(self._ptr)
+end
+
+function M:GetFontUnderlined()
+    return _H.to_bool(C.wxTextAttr_GetFontUnderlined(self._ptr))
+end
+
+function M:GetFontWeight()
+    return C.wxTextAttr_GetFontWeight(self._ptr)
+end
+
+function M:GetLeftSubIndent()
+    return C.wxTextAttr_GetLeftSubIndent(self._ptr)
+end
+
+function M:GetLineSpacing()
+    return C.wxTextAttr_GetLineSpacing(self._ptr)
+end
+
+function M:GetListStyleName()
+    return _H.cstr_to_str(C.wxTextAttr_GetListStyleName(self._ptr))
+end
+
+function M:GetOutlineLevel()
+    return C.wxTextAttr_GetOutlineLevel(self._ptr)
+end
+
+function M:GetParagraphSpacingBefore()
+    return C.wxTextAttr_GetParagraphSpacingBefore(self._ptr)
+end
+
+function M:GetParagraphStyleName()
+    return _H.cstr_to_str(C.wxTextAttr_GetParagraphStyleName(self._ptr))
+end
+
+function M:GetRightIndent()
+    return C.wxTextAttr_GetRightIndent(self._ptr)
+end
+
+function M:GetTextEffectFlags()
+    return C.wxTextAttr_GetTextEffectFlags(self._ptr)
+end
+
+function M:GetTextEffects()
+    return C.wxTextAttr_GetTextEffects(self._ptr)
+end
+
+function M:GetURL()
+    return _H.cstr_to_str(C.wxTextAttr_GetURL(self._ptr))
+end
+
+function M:GetUnderlineColour()
+    return _H.wrap("wxcolour_gen", C.wxTextAttr_GetUnderlineColour(self._ptr), true)
+end
+
+function M:GetUnderlineType()
+    return C.wxTextAttr_GetUnderlineType(self._ptr)
+end
+
+function M:HasBulletName()
+    return _H.to_bool(C.wxTextAttr_HasBulletName(self._ptr))
+end
+
+function M:HasBulletNumber()
+    return _H.to_bool(C.wxTextAttr_HasBulletNumber(self._ptr))
+end
+
+function M:HasBulletStyle()
+    return _H.to_bool(C.wxTextAttr_HasBulletStyle(self._ptr))
+end
+
+function M:HasBulletText()
+    return _H.to_bool(C.wxTextAttr_HasBulletText(self._ptr))
+end
+
+function M:HasCharacterStyleName()
+    return _H.to_bool(C.wxTextAttr_HasCharacterStyleName(self._ptr))
+end
+
+function M:HasFlag(flag)
+    return _H.to_bool(C.wxTextAttr_HasFlag(self._ptr, flag))
+end
+
+function M:HasFontEncoding()
+    return _H.to_bool(C.wxTextAttr_HasFontEncoding(self._ptr))
+end
+
+function M:HasFontFaceName()
+    return _H.to_bool(C.wxTextAttr_HasFontFaceName(self._ptr))
+end
+
+function M:HasFontFamily()
+    return _H.to_bool(C.wxTextAttr_HasFontFamily(self._ptr))
+end
+
+function M:HasFontItalic()
+    return _H.to_bool(C.wxTextAttr_HasFontItalic(self._ptr))
+end
+
+function M:HasFontPointSize()
+    return _H.to_bool(C.wxTextAttr_HasFontPointSize(self._ptr))
+end
+
+function M:HasFontSize()
+    return _H.to_bool(C.wxTextAttr_HasFontSize(self._ptr))
+end
+
+function M:HasFontStrikethrough()
+    return _H.to_bool(C.wxTextAttr_HasFontStrikethrough(self._ptr))
+end
+
+function M:HasFontUnderlined()
+    return _H.to_bool(C.wxTextAttr_HasFontUnderlined(self._ptr))
+end
+
+function M:HasFontWeight()
+    return _H.to_bool(C.wxTextAttr_HasFontWeight(self._ptr))
+end
+
+function M:HasLineSpacing()
+    return _H.to_bool(C.wxTextAttr_HasLineSpacing(self._ptr))
+end
+
+function M:HasListStyleName()
+    return _H.to_bool(C.wxTextAttr_HasListStyleName(self._ptr))
+end
+
+function M:HasOutlineLevel()
+    return _H.to_bool(C.wxTextAttr_HasOutlineLevel(self._ptr))
+end
+
+function M:HasPageBreak()
+    return _H.to_bool(C.wxTextAttr_HasPageBreak(self._ptr))
+end
+
+function M:HasParagraphSpacingAfter()
+    return _H.to_bool(C.wxTextAttr_HasParagraphSpacingAfter(self._ptr))
+end
+
+function M:HasParagraphSpacingBefore()
+    return _H.to_bool(C.wxTextAttr_HasParagraphSpacingBefore(self._ptr))
+end
+
+function M:HasParagraphStyleName()
+    return _H.to_bool(C.wxTextAttr_HasParagraphStyleName(self._ptr))
+end
+
+function M:HasRightIndent()
+    return _H.to_bool(C.wxTextAttr_HasRightIndent(self._ptr))
+end
+
+function M:HasTabs()
+    return _H.to_bool(C.wxTextAttr_HasTabs(self._ptr))
+end
+
+function M:HasTextEffect(effect)
+    return _H.to_bool(C.wxTextAttr_HasTextEffect(self._ptr, effect))
+end
+
+function M:HasTextEffects()
+    return _H.to_bool(C.wxTextAttr_HasTextEffects(self._ptr))
+end
+
+function M:HasURL()
+    return _H.to_bool(C.wxTextAttr_HasURL(self._ptr))
+end
+
+function M:Init()
+    C.wxTextAttr_Init(self._ptr)
+end
+
+function M:IsCharacterStyle()
+    return _H.to_bool(C.wxTextAttr_IsCharacterStyle(self._ptr))
+end
+
+function M:IsParagraphStyle()
+    return _H.to_bool(C.wxTextAttr_IsParagraphStyle(self._ptr))
+end
+
+function M:RemoveFlag(flag)
+    C.wxTextAttr_RemoveFlag(self._ptr, flag)
+end
+
+function M:SetBulletFont(bulletFont)
+    local _ws_bulletFont = _H.wxs(bulletFont)
+    C.wxTextAttr_SetBulletFont(self._ptr, _ws_bulletFont)
+    _H.wxs_free(_ws_bulletFont)
+end
+
+function M:SetBulletName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxTextAttr_SetBulletName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetBulletNumber(number)
+    C.wxTextAttr_SetBulletNumber(self._ptr, number)
+end
+
+function M:SetBulletStyle(style)
+    C.wxTextAttr_SetBulletStyle(self._ptr, style)
+end
+
+function M:SetBulletText(text)
+    local _ws_text = _H.wxs(text)
+    C.wxTextAttr_SetBulletText(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:SetCharacterStyleName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxTextAttr_SetCharacterStyleName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetFontPixelSize(pixelSize)
+    C.wxTextAttr_SetFontPixelSize(self._ptr, pixelSize)
+end
+
+function M:SetFontPointSize(pointSize)
+    C.wxTextAttr_SetFontPointSize(self._ptr, pointSize)
+end
+
+function M:SetFontStrikethrough(strikethrough)
+    C.wxTextAttr_SetFontStrikethrough(self._ptr, _H.from_bool(strikethrough))
+end
+
+function M:SetListStyleName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxTextAttr_SetListStyleName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetOutlineLevel(level)
+    C.wxTextAttr_SetOutlineLevel(self._ptr, level)
+end
+
+function M:SetPageBreak(pageBreak)
+    C.wxTextAttr_SetPageBreak(self._ptr, _H.from_bool(pageBreak))
+end
+
+function M:SetParagraphSpacingBefore(spacing)
+    C.wxTextAttr_SetParagraphSpacingBefore(self._ptr, spacing)
+end
+
+function M:SetParagraphStyleName(name)
+    local _ws_name = _H.wxs(name)
+    C.wxTextAttr_SetParagraphStyleName(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
+function M:SetTextEffectFlags(effects)
+    C.wxTextAttr_SetTextEffectFlags(self._ptr, effects)
+end
+
+function M:SetTextEffects(effects)
+    C.wxTextAttr_SetTextEffects(self._ptr, effects)
+end
+
+function M:SetURL(url)
+    local _ws_url = _H.wxs(url)
+    C.wxTextAttr_SetURL(self._ptr, _ws_url)
+    _H.wxs_free(_ws_url)
+end
+
+function M.BitlistsEqPartial(valueA, valueB, flags)
+    return _H.to_bool(C.wxTextAttr_BitlistsEqPartial(valueA, valueB, flags))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

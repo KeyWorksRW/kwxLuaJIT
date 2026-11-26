@@ -106,6 +106,10 @@ function M:SetTextColour(col)
     C.wxCalendarDateAttr_SetTextColour(self._ptr, _H.ptr(col))
 end
 
+function M.GetMark()
+    return _H.wrap("wxcalendardateattr_gen", C.wxCalendarDateAttr_GetMark())
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

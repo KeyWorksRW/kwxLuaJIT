@@ -26,7 +26,7 @@ function M.Create(parent, id, x, y, width, height, order, items, style)
 end
 
 function M:GetCurrentOrder()
-    return _H.wrap("wxarrayint_gen", C.wxRearrangeCtrl_GetCurrentOrder(self._ptr))
+    return _H.wrap("wxarrayint_gen", C.wxRearrangeCtrl_GetCurrentOrder(self._ptr), true)
 end
 
 function M:GetList()

@@ -95,6 +95,22 @@ function M:IsPrimary()
     return _H.to_bool(C.wxDisplay_IsPrimary(self._ptr))
 end
 
+function M:IsConnected()
+    return _H.to_bool(C.wxDisplay_IsConnected(self._ptr))
+end
+
+function M.GetStdPPI()
+    return _H.wrap("wxsize_gen", C.wxDisplay_GetStdPPI(), true)
+end
+
+function M.GetStdPPIValue()
+    return C.wxDisplay_GetStdPPIValue()
+end
+
+function M.InvalidateCache()
+    C.wxDisplay_InvalidateCache()
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

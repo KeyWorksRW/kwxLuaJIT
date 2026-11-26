@@ -65,8 +65,11 @@ function M:AddSubclassFactory(factory)
     C.wxXmlResource_AddSubclassFactory(self._ptr, _H.ptr(factory))
 end
 
-function M:AttachUnknownControl(control, parent)
-    return C.wxXmlResource_AttachUnknownControl(self._ptr, _H.ptr(control), _H.ptr(parent))
+function M:AttachUnknownControl(name, control, parent)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxXmlResource_AttachUnknownControl(self._ptr, _ws_name, _H.ptr(control), _H.ptr(parent)))
+    _H.wxs_free(_ws_name)
+    return _result
 end
 
 function M:ClearHandlers()
@@ -454,6 +457,23 @@ end
 
 function M:SetFlags(flags)
     C.wxXmlResource_SetFlags(self._ptr, flags)
+end
+
+function M:EnableFeature(feature)
+    local _ws_feature = _H.wxs(feature)
+    C.wxXmlResource_EnableFeature(self._ptr, _ws_feature)
+    _H.wxs_free(_ws_feature)
+end
+
+function M:GetResourceNode(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxxmlnode_gen", C.wxXmlResource_GetResourceNode(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.FindXRCIDById(numId)
+    return _H.cstr_to_str(C.wxXmlResource_FindXRCIDById(numId))
 end
 
 --- Delete the underlying C++ object.

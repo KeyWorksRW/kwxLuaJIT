@@ -24,6 +24,13 @@ function M.Create(x, y, width, height)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxRect_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxRect_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:CentreIn(r, dir)
     return _H.wrap("wxrect_gen", C.wxRect_CentreIn(self._ptr, _H.ptr(r), dir), true)
 end
@@ -122,6 +129,38 @@ end
 
 function M:SetY(y)
     C.wxRect_SetY(self._ptr, y)
+end
+
+function M:GetBottomRight()
+    return _H.wrap("wxpoint_gen", C.wxRect_GetBottomRight(self._ptr), true)
+end
+
+function M:GetLeftBottom()
+    return _H.wrap("wxpoint_gen", C.wxRect_GetLeftBottom(self._ptr), true)
+end
+
+function M:GetRightBottom()
+    return _H.wrap("wxpoint_gen", C.wxRect_GetRightBottom(self._ptr), true)
+end
+
+function M:GetRightTop()
+    return _H.wrap("wxpoint_gen", C.wxRect_GetRightTop(self._ptr), true)
+end
+
+function M:IsEmpty()
+    return _H.to_bool(C.wxRect_IsEmpty(self._ptr))
+end
+
+function M:SetBottom(bottom)
+    C.wxRect_SetBottom(self._ptr, bottom)
+end
+
+function M:SetRight(right)
+    C.wxRect_SetRight(self._ptr, right)
+end
+
+function M:SetTop(top)
+    C.wxRect_SetTop(self._ptr, top)
 end
 
 --- Delete the underlying C++ object.

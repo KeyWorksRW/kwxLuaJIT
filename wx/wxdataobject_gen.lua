@@ -18,7 +18,7 @@ end
 function M:Ptr() return self._ptr end
 
 function M:GetPreferredFormat(direction)
-    return _H.wrap("wxdataformat_gen", C.wxDataObject_GetPreferredFormat(self._ptr, direction))
+    return _H.wrap("wxdataformat_gen", C.wxDataObject_GetPreferredFormat(self._ptr, direction), true)
 end
 
 function M:GetFormatCount(direction)
@@ -39,6 +39,10 @@ end
 
 function M:SetData(format, length, buffer)
     return _H.to_bool(C.wxDataObject_SetData(self._ptr, _H.ptr(format), length, _H.ptr(buffer)))
+end
+
+function M:GetAllFormats(formats, direction)
+    C.wxDataObject_GetAllFormats(self._ptr, _H.ptr(formats), direction)
 end
 
 return M

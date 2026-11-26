@@ -27,4 +27,8 @@ function M.Create(label, variantType, mode, align)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewProgressRenderer_GetDefaultType())
+end
+
 return M

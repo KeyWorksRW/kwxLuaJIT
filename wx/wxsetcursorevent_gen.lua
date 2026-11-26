@@ -19,7 +19,7 @@ end
 function M:Ptr() return self._ptr end
 
 function M:GetCursor()
-    return _H.wrap("wxcursor_gen", C.wxSetCursorEvent_GetCursor(self._ptr))
+    return _H.wrap("wxcursor_gen", C.wxSetCursorEvent_GetCursor(self._ptr), true)
 end
 
 function M:GetPosition()

@@ -280,4 +280,12 @@ function M:FindTabIndex(page)
     return C.wxAuiNotebook_FindTabIndex(self._ptr, _H.ptr(page))
 end
 
+function M:GetAuiManager()
+    return _H.wrap("wxauimanager_gen", C.wxAuiNotebook_GetAuiManager(self._ptr))
+end
+
+function M:SetFocusIgnoringChildren()
+    C.wxAuiNotebook_SetFocusIgnoringChildren(self._ptr)
+end
+
 return M

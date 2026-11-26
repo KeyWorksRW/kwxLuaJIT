@@ -18,6 +18,21 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M.IsTrueValue(value)
+    local _ws_value = _H.wxs(value)
+    local _result = _H.to_bool(C.wxGridCellBoolEditor_IsTrueValue(_ws_value))
+    _H.wxs_free(_ws_value)
+    return _result
+end
+
+function M.UseStringValues(valueTrue, valueFalse)
+    local _ws_valueTrue = _H.wxs(valueTrue)
+    local _ws_valueFalse = _H.wxs(valueFalse)
+    C.wxGridCellBoolEditor_UseStringValues(_ws_valueTrue, _ws_valueFalse)
+    _H.wxs_free(_ws_valueTrue)
+    _H.wxs_free(_ws_valueFalse)
+end
+
 function M.Ctor()
     return _H.wrap("wxgridcellbooleditor_gen", C.wxGridCellBoolEditor_Ctor())
 end

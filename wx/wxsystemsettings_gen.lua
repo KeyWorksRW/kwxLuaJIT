@@ -23,7 +23,7 @@ function M.GetColour(index, ref)
 end
 
 function M.GetAppearance()
-    return _H.wrap("wxsystemappearance_gen", C.wxSystemSettings_GetAppearance())
+    return _H.wrap("wxsystemappearance_gen", C.wxSystemSettings_GetAppearance(), true)
 end
 
 function M.GetFont(index, ref)
@@ -38,8 +38,12 @@ function M.GetScreenType()
     return C.wxSystemSettings_GetScreenType()
 end
 
+function M.SetScreenType(screen)
+    C.wxSystemSettings_SetScreenType(screen)
+end
+
 function M.SelectLightDark(colForLight, colForDark)
-    return _H.wrap("wxcolour_gen", C.wxSystemSettings_SelectLightDark(_H.ptr(colForLight), _H.ptr(colForDark)))
+    return _H.wrap("wxcolour_gen", C.wxSystemSettings_SelectLightDark(_H.ptr(colForLight), _H.ptr(colForDark)), true)
 end
 
 return M

@@ -503,6 +503,243 @@ function M:GetFirstVisiblePoint(x, y)
     C.wxRichTextCtrl_GetFirstVisiblePoint(self._ptr, x, y)
 end
 
+function M:CalcScrolledPosition(x, y, xx, yy)
+    C.wxRichTextCtrl_CalcScrolledPosition(self._ptr, x, y, xx, yy)
+end
+
+function M:CalcUnscrolledPosition(x, y, xx, yy)
+    C.wxRichTextCtrl_CalcUnscrolledPosition(self._ptr, x, y, xx, yy)
+end
+
+function M:DisableAutoScrollOutside()
+    C.wxRichTextCtrl_DisableAutoScrollOutside(self._ptr)
+end
+
+function M:DisableAutoscrollWithoutCapture()
+    C.wxRichTextCtrl_DisableAutoscrollWithoutCapture(self._ptr)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxRichTextCtrl_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnableAutoscrollWithoutCapture()
+    C.wxRichTextCtrl_EnableAutoscrollWithoutCapture(self._ptr)
+end
+
+function M:EnableScrolling(x_scrolling, y_scrolling)
+    C.wxRichTextCtrl_EnableScrolling(self._ptr, _H.from_bool(x_scrolling), _H.from_bool(y_scrolling))
+end
+
+function M:GetScrollLines(orient)
+    return C.wxRichTextCtrl_GetScrollLines(self._ptr, orient)
+end
+
+function M:GetScrollPageSize(orient)
+    return C.wxRichTextCtrl_GetScrollPageSize(self._ptr, orient)
+end
+
+function M:GetScrollPixelsPerUnit(pixelsPerUnitX, pixelsPerUnitY)
+    C.wxRichTextCtrl_GetScrollPixelsPerUnit(self._ptr, pixelsPerUnitX, pixelsPerUnitY)
+end
+
+function M:GetTargetRect()
+    return _H.wrap("wxrect_gen", C.wxRichTextCtrl_GetTargetRect(self._ptr), true)
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxRichTextCtrl_GetTargetWindow(self._ptr))
+end
+
+function M:GetViewStart(x, y)
+    C.wxRichTextCtrl_GetViewStart(self._ptr, x, y)
+end
+
+function M:GetViewStartPoint()
+    return _H.wrap("wxpoint_gen", C.wxRichTextCtrl_GetViewStartPoint(self._ptr), true)
+end
+
+function M:IsAutoScrolling()
+    return _H.to_bool(C.wxRichTextCtrl_IsAutoScrolling(self._ptr))
+end
+
+function M:IsScrollbarShown(orient)
+    return _H.to_bool(C.wxRichTextCtrl_IsScrollbarShown(self._ptr, orient))
+end
+
+function M:Scroll(x, y)
+    C.wxRichTextCtrl_Scroll(self._ptr, x, y)
+end
+
+function M:SetScaleXY(xs, ys)
+    C.wxRichTextCtrl_SetScaleXY(self._ptr, xs, ys)
+end
+
+function M:GetScaleX()
+    return C.wxRichTextCtrl_GetScaleX(self._ptr)
+end
+
+function M:GetScaleY()
+    return C.wxRichTextCtrl_GetScaleY(self._ptr)
+end
+
+function M:SetScrollPageSize(orient, pageSize)
+    C.wxRichTextCtrl_SetScrollPageSize(self._ptr, orient, pageSize)
+end
+
+function M:SetScrollRate(xstep, ystep)
+    C.wxRichTextCtrl_SetScrollRate(self._ptr, xstep, ystep)
+end
+
+function M:SetScrollbars(pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, noRefresh)
+    C.wxRichTextCtrl_SetScrollbars(self._ptr, pixelsPerUnitX, pixelsPerUnitY, noUnitsX, noUnitsY, xPos, yPos, _H.from_bool(noRefresh))
+end
+
+function M:StopAutoScrolling()
+    C.wxRichTextCtrl_StopAutoScrolling(self._ptr)
+end
+
+function M:AdjustScrollbars()
+    C.wxRichTextCtrl_AdjustScrollbars(self._ptr)
+end
+
+function M:GetBufferBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxRichTextCtrl_GetBufferBitmap(self._ptr))
+end
+
+function M:GetCaretPositionForDefaultStyle()
+    return C.wxRichTextCtrl_GetCaretPositionForDefaultStyle(self._ptr)
+end
+
+function M:SetCaretPositionForDefaultStyle(pos)
+    C.wxRichTextCtrl_SetCaretPositionForDefaultStyle(self._ptr, pos)
+end
+
+function M:IsDefaultStyleShowing()
+    return _H.to_bool(C.wxRichTextCtrl_IsDefaultStyleShowing(self._ptr))
+end
+
+function M:EnableImages(enable)
+    C.wxRichTextCtrl_EnableImages(self._ptr, _H.from_bool(enable))
+end
+
+function M:GetImagesEnabled()
+    return _H.to_bool(C.wxRichTextCtrl_GetImagesEnabled(self._ptr))
+end
+
+function M:EnableDelayedImageLoading(enable)
+    C.wxRichTextCtrl_EnableDelayedImageLoading(self._ptr, _H.from_bool(enable))
+end
+
+function M:GetDelayedImageLoading()
+    return _H.to_bool(C.wxRichTextCtrl_GetDelayedImageLoading(self._ptr))
+end
+
+function M:ProcessDelayedImageLoading(refresh)
+    return _H.to_bool(C.wxRichTextCtrl_ProcessDelayedImageLoading(self._ptr, _H.from_bool(refresh)))
+end
+
+function M:RequestDelayedImageProcessing()
+    C.wxRichTextCtrl_RequestDelayedImageProcessing(self._ptr)
+end
+
+function M:GetVisibleLineForCaretPosition(caretPosition)
+    return C.wxRichTextCtrl_GetVisibleLineForCaretPosition(self._ptr, caretPosition)
+end
+
+function M:MoveCaretBack(oldPosition)
+    C.wxRichTextCtrl_MoveCaretBack(self._ptr, oldPosition)
+end
+
+function M:MoveCaretForward(oldPosition)
+    C.wxRichTextCtrl_MoveCaretForward(self._ptr, oldPosition)
+end
+
+function M:PositionToCoords(pos)
+    return _H.wrap("wxpoint_gen", C.wxRichTextCtrl_PositionToCoords(self._ptr, pos), true)
+end
+
+function M:Invalidate()
+    C.wxRichTextCtrl_Invalidate(self._ptr)
+end
+
+function M:SetModified(modified)
+    C.wxRichTextCtrl_SetModified(self._ptr, _H.from_bool(modified))
+end
+
+function M:EmptyUndoBuffer()
+    C.wxRichTextCtrl_EmptyUndoBuffer(self._ptr)
+end
+
+function M:BeginBatchUndo(cmdName)
+    local _ws_cmdName = _H.wxs(cmdName)
+    local _result = _H.to_bool(C.wxRichTextCtrl_BeginBatchUndo(self._ptr, _ws_cmdName))
+    _H.wxs_free(_ws_cmdName)
+    return _result
+end
+
+function M:EndBatchUndo()
+    return _H.to_bool(C.wxRichTextCtrl_EndBatchUndo(self._ptr))
+end
+
+function M:BatchingUndo()
+    return _H.to_bool(C.wxRichTextCtrl_BatchingUndo(self._ptr))
+end
+
+function M:SuppressingUndo()
+    return _H.to_bool(C.wxRichTextCtrl_SuppressingUndo(self._ptr))
+end
+
+function M:DeleteSelectedContent(newPos)
+    return _H.to_bool(C.wxRichTextCtrl_DeleteSelectedContent(self._ptr, newPos))
+end
+
+function M:ExtendSelection(oldPosition, newPosition, flags)
+    return _H.to_bool(C.wxRichTextCtrl_ExtendSelection(self._ptr, oldPosition, newPosition, flags))
+end
+
+function M:KeyboardNavigate(keyCode, flags)
+    return _H.to_bool(C.wxRichTextCtrl_KeyboardNavigate(self._ptr, keyCode, flags))
+end
+
+function M:IsRTFSupported()
+    return _H.to_bool(C.wxRichTextCtrl_IsRTFSupported(self._ptr))
+end
+
+function M:GetRTFValue()
+    return _H.cstr_to_str(C.wxRichTextCtrl_GetRTFValue(self._ptr))
+end
+
+function M:SetRTFValue(value)
+    local _ws_value = _H.wxs(value)
+    C.wxRichTextCtrl_SetRTFValue(self._ptr, _ws_value)
+    _H.wxs_free(_ws_value)
+end
+
+function M:GetLineHeight()
+    return C.wxRichTextCtrl_GetLineHeight(self._ptr)
+end
+
+function M:SetLineHeight(height)
+    C.wxRichTextCtrl_SetLineHeight(self._ptr, height)
+end
+
+function M:GetTextCursor()
+    return _H.wrap("wxcursor_gen", C.wxRichTextCtrl_GetTextCursor(self._ptr), true)
+end
+
+function M:GetURLCursor()
+    return _H.wrap("wxcursor_gen", C.wxRichTextCtrl_GetURLCursor(self._ptr), true)
+end
+
+function M.GetAvailableFontNames()
+    return _H.wrap("wxarraystring_gen", C.wxRichTextCtrl_GetAvailableFontNames(), true)
+end
+
+function M.ClearAvailableFontNames()
+    C.wxRichTextCtrl_ClearAvailableFontNames()
+end
+
 function M:GetValue()
     return _H.wxs_to_str(C.wxRichTextCtrl_GetValue(self._ptr))
 end
@@ -696,7 +933,7 @@ function M:SetDefaultStyle(style)
 end
 
 function M:GetDefaultStyle()
-    return _H.wrap("wxtextattr_gen", C.wxRichTextCtrl_GetDefaultStyle(self._ptr))
+    return _H.wrap("wxtextattr_gen", C.wxRichTextCtrl_GetDefaultStyle(self._ptr), true)
 end
 
 function M:SetFont(font)

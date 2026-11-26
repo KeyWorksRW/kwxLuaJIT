@@ -18,6 +18,10 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M.Ctor()
+    return _H.wrap("wxgridcellstringrenderer_gen", C.wxGridCellStringRenderer_Ctor())
+end
+
 function M:Draw(grid, attr, dc, x, y, width, height, row, col, is_selected)
     C.wxGridCellStringRenderer_Draw(self._ptr, _H.ptr(grid), _H.ptr(attr), _H.ptr(dc), x, y, width, height, row, col, _H.from_bool(is_selected))
 end

@@ -18,6 +18,26 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:IsVisible()
+    return _H.to_bool(C.wxDocTemplate_IsVisible(self._ptr))
+end
+
+function M:SetDefaultExtension(extension)
+    local _ws_extension = _H.wxs(extension)
+    C.wxDocTemplate_SetDefaultExtension(self._ptr, _ws_extension)
+    _H.wxs_free(_ws_extension)
+end
+
+function M:SetDescription(descr)
+    local _ws_descr = _H.wxs(descr)
+    C.wxDocTemplate_SetDescription(self._ptr, _ws_descr)
+    _H.wxs_free(_ws_descr)
+end
+
+function M:SetFlags(flags)
+    C.wxDocTemplate_SetFlags(self._ptr, flags)
+end
+
 function M:GetDescription()
     return _H.wxs_to_str(C.wxDocTemplate_GetDescription(self._ptr))
 end

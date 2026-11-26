@@ -505,7 +505,7 @@ function M.wxGetStockLabel(id, flags)
 end
 
 function M.wxGetStockAccelerator(id)
-    return _H.wrap("wxacceleratorentry_gen", C.wxGetStockAccelerator(id))
+    return _H.wrap("wxacceleratorentry_gen", C.wxGetStockAccelerator(id), true)
 end
 
 function M.wxGetStockHelpString(id, client)
@@ -622,14 +622,12 @@ function M.wxUnusedVar(value)
     C.wxUnusedVar(_H.ptr(value))
 end
 
-function M.wxGetSingleChoiceIndex(message, caption, choices, count, parent)
+function M.wxGetSingleChoiceIndex(message, caption, count, choices, parent)
     local _ws_message = _H.wxs(message)
     local _ws_caption = _H.wxs(caption)
-    local _ws_choices = _H.wxs(choices)
-    local _result = C.wxGetSingleChoiceIndex(_ws_message, _ws_caption, _ws_choices, count, _H.ptr(parent))
+    local _result = C.wxGetSingleChoiceIndex(_ws_message, _ws_caption, count, choices, _H.ptr(parent))
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_caption)
-    _H.wxs_free(_ws_choices)
     return _result
 end
 
@@ -731,7 +729,7 @@ end
 
 function M.wxSplit(str, separator)
     local _ws_str = _H.wxs(str)
-    local _result = _H.wrap("wxarraystring_gen", C.wxSplit(_ws_str, separator))
+    local _result = _H.wrap("wxarraystring_gen", C.wxSplit(_ws_str, separator), true)
     _H.wxs_free(_ws_str)
     return _result
 end
@@ -848,6 +846,34 @@ function M.wxGetTranslation(str)
     return _result
 end
 
+function M.wxGetTranslationInContext(str, domain, context)
+    local _ws_str = _H.wxs(str)
+    local _ws_domain = _H.wxs(domain)
+    local _ws_context = _H.wxs(context)
+    local _result = _H.wxs_to_str(C.wxGetTranslationInContext(_ws_str, _ws_domain, _ws_context))
+    _H.wxs_free(_ws_str)
+    _H.wxs_free(_ws_domain)
+    _H.wxs_free(_ws_context)
+    return _result
+end
+
+function M.wxGetTranslationPlural(str1, str2, n, domain, context)
+    local _ws_str1 = _H.wxs(str1)
+    local _ws_str2 = _H.wxs(str2)
+    local _ws_domain = _H.wxs(domain)
+    local _ws_context = _H.wxs(context)
+    local _result = _H.wxs_to_str(C.wxGetTranslationPlural(_ws_str1, _ws_str2, n, _ws_domain, _ws_context))
+    _H.wxs_free(_ws_str1)
+    _H.wxs_free(_ws_str2)
+    _H.wxs_free(_ws_domain)
+    _H.wxs_free(_ws_context)
+    return _result
+end
+
+function M.kwxGetCLocaleName()
+    return _H.cstr_to_str(C.kwxGetCLocaleName())
+end
+
 function M.wxGetZlibVersionInfo()
     return _H.wxs_to_str(C.wxGetZlibVersionInfo())
 end
@@ -878,6 +904,42 @@ end
 
 function M.wxMakeFloatingPointValidator(value, style)
     return C.wxMakeFloatingPointValidator(value, style)
+end
+
+function M.wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+    return C.wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+end
+
+function M.wxFloatingPointValidator_SetPrecision(validator, precision)
+    C.wxFloatingPointValidator_SetPrecision(_H.ptr(validator), precision)
+end
+
+function M.wxFloatingPointValidator_SetFactor(validator, factor)
+    C.wxFloatingPointValidator_SetFactor(_H.ptr(validator), factor)
+end
+
+function M.wxFloatingPointValidator_SetStyle(validator, style)
+    C.wxFloatingPointValidator_SetStyle(_H.ptr(validator), style)
+end
+
+function M.wxFloatingPointValidator_SetMin(validator, min)
+    C.wxFloatingPointValidator_SetMin(_H.ptr(validator), min)
+end
+
+function M.wxFloatingPointValidator_GetMin(validator)
+    return C.wxFloatingPointValidator_GetMin(_H.ptr(validator))
+end
+
+function M.wxFloatingPointValidator_SetMax(validator, max)
+    C.wxFloatingPointValidator_SetMax(_H.ptr(validator), max)
+end
+
+function M.wxFloatingPointValidator_GetMax(validator)
+    return C.wxFloatingPointValidator_GetMax(_H.ptr(validator))
+end
+
+function M.wxFloatingPointValidator_SetRange(validator, min, max)
+    C.wxFloatingPointValidator_SetRange(_H.ptr(validator), min, max)
 end
 
 function M.wxMutexGuiEnter()
@@ -1029,7 +1091,7 @@ function M.kwxSvgStringFromBase64(base64, len)
 end
 
 function M.kwxSystemSettingsGetColour(systemColour)
-    return _H.wrap("wxcolour_gen", C.kwxSystemSettingsGetColour(systemColour))
+    return _H.wrap("wxcolour_gen", C.kwxSystemSettingsGetColour(systemColour), true)
 end
 
 function M.kwxWakeUpIdle()
@@ -1041,33 +1103,33 @@ function M.wxAboutBox(info, parent)
 end
 
 function M.wxDragIcon(icon, x, y)
-    return _H.wrap("wxdragimage_gen", C.wxDragIcon(_H.ptr(icon), x, y))
+    return _H.wrap("wxdragimage_gen", C.wxDragIcon(_H.ptr(icon), x, y), true)
 end
 
 function M.wxDragIconWithCursor(icon, cursor)
-    return _H.wrap("wxdragimage_gen", C.wxDragIconWithCursor(_H.ptr(icon), _H.ptr(cursor)))
+    return _H.wrap("wxdragimage_gen", C.wxDragIconWithCursor(_H.ptr(icon), _H.ptr(cursor)), true)
 end
 
 function M.wxDragListItem(listCtrl, id)
-    return _H.wrap("wxdragimage_gen", C.wxDragListItem(_H.ptr(listCtrl), id))
+    return _H.wrap("wxdragimage_gen", C.wxDragListItem(_H.ptr(listCtrl), id), true)
 end
 
 function M.wxDragString(text, x, y)
     local _ws_text = _H.wxs(text)
-    local _result = _H.wrap("wxdragimage_gen", C.wxDragString(_ws_text, x, y))
+    local _result = _H.wrap("wxdragimage_gen", C.wxDragString(_ws_text, x, y), true)
     _H.wxs_free(_ws_text)
     return _result
 end
 
 function M.wxDragStringWithCursor(text, cursor)
     local _ws_text = _H.wxs(text)
-    local _result = _H.wrap("wxdragimage_gen", C.wxDragStringWithCursor(_ws_text, _H.ptr(cursor)))
+    local _result = _H.wrap("wxdragimage_gen", C.wxDragStringWithCursor(_ws_text, _H.ptr(cursor)), true)
     _H.wxs_free(_ws_text)
     return _result
 end
 
 function M.wxDragTreeItem(treeCtrl, id)
-    return _H.wrap("wxdragimage_gen", C.wxDragTreeItem(_H.ptr(treeCtrl), _H.ptr(id)))
+    return _H.wrap("wxdragimage_gen", C.wxDragTreeItem(_H.ptr(treeCtrl), _H.ptr(id)), true)
 end
 
 function M.wxGenericDragIcon(icon)
@@ -1221,6 +1283,22 @@ function M.kwxConsoleCheckBuildOptions(componentName)
     return _H.to_bool(C.kwxConsoleCheckBuildOptions(componentName))
 end
 
+function M.kwxPanelScrollWindowBase(pObject)
+    C.kwxPanelScrollWindowBase(_H.ptr(pObject))
+end
+
+function M.kwxScrolledWindowScrollWindowBase(pObject)
+    C.kwxScrolledWindowScrollWindowBase(_H.ptr(pObject))
+end
+
+function M.kwxDialogOnTransferDataFromWindowBase(pObject)
+    return _H.to_bool(C.kwxDialogOnTransferDataFromWindowBase(_H.ptr(pObject)))
+end
+
+function M.kwxDialogOnTransferDataToWindowBase(pObject)
+    return _H.to_bool(C.kwxDialogOnTransferDataToWindowBase(_H.ptr(pObject)))
+end
+
 function M.wxPrintf(text)
     local _ws_text = _H.wxs(text)
     local _result = C.wxPrintf(_ws_text)
@@ -1246,6 +1324,86 @@ end
 
 function M.kwxLogUseStderr()
     C.kwxLogUseStderr()
+end
+
+function M.expSetAssertMode(mode)
+    C.expSetAssertMode(mode)
+end
+
+function M.expTakeAssertReport()
+    return _H.cstr_to_str(C.expTakeAssertReport())
+end
+
+function M.expTriggerAssertForTest()
+    C.expTriggerAssertForTest()
+end
+
+function M.kwxLogRedirectToTextCtrl(text)
+    return C.kwxLogRedirectToTextCtrl(_H.ptr(text))
+end
+
+function M.kwxLogRestoreActiveTarget(previous)
+    C.kwxLogRestoreActiveTarget(_H.ptr(previous))
+end
+
+function M.wxLogError(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogError(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogWarning(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogWarning(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogMessage(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogMessage(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogInfo(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogInfo(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogVerbose(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogVerbose(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogSysError(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogSysError(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogSysErrorCode(error_code, msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogSysErrorCode(error_code, _ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogStatus(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogStatus(_ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogStatusFrame(frame, msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogStatusFrame(_H.ptr(frame), _ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.wxLogFatalError(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLogFatalError(_ws_msg)
+    _H.wxs_free(_ws_msg)
 end
 
 function M.wxBase64EncodeBuffer(source, src_length)

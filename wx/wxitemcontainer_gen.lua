@@ -47,6 +47,10 @@ function M:HasClientUntypedData()
     return _H.to_bool(C.wxItemContainer_HasClientUntypedData(self._ptr))
 end
 
+function M:GetStrings()
+    return _H.wrap("wxarraystring_gen", C.wxItemContainer_GetStrings(self._ptr), true)
+end
+
 function M:GetCount()
     return C.wxItemContainer_GetCount(self._ptr)
 end

@@ -79,6 +79,14 @@ function M:ApplyStyle(ctrl)
     return _H.to_bool(C.wxRichTextStyleOrganiserDialog_ApplyStyle(self._ptr, _H.ptr(ctrl)))
 end
 
+function M.SetShowToolTips(show)
+    C.wxRichTextStyleOrganiserDialog_SetShowToolTips(_H.from_bool(show))
+end
+
+function M.ShowToolTips()
+    return _H.to_bool(C.wxRichTextStyleOrganiserDialog_ShowToolTips())
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

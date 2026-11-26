@@ -147,6 +147,50 @@ function M.IsLevelEnabled(level, component)
     return _result
 end
 
+function M:LogText(msg)
+    local _ws_msg = _H.wxs(msg)
+    C.wxLog_LogText(self._ptr, _ws_msg)
+    _H.wxs_free(_ws_msg)
+end
+
+function M.DoCreateOnDemand()
+    C.wxLog_DoCreateOnDemand()
+end
+
+function M.ClearTraceMasks()
+    C.wxLog_ClearTraceMasks()
+end
+
+function M.GetTraceMasks()
+    return _H.wrap("wxarraystring_gen", C.wxLog_GetTraceMasks())
+end
+
+function M.GetRepetitionCounting()
+    return _H.to_bool(C.wxLog_GetRepetitionCounting())
+end
+
+function M.SetRepetitionCounting(repet_counting)
+    C.wxLog_SetRepetitionCounting(_H.from_bool(repet_counting))
+end
+
+function M.TimeStamp(str)
+    local _ws_str = _H.wxs(str)
+    C.wxLog_TimeStamp(_ws_str)
+    _H.wxs_free(_ws_str)
+end
+
+function M.TimeStampMS(str, msec)
+    local _ws_str = _H.wxs(str)
+    C.wxLog_TimeStampMS(_ws_str, msec)
+    _H.wxs_free(_ws_str)
+end
+
+function M:LogRecord(level, message, info)
+    local _ws_message = _H.wxs(message)
+    C.wxLog_LogRecord(self._ptr, level, _ws_message, _H.ptr(info))
+    _H.wxs_free(_ws_message)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

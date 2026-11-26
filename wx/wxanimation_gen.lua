@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxobject_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -62,6 +63,14 @@ end
 
 function M:Load(stream, type)
     return _H.to_bool(C.wxAnimation_Load(self._ptr, _H.ptr(stream), type))
+end
+
+function M.CleanUpHandlers()
+    C.wxAnimation_CleanUpHandlers()
+end
+
+function M.InitStandardHandlers()
+    C.wxAnimation_InitStandardHandlers()
 end
 
 --- Delete the underlying C++ object.

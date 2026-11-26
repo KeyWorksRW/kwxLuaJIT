@@ -212,6 +212,10 @@ function M:UpdateHint(rect)
     C.wxAuiManager_UpdateHint(self._ptr, _H.ptr(rect))
 end
 
+function M:GetMinPaneSize()
+    return _H.wrap("wxsize_gen", C.wxAuiManager_GetMinPaneSize(self._ptr), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

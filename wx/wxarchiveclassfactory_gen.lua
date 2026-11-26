@@ -52,4 +52,24 @@ function M:GetNext()
     return _H.wrap("wxarchiveclassfactory_gen", C.wxArchiveClassFactory_GetNext(self._ptr))
 end
 
+function M:NewStream(stream)
+    return _H.wrap("wxarchiveoutputstream_gen", C.wxArchiveClassFactory_NewStream(self._ptr, _H.ptr(stream)), true)
+end
+
+function M:PushFront()
+    C.wxArchiveClassFactory_PushFront(self._ptr)
+end
+
+function M:Remove()
+    C.wxArchiveClassFactory_Remove(self._ptr)
+end
+
+function M:UnShare()
+    C.wxArchiveClassFactory_UnShare(self._ptr)
+end
+
+function M:GetClassInfo()
+    return _H.wrap("wxclassinfo_gen", C.wxArchiveClassFactory_GetClassInfo(self._ptr))
+end
+
 return M

@@ -24,6 +24,13 @@ function M.Create(width, height)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxSize_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxSize_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:IncBy(dx, dy)
     C.wxSize_IncBy(self._ptr, dx, dy)
 end
@@ -54,6 +61,34 @@ end
 
 function M:SetWidth(width)
     C.wxSize_SetWidth(self._ptr, width)
+end
+
+function M:DecBy(delta_x, delta_y)
+    C.wxSize_DecBy(self._ptr, delta_x, delta_y)
+end
+
+function M:DecByAmount(amount)
+    C.wxSize_DecByAmount(self._ptr, amount)
+end
+
+function M:GetX()
+    return C.wxSize_GetX(self._ptr)
+end
+
+function M:GetY()
+    return C.wxSize_GetY(self._ptr)
+end
+
+function M:IncByAmount(amount)
+    C.wxSize_IncByAmount(self._ptr, amount)
+end
+
+function M:IsEmpty()
+    return _H.to_bool(C.wxSize_IsEmpty(self._ptr))
+end
+
+function M:Set(new_x, new_y)
+    C.wxSize_Set(self._ptr, new_x, new_y)
 end
 
 --- Delete the underlying C++ object.

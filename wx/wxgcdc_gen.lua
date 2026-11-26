@@ -39,6 +39,13 @@ function M.CreateFromPrinter(dc)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxGCDC_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxGCDC_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetGraphicsContext()
     return _H.wrap("wxgraphicscontext_gen", C.wxGCDC_GetGraphicsContext(self._ptr))
 end

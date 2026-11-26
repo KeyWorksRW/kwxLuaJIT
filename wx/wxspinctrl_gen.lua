@@ -27,6 +27,34 @@ function M.Create(parent, id, text, left, top, width, height, style, minVal, max
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetRange(minVal, maxVal)
+    C.wxSpinCtrl_GetRange(self._ptr, minVal, maxVal)
+end
+
+function M:IsVertical()
+    return _H.to_bool(C.wxSpinCtrl_IsVertical(self._ptr))
+end
+
+function M:GetIncrement()
+    return C.wxSpinCtrl_GetIncrement(self._ptr)
+end
+
+function M:SetMin(minVal)
+    C.wxSpinCtrl_SetMin(self._ptr, minVal)
+end
+
+function M:SetMax(maxVal)
+    C.wxSpinCtrl_SetMax(self._ptr, maxVal)
+end
+
+function M:SetSelection(from, to)
+    C.wxSpinCtrl_SetSelection(self._ptr, from, to)
+end
+
+function M:GetTextValue()
+    return _H.cstr_to_str(C.wxSpinCtrl_GetTextValue(self._ptr))
+end
+
 function M:GetBase()
     return C.wxSpinCtrl_GetBase(self._ptr)
 end

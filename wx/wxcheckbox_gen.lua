@@ -45,6 +45,10 @@ function M:GetValue()
     return _H.to_bool(C.wxCheckBox_GetValue(self._ptr))
 end
 
+function M:IsChecked()
+    return _H.to_bool(C.wxCheckBox_IsChecked(self._ptr))
+end
+
 function M:SetValue(value)
     C.wxCheckBox_SetValue(self._ptr, value)
 end

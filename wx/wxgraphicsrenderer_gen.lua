@@ -19,23 +19,35 @@ end
 function M:Ptr() return self._ptr end
 
 function M:CreateContext(dc)
-    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContext(self._ptr, _H.ptr(dc)))
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContext(self._ptr, _H.ptr(dc)), true)
 end
 
 function M:CreateContextFromWindow(window)
-    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromWindow(self._ptr, _H.ptr(window)))
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromWindow(self._ptr, _H.ptr(window)), true)
+end
+
+function M:CreateContextFromMemory(dc)
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromMemory(self._ptr, _H.ptr(dc)), true)
+end
+
+function M:CreateContextFromUnknownDC(dc)
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromUnknownDC(self._ptr, _H.ptr(dc)), true)
 end
 
 function M:CreateContextFromNativeContext(context)
-    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromNativeContext(self._ptr, _H.ptr(context)))
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromNativeContext(self._ptr, _H.ptr(context)), true)
 end
 
 function M:CreateContextFromNativeWindow(window)
-    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromNativeWindow(self._ptr, _H.ptr(window)))
+    return _H.wrap("wxgraphicscontext_gen", C.wxGraphicsRenderer_CreateContextFromNativeWindow(self._ptr, _H.ptr(window)), true)
 end
 
 function M:CreatePath()
-    return _H.wrap("wxgraphicspath_gen", C.wxGraphicsRenderer_CreatePath(self._ptr))
+    return _H.wrap("wxgraphicspath_gen", C.wxGraphicsRenderer_CreatePath(self._ptr), true)
+end
+
+function M:GetCairoRenderer()
+    return _H.wrap("wxgraphicsrenderer_gen", C.wxGraphicsRenderer_GetCairoRenderer(self._ptr))
 end
 
 function M:GetDefaultRenderer()
@@ -56,6 +68,22 @@ end
 
 function M:GetVersion(major, minor, micro)
     C.wxGraphicsRenderer_GetVersion(self._ptr, major, minor, micro)
+end
+
+function M.GetDefault()
+    return _H.wrap("wxgraphicsrenderer_gen", C.wxGraphicsRenderer_GetDefault())
+end
+
+function M.GetCairo()
+    return _H.wrap("wxgraphicsrenderer_gen", C.wxGraphicsRenderer_GetCairo())
+end
+
+function M.GetGDIPlus()
+    return _H.wrap("wxgraphicsrenderer_gen", C.wxGraphicsRenderer_GetGDIPlus())
+end
+
+function M.GetDirect2D()
+    return _H.wrap("wxgraphicsrenderer_gen", C.wxGraphicsRenderer_GetDirect2D())
 end
 
 --- Delete the underlying C++ object.

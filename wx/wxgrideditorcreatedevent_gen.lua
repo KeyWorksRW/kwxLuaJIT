@@ -18,6 +18,14 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:Clone()
+    return _H.wrap("wxevent_gen", C.wxGridEditorCreatedEvent_Clone(self._ptr))
+end
+
+function M:GetWindow()
+    return _H.wrap("wxwindow_gen", C.wxGridEditorCreatedEvent_GetWindow(self._ptr))
+end
+
 function M:GetCol()
     return C.wxGridEditorCreatedEvent_GetCol(self._ptr)
 end

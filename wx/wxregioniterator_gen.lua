@@ -68,6 +68,14 @@ function M:ResetToRegion(region)
     C.wxRegionIterator_ResetToRegion(self._ptr, _H.ptr(region))
 end
 
+function M:GetW()
+    return C.wxRegionIterator_GetW(self._ptr)
+end
+
+function M:GetH()
+    return C.wxRegionIterator_GetH(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

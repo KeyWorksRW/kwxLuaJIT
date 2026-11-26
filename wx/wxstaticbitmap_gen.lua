@@ -25,6 +25,13 @@ function M.Create(parent, id, bitmap, left, top, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxStaticBitmap_CreateWithBundle
+function M.CreateWithBundle(parent, id, bitmap, left, top, width, height, style)
+    local ptr = C.wxStaticBitmap_CreateWithBundle(_H.ptr(parent), id, _H.ptr(bitmap), left, top, width, height, style)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetBitmap(ref)
     C.wxStaticBitmap_GetBitmap(self._ptr, _H.ptr(ref))
 end

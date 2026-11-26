@@ -146,6 +146,38 @@ function M:IsOk()
     return _H.to_bool(C.wxXmlDocument_IsOk(self._ptr))
 end
 
+function M:GetDoctypeRootName()
+    return _H.cstr_to_str(C.wxXmlDocument_GetDoctypeRootName(self._ptr))
+end
+
+function M:GetDoctypeSystemId()
+    return _H.cstr_to_str(C.wxXmlDocument_GetDoctypeSystemId(self._ptr))
+end
+
+function M:GetDoctypePublicId()
+    return _H.cstr_to_str(C.wxXmlDocument_GetDoctypePublicId(self._ptr))
+end
+
+function M:GetDoctypeString()
+    return _H.cstr_to_str(C.wxXmlDocument_GetDoctypeString(self._ptr))
+end
+
+function M:GetEOL()
+    return _H.cstr_to_str(C.wxXmlDocument_GetEOL(self._ptr))
+end
+
+function M:DetachDocumentNode()
+    return _H.wrap("wxxmlnode_gen", C.wxXmlDocument_DetachDocumentNode(self._ptr), true)
+end
+
+function M:UnShare()
+    C.wxXmlDocument_UnShare(self._ptr)
+end
+
+function M.GetLibraryVersionInfo()
+    return _H.wrap("wxversioninfo_gen", C.wxXmlDocument_GetLibraryVersionInfo(), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

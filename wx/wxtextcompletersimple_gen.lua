@@ -21,4 +21,15 @@ function M:SetOnGetCompletions(pFunction)
     C.wxTextCompleterSimple_SetOnGetCompletions(self._ptr, _H.ptr(pFunction))
 end
 
+function M:Start(prefix)
+    local _ws_prefix = _H.wxs(prefix)
+    local _result = _H.to_bool(C.wxTextCompleterSimple_Start(self._ptr, _ws_prefix))
+    _H.wxs_free(_ws_prefix)
+    return _result
+end
+
+function M:GetNext()
+    return _H.cstr_to_str(C.wxTextCompleterSimple_GetNext(self._ptr))
+end
+
 return M

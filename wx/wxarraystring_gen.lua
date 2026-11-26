@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxarray_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -20,6 +21,27 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxArrayString_Create
 function M.Create()
     local ptr = C.wxArrayString_Create()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxArrayString_CreateFromStrings
+function M.CreateFromStrings(count, strings)
+    local ptr = C.wxArrayString_CreateFromStrings(count, strings)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxArrayString_CreateFromArray
+function M.CreateFromArray(arg)
+    local ptr = C.wxArrayString_CreateFromArray(arg)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxArrayString_CreateCount
+function M.CreateCount(count)
+    local ptr = C.wxArrayString_CreateCount(count)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
@@ -66,6 +88,31 @@ end
 
 function M:Clear()
     C.wxArrayString_Clear(self._ptr)
+end
+
+function M:Empty()
+    C.wxArrayString_Empty(self._ptr)
+end
+
+function M:Shrink()
+    C.wxArrayString_Shrink(self._ptr)
+end
+
+function M:Index(item, case_sensitive, from_end)
+    local _ws_item = _H.wxs(item)
+    local _result = C.wxArrayString_Index(self._ptr, _ws_item, _H.from_bool(case_sensitive), _H.from_bool(from_end))
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:Last()
+    return _H.wxs_to_str(C.wxArrayString_Last(self._ptr))
+end
+
+function M:Remove(item)
+    local _ws_item = _H.wxs(item)
+    C.wxArrayString_Remove(self._ptr, _ws_item)
+    _H.wxs_free(_ws_item)
 end
 
 --- Delete the underlying C++ object.

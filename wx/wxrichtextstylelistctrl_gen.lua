@@ -61,6 +61,10 @@ function M:GetStyleChoice()
     return _H.wrap("wxchoice_gen", C.wxRichTextStyleListCtrl_GetStyleChoice(self._ptr))
 end
 
+function M:StyleIndexToType(index)
+    return C.wxRichTextStyleListCtrl_StyleIndexToType(self._ptr, index)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

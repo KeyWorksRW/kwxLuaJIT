@@ -54,6 +54,85 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetBitmapChecked(checked)
+    return _H.wrap("wxbitmap_gen", C.wxMenuItem_GetBitmapChecked(self._ptr, _H.from_bool(checked)), true)
+end
+
+function M:GetBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxMenuItem_GetBitmapBundle(self._ptr), true)
+end
+
+function M:GetBitmapBundleChecked(checked)
+    return _H.wrap("wxbitmapbundle_gen", C.wxMenuItem_GetBitmapBundleChecked(self._ptr, _H.from_bool(checked)), true)
+end
+
+function M:GetDisabledBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxMenuItem_GetDisabledBitmap(self._ptr), true)
+end
+
+function M:GetDisabledBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxMenuItem_GetDisabledBitmapBundle(self._ptr), true)
+end
+
+function M:GetFont()
+    return _H.wrap("wxfont_gen", C.wxMenuItem_GetFont(self._ptr))
+end
+
+function M:GetTextColour()
+    return _H.wrap("wxcolour_gen", C.wxMenuItem_GetTextColour(self._ptr))
+end
+
+function M:GetBackgroundColour()
+    return _H.wrap("wxcolour_gen", C.wxMenuItem_GetBackgroundColour(self._ptr))
+end
+
+function M:GetMarginWidth()
+    return C.wxMenuItem_GetMarginWidth(self._ptr)
+end
+
+function M:SetMarginWidth(width)
+    C.wxMenuItem_SetMarginWidth(self._ptr, width)
+end
+
+function M.GetDefaultMarginWidth()
+    return C.wxMenuItem_GetDefaultMarginWidth()
+end
+
+function M:MeasureAccelWidth()
+    return C.wxMenuItem_MeasureAccelWidth(self._ptr)
+end
+
+function M:IsOwnerDrawn()
+    return _H.to_bool(C.wxMenuItem_IsOwnerDrawn(self._ptr))
+end
+
+function M:SetOwnerDrawn(ownerDrawn)
+    C.wxMenuItem_SetOwnerDrawn(self._ptr, _H.from_bool(ownerDrawn))
+end
+
+function M:GetName()
+    return _H.cstr_to_str(C.wxMenuItem_GetName(self._ptr))
+end
+
+function M.GetAccelFromString(label)
+    local _ws_label = _H.wxs(label)
+    local _result = _H.wrap("wxacceleratorentry_gen", C.wxMenuItem_GetAccelFromString(_ws_label), true)
+    _H.wxs_free(_ws_label)
+    return _result
+end
+
+function M:ClearExtraAccels()
+    C.wxMenuItem_ClearExtraAccels(self._ptr)
+end
+
+function M:SetFont(font)
+    C.wxMenuItem_SetFont(self._ptr, _H.ptr(font))
+end
+
+function M:SetTextColour(text_colour)
+    C.wxMenuItem_SetTextColour(self._ptr, _H.ptr(text_colour))
+end
+
 function M:Check(check)
     C.wxMenuItem_Check(self._ptr, _H.from_bool(check))
 end
@@ -163,7 +242,7 @@ function M:SetBitmap(bmp)
 end
 
 function M:GetBitmap()
-    return _H.wrap("wxbitmap_gen", C.wxMenuItem_GetBitmap(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxMenuItem_GetBitmap(self._ptr), true)
 end
 
 function M:GetAccel()

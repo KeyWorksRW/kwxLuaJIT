@@ -45,6 +45,10 @@ function M:GetRichTextCtrl()
     return _H.wrap("wxrichtextctrl_gen", C.wxRichTextStyleComboCtrl_GetRichTextCtrl(self._ptr))
 end
 
+function M:GetButton()
+    return _H.wrap("wxwindow_gen", C.wxRichTextStyleComboCtrl_GetButton(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -57,7 +57,7 @@ function M:InsertWithClientData(item, bitmap, pos, data)
 end
 
 function M:GetItemBitmap(index)
-    return _H.wrap("wxbitmap_gen", C.wxBitmapComboBox_GetItemBitmap(self._ptr, index))
+    return _H.wrap("wxbitmap_gen", C.wxBitmapComboBox_GetItemBitmap(self._ptr, index), true)
 end
 
 function M:SetItemBitmap(index, bitmap)

@@ -25,4 +25,8 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.GetLibraryVersionInfo()
+    return _H.wrap("wxversioninfo_gen", C.wxJPEGHandler_GetLibraryVersionInfo(), true)
+end
+
 return M

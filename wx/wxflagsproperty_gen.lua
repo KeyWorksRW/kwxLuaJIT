@@ -40,6 +40,14 @@ function M.CreateWithChoices(label, name, choices, value)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetItemCount()
+    return C.wxFlagsProperty_GetItemCount(self._ptr)
+end
+
+function M:GetLabel(index)
+    return _H.wxs_to_str(C.wxFlagsProperty_GetLabel(self._ptr, index))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

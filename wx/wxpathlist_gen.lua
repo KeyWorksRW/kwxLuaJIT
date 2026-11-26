@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxarraystring_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -35,6 +35,26 @@ end
 function M:FindValidPath(filename)
     local _ws_filename = _H.wxs(filename)
     local _result = _H.wxs_to_str(C.wxPathList_FindValidPath(self._ptr, _ws_filename))
+    _H.wxs_free(_ws_filename)
+    return _result
+end
+
+function M:AddEnvList(envVariable)
+    local _ws_envVariable = _H.wxs(envVariable)
+    C.wxPathList_AddEnvList(self._ptr, _ws_envVariable)
+    _H.wxs_free(_ws_envVariable)
+end
+
+function M:EnsureFileAccessible(path)
+    local _ws_path = _H.wxs(path)
+    local _result = _H.to_bool(C.wxPathList_EnsureFileAccessible(self._ptr, _ws_path))
+    _H.wxs_free(_ws_path)
+    return _result
+end
+
+function M:FindAbsoluteValidPath(filename)
+    local _ws_filename = _H.wxs(filename)
+    local _result = _H.cstr_to_str(C.wxPathList_FindAbsoluteValidPath(self._ptr, _ws_filename))
     _H.wxs_free(_ws_filename)
     return _result
 end

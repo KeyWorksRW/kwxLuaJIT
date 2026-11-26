@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxevent_gen")
+local _parent = require("wxcommandevent_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -54,6 +54,54 @@ function M:SetText(text)
     local _ws_text = _H.wxs(text)
     C.wxUpdateUIEvent_SetText(self._ptr, _ws_text)
     _H.wxs_free(_ws_text)
+end
+
+function M:Allow3rdState(b)
+    C.wxUpdateUIEvent_Allow3rdState(self._ptr, _H.from_bool(b))
+end
+
+function M:DisallowCheck()
+    C.wxUpdateUIEvent_DisallowCheck(self._ptr)
+end
+
+function M:Get3StateValue()
+    return C.wxUpdateUIEvent_Get3StateValue(self._ptr)
+end
+
+function M:GetSetShown()
+    return _H.to_bool(C.wxUpdateUIEvent_GetSetShown(self._ptr))
+end
+
+function M:GetShown()
+    return _H.to_bool(C.wxUpdateUIEvent_GetShown(self._ptr))
+end
+
+function M:Is3State()
+    return _H.to_bool(C.wxUpdateUIEvent_Is3State(self._ptr))
+end
+
+function M:IsCheckable()
+    return _H.to_bool(C.wxUpdateUIEvent_IsCheckable(self._ptr))
+end
+
+function M:Show(show)
+    C.wxUpdateUIEvent_Show(self._ptr, _H.from_bool(show))
+end
+
+function M.GetMode()
+    return C.wxUpdateUIEvent_GetMode()
+end
+
+function M.GetUpdateInterval()
+    return C.wxUpdateUIEvent_GetUpdateInterval()
+end
+
+function M.ResetUpdateTime()
+    C.wxUpdateUIEvent_ResetUpdateTime()
+end
+
+function M.SetUpdateInterval(updateInterval)
+    C.wxUpdateUIEvent_SetUpdateInterval(updateInterval)
 end
 
 return M

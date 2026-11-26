@@ -22,4 +22,106 @@ function M.IsTextFormat(format)
     return _H.to_bool(C.wxConnectionBase_IsTextFormat(format))
 end
 
+function M:Disconnect()
+    return _H.to_bool(C.wxConnectionBase_Disconnect(self._ptr))
+end
+
+function M:Request(item, size, format)
+    local _ws_item = _H.wxs(item)
+    local _result = C.wxConnectionBase_Request(self._ptr, _ws_item, _H.ptr(size), format)
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:OnPoke(topic, item, data, size, format)
+    local _ws_topic = _H.wxs(topic)
+    local _ws_item = _H.wxs(item)
+    local _result = _H.to_bool(C.wxConnectionBase_OnPoke(self._ptr, _ws_topic, _ws_item, _H.ptr(data), size, format))
+    _H.wxs_free(_ws_topic)
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:ExecuteStr(s, size)
+    return _H.to_bool(C.wxConnectionBase_ExecuteStr(self._ptr, s, size))
+end
+
+function M:Execute(s)
+    local _ws_s = _H.wxs(s)
+    local _result = _H.to_bool(C.wxConnectionBase_Execute(self._ptr, _ws_s))
+    _H.wxs_free(_ws_s)
+    return _result
+end
+
+function M:PokeStr(item, s, size)
+    local _ws_item = _H.wxs(item)
+    local _result = _H.to_bool(C.wxConnectionBase_PokeStr(self._ptr, _ws_item, s, size))
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:Poke(item, s)
+    local _ws_item = _H.wxs(item)
+    local _ws_s = _H.wxs(s)
+    local _result = _H.to_bool(C.wxConnectionBase_Poke(self._ptr, _ws_item, _ws_s))
+    _H.wxs_free(_ws_item)
+    _H.wxs_free(_ws_s)
+    return _result
+end
+
+function M:AdviseStr(item, s, size)
+    local _ws_item = _H.wxs(item)
+    local _result = _H.to_bool(C.wxConnectionBase_AdviseStr(self._ptr, _ws_item, s, size))
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:Advise(item, s)
+    local _ws_item = _H.wxs(item)
+    local _ws_s = _H.wxs(s)
+    local _result = _H.to_bool(C.wxConnectionBase_Advise(self._ptr, _ws_item, _ws_s))
+    _H.wxs_free(_ws_item)
+    _H.wxs_free(_ws_s)
+    return _result
+end
+
+function M:GetBufferAtLeast(bytes)
+    return C.wxConnectionBase_GetBufferAtLeast(self._ptr, bytes)
+end
+
+function M:GetConnected()
+    return _H.to_bool(C.wxConnectionBase_GetConnected(self._ptr))
+end
+
+function M:SetConnected(c)
+    C.wxConnectionBase_SetConnected(self._ptr, _H.from_bool(c))
+end
+
+function M:OnExec(topic, data)
+    local _ws_topic = _H.wxs(topic)
+    local _ws_data = _H.wxs(data)
+    local _result = _H.to_bool(C.wxConnectionBase_OnExec(self._ptr, _ws_topic, _ws_data))
+    _H.wxs_free(_ws_topic)
+    _H.wxs_free(_ws_data)
+    return _result
+end
+
+function M:OnStartAdvise(topic, item)
+    local _ws_topic = _H.wxs(topic)
+    local _ws_item = _H.wxs(item)
+    local _result = _H.to_bool(C.wxConnectionBase_OnStartAdvise(self._ptr, _ws_topic, _ws_item))
+    _H.wxs_free(_ws_topic)
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:OnStopAdvise(topic, item)
+    local _ws_topic = _H.wxs(topic)
+    local _ws_item = _H.wxs(item)
+    local _result = _H.to_bool(C.wxConnectionBase_OnStopAdvise(self._ptr, _ws_topic, _ws_item))
+    _H.wxs_free(_ws_topic)
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
 return M

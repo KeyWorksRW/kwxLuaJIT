@@ -25,6 +25,34 @@ function M.Create(parent, id, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetKeyTip()
+    return _H.cstr_to_str(C.wxRibbonGallery_GetKeyTip(self._ptr))
+end
+
+function M:HasFocusableItems()
+    return _H.to_bool(C.wxRibbonGallery_HasFocusableItems(self._ptr))
+end
+
+function M:FocusFirstItem()
+    return _H.to_bool(C.wxRibbonGallery_FocusFirstItem(self._ptr))
+end
+
+function M:FocusLastItem()
+    return _H.to_bool(C.wxRibbonGallery_FocusLastItem(self._ptr))
+end
+
+function M:FocusNextItem(forward)
+    return _H.to_bool(C.wxRibbonGallery_FocusNextItem(self._ptr, _H.from_bool(forward)))
+end
+
+function M:ClearFocusedItem()
+    C.wxRibbonGallery_ClearFocusedItem(self._ptr)
+end
+
+function M:ActivateFocusedItem(dropdown)
+    C.wxRibbonGallery_ActivateFocusedItem(self._ptr, _H.from_bool(dropdown))
+end
+
 function M:GetItemClientObject(item)
     return C.wxRibbonGallery_GetItemClientObject(self._ptr, _H.ptr(item))
 end
@@ -40,11 +68,11 @@ function M:SetKeyTip(keytip)
 end
 
 function M:Append(bitmap, id)
-    return C.wxRibbonGallery_Append(self._ptr, _H.ptr(bitmap), id)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_Append(self._ptr, _H.ptr(bitmap), id))
 end
 
 function M:Append_WithClientData(bitmap, id, clientData)
-    return C.wxRibbonGallery_Append_WithClientData(self._ptr, _H.ptr(bitmap), id, _H.ptr(clientData))
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_Append_WithClientData(self._ptr, _H.ptr(bitmap), id, _H.ptr(clientData)))
 end
 
 function M:Clear()
@@ -60,7 +88,7 @@ function M:GetCount()
 end
 
 function M:GetItem(index)
-    return C.wxRibbonGallery_GetItem(self._ptr, index)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_GetItem(self._ptr, index))
 end
 
 function M:SetSelection(item)
@@ -68,15 +96,15 @@ function M:SetSelection(item)
 end
 
 function M:GetSelection()
-    return C.wxRibbonGallery_GetSelection(self._ptr)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_GetSelection(self._ptr))
 end
 
 function M:GetHoveredItem()
-    return C.wxRibbonGallery_GetHoveredItem(self._ptr)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_GetHoveredItem(self._ptr))
 end
 
 function M:GetActiveItem()
-    return C.wxRibbonGallery_GetActiveItem(self._ptr)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_GetActiveItem(self._ptr))
 end
 
 function M:SetItemClientData(item, data)

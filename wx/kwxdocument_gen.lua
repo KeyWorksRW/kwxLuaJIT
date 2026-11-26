@@ -104,6 +104,14 @@ function M:SetOnOpenDocumentResult(result)
     C.kwxDocument_SetOnOpenDocumentResult(self._ptr, _H.from_bool(result))
 end
 
+function M:SetOnLoadObjectWithData(pFunction, data)
+    C.kwxDocument_SetOnLoadObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnSaveObjectWithData(pFunction, data)
+    C.kwxDocument_SetOnSaveObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
 function M:OnCreateBase(path, flags)
     local _ws_path = _H.wxs(path)
     local _result = _H.to_bool(C.kwxDocument_OnCreateBase(self._ptr, _ws_path, flags))

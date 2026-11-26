@@ -37,4 +37,28 @@ function M:SetActiveColour(colour)
     C.wxAuiFlatTabArt_SetActiveColour(self._ptr, _H.ptr(colour))
 end
 
+function M:GetNormalFont()
+    return _H.wrap("wxfont_gen", C.wxAuiFlatTabArt_GetNormalFont(self._ptr), true)
+end
+
+function M:GetSelectedFont()
+    return _H.wrap("wxfont_gen", C.wxAuiFlatTabArt_GetSelectedFont(self._ptr), true)
+end
+
+function M:UpdateColoursFromSystem()
+    C.wxAuiFlatTabArt_UpdateColoursFromSystem(self._ptr)
+end
+
+function M:UpdateDpi()
+    C.wxAuiFlatTabArt_UpdateDpi(self._ptr)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxAuiFlatTabArt_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

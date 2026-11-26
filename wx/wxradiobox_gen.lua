@@ -15,6 +15,9 @@ function M.FromPtr(ptr, owned)
     return setmetatable({ _ptr = ptr, _borrowed = not owned }, MT)
 end
 
+local _mixin_wxItemContainerImmutable = require("wxitemcontainerimmutable_gen")
+for _k, _v in pairs(_mixin_wxItemContainerImmutable) do if M[_k] == nil then M[_k] = _v end end
+
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
@@ -25,6 +28,30 @@ function M.Create(parent, id, text, left, top, width, height, n, strings, dimens
     _H.wxs_free(_ws_text)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:GetItemHelpText(n)
+    return _H.cstr_to_str(C.wxRadioBox_GetItemHelpText(self._ptr, n))
+end
+
+function M:GetItemToolTip(item)
+    return _H.wrap("wxtooltip_gen", C.wxRadioBox_GetItemToolTip(self._ptr, item))
+end
+
+function M:HasToolTips()
+    return _H.to_bool(C.wxRadioBox_HasToolTips(self._ptr))
+end
+
+function M:SetItemHelpText(n, helpText)
+    local _ws_helpText = _H.wxs(helpText)
+    C.wxRadioBox_SetItemHelpText(self._ptr, n, _ws_helpText)
+    _H.wxs_free(_ws_helpText)
+end
+
+function M:SetItemToolTip(item, text)
+    local _ws_text = _H.wxs(text)
+    C.wxRadioBox_SetItemToolTip(self._ptr, item, _ws_text)
+    _H.wxs_free(_ws_text)
 end
 
 function M:Enable(n, enable)

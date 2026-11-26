@@ -53,6 +53,12 @@ function M:SetUser(user)
     _H.wxs_free(_ws_user)
 end
 
+function M:GetCredentials(user_out, password_out)
+    local _ws_user_out = _H.wxs(user_out)
+    C.wxCredentialEntryDialog_GetCredentials(self._ptr, _ws_user_out, _H.ptr(password_out))
+    _H.wxs_free(_ws_user_out)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -51,6 +51,26 @@ function M:GetSize()
     return _H.wrap("wxsize_gen", C.wxMetafile_GetSize(self._ptr), true)
 end
 
+function M:IsNull()
+    return _H.to_bool(C.wxMetafile_IsNull(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxMetafile_Ok(self._ptr))
+end
+
+function M:IsFree()
+    return _H.to_bool(C.wxMetafile_IsFree(self._ptr))
+end
+
+function M:RealizeResource()
+    return _H.to_bool(C.wxMetafile_RealizeResource(self._ptr))
+end
+
+function M:GetResourceHandle()
+    return C.wxMetafile_GetResourceHandle(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

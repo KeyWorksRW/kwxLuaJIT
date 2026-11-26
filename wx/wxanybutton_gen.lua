@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxcontrol_gen")
+local _parent = require("wxanybuttonbase_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -19,35 +19,35 @@ end
 function M:Ptr() return self._ptr end
 
 function M:GetBitmap()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmap(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmap(self._ptr), true)
 end
 
 function M:GetBitmapLabel()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapLabel(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapLabel(self._ptr), true)
 end
 
 function M:GetBitmapPressed()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapPressed(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapPressed(self._ptr), true)
 end
 
 function M:GetBitmapDisabled()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapDisabled(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapDisabled(self._ptr), true)
 end
 
 function M:GetBitmapCurrent()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapCurrent(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapCurrent(self._ptr), true)
 end
 
 function M:GetBitmapFocus()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapFocus(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapFocus(self._ptr), true)
 end
 
 function M:GetBitmapSelected()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapSelected(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapSelected(self._ptr), true)
 end
 
 function M:GetBitmapHover()
-    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapHover(self._ptr))
+    return _H.wrap("wxbitmap_gen", C.wxAnyButton_GetBitmapHover(self._ptr), true)
 end
 
 function M:SetBitmap(bitmap, dir)

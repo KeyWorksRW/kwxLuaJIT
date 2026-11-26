@@ -91,6 +91,78 @@ function M:SetWidth(width)
     C.wxHeaderColumnSimple_SetWidth(self._ptr, width)
 end
 
+function M:ChangeFlag(flag, set)
+    C.wxHeaderColumnSimple_ChangeFlag(self._ptr, flag, _H.from_bool(set))
+end
+
+function M:ClearFlag(flag)
+    C.wxHeaderColumnSimple_ClearFlag(self._ptr, flag)
+end
+
+function M:GetBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxHeaderColumnSimple_GetBitmap(self._ptr), true)
+end
+
+function M:GetBitmapBundle()
+    return _H.wrap("wxbitmapbundle_gen", C.wxHeaderColumnSimple_GetBitmapBundle(self._ptr), true)
+end
+
+function M:HasFlag(flag)
+    return _H.to_bool(C.wxHeaderColumnSimple_HasFlag(self._ptr, flag))
+end
+
+function M:IsShown()
+    return _H.to_bool(C.wxHeaderColumnSimple_IsShown(self._ptr))
+end
+
+function M:IsHidden()
+    return _H.to_bool(C.wxHeaderColumnSimple_IsHidden(self._ptr))
+end
+
+function M:IsReorderable()
+    return _H.to_bool(C.wxHeaderColumnSimple_IsReorderable(self._ptr))
+end
+
+function M:IsResizeable()
+    return _H.to_bool(C.wxHeaderColumnSimple_IsResizeable(self._ptr))
+end
+
+function M:IsSortable()
+    return _H.to_bool(C.wxHeaderColumnSimple_IsSortable(self._ptr))
+end
+
+function M:SetFlag(flag)
+    C.wxHeaderColumnSimple_SetFlag(self._ptr, flag)
+end
+
+function M:SetHidden(hidden)
+    C.wxHeaderColumnSimple_SetHidden(self._ptr, _H.from_bool(hidden))
+end
+
+function M:SetReorderable(reorderable)
+    C.wxHeaderColumnSimple_SetReorderable(self._ptr, _H.from_bool(reorderable))
+end
+
+function M:SetResizeable(resizable)
+    C.wxHeaderColumnSimple_SetResizeable(self._ptr, _H.from_bool(resizable))
+end
+
+function M:SetSortable(sortable)
+    C.wxHeaderColumnSimple_SetSortable(self._ptr, _H.from_bool(sortable))
+end
+
+function M:ToggleFlag(flag)
+    C.wxHeaderColumnSimple_ToggleFlag(self._ptr, flag)
+end
+
+function M:ToggleSortOrder()
+    C.wxHeaderColumnSimple_ToggleSortOrder(self._ptr)
+end
+
+function M:UnsetAsSortKey()
+    C.wxHeaderColumnSimple_UnsetAsSortKey(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxauidockcoords_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -403,6 +404,34 @@ end
 
 function M:IconBundle(bitmap)
     return _H.wrap("wxauipaneinfo_gen", C.wxAuiPaneInfo_IconBundle(self._ptr, _H.ptr(bitmap)))
+end
+
+function M:IsDestroyOnClose()
+    return _H.to_bool(C.wxAuiPaneInfo_IsDestroyOnClose(self._ptr))
+end
+
+function M:IsHorizontal()
+    return _H.to_bool(C.wxAuiPaneInfo_IsHorizontal(self._ptr))
+end
+
+function M:IsValid()
+    return _H.to_bool(C.wxAuiPaneInfo_IsValid(self._ptr))
+end
+
+function M:IsVertical()
+    return _H.to_bool(C.wxAuiPaneInfo_IsVertical(self._ptr))
+end
+
+function M:IsVerticalOrCenter()
+    return _H.to_bool(C.wxAuiPaneInfo_IsVerticalOrCenter(self._ptr))
+end
+
+function M:Maximize()
+    C.wxAuiPaneInfo_Maximize(self._ptr)
+end
+
+function M:Restore()
+    C.wxAuiPaneInfo_Restore(self._ptr)
 end
 
 --- Delete the underlying C++ object.

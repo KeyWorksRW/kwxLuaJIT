@@ -18,6 +18,14 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:Close()
+    return _H.to_bool(C.wxOutputStream_Close(self._ptr))
+end
+
+function M:TellO()
+    return C.wxOutputStream_TellO(self._ptr)
+end
+
 function M:SeekO(pos, mode)
     return C.wxOutputStream_SeekO(self._ptr, pos, mode)
 end

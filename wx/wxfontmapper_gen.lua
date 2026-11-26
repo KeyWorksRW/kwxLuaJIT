@@ -58,11 +58,49 @@ function M:GetAltForEncoding(encoding, alt_encoding, buffer)
     return _result
 end
 
+function M:GetAltForEncodingInteractive(encoding, alt_encoding, facename, interactive)
+    local _ws_facename = _H.wxs(facename)
+    local _result = _H.to_bool(C.wxFontMapper_GetAltForEncodingInteractive(self._ptr, encoding, alt_encoding, _ws_facename, _H.from_bool(interactive)))
+    _H.wxs_free(_ws_facename)
+    return _result
+end
+
 function M:IsEncodingAvailable(encoding, buffer)
     local _ws_buffer = _H.wxs(buffer)
     local _result = _H.to_bool(C.wxFontMapper_IsEncodingAvailable(self._ptr, encoding, _ws_buffer))
     _H.wxs_free(_ws_buffer)
     return _result
+end
+
+function M:SetConfigPath(prefix)
+    local _ws_prefix = _H.wxs(prefix)
+    C.wxFontMapper_SetConfigPath(self._ptr, _ws_prefix)
+    _H.wxs_free(_ws_prefix)
+end
+
+function M:SetDialogTitle(title)
+    local _ws_title = _H.wxs(title)
+    C.wxFontMapper_SetDialogTitle(self._ptr, _ws_title)
+    _H.wxs_free(_ws_title)
+end
+
+function M.GetDefaultConfigPath()
+    return _H.cstr_to_str(C.wxFontMapper_GetDefaultConfigPath())
+end
+
+function M.GetEncodingFromName(name)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxFontMapper_GetEncodingFromName(_ws_name)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.Reset()
+    C.wxFontMapper_Reset()
+end
+
+function M:IsDummy()
+    return _H.to_bool(C.wxFontMapper_IsDummy(self._ptr))
 end
 
 return M

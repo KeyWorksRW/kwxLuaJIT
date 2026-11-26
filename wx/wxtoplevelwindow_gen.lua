@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxwindow_gen")
+local _parent = require("wxnonownedwindow_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -36,6 +36,18 @@ end
 
 function M.GetDefaultSize()
     return _H.wrap("wxsize_gen", C.wxTopLevelWindow_GetDefaultSize(), true)
+end
+
+function M:GetTmpDefaultItem()
+    return _H.wrap("wxwindow_gen", C.wxTopLevelWindow_GetTmpDefaultItem(self._ptr))
+end
+
+function M:IsVisible()
+    return _H.to_bool(C.wxTopLevelWindow_IsVisible(self._ptr))
+end
+
+function M:GetRectForTopLevelChildren(rect)
+    C.wxTopLevelWindow_GetRectForTopLevelChildren(self._ptr, _H.ptr(rect))
 end
 
 function M:EnableCloseButton(enable)

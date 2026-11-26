@@ -22,4 +22,8 @@ function M:SeekO(pos, mode)
     return C.wxBufferedOutputStream_SeekO(self._ptr, pos, mode)
 end
 
+function M:GetOutputStreamBuffer()
+    return _H.wrap("wxstreambuffer_gen", C.wxBufferedOutputStream_GetOutputStreamBuffer(self._ptr))
+end
+
 return M

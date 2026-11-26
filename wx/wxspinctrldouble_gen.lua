@@ -27,6 +27,34 @@ function M.Create(parent, id, value, x, y, width, height, style, min, max, initi
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetSpinButton()
+    return _H.wrap("wxspinbutton_gen", C.wxSpinCtrlDouble_GetSpinButton(self._ptr))
+end
+
+function M:SetFocusIgnoringChildren()
+    C.wxSpinCtrlDouble_SetFocusIgnoringChildren(self._ptr)
+end
+
+function M:SetSelection(from, to)
+    C.wxSpinCtrlDouble_SetSelection(self._ptr, from, to)
+end
+
+function M:GetBase()
+    return C.wxSpinCtrlDouble_GetBase(self._ptr)
+end
+
+function M:GetSnapToTicks()
+    return _H.to_bool(C.wxSpinCtrlDouble_GetSnapToTicks(self._ptr))
+end
+
+function M:GetTextValue()
+    return _H.cstr_to_str(C.wxSpinCtrlDouble_GetTextValue(self._ptr))
+end
+
+function M:SetSnapToTicks(snapToTicks)
+    C.wxSpinCtrlDouble_SetSnapToTicks(self._ptr, _H.from_bool(snapToTicks))
+end
+
 function M:GetValue()
     return C.wxSpinCtrlDouble_GetValue(self._ptr)
 end

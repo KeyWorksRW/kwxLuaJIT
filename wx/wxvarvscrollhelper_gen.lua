@@ -21,4 +21,64 @@ function M:SetOnOnGetRowHeight(pFunction)
     C.wxVarVScrollHelper_SetOnOnGetRowHeight(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetOnOnGetRowHeightWithData(pFunction, data)
+    C.wxVarVScrollHelper_SetOnOnGetRowHeightWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnGetRowHeightResult(result)
+    C.wxVarVScrollHelper_SetOnGetRowHeightResult(self._ptr, result)
+end
+
+function M:GetPendingRow()
+    return C.wxVarVScrollHelper_GetPendingRow(self._ptr)
+end
+
+function M:SetRowCount(rowCount)
+    C.wxVarVScrollHelper_SetRowCount(self._ptr, rowCount)
+end
+
+function M:GetRowCount()
+    return C.wxVarVScrollHelper_GetRowCount(self._ptr)
+end
+
+function M:GetVisibleBegin()
+    return C.wxVarVScrollHelper_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxVarVScrollHelper_GetVisibleEnd(self._ptr)
+end
+
+function M:IsRowVisible(row)
+    return _H.to_bool(C.wxVarVScrollHelper_IsRowVisible(self._ptr, row))
+end
+
+function M:RefreshRow(row)
+    C.wxVarVScrollHelper_RefreshRow(self._ptr, row)
+end
+
+function M:RefreshRows(from, to)
+    C.wxVarVScrollHelper_RefreshRows(self._ptr, from, to)
+end
+
+function M:ScrollRows(rows)
+    return _H.to_bool(C.wxVarVScrollHelper_ScrollRows(self._ptr, rows))
+end
+
+function M:ScrollRowPages(pages)
+    return _H.to_bool(C.wxVarVScrollHelper_ScrollRowPages(self._ptr, pages))
+end
+
+function M:ScrollToRow(row)
+    return _H.to_bool(C.wxVarVScrollHelper_ScrollToRow(self._ptr, row))
+end
+
+function M:RefreshAll()
+    C.wxVarVScrollHelper_RefreshAll(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxVarVScrollHelper_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
 return M

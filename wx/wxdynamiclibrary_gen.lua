@@ -24,6 +24,15 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxDynamicLibrary_CreateFromName
+function M.CreateFromName(libname, flags)
+    local _ws_libname = _H.wxs(libname)
+    local ptr = C.wxDynamicLibrary_CreateFromName(_ws_libname, flags)
+    _H.wxs_free(_ws_libname)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Load(name, flags)
     local _ws_name = _H.wxs(name)
     local _result = C.wxDynamicLibrary_Load(self._ptr, _ws_name, flags)
@@ -59,6 +68,54 @@ end
 
 function M:GetName()
     return _H.wxs_to_str(C.wxDynamicLibrary_GetName(self._ptr))
+end
+
+function M.ListLoaded()
+    return _H.wrap("kwxdynamiclibrarylist_gen", C.wxDynamicLibrary_ListLoaded(), true)
+end
+
+function M.MSWGetModuleHandle(name, address)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxDynamicLibrary_MSWGetModuleHandle(_ws_name, _H.ptr(address))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:GetByOrdinal(ordinal)
+    return C.wxDynamicLibrary_GetByOrdinal(self._ptr, ordinal)
+end
+
+function M:GetLibHandle()
+    return C.wxDynamicLibrary_GetLibHandle(self._ptr)
+end
+
+function M:GetSymbolAorW(name)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxDynamicLibrary_GetSymbolAorW(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:RawGetSymbol(name)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxDynamicLibrary_RawGetSymbol(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.GetPluginsDirectory()
+    return _H.cstr_to_str(C.wxDynamicLibrary_GetPluginsDirectory())
+end
+
+function M.GetProgramHandle()
+    return C.wxDynamicLibrary_GetProgramHandle()
+end
+
+function M.RawLoad(libname, flags)
+    local _ws_libname = _H.wxs(libname)
+    local _result = C.wxDynamicLibrary_RawLoad(_ws_libname, flags)
+    _H.wxs_free(_ws_libname)
+    return _result
 end
 
 --- Delete the underlying C++ object.

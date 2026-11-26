@@ -72,6 +72,38 @@ function M:ShouldInheritColours()
     return _H.to_bool(C.wxTextCtrl_ShouldInheritColours(self._ptr))
 end
 
+function M:IsRich()
+    return _H.to_bool(C.wxTextCtrl_IsRich(self._ptr))
+end
+
+function M:GetRichVersion()
+    return C.wxTextCtrl_GetRichVersion(self._ptr)
+end
+
+function M:IsInkEdit()
+    return _H.to_bool(C.wxTextCtrl_IsInkEdit(self._ptr))
+end
+
+function M:ShowNativeCaret()
+    return _H.to_bool(C.wxTextCtrl_ShowNativeCaret(self._ptr))
+end
+
+function M:HideNativeCaret()
+    return _H.to_bool(C.wxTextCtrl_HideNativeCaret(self._ptr))
+end
+
+function M:GetProofCheckOptions()
+    return C.wxTextCtrl_GetProofCheckOptions(self._ptr)
+end
+
+function M:GetProofCheckLanguage()
+    return _H.cstr_to_str(C.wxTextCtrl_GetProofCheckLanguage(self._ptr))
+end
+
+function M:EnableProofCheck()
+    return _H.to_bool(C.wxTextCtrl_EnableProofCheck(self._ptr))
+end
+
 function M:AppendText(text)
     local _ws_text = _H.wxs(text)
     C.wxTextCtrl_AppendText(self._ptr, _ws_text)

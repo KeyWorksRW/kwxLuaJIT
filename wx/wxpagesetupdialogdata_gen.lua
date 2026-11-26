@@ -32,6 +32,14 @@ function M.CreateFromData(printData)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:IsOk()
+    return _H.to_bool(C.wxPageSetupDialogData_IsOk(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxPageSetupDialogData_Ok(self._ptr))
+end
+
 function M:Assign(data)
     C.wxPageSetupDialogData_Assign(self._ptr, _H.ptr(data))
 end

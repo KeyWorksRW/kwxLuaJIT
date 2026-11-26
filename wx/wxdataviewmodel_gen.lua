@@ -229,4 +229,16 @@ function M:DecRef()
     C.wxDataViewModel_DecRef(self._ptr)
 end
 
+function M:GetRefCount()
+    return C.wxDataViewModel_GetRefCount(self._ptr)
+end
+
+function M:IsListModel()
+    return _H.to_bool(C.wxDataViewModel_IsListModel(self._ptr))
+end
+
+function M:IsVirtualListModel()
+    return _H.to_bool(C.wxDataViewModel_IsVirtualListModel(self._ptr))
+end
+
 return M

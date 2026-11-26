@@ -36,4 +36,8 @@ function M:EnableMarkup(enable)
     C.wxDataViewTextRenderer_EnableMarkup(self._ptr, _H.from_bool(enable))
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewTextRenderer_GetDefaultType())
+end
+
 return M

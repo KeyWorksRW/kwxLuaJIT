@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxcommandevent_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -191,6 +192,46 @@ end
 
 function M:SetY(val)
     C.wxStyledTextEvent_SetY(self._ptr, val)
+end
+
+function M:GetAnnotationsLinesAdded()
+    return C.wxStyledTextEvent_GetAnnotationsLinesAdded(self._ptr)
+end
+
+function M:GetDragFlags()
+    return C.wxStyledTextEvent_GetDragFlags(self._ptr)
+end
+
+function M:GetListCompletionMethod()
+    return C.wxStyledTextEvent_GetListCompletionMethod(self._ptr)
+end
+
+function M:GetToken()
+    return C.wxStyledTextEvent_GetToken(self._ptr)
+end
+
+function M:GetUpdated()
+    return C.wxStyledTextEvent_GetUpdated(self._ptr)
+end
+
+function M:SetAnnotationLinesAdded(val)
+    C.wxStyledTextEvent_SetAnnotationLinesAdded(self._ptr, val)
+end
+
+function M:SetDragFlags(flags)
+    C.wxStyledTextEvent_SetDragFlags(self._ptr, flags)
+end
+
+function M:SetListCompletionMethod(val)
+    C.wxStyledTextEvent_SetListCompletionMethod(self._ptr, val)
+end
+
+function M:SetToken(val)
+    C.wxStyledTextEvent_SetToken(self._ptr, val)
+end
+
+function M:SetUpdated(val)
+    C.wxStyledTextEvent_SetUpdated(self._ptr, val)
 end
 
 return M

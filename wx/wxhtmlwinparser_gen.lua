@@ -18,12 +18,16 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetHTMLWindow()
+    return _H.wrap("wxwindow_gen", C.wxHtmlWinParser_GetHTMLWindow(self._ptr))
+end
+
 function M:GetContainer()
     return _H.wrap("wxhtmlcontainercell_gen", C.wxHtmlWinParser_GetContainer(self._ptr))
 end
 
 function M:GetWindowInterface()
-    return C.wxHtmlWinParser_GetWindowInterface(self._ptr)
+    return _H.wrap("wxhtmlwindowinterface_gen", C.wxHtmlWinParser_GetWindowInterface(self._ptr))
 end
 
 return M

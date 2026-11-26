@@ -156,7 +156,7 @@ function M:StretchBlit(dstX, dstY, dstWidth, dstHeight, source, srcX, srcY, srcW
 end
 
 function M:GetAsBitmap(x, y, width, height, useRect)
-    return _H.wrap("wxbitmap_gen", C.wxDC_GetAsBitmap(self._ptr, x, y, width, height, _H.from_bool(useRect)))
+    return _H.wrap("wxbitmap_gen", C.wxDC_GetAsBitmap(self._ptr, x, y, width, height, _H.from_bool(useRect)), true)
 end
 
 function M:DrawSpline(x1, y1, x2, y2, x3, y3)
@@ -537,6 +537,22 @@ end
 
 function M:StartPage()
     C.wxDC_StartPage(self._ptr)
+end
+
+function M:GetSizeValue()
+    return _H.wrap("wxsize_gen", C.wxDC_GetSizeValue(self._ptr), true)
+end
+
+function M:GetSizeMMValue()
+    return _H.wrap("wxsize_gen", C.wxDC_GetSizeMMValue(self._ptr), true)
+end
+
+function M:GetTransformMatrix()
+    return _H.wrap("wxaffinematrix2d_gen", C.wxDC_GetTransformMatrix(self._ptr), true)
+end
+
+function M:ResetTransformMatrix()
+    C.wxDC_ResetTransformMatrix(self._ptr)
 end
 
 --- Delete the underlying C++ object.

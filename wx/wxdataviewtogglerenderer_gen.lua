@@ -36,4 +36,8 @@ function M:ShowAsRadio(radio)
     C.wxDataViewToggleRenderer_ShowAsRadio(self._ptr, _H.from_bool(radio))
 end
 
+function M.GetDefaultType()
+    return _H.cstr_to_str(C.wxDataViewToggleRenderer_GetDefaultType())
+end
+
 return M

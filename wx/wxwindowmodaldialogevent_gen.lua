@@ -29,6 +29,10 @@ function M:GetDialog()
     return _H.wrap("wxdialog_gen", C.wxWindowModalDialogEvent_GetDialog(self._ptr))
 end
 
+function M:GetReturnCode()
+    return C.wxWindowModalDialogEvent_GetReturnCode(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

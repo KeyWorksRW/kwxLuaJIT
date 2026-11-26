@@ -18,6 +18,50 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:Clone()
+    return _H.wrap("wxevent_gen", C.wxGridRangeSelectEvent_Clone(self._ptr))
+end
+
+function M:CmdDown()
+    return _H.to_bool(C.wxGridRangeSelectEvent_CmdDown(self._ptr))
+end
+
+function M:GetModifiers()
+    return C.wxGridRangeSelectEvent_GetModifiers(self._ptr)
+end
+
+function M:HasAnyModifiers()
+    return _H.to_bool(C.wxGridRangeSelectEvent_HasAnyModifiers(self._ptr))
+end
+
+function M:HasModifiers()
+    return _H.to_bool(C.wxGridRangeSelectEvent_HasModifiers(self._ptr))
+end
+
+function M:RawControlDown()
+    return _H.to_bool(C.wxGridRangeSelectEvent_RawControlDown(self._ptr))
+end
+
+function M:SetAltDown(down)
+    C.wxGridRangeSelectEvent_SetAltDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetControlDown(down)
+    C.wxGridRangeSelectEvent_SetControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMetaDown(down)
+    C.wxGridRangeSelectEvent_SetMetaDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRawControlDown(down)
+    C.wxGridRangeSelectEvent_SetRawControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetShiftDown(down)
+    C.wxGridRangeSelectEvent_SetShiftDown(self._ptr, _H.from_bool(down))
+end
+
 function M:GetTopLeftCoords(col, row)
     C.wxGridRangeSelectEvent_GetTopLeftCoords(self._ptr, col, row)
 end

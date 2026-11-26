@@ -24,6 +24,37 @@ function M.Create(colour, width, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxGraphicsPenInfo_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxGraphicsPenInfo_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:SetColour(colour)
+    C.wxGraphicsPenInfo_SetColour(self._ptr, _H.ptr(colour))
+end
+
+function M:SetStyle(style)
+    C.wxGraphicsPenInfo_SetStyle(self._ptr, style)
+end
+
+function M:SetStipple(stipple)
+    C.wxGraphicsPenInfo_SetStipple(self._ptr, _H.ptr(stipple))
+end
+
+function M:SetDashes(nb_dashes, dash)
+    C.wxGraphicsPenInfo_SetDashes(self._ptr, nb_dashes, _H.ptr(dash))
+end
+
+function M:SetJoin(join)
+    C.wxGraphicsPenInfo_SetJoin(self._ptr, join)
+end
+
+function M:SetCap(cap)
+    C.wxGraphicsPenInfo_SetCap(self._ptr, cap)
+end
+
 function M:SetWidth(width)
     C.wxGraphicsPenInfo_SetWidth(self._ptr, width)
 end
@@ -42,6 +73,98 @@ end
 
 function M:SetRadialGradientStops(startX, startY, endX, endY, radius, stops)
     C.wxGraphicsPenInfo_SetRadialGradientStops(self._ptr, startX, startY, endX, endY, radius, _H.ptr(stops))
+end
+
+function M:Join(join)
+    C.wxGraphicsPenInfo_Join(self._ptr, join)
+end
+
+function M:LinearGradient(x_start, y_start, x_end, y_end, start_colour, end_colour)
+    C.wxGraphicsPenInfo_LinearGradient(self._ptr, x_start, y_start, x_end, y_end, _H.ptr(start_colour), _H.ptr(end_colour))
+end
+
+function M:LinearGradientStops(x_start, y_start, x_end, y_end, stops)
+    C.wxGraphicsPenInfo_LinearGradientStops(self._ptr, x_start, y_start, x_end, y_end, _H.ptr(stops))
+end
+
+function M:RadialGradient(start_x, start_y, end_x, end_y, radius, outer_colour, centre_colour)
+    C.wxGraphicsPenInfo_RadialGradient(self._ptr, start_x, start_y, end_x, end_y, radius, _H.ptr(outer_colour), _H.ptr(centre_colour))
+end
+
+function M:RadialGradientStops(start_x, start_y, end_x, end_y, radius, stops)
+    C.wxGraphicsPenInfo_RadialGradientStops(self._ptr, start_x, start_y, end_x, end_y, radius, _H.ptr(stops))
+end
+
+function M:GetCap()
+    return C.wxGraphicsPenInfo_GetCap(self._ptr)
+end
+
+function M:GetColour()
+    return _H.wrap("wxcolour_gen", C.wxGraphicsPenInfo_GetColour(self._ptr), true)
+end
+
+function M:GetDashCount()
+    return C.wxGraphicsPenInfo_GetDashCount(self._ptr)
+end
+
+function M:GetGradientType()
+    return C.wxGraphicsPenInfo_GetGradientType(self._ptr)
+end
+
+function M:GetJoin()
+    return C.wxGraphicsPenInfo_GetJoin(self._ptr)
+end
+
+function M:GetStipple()
+    return _H.wrap("wxbitmap_gen", C.wxGraphicsPenInfo_GetStipple(self._ptr), true)
+end
+
+function M:GetStyle()
+    return C.wxGraphicsPenInfo_GetStyle(self._ptr)
+end
+
+function M:IsTransparent()
+    return _H.to_bool(C.wxGraphicsPenInfo_IsTransparent(self._ptr))
+end
+
+function M:GetWidth()
+    return C.wxGraphicsPenInfo_GetWidth(self._ptr)
+end
+
+function M:GetX1()
+    return C.wxGraphicsPenInfo_GetX1(self._ptr)
+end
+
+function M:GetY1()
+    return C.wxGraphicsPenInfo_GetY1(self._ptr)
+end
+
+function M:GetX2()
+    return C.wxGraphicsPenInfo_GetX2(self._ptr)
+end
+
+function M:GetY2()
+    return C.wxGraphicsPenInfo_GetY2(self._ptr)
+end
+
+function M:GetStartX()
+    return C.wxGraphicsPenInfo_GetStartX(self._ptr)
+end
+
+function M:GetStartY()
+    return C.wxGraphicsPenInfo_GetStartY(self._ptr)
+end
+
+function M:GetEndX()
+    return C.wxGraphicsPenInfo_GetEndX(self._ptr)
+end
+
+function M:GetEndY()
+    return C.wxGraphicsPenInfo_GetEndY(self._ptr)
+end
+
+function M:GetRadius()
+    return C.wxGraphicsPenInfo_GetRadius(self._ptr)
 end
 
 --- Delete the underlying C++ object.

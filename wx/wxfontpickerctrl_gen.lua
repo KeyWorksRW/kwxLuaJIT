@@ -25,8 +25,31 @@ function M.Create(parent, id, initial, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetFocusIgnoringChildren()
+    C.wxFontPickerCtrl_SetFocusIgnoringChildren(self._ptr)
+end
+
+function M:GetSelectedColour()
+    return _H.wrap("wxcolour_gen", C.wxFontPickerCtrl_GetSelectedColour(self._ptr), true)
+end
+
+function M:GetMinPointSize()
+    return C.wxFontPickerCtrl_GetMinPointSize(self._ptr)
+end
+
+function M:SetMinPointSize(min)
+    C.wxFontPickerCtrl_SetMinPointSize(self._ptr, min)
+end
+
+function M:String2Font(font)
+    local _ws_font = _H.wxs(font)
+    local _result = _H.wrap("wxfont_gen", C.wxFontPickerCtrl_String2Font(self._ptr, _ws_font), true)
+    _H.wxs_free(_ws_font)
+    return _result
+end
+
 function M:GetSelectedFont()
-    return _H.wrap("wxfont_gen", C.wxFontPickerCtrl_GetSelectedFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFontPickerCtrl_GetSelectedFont(self._ptr), true)
 end
 
 function M:SetSelectedFont(font)

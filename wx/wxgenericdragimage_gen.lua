@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxobject_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -34,6 +35,18 @@ end
 
 function M:UpdateBackingFromWindow(windowDC, destDC, x, y, width, height, xdest, ydest, destWidth, destHeight)
     return _H.to_bool(C.wxGenericDragImage_UpdateBackingFromWindow(self._ptr, _H.ptr(windowDC), _H.ptr(destDC), x, y, width, height, xdest, ydest, destWidth, destHeight))
+end
+
+function M:EndDrag()
+    return _H.to_bool(C.wxGenericDragImage_EndDrag(self._ptr))
+end
+
+function M:Hide()
+    return _H.to_bool(C.wxGenericDragImage_Hide(self._ptr))
+end
+
+function M:Show()
+    return _H.to_bool(C.wxGenericDragImage_Show(self._ptr))
 end
 
 return M

@@ -32,6 +32,34 @@ function M.CreateFromData(printData)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetEnableCurrentPage()
+    return _H.to_bool(C.wxPrintDialogData_GetEnableCurrentPage(self._ptr))
+end
+
+function M:GetMaxPageRanges()
+    return C.wxPrintDialogData_GetMaxPageRanges(self._ptr)
+end
+
+function M:GetSpecifiedPages()
+    return _H.to_bool(C.wxPrintDialogData_GetSpecifiedPages(self._ptr))
+end
+
+function M:IsOk()
+    return _H.to_bool(C.wxPrintDialogData_IsOk(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxPrintDialogData_Ok(self._ptr))
+end
+
+function M:SetCurrentPage(flag)
+    C.wxPrintDialogData_SetCurrentPage(self._ptr, _H.from_bool(flag))
+end
+
+function M:SetMaxPageRanges(max_page_ranges)
+    C.wxPrintDialogData_SetMaxPageRanges(self._ptr, max_page_ranges)
+end
+
 function M:Assign(data)
     C.wxPrintDialogData_Assign(self._ptr, _H.ptr(data))
 end

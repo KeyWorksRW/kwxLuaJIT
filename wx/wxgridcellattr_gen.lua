@@ -17,6 +17,62 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:CanOverflow()
+    return _H.to_bool(C.wxGridCellAttr_CanOverflow(self._ptr))
+end
+
+function M:GetClientData()
+    return C.wxGridCellAttr_GetClientData(self._ptr)
+end
+
+function M:GetClientObject()
+    return _H.wrap("wxclientdata_gen", C.wxGridCellAttr_GetClientObject(self._ptr))
+end
+
+function M:GetFitMode()
+    return _H.wrap("wxgridfitmode_gen", C.wxGridCellAttr_GetFitMode(self._ptr), true)
+end
+
+function M:GetKind()
+    return C.wxGridCellAttr_GetKind(self._ptr)
+end
+
+function M:GetNonDefaultAlignment(hAlign, vAlign)
+    C.wxGridCellAttr_GetNonDefaultAlignment(self._ptr, hAlign, vAlign)
+end
+
+function M:GetOverflow()
+    return _H.to_bool(C.wxGridCellAttr_GetOverflow(self._ptr))
+end
+
+function M:GetRefCount()
+    return C.wxGridCellAttr_GetRefCount(self._ptr)
+end
+
+function M:GetSize(numRows, numCols)
+    C.wxGridCellAttr_GetSize(self._ptr, numRows, numCols)
+end
+
+function M:HasOverflowMode()
+    return _H.to_bool(C.wxGridCellAttr_HasOverflowMode(self._ptr))
+end
+
+function M:HasReadWriteMode()
+    return _H.to_bool(C.wxGridCellAttr_HasReadWriteMode(self._ptr))
+end
+
+function M:HasSize()
+    return _H.to_bool(C.wxGridCellAttr_HasSize(self._ptr))
+end
+
+function M:SetOverflow(allow)
+    C.wxGridCellAttr_SetOverflow(self._ptr, _H.from_bool(allow))
+end
+
+function M:SetSize(numRows, numCols)
+    C.wxGridCellAttr_SetSize(self._ptr, numRows, numCols)
+end
+
 function M.Ctor()
     return _H.wrap("wxgridcellattr_gen", C.wxGridCellAttr_Ctor())
 end

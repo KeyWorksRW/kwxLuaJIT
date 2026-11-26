@@ -26,7 +26,7 @@ function M.Create(generator, id, font)
 end
 
 function M:GetFont()
-    return _H.wrap("wxfont_gen", C.wxFontPickerEvent_GetFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxFontPickerEvent_GetFont(self._ptr), true)
 end
 
 function M:SetFont(font)

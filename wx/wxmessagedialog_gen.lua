@@ -29,6 +29,46 @@ function M.Create(parent, message, caption, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetCancelLabel()
+    return _H.cstr_to_str(C.wxMessageDialog_GetCancelLabel(self._ptr))
+end
+
+function M:GetCaption()
+    return _H.cstr_to_str(C.wxMessageDialog_GetCaption(self._ptr))
+end
+
+function M:GetHelpLabel()
+    return _H.cstr_to_str(C.wxMessageDialog_GetHelpLabel(self._ptr))
+end
+
+function M:GetMessageDialogStyle()
+    return C.wxMessageDialog_GetMessageDialogStyle(self._ptr)
+end
+
+function M:GetNoLabel()
+    return _H.cstr_to_str(C.wxMessageDialog_GetNoLabel(self._ptr))
+end
+
+function M:GetOKLabel()
+    return _H.cstr_to_str(C.wxMessageDialog_GetOKLabel(self._ptr))
+end
+
+function M:GetYesLabel()
+    return _H.cstr_to_str(C.wxMessageDialog_GetYesLabel(self._ptr))
+end
+
+function M:HasCustomLabels()
+    return _H.to_bool(C.wxMessageDialog_HasCustomLabels(self._ptr))
+end
+
+function M:SetMessageDialogStyle(style)
+    C.wxMessageDialog_SetMessageDialogStyle(self._ptr, style)
+end
+
+function M.GetMessageFont()
+    return _H.wrap("wxfont_gen", C.wxMessageDialog_GetMessageFont(), true)
+end
+
 function M:ShowModal()
     return C.wxMessageDialog_ShowModal(self._ptr)
 end
@@ -94,6 +134,26 @@ function M:SetHelpLabel(label)
     local _result = _H.to_bool(C.wxMessageDialog_SetHelpLabel(self._ptr, _ws_label))
     _H.wxs_free(_ws_label)
     return _result
+end
+
+function M:SetOKLabelId(labelId)
+    return _H.to_bool(C.wxMessageDialog_SetOKLabelId(self._ptr, labelId))
+end
+
+function M:SetOKCancelLabelsId(okId, cancelId)
+    return _H.to_bool(C.wxMessageDialog_SetOKCancelLabelsId(self._ptr, okId, cancelId))
+end
+
+function M:SetYesNoLabelsId(yesId, noId)
+    return _H.to_bool(C.wxMessageDialog_SetYesNoLabelsId(self._ptr, yesId, noId))
+end
+
+function M:SetYesNoCancelLabelsId(yesId, noId, cancelId)
+    return _H.to_bool(C.wxMessageDialog_SetYesNoCancelLabelsId(self._ptr, yesId, noId, cancelId))
+end
+
+function M:SetHelpLabelId(labelId)
+    return _H.to_bool(C.wxMessageDialog_SetHelpLabelId(self._ptr, labelId))
 end
 
 --- Delete the underlying C++ object.

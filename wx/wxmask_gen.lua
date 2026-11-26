@@ -32,4 +32,8 @@ function M.CreateColoured(bitmap, colour)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxMask_GetBitmap(self._ptr), true)
+end
+
 return M

@@ -37,6 +37,10 @@ function M:Initialize()
     C.wxPreviewFrame_Initialize(self._ptr)
 end
 
+function M:GetControlBar()
+    return _H.wrap("wxpreviewcontrolbar_gen", C.wxPreviewFrame_GetControlBar(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

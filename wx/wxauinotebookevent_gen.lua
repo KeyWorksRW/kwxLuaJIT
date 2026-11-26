@@ -29,4 +29,12 @@ function M:GetDragSource()
     return _H.wrap("wxauinotebook_gen", C.wxAuiNotebookEvent_GetDragSource(self._ptr))
 end
 
+function M:SetOldSelection(nOldSel)
+    C.wxAuiNotebookEvent_SetOldSelection(self._ptr, nOldSel)
+end
+
+function M:SetSelection(nSel)
+    C.wxAuiNotebookEvent_SetSelection(self._ptr, nSel)
+end
+
 return M

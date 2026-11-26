@@ -47,6 +47,30 @@ function M:Resume()
     C.wxGenericProgressDialog_Resume(self._ptr)
 end
 
+function M:GetMessage()
+    return _H.cstr_to_str(C.wxGenericProgressDialog_GetMessage(self._ptr))
+end
+
+function M:GetRange()
+    return C.wxGenericProgressDialog_GetRange(self._ptr)
+end
+
+function M:GetValue()
+    return C.wxGenericProgressDialog_GetValue(self._ptr)
+end
+
+function M:SetRange(maximum)
+    C.wxGenericProgressDialog_SetRange(self._ptr, maximum)
+end
+
+function M:WasCancelled()
+    return _H.to_bool(C.wxGenericProgressDialog_WasCancelled(self._ptr))
+end
+
+function M:WasSkipped()
+    return _H.to_bool(C.wxGenericProgressDialog_WasSkipped(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

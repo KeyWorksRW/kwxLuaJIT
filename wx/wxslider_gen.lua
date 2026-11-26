@@ -25,6 +25,14 @@ function M.Create(parent, id, init, minVal, maxVal, left, top, width, height, st
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetMin(minValue)
+    C.wxSlider_SetMin(self._ptr, minValue)
+end
+
+function M:SetMax(maxValue)
+    C.wxSlider_SetMax(self._ptr, maxValue)
+end
+
 function M:ClearSel()
     C.wxSlider_ClearSel(self._ptr)
 end

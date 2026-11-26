@@ -79,4 +79,8 @@ function M:SaveFile(image, stream, verbose)
     return _H.to_bool(C.wxImageHandler_SaveFile(self._ptr, _H.ptr(image), _H.ptr(stream), _H.from_bool(verbose)))
 end
 
+function M:GetAltExtensions()
+    return _H.wrap("wxarraystring_gen", C.wxImageHandler_GetAltExtensions(self._ptr))
+end
+
 return M

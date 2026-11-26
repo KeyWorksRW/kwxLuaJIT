@@ -39,6 +39,10 @@ function M:SetItemData(item, data)
     C.wxTreeListCtrl_SetItemData(self._ptr, _H.ptr(item), _H.ptr(data))
 end
 
+function M:SetItemComparator(comparator)
+    C.wxTreeListCtrl_SetItemComparator(self._ptr, _H.ptr(comparator))
+end
+
 function M:AppendColumn(title, width, align, flags)
     local _ws_title = _H.wxs(title)
     local _result = C.wxTreeListCtrl_AppendColumn(self._ptr, _ws_title, width, align, flags)
@@ -215,6 +219,22 @@ end
 
 function M:GetDataView()
     return _H.wrap("wxdataviewctrl_gen", C.wxTreeListCtrl_GetDataView(self._ptr))
+end
+
+function M:GetImageCount()
+    return C.wxTreeListCtrl_GetImageCount(self._ptr)
+end
+
+function M:GetImageList()
+    return _H.wrap("wximagelist_gen", C.wxTreeListCtrl_GetImageList(self._ptr))
+end
+
+function M:HasImages()
+    return _H.to_bool(C.wxTreeListCtrl_HasImages(self._ptr))
+end
+
+function M:TakeOwnership()
+    C.wxTreeListCtrl_TakeOwnership(self._ptr)
 end
 
 return M

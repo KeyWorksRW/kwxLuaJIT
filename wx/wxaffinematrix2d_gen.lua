@@ -24,6 +24,13 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxAffineMatrix2D_CreateCopy
+function M.CreateCopy(other)
+    local ptr = C.wxAffineMatrix2D_CreateCopy(_H.ptr(other))
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Set(m11, m12, m21, m22, tr_x, tr_y)
     C.wxAffineMatrix2D_Set(self._ptr, m11, m12, m21, m22, tr_x, tr_y)
 end
@@ -70,6 +77,22 @@ end
 
 function M:TransformDistance(x, y)
     C.wxAffineMatrix2D_TransformDistance(self._ptr, x, y)
+end
+
+function M:GetMatrix(matrix, translation)
+    C.wxAffineMatrix2D_GetMatrix(self._ptr, _H.ptr(matrix), _H.ptr(translation))
+end
+
+function M:SetMatrix(matrix, translation)
+    C.wxAffineMatrix2D_SetMatrix(self._ptr, _H.ptr(matrix), _H.ptr(translation))
+end
+
+function M:TransformPointTo(src, dst)
+    C.wxAffineMatrix2D_TransformPointTo(self._ptr, _H.ptr(src), _H.ptr(dst))
+end
+
+function M:TransformDistanceTo(src, dst)
+    C.wxAffineMatrix2D_TransformDistanceTo(self._ptr, _H.ptr(src), _H.ptr(dst))
 end
 
 --- Delete the underlying C++ object.

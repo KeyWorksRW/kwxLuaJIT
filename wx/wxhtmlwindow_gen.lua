@@ -126,6 +126,10 @@ function M:GetParser()
     return C.wxHtmlWindow_GetParser(self._ptr)
 end
 
+function M:AddTagHandler(handler)
+    C.wxHtmlWindow_AddTagHandler(self._ptr, _H.ptr(handler))
+end
+
 function M:LoadFile(filename)
     return _H.to_bool(C.wxHtmlWindow_LoadFile(self._ptr, _H.ptr(filename)))
 end
@@ -164,6 +168,30 @@ end
 
 function M:ToText()
     return _H.wxs_to_str(C.wxHtmlWindow_ToText(self._ptr))
+end
+
+function M:GetHTMLWindow()
+    return _H.wrap("wxwindow_gen", C.wxHtmlWindow_GetHTMLWindow(self._ptr))
+end
+
+function M:GetHTMLBackgroundColour()
+    return _H.wrap("wxcolour_gen", C.wxHtmlWindow_GetHTMLBackgroundColour(self._ptr), true)
+end
+
+function M:SetHTMLStatusText(text)
+    local _ws_text = _H.wxs(text)
+    C.wxHtmlWindow_SetHTMLStatusText(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:SetHTMLWindowTitle(title)
+    local _ws_title = _H.wxs(title)
+    C.wxHtmlWindow_SetHTMLWindowTitle(self._ptr, _ws_title)
+    _H.wxs_free(_ws_title)
+end
+
+function M:AddProcessor(processor)
+    C.wxHtmlWindow_AddProcessor(self._ptr, _H.ptr(processor))
 end
 
 return M

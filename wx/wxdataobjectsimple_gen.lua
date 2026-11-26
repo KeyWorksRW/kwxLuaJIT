@@ -26,7 +26,7 @@ function M.Create(format)
 end
 
 function M:GetFormat()
-    return _H.wrap("wxdataformat_gen", C.wxDataObjectSimple_GetFormat(self._ptr))
+    return _H.wrap("wxdataformat_gen", C.wxDataObjectSimple_GetFormat(self._ptr), true)
 end
 
 function M:SetFormat(format)

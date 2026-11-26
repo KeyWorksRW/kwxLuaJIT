@@ -24,6 +24,10 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:TimeInMicro()
+    return C.wxStopWatch_TimeInMicro(self._ptr)
+end
+
 function M:Start(msec)
     C.wxStopWatch_Start(self._ptr, msec)
 end

@@ -25,6 +25,10 @@ function M.Create(parent, id, left, top, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetFocusIgnoringChildren()
+    C.wxSplitterWindow_SetFocusIgnoringChildren(self._ptr)
+end
+
 function M:SashHitTest(x, y)
     return _H.to_bool(C.wxSplitterWindow_SashHitTest(self._ptr, x, y))
 end

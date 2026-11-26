@@ -29,4 +29,56 @@ function M:ReadString()
     return _H.wxs_to_str(C.wxDataInputStream_ReadString(self._ptr))
 end
 
+function M:BigEndianOrdered(beOrder)
+    C.wxDataInputStream_BigEndianOrdered(self._ptr, _H.from_bool(beOrder))
+end
+
+function M:IsOk()
+    return _H.to_bool(C.wxDataInputStream_IsOk(self._ptr))
+end
+
+function M:UseBasicPrecisions()
+    C.wxDataInputStream_UseBasicPrecisions(self._ptr)
+end
+
+function M:Read16Buffer(buffer, size)
+    C.wxDataInputStream_Read16Buffer(self._ptr, buffer, size)
+end
+
+function M:Read32()
+    return C.wxDataInputStream_Read32(self._ptr)
+end
+
+function M:Read32Buffer(buffer, size)
+    C.wxDataInputStream_Read32Buffer(self._ptr, buffer, size)
+end
+
+function M:Read64()
+    return C.wxDataInputStream_Read64(self._ptr)
+end
+
+function M:Read64Buffer(buffer, size)
+    C.wxDataInputStream_Read64Buffer(self._ptr, buffer, size)
+end
+
+function M:ReadLL()
+    return _H.wrap("wxlonglong_gen", C.wxDataInputStream_ReadLL(self._ptr), true)
+end
+
+function M:Read8()
+    return C.wxDataInputStream_Read8(self._ptr)
+end
+
+function M:Read8Buffer(buffer, size)
+    C.wxDataInputStream_Read8Buffer(self._ptr, buffer, size)
+end
+
+function M:ReadDoubleBuffer(buffer, size)
+    C.wxDataInputStream_ReadDoubleBuffer(self._ptr, buffer, size)
+end
+
+function M:ReadFloat()
+    return C.wxDataInputStream_ReadFloat(self._ptr)
+end
+
 return M

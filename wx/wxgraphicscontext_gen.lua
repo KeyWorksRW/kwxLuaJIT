@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxgraphicsobject_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -75,43 +76,43 @@ function M:BeginLayer(opacity)
 end
 
 function M:CreateBitmap(bitmap)
-    return C.wxGraphicsContext_CreateBitmap(self._ptr, _H.ptr(bitmap))
+    return _H.wrap("wxgraphicsbitmap_gen", C.wxGraphicsContext_CreateBitmap(self._ptr, _H.ptr(bitmap)), true)
 end
 
 function M:CreateBitmapFromImage(image)
-    return C.wxGraphicsContext_CreateBitmapFromImage(self._ptr, _H.ptr(image))
+    return _H.wrap("wxgraphicsbitmap_gen", C.wxGraphicsContext_CreateBitmapFromImage(self._ptr, _H.ptr(image)), true)
 end
 
 function M:CreateFont(font, col)
-    return _H.wrap("wxgraphicsfont_gen", C.wxGraphicsContext_CreateFont(self._ptr, _H.ptr(font), _H.ptr(col)))
+    return _H.wrap("wxgraphicsfont_gen", C.wxGraphicsContext_CreateFont(self._ptr, _H.ptr(font), _H.ptr(col)), true)
 end
 
 function M:CreateLinearGradientBrush(x1, y1, x2, y2, c1, c2, matrix)
-    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateLinearGradientBrush(self._ptr, x1, y1, x2, y2, _H.ptr(c1), _H.ptr(c2), _H.ptr(matrix)))
+    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateLinearGradientBrush(self._ptr, x1, y1, x2, y2, _H.ptr(c1), _H.ptr(c2), _H.ptr(matrix)), true)
 end
 
 function M:CreatePen(pen)
-    return _H.wrap("wxgraphicspen_gen", C.wxGraphicsContext_CreatePen(self._ptr, _H.ptr(pen)))
+    return _H.wrap("wxgraphicspen_gen", C.wxGraphicsContext_CreatePen(self._ptr, _H.ptr(pen)), true)
 end
 
 function M:CreatePenFromInfo(info)
-    return _H.wrap("wxgraphicspen_gen", C.wxGraphicsContext_CreatePenFromInfo(self._ptr, _H.ptr(info)))
+    return _H.wrap("wxgraphicspen_gen", C.wxGraphicsContext_CreatePenFromInfo(self._ptr, _H.ptr(info)), true)
 end
 
 function M:CreateLinearGradientBrushFromStops(x1, y1, x2, y2, stops, matrix)
-    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateLinearGradientBrushFromStops(self._ptr, x1, y1, x2, y2, _H.ptr(stops), _H.ptr(matrix)))
+    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateLinearGradientBrushFromStops(self._ptr, x1, y1, x2, y2, _H.ptr(stops), _H.ptr(matrix)), true)
 end
 
 function M:CreateRadialGradientBrushFromStops(startX, startY, endX, endY, radius, stops, matrix)
-    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateRadialGradientBrushFromStops(self._ptr, startX, startY, endX, endY, radius, _H.ptr(stops), _H.ptr(matrix)))
+    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateRadialGradientBrushFromStops(self._ptr, startX, startY, endX, endY, radius, _H.ptr(stops), _H.ptr(matrix)), true)
 end
 
 function M:CreateRadialGradientBrush(startX, startY, endX, endY, radius, oColor, cColor, matrix)
-    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateRadialGradientBrush(self._ptr, startX, startY, endX, endY, radius, _H.ptr(oColor), _H.ptr(cColor), _H.ptr(matrix)))
+    return _H.wrap("wxgraphicsbrush_gen", C.wxGraphicsContext_CreateRadialGradientBrush(self._ptr, startX, startY, endX, endY, radius, _H.ptr(oColor), _H.ptr(cColor), _H.ptr(matrix)), true)
 end
 
 function M:CreateSubBitmap(bitmap, x, y, w, h)
-    return C.wxGraphicsContext_CreateSubBitmap(self._ptr, _H.ptr(bitmap), x, y, w, h)
+    return _H.wrap("wxgraphicsbitmap_gen", C.wxGraphicsContext_CreateSubBitmap(self._ptr, _H.ptr(bitmap), x, y, w, h), true)
 end
 
 function M:EndLayer()
@@ -120,6 +121,10 @@ end
 
 function M:FromDIP(sz)
     return _H.wrap("wxsize_gen", C.wxGraphicsContext_FromDIP(self._ptr, _H.ptr(sz)), true)
+end
+
+function M:FromDIPInt(value)
+    return C.wxGraphicsContext_FromDIPInt(self._ptr, value)
 end
 
 function M:SetAntialiasMode(antialias)
@@ -139,19 +144,23 @@ function M:ConcatTransform(matrix)
 end
 
 function M:CreateDefaultMatrix()
-    return _H.wrap("wxgraphicsmatrix_gen", C.wxGraphicsContext_CreateDefaultMatrix(self._ptr))
+    return _H.wrap("wxgraphicsmatrix_gen", C.wxGraphicsContext_CreateDefaultMatrix(self._ptr), true)
 end
 
 function M:CreateMatrix(a, b, c, d, tx, ty)
-    return _H.wrap("wxgraphicsmatrix_gen", C.wxGraphicsContext_CreateMatrix(self._ptr, a, b, c, d, tx, ty))
+    return _H.wrap("wxgraphicsmatrix_gen", C.wxGraphicsContext_CreateMatrix(self._ptr, a, b, c, d, tx, ty), true)
 end
 
 function M:CreatePath()
-    return _H.wrap("wxgraphicspath_gen", C.wxGraphicsContext_CreatePath(self._ptr))
+    return _H.wrap("wxgraphicspath_gen", C.wxGraphicsContext_CreatePath(self._ptr), true)
 end
 
 function M:DrawBitmap(bmp, x, y, width, height)
     C.wxGraphicsContext_DrawBitmap(self._ptr, _H.ptr(bmp), x, y, width, height)
+end
+
+function M:DrawGraphicsBitmap(bmp, x, y, width, height)
+    C.wxGraphicsContext_DrawGraphicsBitmap(self._ptr, _H.ptr(bmp), x, y, width, height)
 end
 
 function M:DrawEllipse(x, y, width, height)
@@ -276,6 +285,69 @@ end
 
 function M:Translate(dx, dy)
     C.wxGraphicsContext_Translate(self._ptr, dx, dy)
+end
+
+function M:DisableOffset()
+    C.wxGraphicsContext_DisableOffset(self._ptr)
+end
+
+function M:EnableOffset(enable)
+    C.wxGraphicsContext_EnableOffset(self._ptr, _H.from_bool(enable))
+end
+
+function M:OffsetEnabled()
+    return _H.to_bool(C.wxGraphicsContext_OffsetEnabled(self._ptr))
+end
+
+function M:ShouldOffset()
+    return _H.to_bool(C.wxGraphicsContext_ShouldOffset(self._ptr))
+end
+
+function M:GetContentScaleFactor()
+    return C.wxGraphicsContext_GetContentScaleFactor(self._ptr)
+end
+
+function M:SetContentScaleFactor(factor)
+    C.wxGraphicsContext_SetContentScaleFactor(self._ptr, factor)
+end
+
+function M:GetWindow()
+    return _H.wrap("wxwindow_gen", C.wxGraphicsContext_GetWindow(self._ptr))
+end
+
+function M:ToDIP(value)
+    return C.wxGraphicsContext_ToDIP(self._ptr, value)
+end
+
+function M:EndDoc()
+    C.wxGraphicsContext_EndDoc(self._ptr)
+end
+
+function M:EndPage()
+    C.wxGraphicsContext_EndPage(self._ptr)
+end
+
+function M:Flush()
+    C.wxGraphicsContext_Flush(self._ptr)
+end
+
+function M:GetAntialiasMode()
+    return C.wxGraphicsContext_GetAntialiasMode(self._ptr)
+end
+
+function M:GetCompositionMode()
+    return C.wxGraphicsContext_GetCompositionMode(self._ptr)
+end
+
+function M:GetInterpolationQuality()
+    return C.wxGraphicsContext_GetInterpolationQuality(self._ptr)
+end
+
+function M:StartDoc(message)
+    local _ws_message = _H.wxs(message)
+    local _result = _H.to_bool(C.wxGraphicsContext_StartDoc(self._ptr, _ws_message))
+    _H.wxs_free(_ws_message)
+    return _result
 end
 
 --- Delete the underlying C++ object.

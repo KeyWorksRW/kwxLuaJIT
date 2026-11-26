@@ -25,6 +25,13 @@ function M.Create(width, height, mask, initialCount)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxImageList_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxImageList_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:AddBitmap(bitmap, mask)
     return C.wxImageList_AddBitmap(self._ptr, _H.ptr(bitmap), _H.ptr(mask))
 end
@@ -67,6 +74,14 @@ end
 
 function M:ReplaceIcon(index, icon)
     return _H.to_bool(C.wxImageList_ReplaceIcon(self._ptr, index, _H.ptr(icon)))
+end
+
+function M:GetBitmap(index)
+    return _H.wrap("wxbitmap_gen", C.wxImageList_GetBitmap(self._ptr, index), true)
+end
+
+function M:GetIcon(index)
+    return _H.wrap("wxicon_gen", C.wxImageList_GetIcon(self._ptr, index), true)
 end
 
 --- Delete the underlying C++ object.

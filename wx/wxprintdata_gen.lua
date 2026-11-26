@@ -25,6 +25,38 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetBin()
+    return C.wxPrintData_GetBin(self._ptr)
+end
+
+function M:GetMedia()
+    return C.wxPrintData_GetMedia(self._ptr)
+end
+
+function M:GetPrivDataLen()
+    return C.wxPrintData_GetPrivDataLen(self._ptr)
+end
+
+function M:IsOk()
+    return _H.to_bool(C.wxPrintData_IsOk(self._ptr))
+end
+
+function M:IsOrientationReversed()
+    return _H.to_bool(C.wxPrintData_IsOrientationReversed(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxPrintData_Ok(self._ptr))
+end
+
+function M:SetMedia(media)
+    C.wxPrintData_SetMedia(self._ptr, media)
+end
+
+function M:SetOrientationReversed(reversed)
+    C.wxPrintData_SetOrientationReversed(self._ptr, _H.from_bool(reversed))
+end
+
 function M:Assign(data)
     C.wxPrintData_Assign(self._ptr, _H.ptr(data))
 end

@@ -78,4 +78,28 @@ function M:GetText()
     return _H.wxs_to_str(C.wxListEvent_GetText(self._ptr))
 end
 
+function M:SetCacheFrom(cacheFrom)
+    C.wxListEvent_SetCacheFrom(self._ptr, cacheFrom)
+end
+
+function M:SetCacheTo(cacheTo)
+    C.wxListEvent_SetCacheTo(self._ptr, cacheTo)
+end
+
+function M:SetColumn(col)
+    C.wxListEvent_SetColumn(self._ptr, col)
+end
+
+function M:SetEditCanceled(editCancelled)
+    C.wxListEvent_SetEditCanceled(self._ptr, _H.from_bool(editCancelled))
+end
+
+function M:SetIndex(index)
+    C.wxListEvent_SetIndex(self._ptr, index)
+end
+
+function M:SetKeyCode(code)
+    C.wxListEvent_SetKeyCode(self._ptr, code)
+end
+
 return M

@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxnotifyevent_gen")
+local _parent = require("wxcommandevent_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -32,6 +32,34 @@ function M:GetValidationFailureBehavior()
     return C.wxPropertyGridEvent_GetValidationFailureBehavior(self._ptr)
 end
 
+function M:GetMainParent()
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGridEvent_GetMainParent(self._ptr))
+end
+
+function M:GetPropertyName()
+    return _H.wxs_to_str(C.wxPropertyGridEvent_GetPropertyName(self._ptr))
+end
+
+function M:GetPropertyValue()
+    return _H.wrap("wxvariant_gen", C.wxPropertyGridEvent_GetPropertyValue(self._ptr), true)
+end
+
+function M:GetValidationInfo()
+    return _H.wrap("wxpgvalidationinfo_gen", C.wxPropertyGridEvent_GetValidationInfo(self._ptr))
+end
+
+function M:SetCanVeto(can_veto)
+    C.wxPropertyGridEvent_SetCanVeto(self._ptr, _H.from_bool(can_veto))
+end
+
+function M:SetColumn(column)
+    C.wxPropertyGridEvent_SetColumn(self._ptr, column)
+end
+
+function M:WasVetoed()
+    return _H.to_bool(C.wxPropertyGridEvent_WasVetoed(self._ptr))
+end
+
 function M:HasProperty()
     return _H.to_bool(C.wxPropertyGridEvent_HasProperty(self._ptr))
 end
@@ -45,7 +73,7 @@ function M:GetColumn()
 end
 
 function M:GetValue()
-    return _H.wrap("wxvariant_gen", C.wxPropertyGridEvent_GetValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxPropertyGridEvent_GetValue(self._ptr), true)
 end
 
 function M:Veto(veto)

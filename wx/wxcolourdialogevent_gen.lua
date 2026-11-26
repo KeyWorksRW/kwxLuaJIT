@@ -26,7 +26,7 @@ function M.Create(id, dialog, colour)
 end
 
 function M:GetColour()
-    return _H.wrap("wxcolour_gen", C.wxColourDialogEvent_GetColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxColourDialogEvent_GetColour(self._ptr), true)
 end
 
 function M:GetDialog()

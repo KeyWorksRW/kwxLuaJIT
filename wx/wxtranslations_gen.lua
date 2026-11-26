@@ -44,7 +44,7 @@ end
 
 function M:GetAvailableTranslations(domain)
     local _ws_domain = _H.wxs(domain)
-    local _result = _H.wrap("wxarraystring_gen", C.wxTranslations_GetAvailableTranslations(self._ptr, _ws_domain))
+    local _result = _H.wrap("wxarraystring_gen", C.wxTranslations_GetAvailableTranslations(self._ptr, _ws_domain), true)
     _H.wxs_free(_ws_domain)
     return _result
 end
@@ -102,6 +102,17 @@ function M:GetTranslatedString(text, domain, context)
     local _ws_domain = _H.wxs(domain)
     local _ws_context = _H.wxs(context)
     local _result = _H.wxs_to_str(C.wxTranslations_GetTranslatedString(self._ptr, _ws_text, _ws_domain, _ws_context))
+    _H.wxs_free(_ws_text)
+    _H.wxs_free(_ws_domain)
+    _H.wxs_free(_ws_context)
+    return _result
+end
+
+function M:GetTranslatedStringPlural(text, n, domain, context)
+    local _ws_text = _H.wxs(text)
+    local _ws_domain = _H.wxs(domain)
+    local _ws_context = _H.wxs(context)
+    local _result = _H.wxs_to_str(C.wxTranslations_GetTranslatedStringPlural(self._ptr, _ws_text, n, _ws_domain, _ws_context))
     _H.wxs_free(_ws_text)
     _H.wxs_free(_ws_domain)
     _H.wxs_free(_ws_context)

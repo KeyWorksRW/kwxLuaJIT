@@ -71,8 +71,12 @@ ffi.cdef[[
 -- kwxFFI DLL symbols are available here after kwxffi_gen loads the DLL.
 local C = ffi.C
 
--- Generated helpers: wxs(), wxs_free(), wxs_to_str(), ptr(), to_bool(), from_bool()
+-- Generated helpers: wxs(), wxs_free(), wxs_to_str(), borrow_wxs(), ptr(), to_bool(), from_bool()
 local _H = require("kwxffi_helpers_gen")
+
+-- Generated idiomatic free functions: these already take Lua strings, so the
+-- facade does not need to build and free a wxString by hand.
+local F = require("kwxffi_freefuncs_idiomatic_gen")
 
 -- Generated symbol tables.
 --
@@ -502,13 +506,10 @@ end
 -- MessageBox convenience function
 --------------------------------------------------------------------------------
 
+-- F.kwxMessageBox takes Lua strings directly and owns both wxString temporaries
+-- on every path, so there is nothing left for this facade to dispose.
 function wx.MessageBox(message, caption, style, parent)
-    local msg_ws = _H.wxs(message)
-    local cap_ws = _H.wxs(caption or "Message")
-    local result = C.kwxMessageBox(msg_ws, cap_ws, style or wx.OK, _H.ptr(parent), -1, -1)
-    _H.wxs_free(msg_ws)
-    _H.wxs_free(cap_ws)
-    return result
+    return F.kwxMessageBox(message, caption or "Message", style or wx.OK, _H.ptr(parent), -1, -1)
 end
 
 --------------------------------------------------------------------------------

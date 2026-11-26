@@ -25,6 +25,61 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AllocateLine(pos)
+    return C.wxRichTextParagraph_AllocateLine(self._ptr, pos)
+end
+
+function M:ClearLines()
+    C.wxRichTextParagraph_ClearLines(self._ptr)
+end
+
+function M:ClearUnusedLines(lineCount)
+    return _H.to_bool(C.wxRichTextParagraph_ClearUnusedLines(self._ptr, lineCount))
+end
+
+function M:FindObjectAtPosition(position)
+    return _H.wrap("wxrichtextobject_gen", C.wxRichTextParagraph_FindObjectAtPosition(self._ptr, position))
+end
+
+function M:GetBulletText()
+    return _H.cstr_to_str(C.wxRichTextParagraph_GetBulletText(self._ptr))
+end
+
+function M:GetCombinedAttributes(includingBoxAttr)
+    return _H.wrap("wxrichtextattr_gen", C.wxRichTextParagraph_GetCombinedAttributes(self._ptr, _H.from_bool(includingBoxAttr)), true)
+end
+
+function M:GetFirstLineBreakPosition(pos)
+    return C.wxRichTextParagraph_GetFirstLineBreakPosition(self._ptr, pos)
+end
+
+function M:GetImpactedByFloatingObjects()
+    return C.wxRichTextParagraph_GetImpactedByFloatingObjects(self._ptr)
+end
+
+function M:SetImpactedByFloatingObjects(impacted)
+    C.wxRichTextParagraph_SetImpactedByFloatingObjects(self._ptr, impacted)
+end
+
+function M:InsertText(pos, text)
+    local _ws_text = _H.wxs(text)
+    local _result = _H.to_bool(C.wxRichTextParagraph_InsertText(self._ptr, pos, _ws_text))
+    _H.wxs_free(_ws_text)
+    return _result
+end
+
+function M.ClearDefaultTabs()
+    C.wxRichTextParagraph_ClearDefaultTabs()
+end
+
+function M.GetDefaultTabs()
+    return _H.wrap("wxarrayint_gen", C.wxRichTextParagraph_GetDefaultTabs(), true)
+end
+
+function M.InitDefaultTabs()
+    C.wxRichTextParagraph_InitDefaultTabs()
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

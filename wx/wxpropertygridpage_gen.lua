@@ -56,6 +56,66 @@ function M:RefreshProperty(property)
     C.wxPropertyGridPage_RefreshProperty(self._ptr, _H.ptr(property))
 end
 
+function M:CheckColumnWidths(width_change)
+    C.wxPropertyGridPage_CheckColumnWidths(self._ptr, width_change)
+end
+
+function M:EnableCategories(enable)
+    return _H.to_bool(C.wxPropertyGridPage_EnableCategories(self._ptr, _H.from_bool(enable)))
+end
+
+function M:EnsureVirtualHeight()
+    C.wxPropertyGridPage_EnsureVirtualHeight(self._ptr)
+end
+
+function M:GetActualVirtualHeight()
+    return C.wxPropertyGridPage_GetActualVirtualHeight(self._ptr)
+end
+
+function M:GetColumnCount()
+    return C.wxPropertyGridPage_GetColumnCount(self._ptr)
+end
+
+function M:GetColumnMinWidth(column)
+    return C.wxPropertyGridPage_GetColumnMinWidth(self._ptr, column)
+end
+
+function M:GetColumnWidth(column)
+    return C.wxPropertyGridPage_GetColumnWidth(self._ptr, column)
+end
+
+function M:GetGrid()
+    return _H.wrap("wxpropertygrid_gen", C.wxPropertyGridPage_GetGrid(self._ptr))
+end
+
+function M:GetLastItem(flags)
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGridPage_GetLastItem(self._ptr, flags))
+end
+
+function M:GetVirtualHeight()
+    return C.wxPropertyGridPage_GetVirtualHeight(self._ptr)
+end
+
+function M:GetVirtualWidth()
+    return C.wxPropertyGridPage_GetVirtualWidth(self._ptr)
+end
+
+function M:IsDisplayed()
+    return _H.to_bool(C.wxPropertyGridPage_IsDisplayed(self._ptr))
+end
+
+function M:IsInNonCatMode()
+    return _H.to_bool(C.wxPropertyGridPage_IsInNonCatMode(self._ptr))
+end
+
+function M:VirtualHeightChanged()
+    C.wxPropertyGridPage_VirtualHeightChanged(self._ptr)
+end
+
+function M:DoInsert(parent, index, property)
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGridPage_DoInsert(self._ptr, _H.ptr(parent), index, _H.ptr(property)))
+end
+
 function M:Clear()
     C.wxPropertyGridPage_Clear(self._ptr)
 end

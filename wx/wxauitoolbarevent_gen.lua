@@ -34,4 +34,12 @@ function M:GetToolId()
     return C.wxAuiToolBarEvent_GetToolId(self._ptr)
 end
 
+function M:SetDropDownClicked(c)
+    C.wxAuiToolBarEvent_SetDropDownClicked(self._ptr, _H.from_bool(c))
+end
+
+function M:SetToolId(toolId)
+    C.wxAuiToolBarEvent_SetToolId(self._ptr, toolId)
+end
+
 return M

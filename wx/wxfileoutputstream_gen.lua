@@ -27,8 +27,23 @@ function M.Create(ofileName)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxFileOutputStream_CreateFromFd
+function M.CreateFromFd(file_descriptor)
+    local ptr = C.wxFileOutputStream_CreateFromFd(file_descriptor)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:IsOk()
     return _H.to_bool(C.wxFileOutputStream_IsOk(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxFileOutputStream_Ok(self._ptr))
+end
+
+function M:GetFile()
+    return _H.wrap("wxfile_gen", C.wxFileOutputStream_GetFile(self._ptr))
 end
 
 --- Delete the underlying C++ object.

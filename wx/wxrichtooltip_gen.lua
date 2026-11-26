@@ -48,6 +48,10 @@ function M:SetIconBitmap(icon)
     C.wxRichToolTip_SetIconBitmap(self._ptr, _H.ptr(icon))
 end
 
+function M:SetIconBundle(icon)
+    C.wxRichToolTip_SetIconBundle(self._ptr, _H.ptr(icon))
+end
+
 function M:SetTimeout(milliseconds, show_delay)
     C.wxRichToolTip_SetTimeout(self._ptr, milliseconds, show_delay)
 end

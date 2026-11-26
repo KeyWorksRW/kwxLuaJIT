@@ -91,4 +91,33 @@ function M:SetStyle(style)
     C.wxTextValidator_SetStyle(self._ptr, style)
 end
 
+function M:AddCharExcludes(chars)
+    local _ws_chars = _H.wxs(chars)
+    C.wxTextValidator_AddCharExcludes(self._ptr, _ws_chars)
+    _H.wxs_free(_ws_chars)
+end
+
+function M:AddExclude(exclude)
+    local _ws_exclude = _H.wxs(exclude)
+    C.wxTextValidator_AddExclude(self._ptr, _ws_exclude)
+    _H.wxs_free(_ws_exclude)
+end
+
+function M:AddInclude(include)
+    local _ws_include = _H.wxs(include)
+    C.wxTextValidator_AddInclude(self._ptr, _ws_include)
+    _H.wxs_free(_ws_include)
+end
+
+function M:GetTextEntry()
+    return _H.wrap("wxtextentry_gen", C.wxTextValidator_GetTextEntry(self._ptr))
+end
+
+function M:IsValid(str)
+    local _ws_str = _H.wxs(str)
+    local _result = _H.cstr_to_str(C.wxTextValidator_IsValid(self._ptr, _ws_str))
+    _H.wxs_free(_ws_str)
+    return _result
+end
+
 return M

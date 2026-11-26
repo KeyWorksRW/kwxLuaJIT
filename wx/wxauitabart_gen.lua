@@ -76,4 +76,20 @@ function M:SetSizingInfo(width, height, tab_count)
     C.wxAuiTabArt_SetSizingInfo(self._ptr, width, height, tab_count)
 end
 
+function M:GetNormalFont()
+    return _H.wrap("wxfont_gen", C.wxAuiTabArt_GetNormalFont(self._ptr), true)
+end
+
+function M:GetSelectedFont()
+    return _H.wrap("wxfont_gen", C.wxAuiTabArt_GetSelectedFont(self._ptr), true)
+end
+
+function M:UpdateColoursFromSystem()
+    C.wxAuiTabArt_UpdateColoursFromSystem(self._ptr)
+end
+
+function M:UpdateDpi()
+    C.wxAuiTabArt_UpdateDpi(self._ptr)
+end
+
 return M

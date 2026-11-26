@@ -131,6 +131,14 @@ function M:GetStream()
     return _H.wrap("wxstreambase_gen", C.wxStreamBuffer_GetStream(self._ptr))
 end
 
+function M:GetInputStream()
+    return _H.wrap("wxinputstream_gen", C.wxStreamBuffer_GetInputStream(self._ptr))
+end
+
+function M:GetOutputStream()
+    return _H.wrap("wxoutputstream_gen", C.wxStreamBuffer_GetOutputStream(self._ptr))
+end
+
 function M:HasBuffer()
     return _H.to_bool(C.wxStreamBuffer_HasBuffer(self._ptr))
 end

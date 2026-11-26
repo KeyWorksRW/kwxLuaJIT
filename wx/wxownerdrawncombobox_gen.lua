@@ -30,10 +30,8 @@ end
 --- Constructor: wxOwnerDrawnComboBox_CreateWithChoices
 function M.CreateWithChoices(parent, id, value, x, y, width, height, count, choices, style)
     local _ws_value = _H.wxs(value)
-    local _ws_choices = _H.wxs(choices)
-    local ptr = C.wxOwnerDrawnComboBox_CreateWithChoices(_H.ptr(parent), id, _ws_value, x, y, width, height, count, _ws_choices, style)
+    local ptr = C.wxOwnerDrawnComboBox_CreateWithChoices(_H.ptr(parent), id, _ws_value, x, y, width, height, count, choices, style)
     _H.wxs_free(_ws_value)
-    _H.wxs_free(_ws_choices)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
@@ -123,6 +121,18 @@ function M:SetStringSelection(str)
     local _ws_str = _H.wxs(str)
     C.wxOwnerDrawnComboBox_SetStringSelection(self._ptr, _ws_str)
     _H.wxs_free(_ws_str)
+end
+
+function M:GetWidestItem()
+    return C.wxOwnerDrawnComboBox_GetWidestItem(self._ptr)
+end
+
+function M:GetWidestItemWidth()
+    return C.wxOwnerDrawnComboBox_GetWidestItemWidth(self._ptr)
+end
+
+function M:IsSorted()
+    return _H.to_bool(C.wxOwnerDrawnComboBox_IsSorted(self._ptr))
 end
 
 function M:Delete(index)

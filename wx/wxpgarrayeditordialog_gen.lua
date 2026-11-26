@@ -27,7 +27,7 @@ function M:Init()
 end
 
 function M:GetDialogValue()
-    return _H.wrap("wxvariant_gen", C.wxPGArrayEditorDialog_GetDialogValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxPGArrayEditorDialog_GetDialogValue(self._ptr), true)
 end
 
 function M:EnableCustomNewAction()

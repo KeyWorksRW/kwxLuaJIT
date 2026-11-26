@@ -40,6 +40,10 @@ function M:Pulse()
     C.wxAppProgressIndicator_Pulse(self._ptr)
 end
 
+function M:Reset()
+    C.wxAppProgressIndicator_Reset(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

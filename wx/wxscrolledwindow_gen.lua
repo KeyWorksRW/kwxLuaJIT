@@ -29,6 +29,18 @@ function M:SetScrollRate(xstep, ystep)
     C.wxScrolledWindow_SetScrollRate(self._ptr, xstep, ystep)
 end
 
+function M:GetTargetRect()
+    return _H.wrap("wxrect_gen", C.wxScrolledWindow_GetTargetRect(self._ptr), true)
+end
+
+function M:IsAutoScrolling()
+    return _H.to_bool(C.wxScrolledWindow_IsAutoScrolling(self._ptr))
+end
+
+function M:StopAutoScrolling()
+    C.wxScrolledWindow_StopAutoScrolling(self._ptr)
+end
+
 function M:AdjustScrollbars()
     C.wxScrolledWindow_AdjustScrollbars(self._ptr)
 end

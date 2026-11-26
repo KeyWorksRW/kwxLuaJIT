@@ -110,6 +110,10 @@ function M:UseAppInfo(info)
     C.wxStandardPaths_UseAppInfo(self._ptr, info)
 end
 
+function M:UsesAppInfo(info)
+    return _H.to_bool(C.wxStandardPaths_UsesAppInfo(self._ptr, info))
+end
+
 function M:GetInstallPrefix()
     return _H.wxs_to_str(C.wxStandardPaths_GetInstallPrefix(self._ptr))
 end

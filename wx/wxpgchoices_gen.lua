@@ -89,6 +89,14 @@ function M:Copy()
     return _H.wrap("wxpgchoices_gen", C.wxPGChoices_Copy(self._ptr))
 end
 
+function M:GetId()
+    return C.wxPGChoices_GetId(self._ptr)
+end
+
+function M:GetLabels()
+    return _H.wrap("wxarraystring_gen", C.wxPGChoices_GetLabels(self._ptr), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

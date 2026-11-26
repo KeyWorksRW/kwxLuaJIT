@@ -101,7 +101,7 @@ function M:GetLabelEditor()
 end
 
 function M:GetValidationInfo()
-    return _H.wrap("wxpgvalidationinfo_gen", C.wxPropertyGrid_GetValidationInfo(self._ptr))
+    return _H.wrap("wxpgvalidationinfo_gen", C.wxPropertyGrid_GetValidationInfo(self._ptr), true)
 end
 
 function M:GetImageSize(property, item)
@@ -121,47 +121,47 @@ function M:FitColumns()
 end
 
 function M:GetCaptionFont()
-    return _H.wrap("wxfont_gen", C.wxPropertyGrid_GetCaptionFont(self._ptr))
+    return _H.wrap("wxfont_gen", C.wxPropertyGrid_GetCaptionFont(self._ptr), true)
 end
 
 function M:GetCaptionBackgroundColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCaptionBackgroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCaptionBackgroundColour(self._ptr), true)
 end
 
 function M:GetCaptionForegroundColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCaptionForegroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCaptionForegroundColour(self._ptr), true)
 end
 
 function M:GetCellBackgroundColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellBackgroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellBackgroundColour(self._ptr), true)
 end
 
 function M:GetCellDisabledTextColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellDisabledTextColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellDisabledTextColour(self._ptr), true)
 end
 
 function M:GetCellTextColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellTextColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetCellTextColour(self._ptr), true)
 end
 
 function M:GetEmptySpaceColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetEmptySpaceColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetEmptySpaceColour(self._ptr), true)
 end
 
 function M:GetLineColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetLineColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetLineColour(self._ptr), true)
 end
 
 function M:GetMarginColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetMarginColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetMarginColour(self._ptr), true)
 end
 
 function M:GetSelectionBackgroundColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetSelectionBackgroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetSelectionBackgroundColour(self._ptr), true)
 end
 
 function M:GetSelectionForegroundColour()
-    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetSelectionForegroundColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxPropertyGrid_GetSelectionForegroundColour(self._ptr), true)
 end
 
 function M:SetCaptionBackgroundColour(colour)
@@ -205,15 +205,15 @@ function M:SetSelectionTextColour(colour)
 end
 
 function M:GetPropertyDefaultCell()
-    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetPropertyDefaultCell(self._ptr))
+    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetPropertyDefaultCell(self._ptr), true)
 end
 
 function M:GetCategoryDefaultCell()
-    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetCategoryDefaultCell(self._ptr))
+    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetCategoryDefaultCell(self._ptr), true)
 end
 
 function M:GetUnspecifiedValueAppearance()
-    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetUnspecifiedValueAppearance(self._ptr))
+    return _H.wrap("wxpgcell_gen", C.wxPropertyGrid_GetUnspecifiedValueAppearance(self._ptr), true)
 end
 
 function M:SetUnspecifiedValueAppearance(cell)
@@ -348,8 +348,75 @@ function M:SetFont(font)
     return _H.to_bool(C.wxPropertyGrid_SetFont(self._ptr, _H.ptr(font)))
 end
 
+function M.AutoGetTranslation(enable)
+    C.wxPropertyGrid_AutoGetTranslation(_H.from_bool(enable))
+end
+
+function M.ExpandEscapeSequences(dest, source)
+    local _ws_dest = _H.wxs(dest)
+    local _ws_source = _H.wxs(source)
+    local _result = _H.wxs_to_str(C.wxPropertyGrid_ExpandEscapeSequences(_ws_dest, _ws_source))
+    _H.wxs_free(_ws_dest)
+    _H.wxs_free(_ws_source)
+    return _result
+end
+
+function M.IsSmallScreen()
+    return _H.to_bool(C.wxPropertyGrid_IsSmallScreen())
+end
+
+function M:EnableSystemTheme(enable)
+    C.wxPropertyGrid_EnableSystemTheme(self._ptr, _H.from_bool(enable))
+end
+
+function M:IsSystemThemeDisabled()
+    return _H.to_bool(C.wxPropertyGrid_IsSystemThemeDisabled(self._ptr))
+end
+
+function M:GetCommonValueCount()
+    return C.wxPropertyGrid_GetCommonValueCount(self._ptr)
+end
+
+function M:GetCommonValueLabel(index)
+    return _H.wxs_to_str(C.wxPropertyGrid_GetCommonValueLabel(self._ptr, index))
+end
+
+function M:GetItemAtY(y)
+    return _H.wrap("wxpgproperty_gen", C.wxPropertyGrid_GetItemAtY(self._ptr, y))
+end
+
+function M:GetPrimaryEditor()
+    return _H.wrap("wxwindow_gen", C.wxPropertyGrid_GetPrimaryEditor(self._ptr))
+end
+
+function M:GetUnspecifiedCommonValue()
+    return C.wxPropertyGrid_GetUnspecifiedCommonValue(self._ptr)
+end
+
+function M:SetUnspecifiedCommonValue(index)
+    C.wxPropertyGrid_SetUnspecifiedCommonValue(self._ptr, index)
+end
+
+function M:SetCurControlBoldFont()
+    C.wxPropertyGrid_SetCurControlBoldFont(self._ptr)
+end
+
+function M:SetupTextCtrlValue(text)
+    local _ws_text = _H.wxs(text)
+    C.wxPropertyGrid_SetupTextCtrlValue(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:WasValueChangedInEvent()
+    return _H.to_bool(C.wxPropertyGrid_WasValueChangedInEvent(self._ptr))
+end
+
+function M:GetStatusBar()
+    return _H.wrap("wxstatusbar_gen", C.wxPropertyGrid_GetStatusBar(self._ptr))
+end
+
 function M:GetPropertyValue(id)
-    return _H.wrap("wxvariant_gen", C.wxPropertyGrid_GetPropertyValue(self._ptr, _H.ptr(id)))
+    return _H.wrap("wxvariant_gen", C.wxPropertyGrid_GetPropertyValue(self._ptr, _H.ptr(id)), true)
 end
 
 function M:SetPropertyValue(id, value)
@@ -375,7 +442,7 @@ function M:IsPropertyModified(id)
 end
 
 function M:GetUncommittedPropertyValue()
-    return _H.wrap("wxvariant_gen", C.wxPropertyGrid_GetUncommittedPropertyValue(self._ptr))
+    return _H.wrap("wxvariant_gen", C.wxPropertyGrid_GetUncommittedPropertyValue(self._ptr), true)
 end
 
 function M:Append(prop)

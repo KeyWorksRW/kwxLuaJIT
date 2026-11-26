@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxNavigationKeyEvent_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxNavigationKeyEvent_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetCurrentFocus()
     return C.wxNavigationKeyEvent_GetCurrentFocus(self._ptr)
 end
@@ -44,6 +51,18 @@ end
 
 function M:ShouldPropagate()
     return C.wxNavigationKeyEvent_ShouldPropagate(self._ptr)
+end
+
+function M:IsFromTab()
+    return _H.to_bool(C.wxNavigationKeyEvent_IsFromTab(self._ptr))
+end
+
+function M:SetFlags(flags)
+    C.wxNavigationKeyEvent_SetFlags(self._ptr, flags)
+end
+
+function M:SetFromTab(bIs)
+    C.wxNavigationKeyEvent_SetFromTab(self._ptr, _H.from_bool(bIs))
 end
 
 return M

@@ -82,6 +82,10 @@ function M:IsInputOpened()
     return _H.to_bool(C.wxProcess_IsInputOpened(self._ptr))
 end
 
+function M:SetPid(pid)
+    C.wxProcess_SetPid(self._ptr, pid)
+end
+
 function M:CloseOutput()
     C.wxProcess_CloseOutput(self._ptr)
 end

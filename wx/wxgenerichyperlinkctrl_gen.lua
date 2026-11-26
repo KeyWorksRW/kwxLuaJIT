@@ -30,11 +30,11 @@ function M.Create(parent, id, label, url, x, y, width, height, style)
 end
 
 function M:GetHoverColour()
-    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetHoverColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetHoverColour(self._ptr), true)
 end
 
 function M:GetNormalColour()
-    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetNormalColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetNormalColour(self._ptr), true)
 end
 
 function M:GetURL()
@@ -46,7 +46,7 @@ function M:GetVisited()
 end
 
 function M:GetVisitedColour()
-    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetVisitedColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxGenericHyperlinkCtrl_GetVisitedColour(self._ptr), true)
 end
 
 function M:SetHoverColour(colour)
@@ -69,6 +69,10 @@ end
 
 function M:SetVisitedColour(colour)
     C.wxGenericHyperlinkCtrl_SetVisitedColour(self._ptr, _H.ptr(colour))
+end
+
+function M:SendEvent()
+    C.wxGenericHyperlinkCtrl_SendEvent(self._ptr)
 end
 
 return M

@@ -33,6 +33,14 @@ function M:Set()
     C.wxConfigBase_Set(self._ptr)
 end
 
+function M.SetCurrent(config)
+    return _H.wrap("wxconfigbase_gen", C.wxConfigBase_SetCurrent(_H.ptr(config)), true)
+end
+
+function M.DetachCurrent()
+    return _H.wrap("wxconfigbase_gen", C.wxConfigBase_DetachCurrent(), true)
+end
+
 function M.DontCreateOnDemand()
     C.wxConfigBase_DontCreateOnDemand()
 end
@@ -42,6 +50,124 @@ function M:ReadLong(key, def_val)
     local _result = C.wxConfigBase_ReadLong(self._ptr, _ws_key, def_val)
     _H.wxs_free(_ws_key)
     return _result
+end
+
+function M:ReadAsBool(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsBool(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsBoolDefault(key, value, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsBoolDefault(self._ptr, _ws_key, value, _H.from_bool(def_val)))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsInt(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsInt(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsIntDefault(key, value, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsIntDefault(self._ptr, _ws_key, value, def_val))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsLongDefault(key, value, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsLongDefault(self._ptr, _ws_key, value, def_val))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsLong(key, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = C.wxConfigBase_ReadAsLong(self._ptr, _ws_key, def_val)
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsDouble(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsDouble(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsDoubleDefault(key, value, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsDoubleDefault(self._ptr, _ws_key, value, def_val))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsLongLong(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsLongLong(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsLongLongDefault(key, value, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_ReadAsLongLongDefault(self._ptr, _ws_key, value, def_val))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadAsString(key, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.cstr_to_str(C.wxConfigBase_ReadAsString(self._ptr, _ws_key, def_val))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:ReadWithDefault(key, def_val)
+    local _ws_key = _H.wxs(key)
+    local _ws_def_val = _H.wxs(def_val)
+    local _result = _H.cstr_to_str(C.wxConfigBase_ReadWithDefault(self._ptr, _ws_key, _ws_def_val))
+    _H.wxs_free(_ws_key)
+    _H.wxs_free(_ws_def_val)
+    return _result
+end
+
+function M:ReadLongLong(key, def_val)
+    local _ws_key = _H.wxs(key)
+    local _result = C.wxConfigBase_ReadLongLong(self._ptr, _ws_key, def_val)
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:WriteULong(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_WriteULong(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:WriteLongLong(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_WriteLongLong(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:WriteULongLong(key, value)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.to_bool(C.wxConfigBase_WriteULongLong(self._ptr, _ws_key, value))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:UnShare()
+    C.wxConfigBase_UnShare(self._ptr)
 end
 
 function M:Read(key, pStr)

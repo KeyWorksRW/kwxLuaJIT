@@ -5,8 +5,20 @@ ffi.cdef[[
     int expK_ADD();
     int expK_ALT();
     int expK_BACK();
+    int expK_BROWSER_BACK();
+    int expK_BROWSER_FAVORITES();
+    int expK_BROWSER_FORWARD();
+    int expK_BROWSER_HOME();
+    int expK_BROWSER_REFRESH();
+    int expK_BROWSER_SEARCH();
+    int expK_BROWSER_STOP();
     int expK_CANCEL();
     int expK_CAPITAL();
+    int expK_CATEGORY_ARROW();
+    int expK_CATEGORY_CUT();
+    int expK_CATEGORY_JUMP();
+    int expK_CATEGORY_PAGING();
+    int expK_CATEGORY_TAB();
     int expK_CLEAR();
     int expK_CONTROL();
     int expK_DECIMAL();
@@ -43,11 +55,19 @@ ffi.cdef[[
     int expK_HELP();
     int expK_HOME();
     int expK_INSERT();
+    int expK_LAUNCH_APP1();
+    int expK_LAUNCH_APP2();
+    int expK_LAUNCH_MAIL();
     int expK_LBUTTON();
     int expK_LEFT();
     int expK_MBUTTON();
+    int expK_MEDIA_NEXT_TRACK();
+    int expK_MEDIA_PLAY_PAUSE();
+    int expK_MEDIA_PREV_TRACK();
+    int expK_MEDIA_STOP();
     int expK_MENU();
     int expK_MULTIPLY();
+    int expK_NONE();
     int expK_NUMLOCK();
     int expK_NUMPAD0();
     int expK_NUMPAD1();
@@ -101,6 +121,9 @@ ffi.cdef[[
     int expK_SUBTRACT();
     int expK_TAB();
     int expK_UP();
+    int expK_VOLUME_DOWN();
+    int expK_VOLUME_MUTE();
+    int expK_VOLUME_UP();
 ]]
 
 local C = ffi.C
@@ -113,8 +136,20 @@ local _symbols = {
     K_ADD = "expK_ADD",
     K_ALT = "expK_ALT",
     K_BACK = "expK_BACK",
+    K_BROWSER_BACK = "expK_BROWSER_BACK",
+    K_BROWSER_FAVORITES = "expK_BROWSER_FAVORITES",
+    K_BROWSER_FORWARD = "expK_BROWSER_FORWARD",
+    K_BROWSER_HOME = "expK_BROWSER_HOME",
+    K_BROWSER_REFRESH = "expK_BROWSER_REFRESH",
+    K_BROWSER_SEARCH = "expK_BROWSER_SEARCH",
+    K_BROWSER_STOP = "expK_BROWSER_STOP",
     K_CANCEL = "expK_CANCEL",
     K_CAPITAL = "expK_CAPITAL",
+    K_CATEGORY_ARROW = "expK_CATEGORY_ARROW",
+    K_CATEGORY_CUT = "expK_CATEGORY_CUT",
+    K_CATEGORY_JUMP = "expK_CATEGORY_JUMP",
+    K_CATEGORY_PAGING = "expK_CATEGORY_PAGING",
+    K_CATEGORY_TAB = "expK_CATEGORY_TAB",
     K_CLEAR = "expK_CLEAR",
     K_CONTROL = "expK_CONTROL",
     K_DECIMAL = "expK_DECIMAL",
@@ -151,11 +186,19 @@ local _symbols = {
     K_HELP = "expK_HELP",
     K_HOME = "expK_HOME",
     K_INSERT = "expK_INSERT",
+    K_LAUNCH_APP1 = "expK_LAUNCH_APP1",
+    K_LAUNCH_APP2 = "expK_LAUNCH_APP2",
+    K_LAUNCH_MAIL = "expK_LAUNCH_MAIL",
     K_LBUTTON = "expK_LBUTTON",
     K_LEFT = "expK_LEFT",
     K_MBUTTON = "expK_MBUTTON",
+    K_MEDIA_NEXT_TRACK = "expK_MEDIA_NEXT_TRACK",
+    K_MEDIA_PLAY_PAUSE = "expK_MEDIA_PLAY_PAUSE",
+    K_MEDIA_PREV_TRACK = "expK_MEDIA_PREV_TRACK",
+    K_MEDIA_STOP = "expK_MEDIA_STOP",
     K_MENU = "expK_MENU",
     K_MULTIPLY = "expK_MULTIPLY",
+    K_NONE = "expK_NONE",
     K_NUMLOCK = "expK_NUMLOCK",
     K_NUMPAD0 = "expK_NUMPAD0",
     K_NUMPAD1 = "expK_NUMPAD1",
@@ -209,6 +252,9 @@ local _symbols = {
     K_SUBTRACT = "expK_SUBTRACT",
     K_TAB = "expK_TAB",
     K_UP = "expK_UP",
+    K_VOLUME_DOWN = "expK_VOLUME_DOWN",
+    K_VOLUME_MUTE = "expK_VOLUME_MUTE",
+    K_VOLUME_UP = "expK_VOLUME_UP",
 }
 
 local M = setmetatable({}, {

@@ -27,4 +27,8 @@ function M.Create(parent, id, value, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetFocusIgnoringChildren()
+    C.wxGenericComboCtrl_SetFocusIgnoringChildren(self._ptr)
+end
+
 return M

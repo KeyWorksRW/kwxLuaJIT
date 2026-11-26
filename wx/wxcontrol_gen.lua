@@ -36,6 +36,21 @@ function M:ShouldInheritColours()
     return _H.to_bool(C.wxControl_ShouldInheritColours(self._ptr))
 end
 
+function M.GetLabelTextOf(label)
+    local _ws_label = _H.wxs(label)
+    local _result = _H.cstr_to_str(C.wxControl_GetLabelTextOf(_ws_label))
+    _H.wxs_free(_ws_label)
+    return _result
+end
+
+function M:GetSubcontrolsCount()
+    return C.wxControl_GetSubcontrolsCount(self._ptr)
+end
+
+function M:GetSubcontrolAt(index)
+    return C.wxControl_GetSubcontrolAt(self._ptr, index)
+end
+
 function M:Command(event)
     C.wxControl_Command(self._ptr, _H.ptr(event))
 end
@@ -79,6 +94,10 @@ end
 
 function M:GetSizeFromTextSize(xlen, ylen, width, height)
     C.wxControl_GetSizeFromTextSize(self._ptr, xlen, ylen, width, height)
+end
+
+function M:GetSizeFromTextSizeWH(xlen, ylen)
+    return _H.wrap("wxsize_gen", C.wxControl_GetSizeFromTextSizeWH(self._ptr, xlen, ylen), true)
 end
 
 function M.RemoveMnemonics(str)

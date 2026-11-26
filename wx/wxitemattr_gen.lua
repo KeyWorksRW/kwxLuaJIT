@@ -68,6 +68,10 @@ function M:GetFont()
     return _H.wrap("wxfont_gen", C.wxItemAttr_GetFont(self._ptr))
 end
 
+function M:IsDefault()
+    return _H.to_bool(C.wxItemAttr_IsDefault(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

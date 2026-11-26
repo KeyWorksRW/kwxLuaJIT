@@ -22,4 +22,8 @@ function M:GetInterval()
     return C.wxTimerEvent_GetInterval(self._ptr)
 end
 
+function M:GetTimer()
+    return _H.wrap("wxtimer_gen", C.wxTimerEvent_GetTimer(self._ptr))
+end
+
 return M

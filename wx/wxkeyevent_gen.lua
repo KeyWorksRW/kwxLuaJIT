@@ -82,4 +82,44 @@ function M:ShiftDown()
     return _H.to_bool(C.wxKeyEvent_ShiftDown(self._ptr))
 end
 
+function M:GetPositionLong(x, y)
+    C.wxKeyEvent_GetPositionLong(self._ptr, x, y)
+end
+
+function M:CmdDown()
+    return _H.to_bool(C.wxKeyEvent_CmdDown(self._ptr))
+end
+
+function M:HasAnyModifiers()
+    return _H.to_bool(C.wxKeyEvent_HasAnyModifiers(self._ptr))
+end
+
+function M:RawControlDown()
+    return _H.to_bool(C.wxKeyEvent_RawControlDown(self._ptr))
+end
+
+function M:SetAltDown(down)
+    C.wxKeyEvent_SetAltDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetControlDown(down)
+    C.wxKeyEvent_SetControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMetaDown(down)
+    C.wxKeyEvent_SetMetaDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRawControlDown(down)
+    C.wxKeyEvent_SetRawControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetShiftDown(down)
+    C.wxKeyEvent_SetShiftDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetUnicodeChar(uc)
+    C.wxKeyEvent_SetUnicodeChar(self._ptr, uc)
+end
+
 return M

@@ -46,4 +46,88 @@ function M:SetOnGetSelectedTextColour(pFunction)
     C.wxHtmlListBox_SetOnGetSelectedTextColour(self._ptr, _H.ptr(pFunction))
 end
 
+function M:CalcScrolledPosition(coord)
+    return C.wxHtmlListBox_CalcScrolledPosition(self._ptr, coord)
+end
+
+function M:CalcUnscrolledPosition(coord)
+    return C.wxHtmlListBox_CalcUnscrolledPosition(self._ptr, coord)
+end
+
+function M:DisableKeyboardScrolling()
+    C.wxHtmlListBox_DisableKeyboardScrolling(self._ptr)
+end
+
+function M:EnablePhysicalScrolling(scrolling)
+    C.wxHtmlListBox_EnablePhysicalScrolling(self._ptr, _H.from_bool(scrolling))
+end
+
+function M:GetCurrent()
+    return C.wxHtmlListBox_GetCurrent(self._ptr)
+end
+
+function M:SetCurrent(current)
+    C.wxHtmlListBox_SetCurrent(self._ptr, current)
+end
+
+function M:GetMargins()
+    return _H.wrap("wxpoint_gen", C.wxHtmlListBox_GetMargins(self._ptr), true)
+end
+
+function M:GetTargetWindow()
+    return _H.wrap("wxwindow_gen", C.wxHtmlListBox_GetTargetWindow(self._ptr))
+end
+
+function M:IsVisible(unit)
+    return _H.to_bool(C.wxHtmlListBox_IsVisible(self._ptr, unit))
+end
+
+function M:RefreshSelected()
+    C.wxHtmlListBox_RefreshSelected(self._ptr)
+end
+
+function M:RemoveScrollbar()
+    C.wxHtmlListBox_RemoveScrollbar(self._ptr)
+end
+
+function M:GetRowCount()
+    return C.wxHtmlListBox_GetRowCount(self._ptr)
+end
+
+function M:SetRowCount(rowCount)
+    C.wxHtmlListBox_SetRowCount(self._ptr, rowCount)
+end
+
+function M:GetVisibleBegin()
+    return C.wxHtmlListBox_GetVisibleBegin(self._ptr)
+end
+
+function M:GetVisibleEnd()
+    return C.wxHtmlListBox_GetVisibleEnd(self._ptr)
+end
+
+function M:GetVisibleRowsBegin()
+    return C.wxHtmlListBox_GetVisibleRowsBegin(self._ptr)
+end
+
+function M:GetVisibleRowsEnd()
+    return C.wxHtmlListBox_GetVisibleRowsEnd(self._ptr)
+end
+
+function M:IsRowVisible(row)
+    return _H.to_bool(C.wxHtmlListBox_IsRowVisible(self._ptr, row))
+end
+
+function M:ScrollToRow(row)
+    return _H.to_bool(C.wxHtmlListBox_ScrollToRow(self._ptr, row))
+end
+
+function M:ScrollRows(rows)
+    return _H.to_bool(C.wxHtmlListBox_ScrollRows(self._ptr, rows))
+end
+
+function M:ScrollRowPages(pages)
+    return _H.to_bool(C.wxHtmlListBox_ScrollRowPages(self._ptr, pages))
+end
+
 return M

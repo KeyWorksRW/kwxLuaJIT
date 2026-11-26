@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxobject_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -39,6 +40,10 @@ end
 
 function M:GetEntry(event)
     return _H.wrap("wxacceleratorentry_gen", C.wxAcceleratorTable_GetEntry(self._ptr, _H.ptr(event)))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxAcceleratorTable_Ok(self._ptr))
 end
 
 --- Delete the underlying C++ object.

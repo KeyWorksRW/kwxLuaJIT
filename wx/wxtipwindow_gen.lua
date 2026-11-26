@@ -27,6 +27,17 @@ function M.Create(parent, text, maxLength)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.New(parent, text, maxLength, rectBound)
+    local _ws_text = _H.wxs(text)
+    local _result = _H.wrap("wxtipwindow_gen", C.wxTipWindow_New(_H.ptr(parent), _ws_text, maxLength, _H.ptr(rectBound)))
+    _H.wxs_free(_ws_text)
+    return _result
+end
+
+function M:CanDismiss()
+    return _H.to_bool(C.wxTipWindow_CanDismiss(self._ptr))
+end
+
 function M:Close()
     C.wxTipWindow_Close(self._ptr)
 end

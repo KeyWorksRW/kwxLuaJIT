@@ -138,4 +138,32 @@ function M:MakeTabVisible(tabPage, win)
     C.wxAuiTabCtrl_MakeTabVisible(self._ptr, tabPage, _H.ptr(win))
 end
 
+function M:GetBook()
+    return _H.wrap("wxauinotebook_gen", C.wxAuiTabCtrl_GetBook(self._ptr))
+end
+
+function M:GetHintScreenRect()
+    return _H.wrap("wxrect_gen", C.wxAuiTabCtrl_GetHintScreenRect(self._ptr), true)
+end
+
+function M:IsDragging()
+    return _H.to_bool(C.wxAuiTabCtrl_IsDragging(self._ptr))
+end
+
+function M:IsFlagSet(flag)
+    return _H.to_bool(C.wxAuiTabCtrl_IsFlagSet(self._ptr, flag))
+end
+
+function M:RemoveAll()
+    C.wxAuiTabCtrl_RemoveAll(self._ptr)
+end
+
+function M:RemovePageAt(idx)
+    C.wxAuiTabCtrl_RemovePageAt(self._ptr, idx)
+end
+
+function M:SetRowHeight(rowHeight)
+    C.wxAuiTabCtrl_SetRowHeight(self._ptr, rowHeight)
+end
+
 return M

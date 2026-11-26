@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxpgproperty_gen")
+local _parent = require("wxsystemcolourproperty_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -27,6 +27,22 @@ function M.Create(label, name, value)
     _H.wxs_free(_ws_name)
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:GetColour(index)
+    return _H.wrap("wxcolour_gen", C.wxColourProperty_GetColour(self._ptr, index), true)
+end
+
+function M:GetCustomColourIndex()
+    return C.wxColourProperty_GetCustomColourIndex(self._ptr)
+end
+
+function M:GetIndexForValue(value)
+    return C.wxColourProperty_GetIndexForValue(self._ptr, value)
+end
+
+function M:GetItemCount()
+    return C.wxColourProperty_GetItemCount(self._ptr)
 end
 
 --- Delete the underlying C++ object.

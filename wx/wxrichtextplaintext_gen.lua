@@ -27,6 +27,20 @@ function M.Create(text)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:GetText()
+    return _H.cstr_to_str(C.wxRichTextPlainText_GetText(self._ptr))
+end
+
+function M:SetText(text)
+    local _ws_text = _H.wxs(text)
+    C.wxRichTextPlainText_SetText(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:GetFirstLineBreakPosition(pos)
+    return C.wxRichTextPlainText_GetFirstLineBreakPosition(self._ptr, pos)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

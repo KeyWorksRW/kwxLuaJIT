@@ -34,4 +34,20 @@ function M:GetReplaceString()
     return _H.wxs_to_str(C.wxFindDialogEvent_GetReplaceString(self._ptr))
 end
 
+function M:SetFindString(str)
+    local _ws_str = _H.wxs(str)
+    C.wxFindDialogEvent_SetFindString(self._ptr, _ws_str)
+    _H.wxs_free(_ws_str)
+end
+
+function M:SetFlags(flags)
+    C.wxFindDialogEvent_SetFlags(self._ptr, flags)
+end
+
+function M:SetReplaceString(str)
+    local _ws_str = _H.wxs(str)
+    C.wxFindDialogEvent_SetReplaceString(self._ptr, _ws_str)
+    _H.wxs_free(_ws_str)
+end
+
 return M

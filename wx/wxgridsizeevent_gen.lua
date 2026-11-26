@@ -18,6 +18,50 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:Clone()
+    return _H.wrap("wxevent_gen", C.wxGridSizeEvent_Clone(self._ptr))
+end
+
+function M:CmdDown()
+    return _H.to_bool(C.wxGridSizeEvent_CmdDown(self._ptr))
+end
+
+function M:GetModifiers()
+    return C.wxGridSizeEvent_GetModifiers(self._ptr)
+end
+
+function M:HasAnyModifiers()
+    return _H.to_bool(C.wxGridSizeEvent_HasAnyModifiers(self._ptr))
+end
+
+function M:HasModifiers()
+    return _H.to_bool(C.wxGridSizeEvent_HasModifiers(self._ptr))
+end
+
+function M:RawControlDown()
+    return _H.to_bool(C.wxGridSizeEvent_RawControlDown(self._ptr))
+end
+
+function M:SetAltDown(down)
+    C.wxGridSizeEvent_SetAltDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetControlDown(down)
+    C.wxGridSizeEvent_SetControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMetaDown(down)
+    C.wxGridSizeEvent_SetMetaDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRawControlDown(down)
+    C.wxGridSizeEvent_SetRawControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetShiftDown(down)
+    C.wxGridSizeEvent_SetShiftDown(self._ptr, _H.from_bool(down))
+end
+
 function M:GetRowOrCol()
     return C.wxGridSizeEvent_GetRowOrCol(self._ptr)
 end

@@ -41,4 +41,20 @@ function M:GetNext()
     return _H.wrap("wxfilterclassfactory_gen", C.wxFilterClassFactory_GetNext(self._ptr))
 end
 
+function M:PushFront()
+    C.wxFilterClassFactory_PushFront(self._ptr)
+end
+
+function M:Remove()
+    C.wxFilterClassFactory_Remove(self._ptr)
+end
+
+function M:UnShare()
+    C.wxFilterClassFactory_UnShare(self._ptr)
+end
+
+function M:GetClassInfo()
+    return _H.wrap("wxclassinfo_gen", C.wxFilterClassFactory_GetClassInfo(self._ptr))
+end
+
 return M

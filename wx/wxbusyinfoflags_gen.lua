@@ -24,6 +24,10 @@ function M.Create()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:Parent(parent)
+    C.wxBusyInfoFlags_Parent(self._ptr, _H.ptr(parent))
+end
+
 function M:SetParent(parent)
     C.wxBusyInfoFlags_SetParent(self._ptr, _H.ptr(parent))
 end
@@ -54,6 +58,24 @@ end
 
 function M:SetTransparency(alpha)
     C.wxBusyInfoFlags_SetTransparency(self._ptr, alpha)
+end
+
+function M:Label(label)
+    local _ws_label = _H.wxs(label)
+    C.wxBusyInfoFlags_Label(self._ptr, _ws_label)
+    _H.wxs_free(_ws_label)
+end
+
+function M:Text(text)
+    local _ws_text = _H.wxs(text)
+    C.wxBusyInfoFlags_Text(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:Title(title)
+    local _ws_title = _H.wxs(title)
+    C.wxBusyInfoFlags_Title(self._ptr, _ws_title)
+    _H.wxs_free(_ws_title)
 end
 
 --- Delete the underlying C++ object.

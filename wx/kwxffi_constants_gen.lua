@@ -141,6 +141,8 @@ ffi.cdef[[
     int expwxALIGN_TOP();
     int expwxALL();
     int expwxALPHA_OPAQUE();
+    int expwxALPHA_TRANSPARENT();
+    int expwxALWAYS_NATIVE_DOUBLE_BUFFER();
     int expwxALWAYS_SHOW_SB();
     int expwxAND();
     int expwxAND_INVERT();
@@ -325,6 +327,7 @@ ffi.cdef[[
     int expwxBATTERY_UNKNOWN_STATE();
     int expwxBG_STYLE_ERASE();
     int expwxBG_STYLE_PAINT();
+    int expwxBG_STYLE_SYSTEM();
     int expwxBG_STYLE_TRANSPARENT();
     int expwxBIG_ENDIAN();
     int expwxBITMAP_SCREEN_DEPTH();
@@ -340,11 +343,13 @@ ffi.cdef[[
     int expwxBITMAP_TYPE_ICON();
     int expwxBITMAP_TYPE_ICON_RESOURCE();
     int expwxBITMAP_TYPE_ICO_RESOURCE();
+    int expwxBITMAP_TYPE_IFF();
     int expwxBITMAP_TYPE_INVALID();
     int expwxBITMAP_TYPE_JPEG();
     int expwxBITMAP_TYPE_JPEG_RESOURCE();
     int expwxBITMAP_TYPE_MACCURSOR();
     int expwxBITMAP_TYPE_MACCURSOR_RESOURCE();
+    int expwxBITMAP_TYPE_MAX();
     int expwxBITMAP_TYPE_PCX();
     int expwxBITMAP_TYPE_PCX_RESOURCE();
     int expwxBITMAP_TYPE_PICT();
@@ -357,12 +362,18 @@ ffi.cdef[[
     int expwxBITMAP_TYPE_TGA();
     int expwxBITMAP_TYPE_TIF();
     int expwxBITMAP_TYPE_TIFF();
+    int expwxBITMAP_TYPE_TIFF_RESOURCE();
     int expwxBITMAP_TYPE_TIF_RESOURCE();
     int expwxBITMAP_TYPE_WEBP();
+    int expwxBITMAP_TYPE_WEBP_RESOURCE();
     int expwxBITMAP_TYPE_XBM();
     int expwxBITMAP_TYPE_XBM_DATA();
     int expwxBITMAP_TYPE_XPM();
     int expwxBITMAP_TYPE_XPM_DATA();
+    int expwxBITNESS_32();
+    int expwxBITNESS_64();
+    int expwxBITNESS_INVALID();
+    int expwxBITNESS_MAX();
     int expwxBK_BOTTOM();
     int expwxBK_DEFAULT();
     int expwxBK_HITTEST_NOWHERE();
@@ -385,9 +396,15 @@ ffi.cdef[[
     int expwxBMP_24BPP();
     int expwxBMP_4BPP();
     int expwxBMP_8BPP();
+    int expwxBMP_8BPP_GRAY();
     int expwxBMP_8BPP_GREY();
     int expwxBMP_8BPP_PALETTE();
     int expwxBMP_8BPP_RED();
+    int expwxBOM_UTF16BE();
+    int expwxBOM_UTF16LE();
+    int expwxBOM_UTF32BE();
+    int expwxBOM_UTF32LE();
+    int expwxBOM_UTF8();
     int expwxBORDER();
     int expwxBORDER_DEFAULT();
     int expwxBORDER_DOUBLE();
@@ -406,8 +423,10 @@ ffi.cdef[[
     int expwxBRUSHSTYLE_CROSSDIAG_HATCH();
     int expwxBRUSHSTYLE_CROSS_HATCH();
     int expwxBRUSHSTYLE_FDIAGONAL_HATCH();
+    int expwxBRUSHSTYLE_FIRST_HATCH();
     int expwxBRUSHSTYLE_HORIZONTAL_HATCH();
     int expwxBRUSHSTYLE_INVALID();
+    int expwxBRUSHSTYLE_LAST_HATCH();
     int expwxBRUSHSTYLE_SOLID();
     int expwxBRUSHSTYLE_STIPPLE();
     int expwxBRUSHSTYLE_STIPPLE_MASK();
@@ -431,8 +450,10 @@ ffi.cdef[[
     int expwxBU_NOAUTODRAW();
     int expwxBU_RIGHT();
     int expwxBU_TOP();
+    int expwxBYTE_ORDER();
     int expwxC2S_CSS_SYNTAX();
     int expwxC2S_HTML_SYNTAX();
+    int expwxC2S_NAME();
     int expwxCAL_BORDER_NONE();
     int expwxCAL_BORDER_ROUND();
     int expwxCAL_BORDER_SQUARE();
@@ -454,6 +475,7 @@ ffi.cdef[[
     int expwxCANCEL_DEFAULT();
     int expwxCAPTION();
     int expwxCAP_BUTT();
+    int expwxCAP_INVALID();
     int expwxCAP_PROJECTING();
     int expwxCAP_ROUND();
     int expwxCB_DROPDOWN();
@@ -464,8 +486,10 @@ ffi.cdef[[
     int expwxCC_STD_BUTTON();
     int expwxCENTER();
     int expwxCENTER_FRAME();
+    int expwxCENTER_ON_SCREEN();
     int expwxCENTRE();
     int expwxCENTRE_ON_SCREEN();
+    int expwxCHB_DEFAULT();
     int expwxCHK_2STATE();
     int expwxCHK_3STATE();
     int expwxCHK_ALLOW_3RD_STATE_FOR_USER();
@@ -487,6 +511,8 @@ ffi.cdef[[
     int expwxCMD_LINE_OPTION_HELP();
     int expwxCMD_LINE_PARAM_MULTIPLE();
     int expwxCMD_LINE_PARAM_OPTIONAL();
+    int expwxCMD_LINE_SPLIT_DOS();
+    int expwxCMD_LINE_SPLIT_UNIX();
     int expwxCMD_LINE_SWITCH();
     int expwxCMD_LINE_VAL_NONE();
     int expwxCMD_LINE_VAL_NUMBER();
@@ -514,6 +540,7 @@ ffi.cdef[[
     int expwxCONFIG_USE_LOCAL_FILE();
     int expwxCONFIG_USE_NO_ESCAPE_CHARACTERS();
     int expwxCONFIG_USE_RELATIVE_PATH();
+    int expwxCONFIG_USE_XDG();
     int expwxCONTENT_PROTECTION_ENABLED();
     int expwxCONTENT_PROTECTION_NONE();
     int expwxCONTROL_CELL();
@@ -534,7 +561,10 @@ ffi.cdef[[
     int expwxCONTROL_SIZEGRIP();
     int expwxCONTROL_SPECIAL();
     int expwxCONTROL_UNDETERMINED();
+    int expwxCONVERT_STRICT();
+    int expwxCONVERT_SUBSTITUTE();
     int expwxCOPY();
+    void* expwxCROSS_CURSOR();
     int expwxCURSOR_ARROW();
     int expwxCURSOR_ARROWWAIT();
     int expwxCURSOR_BLANK();
@@ -545,6 +575,7 @@ ffi.cdef[[
     int expwxCURSOR_IBEAM();
     int expwxCURSOR_LEFT_BUTTON();
     int expwxCURSOR_MAGNIFIER();
+    int expwxCURSOR_MAX();
     int expwxCURSOR_MIDDLE_BUTTON();
     int expwxCURSOR_NONE();
     int expwxCURSOR_NO_ENTRY();
@@ -567,9 +598,15 @@ ffi.cdef[[
     void* expwxCYAN_BRUSH();
     void* expwxCYAN_PEN();
     int expwxColourData_NUM_CUSTOM();
+    int expwxColourDatabase_CSS();
+    int expwxColourDatabase_Traditional();
     int expwxDATAVIEW_CELL_ACTIVATABLE();
     int expwxDATAVIEW_CELL_EDITABLE();
+    int expwxDATAVIEW_CELL_FOCUSED();
     int expwxDATAVIEW_CELL_INERT();
+    int expwxDATAVIEW_CELL_INSENSITIVE();
+    int expwxDATAVIEW_CELL_PRELIT();
+    int expwxDATAVIEW_CELL_SELECTED();
     int expwxDATAVIEW_COL_REORDERABLE();
     int expwxDATAVIEW_COL_RESIZABLE();
     int expwxDATAVIEW_COL_SORTABLE();
@@ -600,8 +637,11 @@ ffi.cdef[[
     int expwxDF_TIFF();
     int expwxDF_UNICODETEXT();
     int expwxDF_WAVE();
+    int expwxDIALOG_ADAPTATION_MODE_DEFAULT();
+    int expwxDIALOG_ADAPTATION_MODE_DISABLED();
     int expwxDIALOG_ADAPTATION_MODE_ENABLED();
     int expwxDIALOG_EX_CONTEXTHELP();
+    int expwxDIALOG_UNIT_COMPATIBILITY();
     int expwxDIRCTRL_3D_INTERNAL();
     int expwxDIRCTRL_DIR_ONLY();
     int expwxDIRCTRL_EDIT_LABELS();
@@ -684,6 +724,10 @@ ffi.cdef[[
     int expwxDrag_DefaultMove();
     int expwxEAST();
     int expwxELLIPSIZE_END();
+    int expwxELLIPSIZE_FLAGS_DEFAULT();
+    int expwxELLIPSIZE_FLAGS_EXPAND_TABS();
+    int expwxELLIPSIZE_FLAGS_NONE();
+    int expwxELLIPSIZE_FLAGS_PROCESS_MNEMONICS();
     int expwxELLIPSIZE_MIDDLE();
     int expwxELLIPSIZE_NONE();
     int expwxELLIPSIZE_START();
@@ -692,7 +736,14 @@ ffi.cdef[[
     int expwxEL_ALLOW_NEW();
     int expwxEL_DEFAULT_STYLE();
     int expwxEL_NO_REORDER();
+    int expwxENDIAN_BIG();
+    int expwxENDIAN_INVALID();
+    int expwxENDIAN_LITTLE();
+    int expwxENDIAN_MAX();
+    int expwxENDIAN_PDP();
     int expwxEQUIV();
+    int expwxEVENT_PROPAGATE_MAX();
+    int expwxEVENT_PROPAGATE_NONE();
     int expwxEXEC_ASYNC();
     int expwxEXEC_BLOCK();
     int expwxEXEC_HIDE_CONSOLE();
@@ -703,6 +754,13 @@ ffi.cdef[[
     int expwxEXEC_SHOW_CONSOLE();
     int expwxEXEC_SYNC();
     int expwxEXPAND();
+    int expwxEXTEND_LAST_ON_EACH_LINE();
+    int expwxEventFilter_Event_Ignore();
+    int expwxEventFilter_Event_Processed();
+    int expwxEventFilter_Event_Skip();
+    int expwxEvent_Ignore();
+    int expwxEvent_Processed();
+    int expwxEvent_Skip();
     int expwxFC_DEFAULT_STYLE();
     int expwxFC_MULTIPLE();
     int expwxFC_NOSHOWHIDDEN();
@@ -730,6 +788,10 @@ ffi.cdef[[
     int expwxFILE_EXISTS_REGULAR();
     int expwxFILE_EXISTS_SOCKET();
     int expwxFILE_EXISTS_SYMLINK();
+    int expwxFILE_KIND_DISK();
+    int expwxFILE_KIND_PIPE();
+    int expwxFILE_KIND_TERMINAL();
+    int expwxFILE_KIND_UNKNOWN();
     int expwxFILTER_ALPHA();
     int expwxFILTER_ALPHANUMERIC();
     int expwxFILTER_ASCII();
@@ -746,6 +808,7 @@ ffi.cdef[[
     int expwxFIXED_LENGTH();
     int expwxFLEX_GROWMODE_ALL();
     int expwxFLEX_GROWMODE_NONE();
+    int expwxFLEX_GROWMODE_SPECIFIED();
     int expwxFLOOD_BORDER();
     int expwxFLOOD_SURFACE();
     int expwxFLP_CHANGE_DIR();
@@ -761,6 +824,7 @@ ffi.cdef[[
     int expwxFNTP_USEFONT_FOR_LABEL();
     int expwxFNTP_USE_TEXTCTRL();
     int expwxFONTENCODING_ALTERNATIVE();
+    int expwxFONTENCODING_BIG5();
     int expwxFONTENCODING_BULGARIAN();
     int expwxFONTENCODING_CP1250();
     int expwxFONTENCODING_CP1251();
@@ -770,14 +834,24 @@ ffi.cdef[[
     int expwxFONTENCODING_CP1255();
     int expwxFONTENCODING_CP1256();
     int expwxFONTENCODING_CP1257();
+    int expwxFONTENCODING_CP1258();
     int expwxFONTENCODING_CP12_MAX();
+    int expwxFONTENCODING_CP1361();
     int expwxFONTENCODING_CP437();
     int expwxFONTENCODING_CP850();
     int expwxFONTENCODING_CP852();
     int expwxFONTENCODING_CP855();
     int expwxFONTENCODING_CP866();
     int expwxFONTENCODING_CP874();
+    int expwxFONTENCODING_CP932();
+    int expwxFONTENCODING_CP936();
+    int expwxFONTENCODING_CP949();
+    int expwxFONTENCODING_CP950();
     int expwxFONTENCODING_DEFAULT();
+    int expwxFONTENCODING_EUC_JP();
+    int expwxFONTENCODING_EUC_KR();
+    int expwxFONTENCODING_GB2312();
+    int expwxFONTENCODING_ISO2022_JP();
     int expwxFONTENCODING_ISO8859_1();
     int expwxFONTENCODING_ISO8859_10();
     int expwxFONTENCODING_ISO8859_11();
@@ -794,19 +868,92 @@ ffi.cdef[[
     int expwxFONTENCODING_ISO8859_8();
     int expwxFONTENCODING_ISO8859_9();
     int expwxFONTENCODING_ISO8859_MAX();
+    int expwxFONTENCODING_JOHAB();
     int expwxFONTENCODING_KOI8();
+    int expwxFONTENCODING_KOI8_U();
+    int expwxFONTENCODING_MACARABIC();
+    int expwxFONTENCODING_MACARABICEXT();
+    int expwxFONTENCODING_MACARMENIAN();
+    int expwxFONTENCODING_MACBENGALI();
+    int expwxFONTENCODING_MACBURMESE();
+    int expwxFONTENCODING_MACCELTIC();
+    int expwxFONTENCODING_MACCENTRALEUR();
+    int expwxFONTENCODING_MACCHINESESIMP();
+    int expwxFONTENCODING_MACCHINESETRAD();
+    int expwxFONTENCODING_MACCROATIAN();
+    int expwxFONTENCODING_MACCYRILLIC();
+    int expwxFONTENCODING_MACDEVANAGARI();
+    int expwxFONTENCODING_MACDINGBATS();
+    int expwxFONTENCODING_MACETHIOPIC();
+    int expwxFONTENCODING_MACGAELIC();
+    int expwxFONTENCODING_MACGEORGIAN();
+    int expwxFONTENCODING_MACGREEK();
+    int expwxFONTENCODING_MACGUJARATI();
+    int expwxFONTENCODING_MACGURMUKHI();
+    int expwxFONTENCODING_MACHEBREW();
+    int expwxFONTENCODING_MACICELANDIC();
+    int expwxFONTENCODING_MACJAPANESE();
+    int expwxFONTENCODING_MACKANNADA();
+    int expwxFONTENCODING_MACKEYBOARD();
+    int expwxFONTENCODING_MACKHMER();
+    int expwxFONTENCODING_MACKOREAN();
+    int expwxFONTENCODING_MACLAOTIAN();
+    int expwxFONTENCODING_MACMALAJALAM();
+    int expwxFONTENCODING_MACMAX();
+    int expwxFONTENCODING_MACMIN();
+    int expwxFONTENCODING_MACMONGOLIAN();
+    int expwxFONTENCODING_MACORIYA();
+    int expwxFONTENCODING_MACROMAN();
+    int expwxFONTENCODING_MACROMANIAN();
+    int expwxFONTENCODING_MACSINHALESE();
+    int expwxFONTENCODING_MACSYMBOL();
+    int expwxFONTENCODING_MACTAMIL();
+    int expwxFONTENCODING_MACTELUGU();
+    int expwxFONTENCODING_MACTHAI();
+    int expwxFONTENCODING_MACTIBETAN();
+    int expwxFONTENCODING_MACTURKISH();
+    int expwxFONTENCODING_MACVIATNAMESE();
+    int expwxFONTENCODING_MACVIETNAMESE();
     int expwxFONTENCODING_MAX();
+    int expwxFONTENCODING_SHIFT_JIS();
     int expwxFONTENCODING_SYSTEM();
     int expwxFONTENCODING_UNICODE();
+    int expwxFONTENCODING_UTF16BE();
+    int expwxFONTENCODING_UTF16LE();
+    int expwxFONTENCODING_UTF32BE();
+    int expwxFONTENCODING_UTF32LE();
+    int expwxFONTENCODING_UTF7();
     int expwxFONTENCODING_UTF8();
+    int expwxFONTENCODING_VIETNAMESE();
     int expwxFONTFAMILY_DECORATIVE();
     int expwxFONTFAMILY_DEFAULT();
+    int expwxFONTFAMILY_MAX();
     int expwxFONTFAMILY_MODERN();
     int expwxFONTFAMILY_ROMAN();
     int expwxFONTFAMILY_SCRIPT();
     int expwxFONTFAMILY_SWISS();
     int expwxFONTFAMILY_TELETYPE();
     int expwxFONTFAMILY_UNKNOWN();
+    int expwxFONTFLAG_ANTIALIASED();
+    int expwxFONTFLAG_BOLD();
+    int expwxFONTFLAG_DEFAULT();
+    int expwxFONTFLAG_ITALIC();
+    int expwxFONTFLAG_LIGHT();
+    int expwxFONTFLAG_MASK();
+    int expwxFONTFLAG_NOT_ANTIALIASED();
+    int expwxFONTFLAG_SLANT();
+    int expwxFONTFLAG_STRIKETHROUGH();
+    int expwxFONTFLAG_UNDERLINED();
+    int expwxFONTRESTRICT_FIXEDPITCH();
+    int expwxFONTRESTRICT_NONE();
+    int expwxFONTRESTRICT_SCALABLE();
+    int expwxFONTSIZE_LARGE();
+    int expwxFONTSIZE_MEDIUM();
+    int expwxFONTSIZE_SMALL();
+    int expwxFONTSIZE_XX_LARGE();
+    int expwxFONTSIZE_XX_SMALL();
+    int expwxFONTSIZE_X_LARGE();
+    int expwxFONTSIZE_X_SMALL();
     int expwxFONTSTYLE_ITALIC();
     int expwxFONTSTYLE_MAX();
     int expwxFONTSTYLE_NORMAL();
@@ -850,6 +997,7 @@ ffi.cdef[[
     int expwxFSW_EVENT_ERROR();
     int expwxFSW_EVENT_MODIFY();
     int expwxFSW_EVENT_RENAME();
+    int expwxFSW_EVENT_UNMOUNT();
     int expwxFSW_EVENT_WARNING();
     int expwxFULLSCREEN_ALL();
     int expwxFULLSCREEN_NOBORDER();
@@ -859,11 +1007,19 @@ ffi.cdef[[
     int expwxFULLSCREEN_NOTOOLBAR();
     int expwxFULL_REPAINT_ON_RESIZE();
     void* expwxFileSelectorDefaultWildcardStr();
+    int expwxFile_read();
+    int expwxFile_read_write();
+    int expwxFile_write();
+    int expwxFile_write_append();
+    int expwxFile_write_excl();
+    int expwxFromCurrent();
     int expwxFromEnd();
+    int expwxFromStart();
     int expwxGA_HORIZONTAL();
     int expwxGA_PROGRESS();
     int expwxGA_SMOOTH();
     int expwxGA_VERTICAL();
+    int expwxGENERIC_BITMAPCOMBOBOX();
     void* expwxGREEN();
     void* expwxGREEN_BRUSH();
     void* expwxGREEN_PEN();
@@ -883,6 +1039,11 @@ ffi.cdef[[
     int expwxGRID_DRAW_ROWS_HEADER();
     int expwxGRID_DRAW_SELECTION();
     int expwxGRID_ROW();
+    void* expwxGRID_VALUE_BOOL();
+    void* expwxGRID_VALUE_CHOICE();
+    void* expwxGRID_VALUE_FLOAT();
+    void* expwxGRID_VALUE_NUMBER();
+    void* expwxGRID_VALUE_STRING();
     int expwxGROW();
     int expwxGridSelectCells();
     int expwxGridSelectColumns();
@@ -896,6 +1057,7 @@ ffi.cdef[[
     int expwxHATCHSTYLE_FDIAGONAL();
     int expwxHATCHSTYLE_HORIZONTAL();
     int expwxHATCHSTYLE_VERTICAL();
+    int expwxHDR_SORT_ICON_DOWN();
     int expwxHDR_SORT_ICON_NONE();
     int expwxHDR_SORT_ICON_UP();
     int expwxHD_ALLOW_HIDE();
@@ -903,13 +1065,16 @@ ffi.cdef[[
     int expwxHD_BITMAP_ON_RIGHT();
     int expwxHD_DEFAULT_STYLE();
     int expwxHELP();
+    int expwxHELP_NETSCAPE();
     int expwxHF_BOOKMARKS();
     int expwxHF_CONTENTS();
     int expwxHF_DEFAULTSTYLE();
     int expwxHF_DEFAULT_STYLE();
+    int expwxHF_EMBEDDED();
     int expwxHF_FLATTOOLBAR();
     int expwxHF_INDEX();
     int expwxHF_OPENFILES();
+    int expwxHF_OPEN_FILES();
     int expwxHF_PRINT();
     int expwxHF_SEARCH();
     int expwxHF_TOOLBAR();
@@ -931,6 +1096,8 @@ ffi.cdef[[
     int expwxICON_NONE();
     int expwxICON_QUESTION();
     int expwxICON_WARNING();
+    int expwxIDLE_PROCESS_ALL();
+    int expwxIDLE_PROCESS_SPECIFIED();
     int expwxID_ABORT();
     int expwxID_ABOUT();
     int expwxID_ADD();
@@ -1045,12 +1212,54 @@ ffi.cdef[[
     int expwxID_ZOOM_FIT();
     int expwxID_ZOOM_IN();
     int expwxID_ZOOM_OUT();
+    int expwxIMAGE_ALPHA_BLEND_COMPOSE();
+    int expwxIMAGE_ALPHA_BLEND_OVER();
+    int expwxIMAGE_ALPHA_OPAQUE();
+    int expwxIMAGE_ALPHA_THRESHOLD();
+    int expwxIMAGE_ALPHA_TRANSPARENT();
     int expwxIMAGE_LIST_NORMAL();
     int expwxIMAGE_LIST_SMALL();
     int expwxIMAGE_LIST_STATE();
+    void* expwxIMAGE_OPTION_BITSPERSAMPLE();
+    void* expwxIMAGE_OPTION_BMP_FORMAT();
+    void* expwxIMAGE_OPTION_COMPRESSION();
+    void* expwxIMAGE_OPTION_CUR_HOTSPOT_X();
+    void* expwxIMAGE_OPTION_CUR_HOTSPOT_Y();
+    void* expwxIMAGE_OPTION_FILENAME();
+    void* expwxIMAGE_OPTION_GIF_COMMENT();
+    void* expwxIMAGE_OPTION_GIF_TRANSPARENCY();
+    void* expwxIMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT();
+    void* expwxIMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED();
+    void* expwxIMAGE_OPTION_IMAGEDESCRIPTOR();
+    void* expwxIMAGE_OPTION_MAX_HEIGHT();
+    void* expwxIMAGE_OPTION_MAX_WIDTH();
+    void* expwxIMAGE_OPTION_ORIGINAL_HEIGHT();
+    void* expwxIMAGE_OPTION_ORIGINAL_WIDTH();
+    void* expwxIMAGE_OPTION_PNG_BITDEPTH();
+    void* expwxIMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE();
+    void* expwxIMAGE_OPTION_PNG_COMPRESSION_LEVEL();
+    void* expwxIMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL();
+    void* expwxIMAGE_OPTION_PNG_COMPRESSION_STRATEGY();
+    void* expwxIMAGE_OPTION_PNG_DESCRIPTION();
+    void* expwxIMAGE_OPTION_PNG_FILTER();
+    void* expwxIMAGE_OPTION_PNG_FORMAT();
+    void* expwxIMAGE_OPTION_QUALITY();
+    void* expwxIMAGE_OPTION_RESOLUTION();
+    void* expwxIMAGE_OPTION_RESOLUTIONUNIT();
+    void* expwxIMAGE_OPTION_RESOLUTIONX();
+    void* expwxIMAGE_OPTION_RESOLUTIONY();
+    void* expwxIMAGE_OPTION_SAMPLESPERPIXEL();
+    void* expwxIMAGE_OPTION_TIFF_BITSPERSAMPLE();
+    void* expwxIMAGE_OPTION_TIFF_COMPRESSION();
+    void* expwxIMAGE_OPTION_TIFF_IMAGEDESCRIPTOR();
+    void* expwxIMAGE_OPTION_TIFF_PHOTOMETRIC();
+    void* expwxIMAGE_OPTION_TIFF_SAMPLESPERPIXEL();
+    void* expwxIMAGE_OPTION_WEBP_FORMAT();
+    void* expwxIMAGE_OPTION_WEBP_QUALITY();
     int expwxIMAGE_QUALITY_BICUBIC();
     int expwxIMAGE_QUALITY_BILINEAR();
     int expwxIMAGE_QUALITY_BOX_AVERAGE();
+    int expwxIMAGE_QUALITY_FAST();
     int expwxIMAGE_QUALITY_HIGH();
     int expwxIMAGE_QUALITY_NEAREST();
     int expwxIMAGE_QUALITY_NORMAL();
@@ -1059,11 +1268,27 @@ ffi.cdef[[
     int expwxIMAGE_RESOLUTION_NONE();
     int expwxINFOBAR_CHECKBOX();
     int expwxINVERT();
+    int expwxIPC_BITMAP();
+    int expwxIPC_DIB();
+    int expwxIPC_DIF();
+    int expwxIPC_ENHMETAFILE();
+    int expwxIPC_FILENAME();
     int expwxIPC_INVALID();
+    int expwxIPC_LOCALE();
+    int expwxIPC_METAFILE();
+    int expwxIPC_OEMTEXT();
+    int expwxIPC_PALETTE();
+    int expwxIPC_PENDATA();
     int expwxIPC_PRIVATE();
+    int expwxIPC_RIFF();
+    int expwxIPC_SYLK();
     int expwxIPC_TEXT();
+    int expwxIPC_TIFF();
     int expwxIPC_UNICODETEXT();
+    int expwxIPC_UTF16TEXT();
+    int expwxIPC_UTF32TEXT();
     int expwxIPC_UTF8TEXT();
+    int expwxIPC_WAVE();
     void* expwxITALIC_FONT();
     int expwxITEM_CHECK();
     int expwxITEM_DROPDOWN();
@@ -1071,9 +1296,13 @@ ffi.cdef[[
     int expwxITEM_NORMAL();
     int expwxITEM_RADIO();
     int expwxITEM_SEPARATOR();
+    int expwxIconBundle_FALLBACK_NEAREST_LARGER();
+    int expwxIconBundle_FALLBACK_NONE();
+    int expwxIconBundle_FALLBACK_SYSTEM();
     int expwxInfoBar_Timeout_Auto();
     int expwxInfoBar_Timeout_Never();
     int expwxJOIN_BEVEL();
+    int expwxJOIN_INVALID();
     int expwxJOIN_MITER();
     int expwxJOIN_ROUND();
     int expwxJOYSTICK1();
@@ -1352,17 +1581,35 @@ ffi.cdef[[
     int expwxLC_SORT_ASCENDING();
     int expwxLC_SORT_DESCENDING();
     int expwxLC_USER_TEXT();
+    int expwxLC_VIRTUAL();
     int expwxLC_VRULES();
     int expwxLEFT();
     void* expwxLIGHT_GREY();
     void* expwxLIGHT_GREY_BRUSH();
     void* expwxLIGHT_GREY_PEN();
+    int expwxLIST_ALIGN_DEFAULT();
+    int expwxLIST_ALIGN_LEFT();
+    int expwxLIST_ALIGN_SNAP_TO_GRID();
+    int expwxLIST_ALIGN_TOP();
     int expwxLIST_AUTOSIZE();
     int expwxLIST_AUTOSIZE_USEHEADER();
+    int expwxLIST_DEFAULT_COL_WIDTH();
+    int expwxLIST_FIND_DOWN();
+    int expwxLIST_FIND_LEFT();
+    int expwxLIST_FIND_RIGHT();
+    int expwxLIST_FIND_UP();
     int expwxLIST_FORMAT_CENTER();
     int expwxLIST_FORMAT_CENTRE();
     int expwxLIST_FORMAT_LEFT();
     int expwxLIST_FORMAT_RIGHT();
+    int expwxLIST_HITTEST_ABOVE();
+    int expwxLIST_HITTEST_BELOW();
+    int expwxLIST_HITTEST_NOWHERE();
+    int expwxLIST_HITTEST_ONITEMICON();
+    int expwxLIST_HITTEST_ONITEMLABEL();
+    int expwxLIST_HITTEST_ONITEMSTATEICON();
+    int expwxLIST_HITTEST_TOLEFT();
+    int expwxLIST_HITTEST_TORIGHT();
     int expwxLIST_MASK_DATA();
     int expwxLIST_MASK_FORMAT();
     int expwxLIST_MASK_IMAGE();
@@ -1397,6 +1644,7 @@ ffi.cdef[[
     int expwxMAXIMIZE();
     int expwxMAXIMIZE_BOX();
     int expwxMB_DOCKABLE();
+    int expwxMC_NO_AUTORESIZE();
     int expwxMEDIACTRLPLAYERCONTROLS_DEFAULT();
     int expwxMEDIACTRLPLAYERCONTROLS_NONE();
     int expwxMEDIASTATE_PLAYING();
@@ -1404,6 +1652,7 @@ ffi.cdef[[
     void* expwxMEDIUM_GREY_BRUSH();
     void* expwxMEDIUM_GREY_PEN();
     int expwxMENU_TEAROFF();
+    int expwxMINIMIZE();
     int expwxMINIMIZE_BOX();
     int expwxMINOR_VERSION();
     int expwxMM_LOMETRIC();
@@ -1420,8 +1669,17 @@ ffi.cdef[[
     int expwxMOD_SHIFT();
     int expwxMOD_WIN();
     int expwxMORE();
+    int expwxMOUSE_BTN_ANY();
+    int expwxMOUSE_BTN_AUX1();
+    int expwxMOUSE_BTN_AUX2();
     int expwxMOUSE_BTN_LEFT();
+    int expwxMOUSE_BTN_MAX();
+    int expwxMOUSE_BTN_MIDDLE();
+    int expwxMOUSE_BTN_NONE();
+    int expwxMOUSE_BTN_RIGHT();
     int expwxMOUSE_WHEEL_VERTICAL();
+    int expwxMSGOUT_PREFER_MSGBOX();
+    int expwxMSGOUT_PREFER_STDERR();
     int expwxNAND();
     int expwxNAVDIR_DOWN();
     int expwxNAVDIR_FIRSTCHILD();
@@ -1446,13 +1704,24 @@ ffi.cdef[[
     int expwxNO_BORDER();
     int expwxNO_DEFAULT();
     int expwxNO_FULL_REPAINT_ON_RESIZE();
+    int expwxNO_LEN();
     int expwxNO_OP();
+    int expwxNUM_VAL_DEFAULT();
     int expwxNUM_VAL_NO_TRAILING_ZEROES();
     int expwxNUM_VAL_SIGN_PLUS();
+    int expwxNUM_VAL_SIGN_SPACE();
     int expwxNUM_VAL_THOUSANDS_SEPARATOR();
     int expwxNUM_VAL_ZERO_AS_BLANK();
     int expwxNotificationMessage_Timeout_Auto();
     int expwxNotificationMessage_Timeout_Never();
+    int expwxNumberFormatter_Style_Currency();
+    int expwxNumberFormatter_Style_CurrencyCode();
+    int expwxNumberFormatter_Style_CurrencySymbol();
+    int expwxNumberFormatter_Style_NoTrailingZeroes();
+    int expwxNumberFormatter_Style_None();
+    int expwxNumberFormatter_Style_SignPlus();
+    int expwxNumberFormatter_Style_SignSpace();
+    int expwxNumberFormatter_Style_WithThousandsSep();
     int expwxOBJID_ALERT();
     int expwxOBJID_CARET();
     int expwxOBJID_CLIENT();
@@ -1474,7 +1743,28 @@ ffi.cdef[[
     int expwxOR();
     int expwxOR_INVERT();
     int expwxOR_REVERSE();
+    void* expwxOSX_FILEDIALOG_ALWAYS_SHOW_TYPES();
+    int expwxOSX_USE_COCOA();
+    int expwxOSX_USE_IPHONE();
+    int expwxOS_DOS();
+    int expwxOS_MAC();
+    int expwxOS_MAC_OS();
+    int expwxOS_MAC_OSX_DARWIN();
+    int expwxOS_OS2();
+    int expwxOS_UNIX();
+    int expwxOS_UNIX_AIX();
+    int expwxOS_UNIX_FREEBSD();
+    int expwxOS_UNIX_HPUX();
+    int expwxOS_UNIX_LINUX();
+    int expwxOS_UNIX_NETBSD();
+    int expwxOS_UNIX_OPENBSD();
+    int expwxOS_UNIX_SOLARIS();
+    int expwxOS_UNKNOWN();
     int expwxOS_WINDOWS();
+    int expwxOS_WINDOWS_9X();
+    int expwxOS_WINDOWS_CE();
+    int expwxOS_WINDOWS_MICRO();
+    int expwxOS_WINDOWS_NT();
     int expwxPAGE_ALL();
     int expwxPAPER_10X11();
     int expwxPAPER_10X14();
@@ -1543,15 +1833,31 @@ ffi.cdef[[
     int expwxPAPER_STATEMENT();
     int expwxPAPER_TABLOID();
     int expwxPAPER_TABLOID_EXTRA();
+    int expwxPATH_BEOS();
+    int expwxPATH_DOS();
     int expwxPATH_GET_SEPARATOR();
     int expwxPATH_GET_VOLUME();
+    int expwxPATH_MAC();
+    int expwxPATH_MAX();
     int expwxPATH_MKDIR_FULL();
     int expwxPATH_NATIVE();
+    int expwxPATH_NORM_ABSOLUTE();
+    int expwxPATH_NORM_ALL();
+    int expwxPATH_NORM_CASE();
+    int expwxPATH_NORM_DEPR_OLD_DEFAULT();
+    int expwxPATH_NORM_DOTS();
+    int expwxPATH_NORM_ENV_VARS();
+    int expwxPATH_NORM_LONG();
+    int expwxPATH_NORM_SHORTCUT();
+    int expwxPATH_NORM_TILDE();
     int expwxPATH_NO_SEPARATOR();
+    int expwxPATH_OS2();
     int expwxPATH_RMDIR_FULL();
     int expwxPATH_RMDIR_PARENTS();
     int expwxPATH_RMDIR_RECURSIVE();
     int expwxPATH_UNIX();
+    int expwxPATH_VMS();
+    int expwxPATH_WIN();
     int expwxPDP_ENDIAN();
     int expwxPD_APP_MODAL();
     int expwxPD_AUTO_HIDE();
@@ -1580,6 +1886,9 @@ ffi.cdef[[
     int expwxPENSTYLE_TRANSPARENT();
     int expwxPENSTYLE_USER_DASH();
     int expwxPENSTYLE_VERTICAL_HATCH();
+    int expwxPEN_QUALITY_DEFAULT();
+    int expwxPEN_QUALITY_HIGH();
+    int expwxPEN_QUALITY_LOW();
     int expwxPEN_STOCK_BLACK();
     int expwxPEN_STOCK_BLACK_DASHED();
     int expwxPEN_STOCK_CYAN();
@@ -1602,6 +1911,7 @@ ffi.cdef[[
     void* expwxPG_ATTR_SPINCTRL_WRAP();
     void* expwxPG_ATTR_UNITS();
     int expwxPG_AUTO_SORT();
+    int expwxPG_BASE_HEX();
     int expwxPG_BOLD_MODIFIED();
     void* expwxPG_BOOL_USE_CHECKBOX();
     void* expwxPG_BOOL_USE_DOUBLE_CLICK_CYCLING();
@@ -1639,6 +1949,7 @@ ffi.cdef[[
     void* expwxPG_LABEL();
     int expwxPG_LIMITED_EDITING();
     int expwxPG_NO_INTERNAL_BORDER();
+    int expwxPG_PREFIX_NONE();
     int expwxPG_SPLITTER_AUTO_CENTER();
     int expwxPG_STATIC_LAYOUT();
     int expwxPG_STATIC_SPLITTER();
@@ -1665,9 +1976,33 @@ ffi.cdef[[
     int expwxPNG_TYPE_GREY_RED();
     int expwxPOPUP_WINDOW();
     int expwxPORTRAIT();
+    int expwxPORT_BASE();
+    int expwxPORT_COCOA();
+    int expwxPORT_DFB();
+    int expwxPORT_GTK();
     int expwxPORT_MAC();
+    int expwxPORT_MOTIF();
+    int expwxPORT_MSW();
+    int expwxPORT_OS2();
+    int expwxPORT_OSX();
+    int expwxPORT_PM();
+    int expwxPORT_QT();
+    int expwxPORT_UNKNOWN();
+    int expwxPORT_WINCE();
+    int expwxPORT_X11();
+    int expwxPOSIX_GROUP_EXECUTE();
+    int expwxPOSIX_GROUP_READ();
+    int expwxPOSIX_GROUP_WRITE();
+    int expwxPOSIX_OTHERS_EXECUTE();
+    int expwxPOSIX_OTHERS_READ();
+    int expwxPOSIX_OTHERS_WRITE();
+    int expwxPOSIX_USER_EXECUTE();
+    int expwxPOSIX_USER_READ();
+    int expwxPOSIX_USER_WRITE();
     int expwxPOWER_BATTERY();
     int expwxPOWER_DELAY();
+    int expwxPOWER_PREVENT();
+    int expwxPOWER_RESOURCE_SCREEN();
     int expwxPOWER_RESOURCE_SYSTEM();
     int expwxPOWER_SOCKET();
     int expwxPOWER_UNKNOWN();
@@ -1686,6 +2021,8 @@ ffi.cdef[[
     int expwxPRINT_MODE_NONE();
     int expwxPRINT_MODE_PREVIEW();
     int expwxPRINT_MODE_PRINTER();
+    int expwxPRINT_POSTSCRIPT();
+    int expwxPRINT_WINDOWS();
     int expwxPRIORITY_DEFAULT();
     int expwxPRIORITY_MAX();
     int expwxPRIORITY_MIN();
@@ -1705,6 +2042,12 @@ ffi.cdef[[
     int expwxRESET();
     int expwxRESIZE_BORDER();
     int expwxRETAINED();
+    int expwxRE_MULTILINE();
+    int expwxRGN_AND();
+    int expwxRGN_COPY();
+    int expwxRGN_DIFF();
+    int expwxRGN_OR();
+    int expwxRGN_XOR();
     int expwxRIBBON_ART_BUTTON_BAR_LABEL_COLOUR();
     int expwxRIBBON_ART_BUTTON_BAR_LABEL_DISABLED_COLOUR();
     int expwxRIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR();
@@ -1841,6 +2184,19 @@ ffi.cdef[[
     int expwxROLE_SYSTEM_WHITESPACE();
     int expwxROLE_SYSTEM_WINDOW();
     int expwxRichTextFormattingDialog_Option_AllowPixelFontSize();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING();
+    int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES();
     int expwxSASH_BOTTOM();
     int expwxSASH_DRAG_DRAGGING();
     int expwxSASH_DRAG_LEFT_DOWN();
@@ -1851,6 +2207,11 @@ ffi.cdef[[
     int expwxSASH_STATUS_OK();
     int expwxSASH_STATUS_OUT_OF_RANGE();
     int expwxSASH_TOP();
+    int expwxSB_FLAT();
+    int expwxSB_NORMAL();
+    int expwxSB_RAISED();
+    int expwxSB_SUNKEN();
+    int expwxSEND_EVENT_POST();
     int expwxSET();
     int expwxSETUP();
     int expwxSHAPED();
@@ -1866,6 +2227,7 @@ ffi.cdef[[
     int expwxSHOW_EFFECT_SLIDE_TO_LEFT();
     int expwxSHOW_EFFECT_SLIDE_TO_RIGHT();
     int expwxSHOW_EFFECT_SLIDE_TO_TOP();
+    int expwxSHOW_SB_ALWAYS();
     int expwxSHOW_SB_DEFAULT();
     int expwxSHOW_SB_NEVER();
     int expwxSHRINK();
@@ -1881,6 +2243,7 @@ ffi.cdef[[
     int expwxSIGHUP();
     int expwxSIGILL();
     int expwxSIGINT();
+    int expwxSIGIOT();
     int expwxSIGKILL();
     int expwxSIGNONE();
     int expwxSIGPIPE();
@@ -1894,7 +2257,12 @@ ffi.cdef[[
     int expwxSIZE_AUTO();
     int expwxSIZE_AUTO_HEIGHT();
     int expwxSIZE_AUTO_WIDTH();
+    int expwxSIZE_CONV_IEC();
+    int expwxSIZE_CONV_SI();
+    int expwxSIZE_CONV_TRADITIONAL();
     int expwxSIZE_NO_ADJUSTMENTS();
+    int expwxSIZE_SET_CURRENT();
+    int expwxSIZE_SET_MIN();
     int expwxSIZE_USE_EXISTING();
     int expwxSL_AUTOTICKS();
     int expwxSL_BOTH();
@@ -1935,6 +2303,10 @@ ffi.cdef[[
     int expwxSOUND_LOOP();
     int expwxSOUND_SYNC();
     int expwxSOUTH();
+    int expwxSPLASH_CENTRE_ON_PARENT();
+    int expwxSPLASH_CENTRE_ON_SCREEN();
+    int expwxSPLASH_NO_TIMEOUT();
+    int expwxSPLASH_TIMEOUT();
     int expwxSPLIT_HORIZONTAL();
     int expwxSPLIT_VERTICAL();
     int expwxSP_3D();
@@ -1946,6 +2318,7 @@ ffi.cdef[[
     int expwxSP_LIVE_UPDATE();
     int expwxSP_NOBORDER();
     int expwxSP_NOSASH();
+    int expwxSP_NO_XP_THEME();
     int expwxSP_PERMIT_UNSPLIT();
     int expwxSP_VERTICAL();
     int expwxSP_WRAP();
@@ -1959,6 +2332,88 @@ ffi.cdef[[
     int expwxSTB_ELLIPSIZE_START();
     int expwxSTB_SHOW_TIPS();
     int expwxSTB_SIZEGRIP();
+    int expwxSTC_ANNOTATION_BOXED();
+    int expwxSTC_ANNOTATION_HIDDEN();
+    int expwxSTC_ANNOTATION_STANDARD();
+    int expwxSTC_CACHE_PAGE();
+    int expwxSTC_CARET_EVEN();
+    int expwxSTC_CARET_SLOP();
+    int expwxSTC_CHARSET_ANSI();
+    int expwxSTC_CMD_DELETEBACK();
+    int expwxSTC_CMD_LOWERCASE();
+    int expwxSTC_CMD_TAB();
+    int expwxSTC_CMD_UPPERCASE();
+    int expwxSTC_EDGE_LINE();
+    int expwxSTC_EDGE_NONE();
+    int expwxSTC_EOL_CR();
+    int expwxSTC_EOL_CRLF();
+    int expwxSTC_EOL_LF();
+    int expwxSTC_FOLDFLAG_LINEAFTER_CONTRACTED();
+    int expwxSTC_FOLDFLAG_LINEBEFORE_CONTRACTED();
+    int expwxSTC_FOLDLEVELHEADERFLAG();
+    int expwxSTC_H_ATTRIBUTE();
+    int expwxSTC_H_ATTRIBUTEUNKNOWN();
+    int expwxSTC_H_CDATA();
+    int expwxSTC_H_COMMENT();
+    int expwxSTC_H_DOUBLESTRING();
+    int expwxSTC_H_ENTITY();
+    int expwxSTC_H_OTHER();
+    int expwxSTC_H_SINGLESTRING();
+    int expwxSTC_H_TAG();
+    int expwxSTC_H_TAGEND();
+    int expwxSTC_H_TAGUNKNOWN();
+    int expwxSTC_H_XMLEND();
+    int expwxSTC_H_XMLSTART();
+    int expwxSTC_KEY_TAB();
+    int expwxSTC_LEX_CPP();
+    int expwxSTC_LEX_HTML();
+    int expwxSTC_LEX_PROPERTIES();
+    int expwxSTC_LEX_PYTHON();
+    int expwxSTC_LEX_XML();
+    int expwxSTC_MARGIN_NUMBER();
+    int expwxSTC_MARGIN_SYMBOL();
+    int expwxSTC_MARKNUM_FOLDER();
+    int expwxSTC_MARKNUM_FOLDEREND();
+    int expwxSTC_MARKNUM_FOLDERMIDTAIL();
+    int expwxSTC_MARKNUM_FOLDEROPEN();
+    int expwxSTC_MARKNUM_FOLDEROPENMID();
+    int expwxSTC_MARKNUM_FOLDERSUB();
+    int expwxSTC_MARKNUM_FOLDERTAIL();
+    int expwxSTC_MARK_ARROWDOWN();
+    int expwxSTC_MARK_BOXMINUS();
+    int expwxSTC_MARK_BOXMINUSCONNECTED();
+    int expwxSTC_MARK_BOXPLUS();
+    int expwxSTC_MARK_BOXPLUSCONNECTED();
+    int expwxSTC_MARK_DOTDOTDOT();
+    int expwxSTC_MARK_EMPTY();
+    int expwxSTC_MARK_LCORNER();
+    int expwxSTC_MARK_ROUNDRECT();
+    int expwxSTC_MARK_TCORNER();
+    int expwxSTC_MARK_VLINE();
+    int expwxSTC_MASK_FOLDERS();
+    int expwxSTC_MULTIPASTE_EACH();
+    int expwxSTC_MULTIPASTE_ONCE();
+    int expwxSTC_POPUP_ALL();
+    int expwxSTC_POPUP_NEVER();
+    int expwxSTC_STYLE_DEFAULT();
+    int expwxSTC_STYLE_INDENTGUIDE();
+    int expwxSTC_STYLE_LASTPREDEFINED();
+    int expwxSTC_STYLE_LINENUMBER();
+    int expwxSTC_TECHNOLOGY_DEFAULT();
+    int expwxSTC_TECHNOLOGY_DIRECTWRITE();
+    int expwxSTC_VISIBLE_SLOP();
+    int expwxSTC_VISIBLE_STRICT();
+    int expwxSTC_WRAPVISUALFLAG_END();
+    int expwxSTC_WRAP_NONE();
+    int expwxSTC_WRAP_WORD();
+    int expwxSTC_WS_INVISIBLE();
+    int expwxSTC_WS_VISIBLEALWAYS();
+    int expwxSTOCK_FOR_BUTTON();
+    int expwxSTOCK_MENU();
+    int expwxSTOCK_NOFLAGS();
+    int expwxSTOCK_WITHOUT_ELLIPSIS();
+    int expwxSTOCK_WITH_ACCELERATOR();
+    int expwxSTOCK_WITH_MNEMONIC();
     int expwxSTREAM_EOF();
     int expwxSTREAM_FILEEXT();
     int expwxSTREAM_NO_ERROR();
@@ -1984,7 +2439,12 @@ ffi.cdef[[
     int expwxSYS_ANSI_VAR_FONT();
     int expwxSYS_BORDER_X();
     int expwxSYS_BORDER_Y();
+    int expwxSYS_CAN_DRAW_FRAME_DECORATIONS();
+    int expwxSYS_CAN_ICONIZE_FRAME();
     int expwxSYS_CAPTION_Y();
+    int expwxSYS_CARET_OFF_MSEC();
+    int expwxSYS_CARET_ON_MSEC();
+    int expwxSYS_CARET_TIMEOUT_MSEC();
     int expwxSYS_COLOUR_3DDKSHADOW();
     int expwxSYS_COLOUR_3DFACE();
     int expwxSYS_COLOUR_3DHIGHLIGHT();
@@ -2002,6 +2462,7 @@ ffi.cdef[[
     int expwxSYS_COLOUR_BTNTEXT();
     int expwxSYS_COLOUR_CAPTIONTEXT();
     int expwxSYS_COLOUR_DESKTOP();
+    int expwxSYS_COLOUR_FRAMEBK();
     int expwxSYS_COLOUR_GRADIENTACTIVECAPTION();
     int expwxSYS_COLOUR_GRADIENTINACTIVECAPTION();
     int expwxSYS_COLOUR_GRAYTEXT();
@@ -2027,8 +2488,10 @@ ffi.cdef[[
     int expwxSYS_COLOUR_WINDOW();
     int expwxSYS_COLOUR_WINDOWFRAME();
     int expwxSYS_COLOUR_WINDOWTEXT();
+    int expwxSYS_CURSOR_SIZE();
     int expwxSYS_CURSOR_X();
     int expwxSYS_CURSOR_Y();
+    int expwxSYS_DCLICK_MSEC();
     int expwxSYS_DCLICK_X();
     int expwxSYS_DCLICK_Y();
     int expwxSYS_DEFAULT_GUI_FONT();
@@ -2046,6 +2509,7 @@ ffi.cdef[[
     int expwxSYS_HTHUMB_X();
     int expwxSYS_ICONSPACING_X();
     int expwxSYS_ICONSPACING_Y();
+    int expwxSYS_ICONTITLE_FONT();
     int expwxSYS_ICON_X();
     int expwxSYS_ICON_Y();
     int expwxSYS_MENU_Y();
@@ -2066,17 +2530,51 @@ ffi.cdef[[
     int expwxSYS_SWAP_BUTTONS();
     int expwxSYS_SYSTEM_FIXED_FONT();
     int expwxSYS_SYSTEM_FONT();
+    int expwxSYS_TABLET_PRESENT();
     int expwxSYS_VSCROLL_ARROW_X();
     int expwxSYS_VSCROLL_ARROW_Y();
     int expwxSYS_VSCROLL_X();
     int expwxSYS_VTHUMB_Y();
     int expwxSYS_WINDOWMIN_X();
     int expwxSYS_WINDOWMIN_Y();
+    int expwxS_DEFAULT();
     int expwxS_DIR_DEFAULT();
+    int expwxS_IRGRP();
+    int expwxS_IROTH();
+    int expwxS_IRUSR();
+    int expwxS_IWGRP();
+    int expwxS_IWOTH();
+    int expwxS_IWUSR();
+    int expwxS_IXGRP();
+    int expwxS_IXOTH();
+    int expwxS_IXUSR();
+    int expwxStandardPathsBase_AppInfo_AppName();
+    int expwxStandardPathsBase_AppInfo_None();
+    int expwxStandardPathsBase_AppInfo_VendorName();
+    int expwxStandardPathsBase_ConfigFileConv_Dot();
+    int expwxStandardPathsBase_ConfigFileConv_Ext();
+    int expwxStandardPathsBase_Dir_Cache();
+    int expwxStandardPathsBase_Dir_Config();
+    int expwxStandardPathsBase_Dir_Desktop();
+    int expwxStandardPathsBase_Dir_Documents();
+    int expwxStandardPathsBase_Dir_Downloads();
+    int expwxStandardPathsBase_Dir_Music();
+    int expwxStandardPathsBase_Dir_Pictures();
+    int expwxStandardPathsBase_Dir_Videos();
+    int expwxStandardPathsBase_FileLayout_Classic();
+    int expwxStandardPathsBase_FileLayout_XDG();
+    int expwxStandardPathsBase_ResourceCat_Max();
+    int expwxStandardPathsBase_ResourceCat_Messages();
+    int expwxStandardPathsBase_ResourceCat_None();
     int expwxStaticBitmapBase_Scale_AspectFill();
     int expwxStaticBitmapBase_Scale_AspectFit();
     int expwxStaticBitmapBase_Scale_Fill();
     int expwxStaticBitmapBase_Scale_None();
+    int expwxString_both();
+    int expwxString_exact();
+    int expwxString_ignoreCase();
+    int expwxString_leading();
+    int expwxString_trailing();
     int expwxStrip_Accel();
     int expwxStrip_All();
     int expwxStrip_CJKMnemonics();
@@ -2090,6 +2588,14 @@ ffi.cdef[[
     int expwxStyle_SignPlus();
     int expwxStyle_SignSpace();
     int expwxStyle_WithThousandsSep();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL();
+    int expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET();
+    int expwxSysMetric_CursorSize();
+    int expwxSysMetric_Other();
     int expwxTAB_TRAVERSAL();
     int expwxTASKBAR_BUTTON_ERROR();
     int expwxTASKBAR_BUTTON_INDETERMINATE();
@@ -2099,9 +2605,12 @@ ffi.cdef[[
     int expwxTASKBAR_JUMP_LIST_DESTINATION();
     int expwxTASKBAR_JUMP_LIST_SEPARATOR();
     int expwxTASKBAR_JUMP_LIST_TASK();
+    int expwxTBI_DEFAULT_TYPE();
+    int expwxTBI_DOCK();
     int expwxTBK_BUTTONBAR();
     int expwxTBK_HORZ_LAYOUT();
     int expwxTB_BOTTOM();
+    int expwxTB_DEFAULT_STYLE();
     int expwxTB_DOCKABLE();
     int expwxTB_FLAT();
     int expwxTB_HORIZONTAL();
@@ -2219,6 +2728,7 @@ ffi.cdef[[
     int expwxTEXT_TYPE_RTF();
     int expwxTE_AUTO_URL();
     int expwxTE_BESTWRAP();
+    int expwxTE_CENTER();
     int expwxTE_CENTRE();
     int expwxTE_CHARWRAP();
     int expwxTE_DONTWRAP();
@@ -2252,14 +2762,27 @@ ffi.cdef[[
     int expwxTL_DEFAULT_STYLE();
     int expwxTL_MULTIPLE();
     int expwxTL_USER_3STATE();
+    int expwxTOKEN_DEFAULT();
+    int expwxTOKEN_INVALID();
+    int expwxTOKEN_RET_DELIMS();
     int expwxTOKEN_RET_EMPTY();
+    int expwxTOKEN_RET_EMPTY_ALL();
+    int expwxTOKEN_STRTOK();
     int expwxTOOL_BOTTOM();
     int expwxTOOL_LEFT();
     int expwxTOOL_RIGHT();
     int expwxTOOL_TOP();
     int expwxTOP();
     int expwxTOUCH_ALL_GESTURES();
+    int expwxTOUCH_HORIZONTAL_PAN_GESTURE();
+    int expwxTOUCH_NONE();
+    int expwxTOUCH_PAN_GESTURES();
+    int expwxTOUCH_PRESS_GESTURES();
     int expwxTOUCH_RAW_EVENTS();
+    int expwxTOUCH_ROTATE_GESTURE();
+    int expwxTOUCH_VERTICAL_PAN_GESTURE();
+    int expwxTOUCH_ZOOM_GESTURE();
+    int expwxTP_DEFAULT();
     void* expwxTRACE_OleCalls();
     int expwxTRANSPARENT();
     void* expwxTRANSPARENT_BRUSH();
@@ -2278,6 +2801,8 @@ ffi.cdef[[
     int expwxTREE_HITTEST_ONITEMUPPERPART();
     int expwxTREE_HITTEST_TOLEFT();
     int expwxTREE_HITTEST_TORIGHT();
+    int expwxTREE_ITEMSTATE_NEXT();
+    int expwxTREE_ITEMSTATE_NONE();
     int expwxTR_DEFAULT_STYLE();
     int expwxTR_EDIT_LABELS();
     int expwxTR_FULL_ROW_HIGHLIGHT();
@@ -2299,9 +2824,23 @@ ffi.cdef[[
     int expwxTreeItemIcon_Selected();
     int expwxTreeItemIcon_SelectedExpanded();
     int expwxUP();
+    int expwxURI_FRAGMENT();
+    int expwxURI_IPV4ADDRESS();
+    int expwxURI_IPV6ADDRESS();
+    int expwxURI_IPVFUTURE();
+    int expwxURI_PATH();
+    int expwxURI_PORT();
+    int expwxURI_QUERY();
+    int expwxURI_REGNAME();
+    int expwxURI_SCHEME();
+    int expwxURI_SERVER();
+    int expwxURI_STRICT();
+    int expwxURI_USERINFO();
     int expwxURL_NOERR();
     int expwxUSER_ATTENTION_ERROR();
+    int expwxUSER_ATTENTION_INFO();
     void* expwxVERSION_NUM_DOT_STRING();
+    void* expwxVERSION_STRING();
     int expwxVERTICAL();
     int expwxVSCROLL();
     int expwxWANTS_CHARS();
@@ -2340,6 +2879,7 @@ ffi.cdef[[
     void* expwxWHITE_PEN();
     int expwxWINDING_RULE();
     int expwxWINDOW_VARIANT_LARGE();
+    int expwxWINDOW_VARIANT_MAX();
     int expwxWINDOW_VARIANT_MINI();
     int expwxWINDOW_VARIANT_NORMAL();
     int expwxWINDOW_VARIANT_SMALL();
@@ -2351,10 +2891,14 @@ ffi.cdef[[
     int expwxWIZARD_VALIGN_BOTTOM();
     int expwxWIZARD_VALIGN_CENTRE();
     int expwxWIZARD_VALIGN_TOP();
+    int expwxWRAPSIZER_DEFAULT_FLAGS();
+    int expwxWS_EX_BLOCK_EVENTS();
     int expwxWS_EX_VALIDATE_RECURSIVELY();
     int expwxXML_ELEMENT_NODE();
     int expwxXML_TEXT_NODE();
     int expwxXOR();
+    int expwxXRC_NO_RELOADING();
+    int expwxXRC_NO_SUBCLASSING();
     int expwxXRC_USE_ENVVARS();
     int expwxXRC_USE_LOCALE();
     void* expwxYELLOW();
@@ -2448,6 +2992,48 @@ local _wstring = {
     ART_WX_LOGO = true,
     DirDialogDefaultFolderStr = true,
     FileSelectorDefaultWildcardStr = true,
+    GRID_VALUE_BOOL = true,
+    GRID_VALUE_CHOICE = true,
+    GRID_VALUE_FLOAT = true,
+    GRID_VALUE_NUMBER = true,
+    GRID_VALUE_STRING = true,
+    IMAGE_OPTION_BITSPERSAMPLE = true,
+    IMAGE_OPTION_BMP_FORMAT = true,
+    IMAGE_OPTION_COMPRESSION = true,
+    IMAGE_OPTION_CUR_HOTSPOT_X = true,
+    IMAGE_OPTION_CUR_HOTSPOT_Y = true,
+    IMAGE_OPTION_FILENAME = true,
+    IMAGE_OPTION_GIF_COMMENT = true,
+    IMAGE_OPTION_GIF_TRANSPARENCY = true,
+    IMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT = true,
+    IMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED = true,
+    IMAGE_OPTION_IMAGEDESCRIPTOR = true,
+    IMAGE_OPTION_MAX_HEIGHT = true,
+    IMAGE_OPTION_MAX_WIDTH = true,
+    IMAGE_OPTION_ORIGINAL_HEIGHT = true,
+    IMAGE_OPTION_ORIGINAL_WIDTH = true,
+    IMAGE_OPTION_PNG_BITDEPTH = true,
+    IMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE = true,
+    IMAGE_OPTION_PNG_COMPRESSION_LEVEL = true,
+    IMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL = true,
+    IMAGE_OPTION_PNG_COMPRESSION_STRATEGY = true,
+    IMAGE_OPTION_PNG_DESCRIPTION = true,
+    IMAGE_OPTION_PNG_FILTER = true,
+    IMAGE_OPTION_PNG_FORMAT = true,
+    IMAGE_OPTION_QUALITY = true,
+    IMAGE_OPTION_RESOLUTION = true,
+    IMAGE_OPTION_RESOLUTIONUNIT = true,
+    IMAGE_OPTION_RESOLUTIONX = true,
+    IMAGE_OPTION_RESOLUTIONY = true,
+    IMAGE_OPTION_SAMPLESPERPIXEL = true,
+    IMAGE_OPTION_TIFF_BITSPERSAMPLE = true,
+    IMAGE_OPTION_TIFF_COMPRESSION = true,
+    IMAGE_OPTION_TIFF_IMAGEDESCRIPTOR = true,
+    IMAGE_OPTION_TIFF_PHOTOMETRIC = true,
+    IMAGE_OPTION_TIFF_SAMPLESPERPIXEL = true,
+    IMAGE_OPTION_WEBP_FORMAT = true,
+    IMAGE_OPTION_WEBP_QUALITY = true,
+    OSX_FILEDIALOG_ALWAYS_SHOW_TYPES = true,
     PG_ARRAY_DELIMITER = true,
     PG_ATTR_AUTOCOMPLETE = true,
     PG_ATTR_DEFAULT_VALUE = true,
@@ -2478,6 +3064,7 @@ local _wstring = {
     PG_UINT_PREFIX = true,
     TRACE_OleCalls = true,
     VERSION_NUM_DOT_STRING = true,
+    VERSION_STRING = true,
 }
 
 -- Scalar and wxString constants exported as accessors.  Each name resolves through its C accessor on first use and is cached in the
@@ -2586,6 +3173,8 @@ local _symbols = {
     ALIGN_TOP = "expwxALIGN_TOP",
     ALL = "expwxALL",
     ALPHA_OPAQUE = "expwxALPHA_OPAQUE",
+    ALPHA_TRANSPARENT = "expwxALPHA_TRANSPARENT",
+    ALWAYS_NATIVE_DOUBLE_BUFFER = "expwxALWAYS_NATIVE_DOUBLE_BUFFER",
     ALWAYS_SHOW_SB = "expwxALWAYS_SHOW_SB",
     AND = "expwxAND",
     AND_INVERT = "expwxAND_INVERT",
@@ -2770,6 +3359,7 @@ local _symbols = {
     BATTERY_UNKNOWN_STATE = "expwxBATTERY_UNKNOWN_STATE",
     BG_STYLE_ERASE = "expwxBG_STYLE_ERASE",
     BG_STYLE_PAINT = "expwxBG_STYLE_PAINT",
+    BG_STYLE_SYSTEM = "expwxBG_STYLE_SYSTEM",
     BG_STYLE_TRANSPARENT = "expwxBG_STYLE_TRANSPARENT",
     BIG_ENDIAN = "expwxBIG_ENDIAN",
     BITMAP_SCREEN_DEPTH = "expwxBITMAP_SCREEN_DEPTH",
@@ -2785,11 +3375,13 @@ local _symbols = {
     BITMAP_TYPE_ICON = "expwxBITMAP_TYPE_ICON",
     BITMAP_TYPE_ICON_RESOURCE = "expwxBITMAP_TYPE_ICON_RESOURCE",
     BITMAP_TYPE_ICO_RESOURCE = "expwxBITMAP_TYPE_ICO_RESOURCE",
+    BITMAP_TYPE_IFF = "expwxBITMAP_TYPE_IFF",
     BITMAP_TYPE_INVALID = "expwxBITMAP_TYPE_INVALID",
     BITMAP_TYPE_JPEG = "expwxBITMAP_TYPE_JPEG",
     BITMAP_TYPE_JPEG_RESOURCE = "expwxBITMAP_TYPE_JPEG_RESOURCE",
     BITMAP_TYPE_MACCURSOR = "expwxBITMAP_TYPE_MACCURSOR",
     BITMAP_TYPE_MACCURSOR_RESOURCE = "expwxBITMAP_TYPE_MACCURSOR_RESOURCE",
+    BITMAP_TYPE_MAX = "expwxBITMAP_TYPE_MAX",
     BITMAP_TYPE_PCX = "expwxBITMAP_TYPE_PCX",
     BITMAP_TYPE_PCX_RESOURCE = "expwxBITMAP_TYPE_PCX_RESOURCE",
     BITMAP_TYPE_PICT = "expwxBITMAP_TYPE_PICT",
@@ -2802,12 +3394,18 @@ local _symbols = {
     BITMAP_TYPE_TGA = "expwxBITMAP_TYPE_TGA",
     BITMAP_TYPE_TIF = "expwxBITMAP_TYPE_TIF",
     BITMAP_TYPE_TIFF = "expwxBITMAP_TYPE_TIFF",
+    BITMAP_TYPE_TIFF_RESOURCE = "expwxBITMAP_TYPE_TIFF_RESOURCE",
     BITMAP_TYPE_TIF_RESOURCE = "expwxBITMAP_TYPE_TIF_RESOURCE",
     BITMAP_TYPE_WEBP = "expwxBITMAP_TYPE_WEBP",
+    BITMAP_TYPE_WEBP_RESOURCE = "expwxBITMAP_TYPE_WEBP_RESOURCE",
     BITMAP_TYPE_XBM = "expwxBITMAP_TYPE_XBM",
     BITMAP_TYPE_XBM_DATA = "expwxBITMAP_TYPE_XBM_DATA",
     BITMAP_TYPE_XPM = "expwxBITMAP_TYPE_XPM",
     BITMAP_TYPE_XPM_DATA = "expwxBITMAP_TYPE_XPM_DATA",
+    BITNESS_32 = "expwxBITNESS_32",
+    BITNESS_64 = "expwxBITNESS_64",
+    BITNESS_INVALID = "expwxBITNESS_INVALID",
+    BITNESS_MAX = "expwxBITNESS_MAX",
     BK_BOTTOM = "expwxBK_BOTTOM",
     BK_DEFAULT = "expwxBK_DEFAULT",
     BK_HITTEST_NOWHERE = "expwxBK_HITTEST_NOWHERE",
@@ -2830,9 +3428,15 @@ local _symbols = {
     BMP_24BPP = "expwxBMP_24BPP",
     BMP_4BPP = "expwxBMP_4BPP",
     BMP_8BPP = "expwxBMP_8BPP",
+    BMP_8BPP_GRAY = "expwxBMP_8BPP_GRAY",
     BMP_8BPP_GREY = "expwxBMP_8BPP_GREY",
     BMP_8BPP_PALETTE = "expwxBMP_8BPP_PALETTE",
     BMP_8BPP_RED = "expwxBMP_8BPP_RED",
+    BOM_UTF16BE = "expwxBOM_UTF16BE",
+    BOM_UTF16LE = "expwxBOM_UTF16LE",
+    BOM_UTF32BE = "expwxBOM_UTF32BE",
+    BOM_UTF32LE = "expwxBOM_UTF32LE",
+    BOM_UTF8 = "expwxBOM_UTF8",
     BORDER = "expwxBORDER",
     BORDER_DEFAULT = "expwxBORDER_DEFAULT",
     BORDER_DOUBLE = "expwxBORDER_DOUBLE",
@@ -2851,8 +3455,10 @@ local _symbols = {
     BRUSHSTYLE_CROSSDIAG_HATCH = "expwxBRUSHSTYLE_CROSSDIAG_HATCH",
     BRUSHSTYLE_CROSS_HATCH = "expwxBRUSHSTYLE_CROSS_HATCH",
     BRUSHSTYLE_FDIAGONAL_HATCH = "expwxBRUSHSTYLE_FDIAGONAL_HATCH",
+    BRUSHSTYLE_FIRST_HATCH = "expwxBRUSHSTYLE_FIRST_HATCH",
     BRUSHSTYLE_HORIZONTAL_HATCH = "expwxBRUSHSTYLE_HORIZONTAL_HATCH",
     BRUSHSTYLE_INVALID = "expwxBRUSHSTYLE_INVALID",
+    BRUSHSTYLE_LAST_HATCH = "expwxBRUSHSTYLE_LAST_HATCH",
     BRUSHSTYLE_SOLID = "expwxBRUSHSTYLE_SOLID",
     BRUSHSTYLE_STIPPLE = "expwxBRUSHSTYLE_STIPPLE",
     BRUSHSTYLE_STIPPLE_MASK = "expwxBRUSHSTYLE_STIPPLE_MASK",
@@ -2876,8 +3482,10 @@ local _symbols = {
     BU_NOAUTODRAW = "expwxBU_NOAUTODRAW",
     BU_RIGHT = "expwxBU_RIGHT",
     BU_TOP = "expwxBU_TOP",
+    BYTE_ORDER = "expwxBYTE_ORDER",
     C2S_CSS_SYNTAX = "expwxC2S_CSS_SYNTAX",
     C2S_HTML_SYNTAX = "expwxC2S_HTML_SYNTAX",
+    C2S_NAME = "expwxC2S_NAME",
     CAL_BORDER_NONE = "expwxCAL_BORDER_NONE",
     CAL_BORDER_ROUND = "expwxCAL_BORDER_ROUND",
     CAL_BORDER_SQUARE = "expwxCAL_BORDER_SQUARE",
@@ -2899,6 +3507,7 @@ local _symbols = {
     CANCEL_DEFAULT = "expwxCANCEL_DEFAULT",
     CAPTION = "expwxCAPTION",
     CAP_BUTT = "expwxCAP_BUTT",
+    CAP_INVALID = "expwxCAP_INVALID",
     CAP_PROJECTING = "expwxCAP_PROJECTING",
     CAP_ROUND = "expwxCAP_ROUND",
     CB_DROPDOWN = "expwxCB_DROPDOWN",
@@ -2909,8 +3518,10 @@ local _symbols = {
     CC_STD_BUTTON = "expwxCC_STD_BUTTON",
     CENTER = "expwxCENTER",
     CENTER_FRAME = "expwxCENTER_FRAME",
+    CENTER_ON_SCREEN = "expwxCENTER_ON_SCREEN",
     CENTRE = "expwxCENTRE",
     CENTRE_ON_SCREEN = "expwxCENTRE_ON_SCREEN",
+    CHB_DEFAULT = "expwxCHB_DEFAULT",
     CHK_2STATE = "expwxCHK_2STATE",
     CHK_3STATE = "expwxCHK_3STATE",
     CHK_ALLOW_3RD_STATE_FOR_USER = "expwxCHK_ALLOW_3RD_STATE_FOR_USER",
@@ -2932,6 +3543,8 @@ local _symbols = {
     CMD_LINE_OPTION_HELP = "expwxCMD_LINE_OPTION_HELP",
     CMD_LINE_PARAM_MULTIPLE = "expwxCMD_LINE_PARAM_MULTIPLE",
     CMD_LINE_PARAM_OPTIONAL = "expwxCMD_LINE_PARAM_OPTIONAL",
+    CMD_LINE_SPLIT_DOS = "expwxCMD_LINE_SPLIT_DOS",
+    CMD_LINE_SPLIT_UNIX = "expwxCMD_LINE_SPLIT_UNIX",
     CMD_LINE_SWITCH = "expwxCMD_LINE_SWITCH",
     CMD_LINE_VAL_NONE = "expwxCMD_LINE_VAL_NONE",
     CMD_LINE_VAL_NUMBER = "expwxCMD_LINE_VAL_NUMBER",
@@ -2959,6 +3572,7 @@ local _symbols = {
     CONFIG_USE_LOCAL_FILE = "expwxCONFIG_USE_LOCAL_FILE",
     CONFIG_USE_NO_ESCAPE_CHARACTERS = "expwxCONFIG_USE_NO_ESCAPE_CHARACTERS",
     CONFIG_USE_RELATIVE_PATH = "expwxCONFIG_USE_RELATIVE_PATH",
+    CONFIG_USE_XDG = "expwxCONFIG_USE_XDG",
     CONTENT_PROTECTION_ENABLED = "expwxCONTENT_PROTECTION_ENABLED",
     CONTENT_PROTECTION_NONE = "expwxCONTENT_PROTECTION_NONE",
     CONTROL_CELL = "expwxCONTROL_CELL",
@@ -2979,9 +3593,12 @@ local _symbols = {
     CONTROL_SIZEGRIP = "expwxCONTROL_SIZEGRIP",
     CONTROL_SPECIAL = "expwxCONTROL_SPECIAL",
     CONTROL_UNDETERMINED = "expwxCONTROL_UNDETERMINED",
+    CONVERT_STRICT = "expwxCONVERT_STRICT",
+    CONVERT_SUBSTITUTE = "expwxCONVERT_SUBSTITUTE",
     COPY = "expwxCOPY",
     CP_DEFAULT_STYLE = "expCP_DEFAULT_STYLE",
     CP_NO_TLW_RESIZE = "expCP_NO_TLW_RESIZE",
+    CROSS_CURSOR = "expwxCROSS_CURSOR",
     CURSOR_ARROW = "expwxCURSOR_ARROW",
     CURSOR_ARROWWAIT = "expwxCURSOR_ARROWWAIT",
     CURSOR_BLANK = "expwxCURSOR_BLANK",
@@ -2992,6 +3609,7 @@ local _symbols = {
     CURSOR_IBEAM = "expwxCURSOR_IBEAM",
     CURSOR_LEFT_BUTTON = "expwxCURSOR_LEFT_BUTTON",
     CURSOR_MAGNIFIER = "expwxCURSOR_MAGNIFIER",
+    CURSOR_MAX = "expwxCURSOR_MAX",
     CURSOR_MIDDLE_BUTTON = "expwxCURSOR_MIDDLE_BUTTON",
     CURSOR_NONE = "expwxCURSOR_NONE",
     CURSOR_NO_ENTRY = "expwxCURSOR_NO_ENTRY",
@@ -3014,9 +3632,15 @@ local _symbols = {
     CYAN_BRUSH = "expwxCYAN_BRUSH",
     CYAN_PEN = "expwxCYAN_PEN",
     ColourData_NUM_CUSTOM = "expwxColourData_NUM_CUSTOM",
+    ColourDatabase_CSS = "expwxColourDatabase_CSS",
+    ColourDatabase_Traditional = "expwxColourDatabase_Traditional",
     DATAVIEW_CELL_ACTIVATABLE = "expwxDATAVIEW_CELL_ACTIVATABLE",
     DATAVIEW_CELL_EDITABLE = "expwxDATAVIEW_CELL_EDITABLE",
+    DATAVIEW_CELL_FOCUSED = "expwxDATAVIEW_CELL_FOCUSED",
     DATAVIEW_CELL_INERT = "expwxDATAVIEW_CELL_INERT",
+    DATAVIEW_CELL_INSENSITIVE = "expwxDATAVIEW_CELL_INSENSITIVE",
+    DATAVIEW_CELL_PRELIT = "expwxDATAVIEW_CELL_PRELIT",
+    DATAVIEW_CELL_SELECTED = "expwxDATAVIEW_CELL_SELECTED",
     DATAVIEW_COL_REORDERABLE = "expwxDATAVIEW_COL_REORDERABLE",
     DATAVIEW_COL_RESIZABLE = "expwxDATAVIEW_COL_RESIZABLE",
     DATAVIEW_COL_SORTABLE = "expwxDATAVIEW_COL_SORTABLE",
@@ -3047,8 +3671,11 @@ local _symbols = {
     DF_TIFF = "expwxDF_TIFF",
     DF_UNICODETEXT = "expwxDF_UNICODETEXT",
     DF_WAVE = "expwxDF_WAVE",
+    DIALOG_ADAPTATION_MODE_DEFAULT = "expwxDIALOG_ADAPTATION_MODE_DEFAULT",
+    DIALOG_ADAPTATION_MODE_DISABLED = "expwxDIALOG_ADAPTATION_MODE_DISABLED",
     DIALOG_ADAPTATION_MODE_ENABLED = "expwxDIALOG_ADAPTATION_MODE_ENABLED",
     DIALOG_EX_CONTEXTHELP = "expwxDIALOG_EX_CONTEXTHELP",
+    DIALOG_UNIT_COMPATIBILITY = "expwxDIALOG_UNIT_COMPATIBILITY",
     DIRCTRL_3D_INTERNAL = "expwxDIRCTRL_3D_INTERNAL",
     DIRCTRL_DIR_ONLY = "expwxDIRCTRL_DIR_ONLY",
     DIRCTRL_EDIT_LABELS = "expwxDIRCTRL_EDIT_LABELS",
@@ -3131,6 +3758,10 @@ local _symbols = {
     Drag_DefaultMove = "expwxDrag_DefaultMove",
     EAST = "expwxEAST",
     ELLIPSIZE_END = "expwxELLIPSIZE_END",
+    ELLIPSIZE_FLAGS_DEFAULT = "expwxELLIPSIZE_FLAGS_DEFAULT",
+    ELLIPSIZE_FLAGS_EXPAND_TABS = "expwxELLIPSIZE_FLAGS_EXPAND_TABS",
+    ELLIPSIZE_FLAGS_NONE = "expwxELLIPSIZE_FLAGS_NONE",
+    ELLIPSIZE_FLAGS_PROCESS_MNEMONICS = "expwxELLIPSIZE_FLAGS_PROCESS_MNEMONICS",
     ELLIPSIZE_MIDDLE = "expwxELLIPSIZE_MIDDLE",
     ELLIPSIZE_NONE = "expwxELLIPSIZE_NONE",
     ELLIPSIZE_START = "expwxELLIPSIZE_START",
@@ -3139,7 +3770,14 @@ local _symbols = {
     EL_ALLOW_NEW = "expwxEL_ALLOW_NEW",
     EL_DEFAULT_STYLE = "expwxEL_DEFAULT_STYLE",
     EL_NO_REORDER = "expwxEL_NO_REORDER",
+    ENDIAN_BIG = "expwxENDIAN_BIG",
+    ENDIAN_INVALID = "expwxENDIAN_INVALID",
+    ENDIAN_LITTLE = "expwxENDIAN_LITTLE",
+    ENDIAN_MAX = "expwxENDIAN_MAX",
+    ENDIAN_PDP = "expwxENDIAN_PDP",
     EQUIV = "expwxEQUIV",
+    EVENT_PROPAGATE_MAX = "expwxEVENT_PROPAGATE_MAX",
+    EVENT_PROPAGATE_NONE = "expwxEVENT_PROPAGATE_NONE",
     EXEC_ASYNC = "expwxEXEC_ASYNC",
     EXEC_BLOCK = "expwxEXEC_BLOCK",
     EXEC_HIDE_CONSOLE = "expwxEXEC_HIDE_CONSOLE",
@@ -3150,6 +3788,13 @@ local _symbols = {
     EXEC_SHOW_CONSOLE = "expwxEXEC_SHOW_CONSOLE",
     EXEC_SYNC = "expwxEXEC_SYNC",
     EXPAND = "expwxEXPAND",
+    EXTEND_LAST_ON_EACH_LINE = "expwxEXTEND_LAST_ON_EACH_LINE",
+    EventFilter_Event_Ignore = "expwxEventFilter_Event_Ignore",
+    EventFilter_Event_Processed = "expwxEventFilter_Event_Processed",
+    EventFilter_Event_Skip = "expwxEventFilter_Event_Skip",
+    Event_Ignore = "expwxEvent_Ignore",
+    Event_Processed = "expwxEvent_Processed",
+    Event_Skip = "expwxEvent_Skip",
     FC_DEFAULT_STYLE = "expwxFC_DEFAULT_STYLE",
     FC_MULTIPLE = "expwxFC_MULTIPLE",
     FC_NOSHOWHIDDEN = "expwxFC_NOSHOWHIDDEN",
@@ -3177,6 +3822,10 @@ local _symbols = {
     FILE_EXISTS_REGULAR = "expwxFILE_EXISTS_REGULAR",
     FILE_EXISTS_SOCKET = "expwxFILE_EXISTS_SOCKET",
     FILE_EXISTS_SYMLINK = "expwxFILE_EXISTS_SYMLINK",
+    FILE_KIND_DISK = "expwxFILE_KIND_DISK",
+    FILE_KIND_PIPE = "expwxFILE_KIND_PIPE",
+    FILE_KIND_TERMINAL = "expwxFILE_KIND_TERMINAL",
+    FILE_KIND_UNKNOWN = "expwxFILE_KIND_UNKNOWN",
     FILTER_ALPHA = "expwxFILTER_ALPHA",
     FILTER_ALPHANUMERIC = "expwxFILTER_ALPHANUMERIC",
     FILTER_ASCII = "expwxFILTER_ASCII",
@@ -3193,6 +3842,7 @@ local _symbols = {
     FIXED_LENGTH = "expwxFIXED_LENGTH",
     FLEX_GROWMODE_ALL = "expwxFLEX_GROWMODE_ALL",
     FLEX_GROWMODE_NONE = "expwxFLEX_GROWMODE_NONE",
+    FLEX_GROWMODE_SPECIFIED = "expwxFLEX_GROWMODE_SPECIFIED",
     FLOOD_BORDER = "expwxFLOOD_BORDER",
     FLOOD_SURFACE = "expwxFLOOD_SURFACE",
     FLP_CHANGE_DIR = "expwxFLP_CHANGE_DIR",
@@ -3208,6 +3858,7 @@ local _symbols = {
     FNTP_USEFONT_FOR_LABEL = "expwxFNTP_USEFONT_FOR_LABEL",
     FNTP_USE_TEXTCTRL = "expwxFNTP_USE_TEXTCTRL",
     FONTENCODING_ALTERNATIVE = "expwxFONTENCODING_ALTERNATIVE",
+    FONTENCODING_BIG5 = "expwxFONTENCODING_BIG5",
     FONTENCODING_BULGARIAN = "expwxFONTENCODING_BULGARIAN",
     FONTENCODING_CP1250 = "expwxFONTENCODING_CP1250",
     FONTENCODING_CP1251 = "expwxFONTENCODING_CP1251",
@@ -3217,14 +3868,24 @@ local _symbols = {
     FONTENCODING_CP1255 = "expwxFONTENCODING_CP1255",
     FONTENCODING_CP1256 = "expwxFONTENCODING_CP1256",
     FONTENCODING_CP1257 = "expwxFONTENCODING_CP1257",
+    FONTENCODING_CP1258 = "expwxFONTENCODING_CP1258",
     FONTENCODING_CP12_MAX = "expwxFONTENCODING_CP12_MAX",
+    FONTENCODING_CP1361 = "expwxFONTENCODING_CP1361",
     FONTENCODING_CP437 = "expwxFONTENCODING_CP437",
     FONTENCODING_CP850 = "expwxFONTENCODING_CP850",
     FONTENCODING_CP852 = "expwxFONTENCODING_CP852",
     FONTENCODING_CP855 = "expwxFONTENCODING_CP855",
     FONTENCODING_CP866 = "expwxFONTENCODING_CP866",
     FONTENCODING_CP874 = "expwxFONTENCODING_CP874",
+    FONTENCODING_CP932 = "expwxFONTENCODING_CP932",
+    FONTENCODING_CP936 = "expwxFONTENCODING_CP936",
+    FONTENCODING_CP949 = "expwxFONTENCODING_CP949",
+    FONTENCODING_CP950 = "expwxFONTENCODING_CP950",
     FONTENCODING_DEFAULT = "expwxFONTENCODING_DEFAULT",
+    FONTENCODING_EUC_JP = "expwxFONTENCODING_EUC_JP",
+    FONTENCODING_EUC_KR = "expwxFONTENCODING_EUC_KR",
+    FONTENCODING_GB2312 = "expwxFONTENCODING_GB2312",
+    FONTENCODING_ISO2022_JP = "expwxFONTENCODING_ISO2022_JP",
     FONTENCODING_ISO8859_1 = "expwxFONTENCODING_ISO8859_1",
     FONTENCODING_ISO8859_10 = "expwxFONTENCODING_ISO8859_10",
     FONTENCODING_ISO8859_11 = "expwxFONTENCODING_ISO8859_11",
@@ -3241,19 +3902,92 @@ local _symbols = {
     FONTENCODING_ISO8859_8 = "expwxFONTENCODING_ISO8859_8",
     FONTENCODING_ISO8859_9 = "expwxFONTENCODING_ISO8859_9",
     FONTENCODING_ISO8859_MAX = "expwxFONTENCODING_ISO8859_MAX",
+    FONTENCODING_JOHAB = "expwxFONTENCODING_JOHAB",
     FONTENCODING_KOI8 = "expwxFONTENCODING_KOI8",
+    FONTENCODING_KOI8_U = "expwxFONTENCODING_KOI8_U",
+    FONTENCODING_MACARABIC = "expwxFONTENCODING_MACARABIC",
+    FONTENCODING_MACARABICEXT = "expwxFONTENCODING_MACARABICEXT",
+    FONTENCODING_MACARMENIAN = "expwxFONTENCODING_MACARMENIAN",
+    FONTENCODING_MACBENGALI = "expwxFONTENCODING_MACBENGALI",
+    FONTENCODING_MACBURMESE = "expwxFONTENCODING_MACBURMESE",
+    FONTENCODING_MACCELTIC = "expwxFONTENCODING_MACCELTIC",
+    FONTENCODING_MACCENTRALEUR = "expwxFONTENCODING_MACCENTRALEUR",
+    FONTENCODING_MACCHINESESIMP = "expwxFONTENCODING_MACCHINESESIMP",
+    FONTENCODING_MACCHINESETRAD = "expwxFONTENCODING_MACCHINESETRAD",
+    FONTENCODING_MACCROATIAN = "expwxFONTENCODING_MACCROATIAN",
+    FONTENCODING_MACCYRILLIC = "expwxFONTENCODING_MACCYRILLIC",
+    FONTENCODING_MACDEVANAGARI = "expwxFONTENCODING_MACDEVANAGARI",
+    FONTENCODING_MACDINGBATS = "expwxFONTENCODING_MACDINGBATS",
+    FONTENCODING_MACETHIOPIC = "expwxFONTENCODING_MACETHIOPIC",
+    FONTENCODING_MACGAELIC = "expwxFONTENCODING_MACGAELIC",
+    FONTENCODING_MACGEORGIAN = "expwxFONTENCODING_MACGEORGIAN",
+    FONTENCODING_MACGREEK = "expwxFONTENCODING_MACGREEK",
+    FONTENCODING_MACGUJARATI = "expwxFONTENCODING_MACGUJARATI",
+    FONTENCODING_MACGURMUKHI = "expwxFONTENCODING_MACGURMUKHI",
+    FONTENCODING_MACHEBREW = "expwxFONTENCODING_MACHEBREW",
+    FONTENCODING_MACICELANDIC = "expwxFONTENCODING_MACICELANDIC",
+    FONTENCODING_MACJAPANESE = "expwxFONTENCODING_MACJAPANESE",
+    FONTENCODING_MACKANNADA = "expwxFONTENCODING_MACKANNADA",
+    FONTENCODING_MACKEYBOARD = "expwxFONTENCODING_MACKEYBOARD",
+    FONTENCODING_MACKHMER = "expwxFONTENCODING_MACKHMER",
+    FONTENCODING_MACKOREAN = "expwxFONTENCODING_MACKOREAN",
+    FONTENCODING_MACLAOTIAN = "expwxFONTENCODING_MACLAOTIAN",
+    FONTENCODING_MACMALAJALAM = "expwxFONTENCODING_MACMALAJALAM",
+    FONTENCODING_MACMAX = "expwxFONTENCODING_MACMAX",
+    FONTENCODING_MACMIN = "expwxFONTENCODING_MACMIN",
+    FONTENCODING_MACMONGOLIAN = "expwxFONTENCODING_MACMONGOLIAN",
+    FONTENCODING_MACORIYA = "expwxFONTENCODING_MACORIYA",
+    FONTENCODING_MACROMAN = "expwxFONTENCODING_MACROMAN",
+    FONTENCODING_MACROMANIAN = "expwxFONTENCODING_MACROMANIAN",
+    FONTENCODING_MACSINHALESE = "expwxFONTENCODING_MACSINHALESE",
+    FONTENCODING_MACSYMBOL = "expwxFONTENCODING_MACSYMBOL",
+    FONTENCODING_MACTAMIL = "expwxFONTENCODING_MACTAMIL",
+    FONTENCODING_MACTELUGU = "expwxFONTENCODING_MACTELUGU",
+    FONTENCODING_MACTHAI = "expwxFONTENCODING_MACTHAI",
+    FONTENCODING_MACTIBETAN = "expwxFONTENCODING_MACTIBETAN",
+    FONTENCODING_MACTURKISH = "expwxFONTENCODING_MACTURKISH",
+    FONTENCODING_MACVIATNAMESE = "expwxFONTENCODING_MACVIATNAMESE",
+    FONTENCODING_MACVIETNAMESE = "expwxFONTENCODING_MACVIETNAMESE",
     FONTENCODING_MAX = "expwxFONTENCODING_MAX",
+    FONTENCODING_SHIFT_JIS = "expwxFONTENCODING_SHIFT_JIS",
     FONTENCODING_SYSTEM = "expwxFONTENCODING_SYSTEM",
     FONTENCODING_UNICODE = "expwxFONTENCODING_UNICODE",
+    FONTENCODING_UTF16BE = "expwxFONTENCODING_UTF16BE",
+    FONTENCODING_UTF16LE = "expwxFONTENCODING_UTF16LE",
+    FONTENCODING_UTF32BE = "expwxFONTENCODING_UTF32BE",
+    FONTENCODING_UTF32LE = "expwxFONTENCODING_UTF32LE",
+    FONTENCODING_UTF7 = "expwxFONTENCODING_UTF7",
     FONTENCODING_UTF8 = "expwxFONTENCODING_UTF8",
+    FONTENCODING_VIETNAMESE = "expwxFONTENCODING_VIETNAMESE",
     FONTFAMILY_DECORATIVE = "expwxFONTFAMILY_DECORATIVE",
     FONTFAMILY_DEFAULT = "expwxFONTFAMILY_DEFAULT",
+    FONTFAMILY_MAX = "expwxFONTFAMILY_MAX",
     FONTFAMILY_MODERN = "expwxFONTFAMILY_MODERN",
     FONTFAMILY_ROMAN = "expwxFONTFAMILY_ROMAN",
     FONTFAMILY_SCRIPT = "expwxFONTFAMILY_SCRIPT",
     FONTFAMILY_SWISS = "expwxFONTFAMILY_SWISS",
     FONTFAMILY_TELETYPE = "expwxFONTFAMILY_TELETYPE",
     FONTFAMILY_UNKNOWN = "expwxFONTFAMILY_UNKNOWN",
+    FONTFLAG_ANTIALIASED = "expwxFONTFLAG_ANTIALIASED",
+    FONTFLAG_BOLD = "expwxFONTFLAG_BOLD",
+    FONTFLAG_DEFAULT = "expwxFONTFLAG_DEFAULT",
+    FONTFLAG_ITALIC = "expwxFONTFLAG_ITALIC",
+    FONTFLAG_LIGHT = "expwxFONTFLAG_LIGHT",
+    FONTFLAG_MASK = "expwxFONTFLAG_MASK",
+    FONTFLAG_NOT_ANTIALIASED = "expwxFONTFLAG_NOT_ANTIALIASED",
+    FONTFLAG_SLANT = "expwxFONTFLAG_SLANT",
+    FONTFLAG_STRIKETHROUGH = "expwxFONTFLAG_STRIKETHROUGH",
+    FONTFLAG_UNDERLINED = "expwxFONTFLAG_UNDERLINED",
+    FONTRESTRICT_FIXEDPITCH = "expwxFONTRESTRICT_FIXEDPITCH",
+    FONTRESTRICT_NONE = "expwxFONTRESTRICT_NONE",
+    FONTRESTRICT_SCALABLE = "expwxFONTRESTRICT_SCALABLE",
+    FONTSIZE_LARGE = "expwxFONTSIZE_LARGE",
+    FONTSIZE_MEDIUM = "expwxFONTSIZE_MEDIUM",
+    FONTSIZE_SMALL = "expwxFONTSIZE_SMALL",
+    FONTSIZE_XX_LARGE = "expwxFONTSIZE_XX_LARGE",
+    FONTSIZE_XX_SMALL = "expwxFONTSIZE_XX_SMALL",
+    FONTSIZE_X_LARGE = "expwxFONTSIZE_X_LARGE",
+    FONTSIZE_X_SMALL = "expwxFONTSIZE_X_SMALL",
     FONTSTYLE_ITALIC = "expwxFONTSTYLE_ITALIC",
     FONTSTYLE_MAX = "expwxFONTSTYLE_MAX",
     FONTSTYLE_NORMAL = "expwxFONTSTYLE_NORMAL",
@@ -3297,6 +4031,7 @@ local _symbols = {
     FSW_EVENT_ERROR = "expwxFSW_EVENT_ERROR",
     FSW_EVENT_MODIFY = "expwxFSW_EVENT_MODIFY",
     FSW_EVENT_RENAME = "expwxFSW_EVENT_RENAME",
+    FSW_EVENT_UNMOUNT = "expwxFSW_EVENT_UNMOUNT",
     FSW_EVENT_WARNING = "expwxFSW_EVENT_WARNING",
     FULLSCREEN_ALL = "expwxFULLSCREEN_ALL",
     FULLSCREEN_NOBORDER = "expwxFULLSCREEN_NOBORDER",
@@ -3306,11 +4041,19 @@ local _symbols = {
     FULLSCREEN_NOTOOLBAR = "expwxFULLSCREEN_NOTOOLBAR",
     FULL_REPAINT_ON_RESIZE = "expwxFULL_REPAINT_ON_RESIZE",
     FileSelectorDefaultWildcardStr = "expwxFileSelectorDefaultWildcardStr",
+    File_read = "expwxFile_read",
+    File_read_write = "expwxFile_read_write",
+    File_write = "expwxFile_write",
+    File_write_append = "expwxFile_write_append",
+    File_write_excl = "expwxFile_write_excl",
+    FromCurrent = "expwxFromCurrent",
     FromEnd = "expwxFromEnd",
+    FromStart = "expwxFromStart",
     GA_HORIZONTAL = "expwxGA_HORIZONTAL",
     GA_PROGRESS = "expwxGA_PROGRESS",
     GA_SMOOTH = "expwxGA_SMOOTH",
     GA_VERTICAL = "expwxGA_VERTICAL",
+    GENERIC_BITMAPCOMBOBOX = "expwxGENERIC_BITMAPCOMBOBOX",
     GREEN = "expwxGREEN",
     GREEN_BRUSH = "expwxGREEN_BRUSH",
     GREEN_PEN = "expwxGREEN_PEN",
@@ -3330,6 +4073,11 @@ local _symbols = {
     GRID_DRAW_ROWS_HEADER = "expwxGRID_DRAW_ROWS_HEADER",
     GRID_DRAW_SELECTION = "expwxGRID_DRAW_SELECTION",
     GRID_ROW = "expwxGRID_ROW",
+    GRID_VALUE_BOOL = "expwxGRID_VALUE_BOOL",
+    GRID_VALUE_CHOICE = "expwxGRID_VALUE_CHOICE",
+    GRID_VALUE_FLOAT = "expwxGRID_VALUE_FLOAT",
+    GRID_VALUE_NUMBER = "expwxGRID_VALUE_NUMBER",
+    GRID_VALUE_STRING = "expwxGRID_VALUE_STRING",
     GROW = "expwxGROW",
     GridActivationChange = "expGridActivationChange",
     GridActivationIgnore = "expGridActivationIgnore",
@@ -3349,6 +4097,7 @@ local _symbols = {
     HATCHSTYLE_FDIAGONAL = "expwxHATCHSTYLE_FDIAGONAL",
     HATCHSTYLE_HORIZONTAL = "expwxHATCHSTYLE_HORIZONTAL",
     HATCHSTYLE_VERTICAL = "expwxHATCHSTYLE_VERTICAL",
+    HDR_SORT_ICON_DOWN = "expwxHDR_SORT_ICON_DOWN",
     HDR_SORT_ICON_NONE = "expwxHDR_SORT_ICON_NONE",
     HDR_SORT_ICON_UP = "expwxHDR_SORT_ICON_UP",
     HD_ALLOW_HIDE = "expwxHD_ALLOW_HIDE",
@@ -3356,13 +4105,16 @@ local _symbols = {
     HD_BITMAP_ON_RIGHT = "expwxHD_BITMAP_ON_RIGHT",
     HD_DEFAULT_STYLE = "expwxHD_DEFAULT_STYLE",
     HELP = "expwxHELP",
+    HELP_NETSCAPE = "expwxHELP_NETSCAPE",
     HF_BOOKMARKS = "expwxHF_BOOKMARKS",
     HF_CONTENTS = "expwxHF_CONTENTS",
     HF_DEFAULTSTYLE = "expwxHF_DEFAULTSTYLE",
     HF_DEFAULT_STYLE = "expwxHF_DEFAULT_STYLE",
+    HF_EMBEDDED = "expwxHF_EMBEDDED",
     HF_FLATTOOLBAR = "expwxHF_FLATTOOLBAR",
     HF_INDEX = "expwxHF_INDEX",
     HF_OPENFILES = "expwxHF_OPENFILES",
+    HF_OPEN_FILES = "expwxHF_OPEN_FILES",
     HF_PRINT = "expwxHF_PRINT",
     HF_SEARCH = "expwxHF_SEARCH",
     HF_TOOLBAR = "expwxHF_TOOLBAR",
@@ -3384,6 +4136,8 @@ local _symbols = {
     ICON_NONE = "expwxICON_NONE",
     ICON_QUESTION = "expwxICON_QUESTION",
     ICON_WARNING = "expwxICON_WARNING",
+    IDLE_PROCESS_ALL = "expwxIDLE_PROCESS_ALL",
+    IDLE_PROCESS_SPECIFIED = "expwxIDLE_PROCESS_SPECIFIED",
     ID_ABORT = "expwxID_ABORT",
     ID_ABOUT = "expwxID_ABOUT",
     ID_ADD = "expwxID_ADD",
@@ -3498,12 +4252,54 @@ local _symbols = {
     ID_ZOOM_FIT = "expwxID_ZOOM_FIT",
     ID_ZOOM_IN = "expwxID_ZOOM_IN",
     ID_ZOOM_OUT = "expwxID_ZOOM_OUT",
+    IMAGE_ALPHA_BLEND_COMPOSE = "expwxIMAGE_ALPHA_BLEND_COMPOSE",
+    IMAGE_ALPHA_BLEND_OVER = "expwxIMAGE_ALPHA_BLEND_OVER",
+    IMAGE_ALPHA_OPAQUE = "expwxIMAGE_ALPHA_OPAQUE",
+    IMAGE_ALPHA_THRESHOLD = "expwxIMAGE_ALPHA_THRESHOLD",
+    IMAGE_ALPHA_TRANSPARENT = "expwxIMAGE_ALPHA_TRANSPARENT",
     IMAGE_LIST_NORMAL = "expwxIMAGE_LIST_NORMAL",
     IMAGE_LIST_SMALL = "expwxIMAGE_LIST_SMALL",
     IMAGE_LIST_STATE = "expwxIMAGE_LIST_STATE",
+    IMAGE_OPTION_BITSPERSAMPLE = "expwxIMAGE_OPTION_BITSPERSAMPLE",
+    IMAGE_OPTION_BMP_FORMAT = "expwxIMAGE_OPTION_BMP_FORMAT",
+    IMAGE_OPTION_COMPRESSION = "expwxIMAGE_OPTION_COMPRESSION",
+    IMAGE_OPTION_CUR_HOTSPOT_X = "expwxIMAGE_OPTION_CUR_HOTSPOT_X",
+    IMAGE_OPTION_CUR_HOTSPOT_Y = "expwxIMAGE_OPTION_CUR_HOTSPOT_Y",
+    IMAGE_OPTION_FILENAME = "expwxIMAGE_OPTION_FILENAME",
+    IMAGE_OPTION_GIF_COMMENT = "expwxIMAGE_OPTION_GIF_COMMENT",
+    IMAGE_OPTION_GIF_TRANSPARENCY = "expwxIMAGE_OPTION_GIF_TRANSPARENCY",
+    IMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT = "expwxIMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT",
+    IMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED = "expwxIMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED",
+    IMAGE_OPTION_IMAGEDESCRIPTOR = "expwxIMAGE_OPTION_IMAGEDESCRIPTOR",
+    IMAGE_OPTION_MAX_HEIGHT = "expwxIMAGE_OPTION_MAX_HEIGHT",
+    IMAGE_OPTION_MAX_WIDTH = "expwxIMAGE_OPTION_MAX_WIDTH",
+    IMAGE_OPTION_ORIGINAL_HEIGHT = "expwxIMAGE_OPTION_ORIGINAL_HEIGHT",
+    IMAGE_OPTION_ORIGINAL_WIDTH = "expwxIMAGE_OPTION_ORIGINAL_WIDTH",
+    IMAGE_OPTION_PNG_BITDEPTH = "expwxIMAGE_OPTION_PNG_BITDEPTH",
+    IMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE = "expwxIMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE",
+    IMAGE_OPTION_PNG_COMPRESSION_LEVEL = "expwxIMAGE_OPTION_PNG_COMPRESSION_LEVEL",
+    IMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL = "expwxIMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL",
+    IMAGE_OPTION_PNG_COMPRESSION_STRATEGY = "expwxIMAGE_OPTION_PNG_COMPRESSION_STRATEGY",
+    IMAGE_OPTION_PNG_DESCRIPTION = "expwxIMAGE_OPTION_PNG_DESCRIPTION",
+    IMAGE_OPTION_PNG_FILTER = "expwxIMAGE_OPTION_PNG_FILTER",
+    IMAGE_OPTION_PNG_FORMAT = "expwxIMAGE_OPTION_PNG_FORMAT",
+    IMAGE_OPTION_QUALITY = "expwxIMAGE_OPTION_QUALITY",
+    IMAGE_OPTION_RESOLUTION = "expwxIMAGE_OPTION_RESOLUTION",
+    IMAGE_OPTION_RESOLUTIONUNIT = "expwxIMAGE_OPTION_RESOLUTIONUNIT",
+    IMAGE_OPTION_RESOLUTIONX = "expwxIMAGE_OPTION_RESOLUTIONX",
+    IMAGE_OPTION_RESOLUTIONY = "expwxIMAGE_OPTION_RESOLUTIONY",
+    IMAGE_OPTION_SAMPLESPERPIXEL = "expwxIMAGE_OPTION_SAMPLESPERPIXEL",
+    IMAGE_OPTION_TIFF_BITSPERSAMPLE = "expwxIMAGE_OPTION_TIFF_BITSPERSAMPLE",
+    IMAGE_OPTION_TIFF_COMPRESSION = "expwxIMAGE_OPTION_TIFF_COMPRESSION",
+    IMAGE_OPTION_TIFF_IMAGEDESCRIPTOR = "expwxIMAGE_OPTION_TIFF_IMAGEDESCRIPTOR",
+    IMAGE_OPTION_TIFF_PHOTOMETRIC = "expwxIMAGE_OPTION_TIFF_PHOTOMETRIC",
+    IMAGE_OPTION_TIFF_SAMPLESPERPIXEL = "expwxIMAGE_OPTION_TIFF_SAMPLESPERPIXEL",
+    IMAGE_OPTION_WEBP_FORMAT = "expwxIMAGE_OPTION_WEBP_FORMAT",
+    IMAGE_OPTION_WEBP_QUALITY = "expwxIMAGE_OPTION_WEBP_QUALITY",
     IMAGE_QUALITY_BICUBIC = "expwxIMAGE_QUALITY_BICUBIC",
     IMAGE_QUALITY_BILINEAR = "expwxIMAGE_QUALITY_BILINEAR",
     IMAGE_QUALITY_BOX_AVERAGE = "expwxIMAGE_QUALITY_BOX_AVERAGE",
+    IMAGE_QUALITY_FAST = "expwxIMAGE_QUALITY_FAST",
     IMAGE_QUALITY_HIGH = "expwxIMAGE_QUALITY_HIGH",
     IMAGE_QUALITY_NEAREST = "expwxIMAGE_QUALITY_NEAREST",
     IMAGE_QUALITY_NORMAL = "expwxIMAGE_QUALITY_NORMAL",
@@ -3512,11 +4308,27 @@ local _symbols = {
     IMAGE_RESOLUTION_NONE = "expwxIMAGE_RESOLUTION_NONE",
     INFOBAR_CHECKBOX = "expwxINFOBAR_CHECKBOX",
     INVERT = "expwxINVERT",
+    IPC_BITMAP = "expwxIPC_BITMAP",
+    IPC_DIB = "expwxIPC_DIB",
+    IPC_DIF = "expwxIPC_DIF",
+    IPC_ENHMETAFILE = "expwxIPC_ENHMETAFILE",
+    IPC_FILENAME = "expwxIPC_FILENAME",
     IPC_INVALID = "expwxIPC_INVALID",
+    IPC_LOCALE = "expwxIPC_LOCALE",
+    IPC_METAFILE = "expwxIPC_METAFILE",
+    IPC_OEMTEXT = "expwxIPC_OEMTEXT",
+    IPC_PALETTE = "expwxIPC_PALETTE",
+    IPC_PENDATA = "expwxIPC_PENDATA",
     IPC_PRIVATE = "expwxIPC_PRIVATE",
+    IPC_RIFF = "expwxIPC_RIFF",
+    IPC_SYLK = "expwxIPC_SYLK",
     IPC_TEXT = "expwxIPC_TEXT",
+    IPC_TIFF = "expwxIPC_TIFF",
     IPC_UNICODETEXT = "expwxIPC_UNICODETEXT",
+    IPC_UTF16TEXT = "expwxIPC_UTF16TEXT",
+    IPC_UTF32TEXT = "expwxIPC_UTF32TEXT",
     IPC_UTF8TEXT = "expwxIPC_UTF8TEXT",
+    IPC_WAVE = "expwxIPC_WAVE",
     ITALIC_FONT = "expwxITALIC_FONT",
     ITEM_CHECK = "expwxITEM_CHECK",
     ITEM_DROPDOWN = "expwxITEM_DROPDOWN",
@@ -3524,9 +4336,13 @@ local _symbols = {
     ITEM_NORMAL = "expwxITEM_NORMAL",
     ITEM_RADIO = "expwxITEM_RADIO",
     ITEM_SEPARATOR = "expwxITEM_SEPARATOR",
+    IconBundle_FALLBACK_NEAREST_LARGER = "expwxIconBundle_FALLBACK_NEAREST_LARGER",
+    IconBundle_FALLBACK_NONE = "expwxIconBundle_FALLBACK_NONE",
+    IconBundle_FALLBACK_SYSTEM = "expwxIconBundle_FALLBACK_SYSTEM",
     InfoBar_Timeout_Auto = "expwxInfoBar_Timeout_Auto",
     InfoBar_Timeout_Never = "expwxInfoBar_Timeout_Never",
     JOIN_BEVEL = "expwxJOIN_BEVEL",
+    JOIN_INVALID = "expwxJOIN_INVALID",
     JOIN_MITER = "expwxJOIN_MITER",
     JOIN_ROUND = "expwxJOIN_ROUND",
     JOYSTICK1 = "expwxJOYSTICK1",
@@ -3805,17 +4621,35 @@ local _symbols = {
     LC_SORT_ASCENDING = "expwxLC_SORT_ASCENDING",
     LC_SORT_DESCENDING = "expwxLC_SORT_DESCENDING",
     LC_USER_TEXT = "expwxLC_USER_TEXT",
+    LC_VIRTUAL = "expwxLC_VIRTUAL",
     LC_VRULES = "expwxLC_VRULES",
     LEFT = "expwxLEFT",
     LIGHT_GREY = "expwxLIGHT_GREY",
     LIGHT_GREY_BRUSH = "expwxLIGHT_GREY_BRUSH",
     LIGHT_GREY_PEN = "expwxLIGHT_GREY_PEN",
+    LIST_ALIGN_DEFAULT = "expwxLIST_ALIGN_DEFAULT",
+    LIST_ALIGN_LEFT = "expwxLIST_ALIGN_LEFT",
+    LIST_ALIGN_SNAP_TO_GRID = "expwxLIST_ALIGN_SNAP_TO_GRID",
+    LIST_ALIGN_TOP = "expwxLIST_ALIGN_TOP",
     LIST_AUTOSIZE = "expwxLIST_AUTOSIZE",
     LIST_AUTOSIZE_USEHEADER = "expwxLIST_AUTOSIZE_USEHEADER",
+    LIST_DEFAULT_COL_WIDTH = "expwxLIST_DEFAULT_COL_WIDTH",
+    LIST_FIND_DOWN = "expwxLIST_FIND_DOWN",
+    LIST_FIND_LEFT = "expwxLIST_FIND_LEFT",
+    LIST_FIND_RIGHT = "expwxLIST_FIND_RIGHT",
+    LIST_FIND_UP = "expwxLIST_FIND_UP",
     LIST_FORMAT_CENTER = "expwxLIST_FORMAT_CENTER",
     LIST_FORMAT_CENTRE = "expwxLIST_FORMAT_CENTRE",
     LIST_FORMAT_LEFT = "expwxLIST_FORMAT_LEFT",
     LIST_FORMAT_RIGHT = "expwxLIST_FORMAT_RIGHT",
+    LIST_HITTEST_ABOVE = "expwxLIST_HITTEST_ABOVE",
+    LIST_HITTEST_BELOW = "expwxLIST_HITTEST_BELOW",
+    LIST_HITTEST_NOWHERE = "expwxLIST_HITTEST_NOWHERE",
+    LIST_HITTEST_ONITEMICON = "expwxLIST_HITTEST_ONITEMICON",
+    LIST_HITTEST_ONITEMLABEL = "expwxLIST_HITTEST_ONITEMLABEL",
+    LIST_HITTEST_ONITEMSTATEICON = "expwxLIST_HITTEST_ONITEMSTATEICON",
+    LIST_HITTEST_TOLEFT = "expwxLIST_HITTEST_TOLEFT",
+    LIST_HITTEST_TORIGHT = "expwxLIST_HITTEST_TORIGHT",
     LIST_MASK_DATA = "expwxLIST_MASK_DATA",
     LIST_MASK_FORMAT = "expwxLIST_MASK_FORMAT",
     LIST_MASK_IMAGE = "expwxLIST_MASK_IMAGE",
@@ -3850,6 +4684,7 @@ local _symbols = {
     MAXIMIZE = "expwxMAXIMIZE",
     MAXIMIZE_BOX = "expwxMAXIMIZE_BOX",
     MB_DOCKABLE = "expwxMB_DOCKABLE",
+    MC_NO_AUTORESIZE = "expwxMC_NO_AUTORESIZE",
     MEDIACTRLPLAYERCONTROLS_DEFAULT = "expwxMEDIACTRLPLAYERCONTROLS_DEFAULT",
     MEDIACTRLPLAYERCONTROLS_NONE = "expwxMEDIACTRLPLAYERCONTROLS_NONE",
     MEDIASTATE_PLAYING = "expwxMEDIASTATE_PLAYING",
@@ -3857,6 +4692,7 @@ local _symbols = {
     MEDIUM_GREY_BRUSH = "expwxMEDIUM_GREY_BRUSH",
     MEDIUM_GREY_PEN = "expwxMEDIUM_GREY_PEN",
     MENU_TEAROFF = "expwxMENU_TEAROFF",
+    MINIMIZE = "expwxMINIMIZE",
     MINIMIZE_BOX = "expwxMINIMIZE_BOX",
     MINOR_VERSION = "expwxMINOR_VERSION",
     MM_LOMETRIC = "expwxMM_LOMETRIC",
@@ -3873,8 +4709,17 @@ local _symbols = {
     MOD_SHIFT = "expwxMOD_SHIFT",
     MOD_WIN = "expwxMOD_WIN",
     MORE = "expwxMORE",
+    MOUSE_BTN_ANY = "expwxMOUSE_BTN_ANY",
+    MOUSE_BTN_AUX1 = "expwxMOUSE_BTN_AUX1",
+    MOUSE_BTN_AUX2 = "expwxMOUSE_BTN_AUX2",
     MOUSE_BTN_LEFT = "expwxMOUSE_BTN_LEFT",
+    MOUSE_BTN_MAX = "expwxMOUSE_BTN_MAX",
+    MOUSE_BTN_MIDDLE = "expwxMOUSE_BTN_MIDDLE",
+    MOUSE_BTN_NONE = "expwxMOUSE_BTN_NONE",
+    MOUSE_BTN_RIGHT = "expwxMOUSE_BTN_RIGHT",
     MOUSE_WHEEL_VERTICAL = "expwxMOUSE_WHEEL_VERTICAL",
+    MSGOUT_PREFER_MSGBOX = "expwxMSGOUT_PREFER_MSGBOX",
+    MSGOUT_PREFER_STDERR = "expwxMSGOUT_PREFER_STDERR",
     NAND = "expwxNAND",
     NAVDIR_DOWN = "expwxNAVDIR_DOWN",
     NAVDIR_FIRSTCHILD = "expwxNAVDIR_FIRSTCHILD",
@@ -3899,13 +4744,24 @@ local _symbols = {
     NO_BORDER = "expwxNO_BORDER",
     NO_DEFAULT = "expwxNO_DEFAULT",
     NO_FULL_REPAINT_ON_RESIZE = "expwxNO_FULL_REPAINT_ON_RESIZE",
+    NO_LEN = "expwxNO_LEN",
     NO_OP = "expwxNO_OP",
+    NUM_VAL_DEFAULT = "expwxNUM_VAL_DEFAULT",
     NUM_VAL_NO_TRAILING_ZEROES = "expwxNUM_VAL_NO_TRAILING_ZEROES",
     NUM_VAL_SIGN_PLUS = "expwxNUM_VAL_SIGN_PLUS",
+    NUM_VAL_SIGN_SPACE = "expwxNUM_VAL_SIGN_SPACE",
     NUM_VAL_THOUSANDS_SEPARATOR = "expwxNUM_VAL_THOUSANDS_SEPARATOR",
     NUM_VAL_ZERO_AS_BLANK = "expwxNUM_VAL_ZERO_AS_BLANK",
     NotificationMessage_Timeout_Auto = "expwxNotificationMessage_Timeout_Auto",
     NotificationMessage_Timeout_Never = "expwxNotificationMessage_Timeout_Never",
+    NumberFormatter_Style_Currency = "expwxNumberFormatter_Style_Currency",
+    NumberFormatter_Style_CurrencyCode = "expwxNumberFormatter_Style_CurrencyCode",
+    NumberFormatter_Style_CurrencySymbol = "expwxNumberFormatter_Style_CurrencySymbol",
+    NumberFormatter_Style_NoTrailingZeroes = "expwxNumberFormatter_Style_NoTrailingZeroes",
+    NumberFormatter_Style_None = "expwxNumberFormatter_Style_None",
+    NumberFormatter_Style_SignPlus = "expwxNumberFormatter_Style_SignPlus",
+    NumberFormatter_Style_SignSpace = "expwxNumberFormatter_Style_SignSpace",
+    NumberFormatter_Style_WithThousandsSep = "expwxNumberFormatter_Style_WithThousandsSep",
     OBJID_ALERT = "expwxOBJID_ALERT",
     OBJID_CARET = "expwxOBJID_CARET",
     OBJID_CLIENT = "expwxOBJID_CLIENT",
@@ -3927,7 +4783,28 @@ local _symbols = {
     OR = "expwxOR",
     OR_INVERT = "expwxOR_INVERT",
     OR_REVERSE = "expwxOR_REVERSE",
+    OSX_FILEDIALOG_ALWAYS_SHOW_TYPES = "expwxOSX_FILEDIALOG_ALWAYS_SHOW_TYPES",
+    OSX_USE_COCOA = "expwxOSX_USE_COCOA",
+    OSX_USE_IPHONE = "expwxOSX_USE_IPHONE",
+    OS_DOS = "expwxOS_DOS",
+    OS_MAC = "expwxOS_MAC",
+    OS_MAC_OS = "expwxOS_MAC_OS",
+    OS_MAC_OSX_DARWIN = "expwxOS_MAC_OSX_DARWIN",
+    OS_OS2 = "expwxOS_OS2",
+    OS_UNIX = "expwxOS_UNIX",
+    OS_UNIX_AIX = "expwxOS_UNIX_AIX",
+    OS_UNIX_FREEBSD = "expwxOS_UNIX_FREEBSD",
+    OS_UNIX_HPUX = "expwxOS_UNIX_HPUX",
+    OS_UNIX_LINUX = "expwxOS_UNIX_LINUX",
+    OS_UNIX_NETBSD = "expwxOS_UNIX_NETBSD",
+    OS_UNIX_OPENBSD = "expwxOS_UNIX_OPENBSD",
+    OS_UNIX_SOLARIS = "expwxOS_UNIX_SOLARIS",
+    OS_UNKNOWN = "expwxOS_UNKNOWN",
     OS_WINDOWS = "expwxOS_WINDOWS",
+    OS_WINDOWS_9X = "expwxOS_WINDOWS_9X",
+    OS_WINDOWS_CE = "expwxOS_WINDOWS_CE",
+    OS_WINDOWS_MICRO = "expwxOS_WINDOWS_MICRO",
+    OS_WINDOWS_NT = "expwxOS_WINDOWS_NT",
     PAGE_ALL = "expwxPAGE_ALL",
     PAPER_10X11 = "expwxPAPER_10X11",
     PAPER_10X14 = "expwxPAPER_10X14",
@@ -3996,15 +4873,31 @@ local _symbols = {
     PAPER_STATEMENT = "expwxPAPER_STATEMENT",
     PAPER_TABLOID = "expwxPAPER_TABLOID",
     PAPER_TABLOID_EXTRA = "expwxPAPER_TABLOID_EXTRA",
+    PATH_BEOS = "expwxPATH_BEOS",
+    PATH_DOS = "expwxPATH_DOS",
     PATH_GET_SEPARATOR = "expwxPATH_GET_SEPARATOR",
     PATH_GET_VOLUME = "expwxPATH_GET_VOLUME",
+    PATH_MAC = "expwxPATH_MAC",
+    PATH_MAX = "expwxPATH_MAX",
     PATH_MKDIR_FULL = "expwxPATH_MKDIR_FULL",
     PATH_NATIVE = "expwxPATH_NATIVE",
+    PATH_NORM_ABSOLUTE = "expwxPATH_NORM_ABSOLUTE",
+    PATH_NORM_ALL = "expwxPATH_NORM_ALL",
+    PATH_NORM_CASE = "expwxPATH_NORM_CASE",
+    PATH_NORM_DEPR_OLD_DEFAULT = "expwxPATH_NORM_DEPR_OLD_DEFAULT",
+    PATH_NORM_DOTS = "expwxPATH_NORM_DOTS",
+    PATH_NORM_ENV_VARS = "expwxPATH_NORM_ENV_VARS",
+    PATH_NORM_LONG = "expwxPATH_NORM_LONG",
+    PATH_NORM_SHORTCUT = "expwxPATH_NORM_SHORTCUT",
+    PATH_NORM_TILDE = "expwxPATH_NORM_TILDE",
     PATH_NO_SEPARATOR = "expwxPATH_NO_SEPARATOR",
+    PATH_OS2 = "expwxPATH_OS2",
     PATH_RMDIR_FULL = "expwxPATH_RMDIR_FULL",
     PATH_RMDIR_PARENTS = "expwxPATH_RMDIR_PARENTS",
     PATH_RMDIR_RECURSIVE = "expwxPATH_RMDIR_RECURSIVE",
     PATH_UNIX = "expwxPATH_UNIX",
+    PATH_VMS = "expwxPATH_VMS",
+    PATH_WIN = "expwxPATH_WIN",
     PDP_ENDIAN = "expwxPDP_ENDIAN",
     PD_APP_MODAL = "expwxPD_APP_MODAL",
     PD_AUTO_HIDE = "expwxPD_AUTO_HIDE",
@@ -4033,6 +4926,9 @@ local _symbols = {
     PENSTYLE_TRANSPARENT = "expwxPENSTYLE_TRANSPARENT",
     PENSTYLE_USER_DASH = "expwxPENSTYLE_USER_DASH",
     PENSTYLE_VERTICAL_HATCH = "expwxPENSTYLE_VERTICAL_HATCH",
+    PEN_QUALITY_DEFAULT = "expwxPEN_QUALITY_DEFAULT",
+    PEN_QUALITY_HIGH = "expwxPEN_QUALITY_HIGH",
+    PEN_QUALITY_LOW = "expwxPEN_QUALITY_LOW",
     PEN_STOCK_BLACK = "expwxPEN_STOCK_BLACK",
     PEN_STOCK_BLACK_DASHED = "expwxPEN_STOCK_BLACK_DASHED",
     PEN_STOCK_CYAN = "expwxPEN_STOCK_CYAN",
@@ -4056,6 +4952,7 @@ local _symbols = {
     PG_ATTR_SPINCTRL_WRAP = "expwxPG_ATTR_SPINCTRL_WRAP",
     PG_ATTR_UNITS = "expwxPG_ATTR_UNITS",
     PG_AUTO_SORT = "expwxPG_AUTO_SORT",
+    PG_BASE_HEX = "expwxPG_BASE_HEX",
     PG_BOLD_MODIFIED = "expwxPG_BOLD_MODIFIED",
     PG_BOOL_USE_CHECKBOX = "expwxPG_BOOL_USE_CHECKBOX",
     PG_BOOL_USE_DOUBLE_CLICK_CYCLING = "expwxPG_BOOL_USE_DOUBLE_CLICK_CYCLING",
@@ -4093,6 +4990,7 @@ local _symbols = {
     PG_LABEL = "expwxPG_LABEL",
     PG_LIMITED_EDITING = "expwxPG_LIMITED_EDITING",
     PG_NO_INTERNAL_BORDER = "expwxPG_NO_INTERNAL_BORDER",
+    PG_PREFIX_NONE = "expwxPG_PREFIX_NONE",
     PG_SPLITTER_AUTO_CENTER = "expwxPG_SPLITTER_AUTO_CENTER",
     PG_STATIC_LAYOUT = "expwxPG_STATIC_LAYOUT",
     PG_STATIC_SPLITTER = "expwxPG_STATIC_SPLITTER",
@@ -4119,9 +5017,33 @@ local _symbols = {
     PNG_TYPE_GREY_RED = "expwxPNG_TYPE_GREY_RED",
     POPUP_WINDOW = "expwxPOPUP_WINDOW",
     PORTRAIT = "expwxPORTRAIT",
+    PORT_BASE = "expwxPORT_BASE",
+    PORT_COCOA = "expwxPORT_COCOA",
+    PORT_DFB = "expwxPORT_DFB",
+    PORT_GTK = "expwxPORT_GTK",
     PORT_MAC = "expwxPORT_MAC",
+    PORT_MOTIF = "expwxPORT_MOTIF",
+    PORT_MSW = "expwxPORT_MSW",
+    PORT_OS2 = "expwxPORT_OS2",
+    PORT_OSX = "expwxPORT_OSX",
+    PORT_PM = "expwxPORT_PM",
+    PORT_QT = "expwxPORT_QT",
+    PORT_UNKNOWN = "expwxPORT_UNKNOWN",
+    PORT_WINCE = "expwxPORT_WINCE",
+    PORT_X11 = "expwxPORT_X11",
+    POSIX_GROUP_EXECUTE = "expwxPOSIX_GROUP_EXECUTE",
+    POSIX_GROUP_READ = "expwxPOSIX_GROUP_READ",
+    POSIX_GROUP_WRITE = "expwxPOSIX_GROUP_WRITE",
+    POSIX_OTHERS_EXECUTE = "expwxPOSIX_OTHERS_EXECUTE",
+    POSIX_OTHERS_READ = "expwxPOSIX_OTHERS_READ",
+    POSIX_OTHERS_WRITE = "expwxPOSIX_OTHERS_WRITE",
+    POSIX_USER_EXECUTE = "expwxPOSIX_USER_EXECUTE",
+    POSIX_USER_READ = "expwxPOSIX_USER_READ",
+    POSIX_USER_WRITE = "expwxPOSIX_USER_WRITE",
     POWER_BATTERY = "expwxPOWER_BATTERY",
     POWER_DELAY = "expwxPOWER_DELAY",
+    POWER_PREVENT = "expwxPOWER_PREVENT",
+    POWER_RESOURCE_SCREEN = "expwxPOWER_RESOURCE_SCREEN",
     POWER_RESOURCE_SYSTEM = "expwxPOWER_RESOURCE_SYSTEM",
     POWER_SOCKET = "expwxPOWER_SOCKET",
     POWER_UNKNOWN = "expwxPOWER_UNKNOWN",
@@ -4140,6 +5062,8 @@ local _symbols = {
     PRINT_MODE_NONE = "expwxPRINT_MODE_NONE",
     PRINT_MODE_PREVIEW = "expwxPRINT_MODE_PREVIEW",
     PRINT_MODE_PRINTER = "expwxPRINT_MODE_PRINTER",
+    PRINT_POSTSCRIPT = "expwxPRINT_POSTSCRIPT",
+    PRINT_WINDOWS = "expwxPRINT_WINDOWS",
     PRIORITY_DEFAULT = "expwxPRIORITY_DEFAULT",
     PRIORITY_MAX = "expwxPRIORITY_MAX",
     PRIORITY_MIN = "expwxPRIORITY_MIN",
@@ -4160,6 +5084,12 @@ local _symbols = {
     RESET = "expwxRESET",
     RESIZE_BORDER = "expwxRESIZE_BORDER",
     RETAINED = "expwxRETAINED",
+    RE_MULTILINE = "expwxRE_MULTILINE",
+    RGN_AND = "expwxRGN_AND",
+    RGN_COPY = "expwxRGN_COPY",
+    RGN_DIFF = "expwxRGN_DIFF",
+    RGN_OR = "expwxRGN_OR",
+    RGN_XOR = "expwxRGN_XOR",
     RIBBON_ART_BUTTON_BAR_LABEL_COLOUR = "expwxRIBBON_ART_BUTTON_BAR_LABEL_COLOUR",
     RIBBON_ART_BUTTON_BAR_LABEL_DISABLED_COLOUR = "expwxRIBBON_ART_BUTTON_BAR_LABEL_DISABLED_COLOUR",
     RIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR = "expwxRIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR",
@@ -4313,6 +5243,19 @@ local _symbols = {
     ROLE_SYSTEM_WHITESPACE = "expwxROLE_SYSTEM_WHITESPACE",
     ROLE_SYSTEM_WINDOW = "expwxROLE_SYSTEM_WINDOW",
     RichTextFormattingDialog_Option_AllowPixelFontSize = "expwxRichTextFormattingDialog_Option_AllowPixelFontSize",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING",
+    RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES",
     SASH_BOTTOM = "expwxSASH_BOTTOM",
     SASH_DRAG_DRAGGING = "expwxSASH_DRAG_DRAGGING",
     SASH_DRAG_LEFT_DOWN = "expwxSASH_DRAG_LEFT_DOWN",
@@ -4323,6 +5266,11 @@ local _symbols = {
     SASH_STATUS_OK = "expwxSASH_STATUS_OK",
     SASH_STATUS_OUT_OF_RANGE = "expwxSASH_STATUS_OUT_OF_RANGE",
     SASH_TOP = "expwxSASH_TOP",
+    SB_FLAT = "expwxSB_FLAT",
+    SB_NORMAL = "expwxSB_NORMAL",
+    SB_RAISED = "expwxSB_RAISED",
+    SB_SUNKEN = "expwxSB_SUNKEN",
+    SEND_EVENT_POST = "expwxSEND_EVENT_POST",
     SET = "expwxSET",
     SETUP = "expwxSETUP",
     SHAPED = "expwxSHAPED",
@@ -4338,6 +5286,7 @@ local _symbols = {
     SHOW_EFFECT_SLIDE_TO_LEFT = "expwxSHOW_EFFECT_SLIDE_TO_LEFT",
     SHOW_EFFECT_SLIDE_TO_RIGHT = "expwxSHOW_EFFECT_SLIDE_TO_RIGHT",
     SHOW_EFFECT_SLIDE_TO_TOP = "expwxSHOW_EFFECT_SLIDE_TO_TOP",
+    SHOW_SB_ALWAYS = "expwxSHOW_SB_ALWAYS",
     SHOW_SB_DEFAULT = "expwxSHOW_SB_DEFAULT",
     SHOW_SB_NEVER = "expwxSHOW_SB_NEVER",
     SHRINK = "expwxSHRINK",
@@ -4353,6 +5302,7 @@ local _symbols = {
     SIGHUP = "expwxSIGHUP",
     SIGILL = "expwxSIGILL",
     SIGINT = "expwxSIGINT",
+    SIGIOT = "expwxSIGIOT",
     SIGKILL = "expwxSIGKILL",
     SIGNONE = "expwxSIGNONE",
     SIGPIPE = "expwxSIGPIPE",
@@ -4366,7 +5316,12 @@ local _symbols = {
     SIZE_AUTO = "expwxSIZE_AUTO",
     SIZE_AUTO_HEIGHT = "expwxSIZE_AUTO_HEIGHT",
     SIZE_AUTO_WIDTH = "expwxSIZE_AUTO_WIDTH",
+    SIZE_CONV_IEC = "expwxSIZE_CONV_IEC",
+    SIZE_CONV_SI = "expwxSIZE_CONV_SI",
+    SIZE_CONV_TRADITIONAL = "expwxSIZE_CONV_TRADITIONAL",
     SIZE_NO_ADJUSTMENTS = "expwxSIZE_NO_ADJUSTMENTS",
+    SIZE_SET_CURRENT = "expwxSIZE_SET_CURRENT",
+    SIZE_SET_MIN = "expwxSIZE_SET_MIN",
     SIZE_USE_EXISTING = "expwxSIZE_USE_EXISTING",
     SL_AUTOTICKS = "expwxSL_AUTOTICKS",
     SL_BOTH = "expwxSL_BOTH",
@@ -4407,6 +5362,10 @@ local _symbols = {
     SOUND_LOOP = "expwxSOUND_LOOP",
     SOUND_SYNC = "expwxSOUND_SYNC",
     SOUTH = "expwxSOUTH",
+    SPLASH_CENTRE_ON_PARENT = "expwxSPLASH_CENTRE_ON_PARENT",
+    SPLASH_CENTRE_ON_SCREEN = "expwxSPLASH_CENTRE_ON_SCREEN",
+    SPLASH_NO_TIMEOUT = "expwxSPLASH_NO_TIMEOUT",
+    SPLASH_TIMEOUT = "expwxSPLASH_TIMEOUT",
     SPLIT_HORIZONTAL = "expwxSPLIT_HORIZONTAL",
     SPLIT_VERTICAL = "expwxSPLIT_VERTICAL",
     SP_3D = "expwxSP_3D",
@@ -4418,6 +5377,7 @@ local _symbols = {
     SP_LIVE_UPDATE = "expwxSP_LIVE_UPDATE",
     SP_NOBORDER = "expwxSP_NOBORDER",
     SP_NOSASH = "expwxSP_NOSASH",
+    SP_NO_XP_THEME = "expwxSP_NO_XP_THEME",
     SP_PERMIT_UNSPLIT = "expwxSP_PERMIT_UNSPLIT",
     SP_VERTICAL = "expwxSP_VERTICAL",
     SP_WRAP = "expwxSP_WRAP",
@@ -4431,6 +5391,88 @@ local _symbols = {
     STB_ELLIPSIZE_START = "expwxSTB_ELLIPSIZE_START",
     STB_SHOW_TIPS = "expwxSTB_SHOW_TIPS",
     STB_SIZEGRIP = "expwxSTB_SIZEGRIP",
+    STC_ANNOTATION_BOXED = "expwxSTC_ANNOTATION_BOXED",
+    STC_ANNOTATION_HIDDEN = "expwxSTC_ANNOTATION_HIDDEN",
+    STC_ANNOTATION_STANDARD = "expwxSTC_ANNOTATION_STANDARD",
+    STC_CACHE_PAGE = "expwxSTC_CACHE_PAGE",
+    STC_CARET_EVEN = "expwxSTC_CARET_EVEN",
+    STC_CARET_SLOP = "expwxSTC_CARET_SLOP",
+    STC_CHARSET_ANSI = "expwxSTC_CHARSET_ANSI",
+    STC_CMD_DELETEBACK = "expwxSTC_CMD_DELETEBACK",
+    STC_CMD_LOWERCASE = "expwxSTC_CMD_LOWERCASE",
+    STC_CMD_TAB = "expwxSTC_CMD_TAB",
+    STC_CMD_UPPERCASE = "expwxSTC_CMD_UPPERCASE",
+    STC_EDGE_LINE = "expwxSTC_EDGE_LINE",
+    STC_EDGE_NONE = "expwxSTC_EDGE_NONE",
+    STC_EOL_CR = "expwxSTC_EOL_CR",
+    STC_EOL_CRLF = "expwxSTC_EOL_CRLF",
+    STC_EOL_LF = "expwxSTC_EOL_LF",
+    STC_FOLDFLAG_LINEAFTER_CONTRACTED = "expwxSTC_FOLDFLAG_LINEAFTER_CONTRACTED",
+    STC_FOLDFLAG_LINEBEFORE_CONTRACTED = "expwxSTC_FOLDFLAG_LINEBEFORE_CONTRACTED",
+    STC_FOLDLEVELHEADERFLAG = "expwxSTC_FOLDLEVELHEADERFLAG",
+    STC_H_ATTRIBUTE = "expwxSTC_H_ATTRIBUTE",
+    STC_H_ATTRIBUTEUNKNOWN = "expwxSTC_H_ATTRIBUTEUNKNOWN",
+    STC_H_CDATA = "expwxSTC_H_CDATA",
+    STC_H_COMMENT = "expwxSTC_H_COMMENT",
+    STC_H_DOUBLESTRING = "expwxSTC_H_DOUBLESTRING",
+    STC_H_ENTITY = "expwxSTC_H_ENTITY",
+    STC_H_OTHER = "expwxSTC_H_OTHER",
+    STC_H_SINGLESTRING = "expwxSTC_H_SINGLESTRING",
+    STC_H_TAG = "expwxSTC_H_TAG",
+    STC_H_TAGEND = "expwxSTC_H_TAGEND",
+    STC_H_TAGUNKNOWN = "expwxSTC_H_TAGUNKNOWN",
+    STC_H_XMLEND = "expwxSTC_H_XMLEND",
+    STC_H_XMLSTART = "expwxSTC_H_XMLSTART",
+    STC_KEY_TAB = "expwxSTC_KEY_TAB",
+    STC_LEX_CPP = "expwxSTC_LEX_CPP",
+    STC_LEX_HTML = "expwxSTC_LEX_HTML",
+    STC_LEX_PROPERTIES = "expwxSTC_LEX_PROPERTIES",
+    STC_LEX_PYTHON = "expwxSTC_LEX_PYTHON",
+    STC_LEX_XML = "expwxSTC_LEX_XML",
+    STC_MARGIN_NUMBER = "expwxSTC_MARGIN_NUMBER",
+    STC_MARGIN_SYMBOL = "expwxSTC_MARGIN_SYMBOL",
+    STC_MARKNUM_FOLDER = "expwxSTC_MARKNUM_FOLDER",
+    STC_MARKNUM_FOLDEREND = "expwxSTC_MARKNUM_FOLDEREND",
+    STC_MARKNUM_FOLDERMIDTAIL = "expwxSTC_MARKNUM_FOLDERMIDTAIL",
+    STC_MARKNUM_FOLDEROPEN = "expwxSTC_MARKNUM_FOLDEROPEN",
+    STC_MARKNUM_FOLDEROPENMID = "expwxSTC_MARKNUM_FOLDEROPENMID",
+    STC_MARKNUM_FOLDERSUB = "expwxSTC_MARKNUM_FOLDERSUB",
+    STC_MARKNUM_FOLDERTAIL = "expwxSTC_MARKNUM_FOLDERTAIL",
+    STC_MARK_ARROWDOWN = "expwxSTC_MARK_ARROWDOWN",
+    STC_MARK_BOXMINUS = "expwxSTC_MARK_BOXMINUS",
+    STC_MARK_BOXMINUSCONNECTED = "expwxSTC_MARK_BOXMINUSCONNECTED",
+    STC_MARK_BOXPLUS = "expwxSTC_MARK_BOXPLUS",
+    STC_MARK_BOXPLUSCONNECTED = "expwxSTC_MARK_BOXPLUSCONNECTED",
+    STC_MARK_DOTDOTDOT = "expwxSTC_MARK_DOTDOTDOT",
+    STC_MARK_EMPTY = "expwxSTC_MARK_EMPTY",
+    STC_MARK_LCORNER = "expwxSTC_MARK_LCORNER",
+    STC_MARK_ROUNDRECT = "expwxSTC_MARK_ROUNDRECT",
+    STC_MARK_TCORNER = "expwxSTC_MARK_TCORNER",
+    STC_MARK_VLINE = "expwxSTC_MARK_VLINE",
+    STC_MASK_FOLDERS = "expwxSTC_MASK_FOLDERS",
+    STC_MULTIPASTE_EACH = "expwxSTC_MULTIPASTE_EACH",
+    STC_MULTIPASTE_ONCE = "expwxSTC_MULTIPASTE_ONCE",
+    STC_POPUP_ALL = "expwxSTC_POPUP_ALL",
+    STC_POPUP_NEVER = "expwxSTC_POPUP_NEVER",
+    STC_STYLE_DEFAULT = "expwxSTC_STYLE_DEFAULT",
+    STC_STYLE_INDENTGUIDE = "expwxSTC_STYLE_INDENTGUIDE",
+    STC_STYLE_LASTPREDEFINED = "expwxSTC_STYLE_LASTPREDEFINED",
+    STC_STYLE_LINENUMBER = "expwxSTC_STYLE_LINENUMBER",
+    STC_TECHNOLOGY_DEFAULT = "expwxSTC_TECHNOLOGY_DEFAULT",
+    STC_TECHNOLOGY_DIRECTWRITE = "expwxSTC_TECHNOLOGY_DIRECTWRITE",
+    STC_VISIBLE_SLOP = "expwxSTC_VISIBLE_SLOP",
+    STC_VISIBLE_STRICT = "expwxSTC_VISIBLE_STRICT",
+    STC_WRAPVISUALFLAG_END = "expwxSTC_WRAPVISUALFLAG_END",
+    STC_WRAP_NONE = "expwxSTC_WRAP_NONE",
+    STC_WRAP_WORD = "expwxSTC_WRAP_WORD",
+    STC_WS_INVISIBLE = "expwxSTC_WS_INVISIBLE",
+    STC_WS_VISIBLEALWAYS = "expwxSTC_WS_VISIBLEALWAYS",
+    STOCK_FOR_BUTTON = "expwxSTOCK_FOR_BUTTON",
+    STOCK_MENU = "expwxSTOCK_MENU",
+    STOCK_NOFLAGS = "expwxSTOCK_NOFLAGS",
+    STOCK_WITHOUT_ELLIPSIS = "expwxSTOCK_WITHOUT_ELLIPSIS",
+    STOCK_WITH_ACCELERATOR = "expwxSTOCK_WITH_ACCELERATOR",
+    STOCK_WITH_MNEMONIC = "expwxSTOCK_WITH_MNEMONIC",
     STREAM_EOF = "expwxSTREAM_EOF",
     STREAM_FILEEXT = "expwxSTREAM_FILEEXT",
     STREAM_NO_ERROR = "expwxSTREAM_NO_ERROR",
@@ -4456,7 +5498,12 @@ local _symbols = {
     SYS_ANSI_VAR_FONT = "expwxSYS_ANSI_VAR_FONT",
     SYS_BORDER_X = "expwxSYS_BORDER_X",
     SYS_BORDER_Y = "expwxSYS_BORDER_Y",
+    SYS_CAN_DRAW_FRAME_DECORATIONS = "expwxSYS_CAN_DRAW_FRAME_DECORATIONS",
+    SYS_CAN_ICONIZE_FRAME = "expwxSYS_CAN_ICONIZE_FRAME",
     SYS_CAPTION_Y = "expwxSYS_CAPTION_Y",
+    SYS_CARET_OFF_MSEC = "expwxSYS_CARET_OFF_MSEC",
+    SYS_CARET_ON_MSEC = "expwxSYS_CARET_ON_MSEC",
+    SYS_CARET_TIMEOUT_MSEC = "expwxSYS_CARET_TIMEOUT_MSEC",
     SYS_COLOUR_3DDKSHADOW = "expwxSYS_COLOUR_3DDKSHADOW",
     SYS_COLOUR_3DFACE = "expwxSYS_COLOUR_3DFACE",
     SYS_COLOUR_3DHIGHLIGHT = "expwxSYS_COLOUR_3DHIGHLIGHT",
@@ -4474,6 +5521,7 @@ local _symbols = {
     SYS_COLOUR_BTNTEXT = "expwxSYS_COLOUR_BTNTEXT",
     SYS_COLOUR_CAPTIONTEXT = "expwxSYS_COLOUR_CAPTIONTEXT",
     SYS_COLOUR_DESKTOP = "expwxSYS_COLOUR_DESKTOP",
+    SYS_COLOUR_FRAMEBK = "expwxSYS_COLOUR_FRAMEBK",
     SYS_COLOUR_GRADIENTACTIVECAPTION = "expwxSYS_COLOUR_GRADIENTACTIVECAPTION",
     SYS_COLOUR_GRADIENTINACTIVECAPTION = "expwxSYS_COLOUR_GRADIENTINACTIVECAPTION",
     SYS_COLOUR_GRAYTEXT = "expwxSYS_COLOUR_GRAYTEXT",
@@ -4499,8 +5547,10 @@ local _symbols = {
     SYS_COLOUR_WINDOW = "expwxSYS_COLOUR_WINDOW",
     SYS_COLOUR_WINDOWFRAME = "expwxSYS_COLOUR_WINDOWFRAME",
     SYS_COLOUR_WINDOWTEXT = "expwxSYS_COLOUR_WINDOWTEXT",
+    SYS_CURSOR_SIZE = "expwxSYS_CURSOR_SIZE",
     SYS_CURSOR_X = "expwxSYS_CURSOR_X",
     SYS_CURSOR_Y = "expwxSYS_CURSOR_Y",
+    SYS_DCLICK_MSEC = "expwxSYS_DCLICK_MSEC",
     SYS_DCLICK_X = "expwxSYS_DCLICK_X",
     SYS_DCLICK_Y = "expwxSYS_DCLICK_Y",
     SYS_DEFAULT_GUI_FONT = "expwxSYS_DEFAULT_GUI_FONT",
@@ -4518,6 +5568,7 @@ local _symbols = {
     SYS_HTHUMB_X = "expwxSYS_HTHUMB_X",
     SYS_ICONSPACING_X = "expwxSYS_ICONSPACING_X",
     SYS_ICONSPACING_Y = "expwxSYS_ICONSPACING_Y",
+    SYS_ICONTITLE_FONT = "expwxSYS_ICONTITLE_FONT",
     SYS_ICON_X = "expwxSYS_ICON_X",
     SYS_ICON_Y = "expwxSYS_ICON_Y",
     SYS_MENU_Y = "expwxSYS_MENU_Y",
@@ -4538,17 +5589,51 @@ local _symbols = {
     SYS_SWAP_BUTTONS = "expwxSYS_SWAP_BUTTONS",
     SYS_SYSTEM_FIXED_FONT = "expwxSYS_SYSTEM_FIXED_FONT",
     SYS_SYSTEM_FONT = "expwxSYS_SYSTEM_FONT",
+    SYS_TABLET_PRESENT = "expwxSYS_TABLET_PRESENT",
     SYS_VSCROLL_ARROW_X = "expwxSYS_VSCROLL_ARROW_X",
     SYS_VSCROLL_ARROW_Y = "expwxSYS_VSCROLL_ARROW_Y",
     SYS_VSCROLL_X = "expwxSYS_VSCROLL_X",
     SYS_VTHUMB_Y = "expwxSYS_VTHUMB_Y",
     SYS_WINDOWMIN_X = "expwxSYS_WINDOWMIN_X",
     SYS_WINDOWMIN_Y = "expwxSYS_WINDOWMIN_Y",
+    S_DEFAULT = "expwxS_DEFAULT",
     S_DIR_DEFAULT = "expwxS_DIR_DEFAULT",
+    S_IRGRP = "expwxS_IRGRP",
+    S_IROTH = "expwxS_IROTH",
+    S_IRUSR = "expwxS_IRUSR",
+    S_IWGRP = "expwxS_IWGRP",
+    S_IWOTH = "expwxS_IWOTH",
+    S_IWUSR = "expwxS_IWUSR",
+    S_IXGRP = "expwxS_IXGRP",
+    S_IXOTH = "expwxS_IXOTH",
+    S_IXUSR = "expwxS_IXUSR",
+    StandardPathsBase_AppInfo_AppName = "expwxStandardPathsBase_AppInfo_AppName",
+    StandardPathsBase_AppInfo_None = "expwxStandardPathsBase_AppInfo_None",
+    StandardPathsBase_AppInfo_VendorName = "expwxStandardPathsBase_AppInfo_VendorName",
+    StandardPathsBase_ConfigFileConv_Dot = "expwxStandardPathsBase_ConfigFileConv_Dot",
+    StandardPathsBase_ConfigFileConv_Ext = "expwxStandardPathsBase_ConfigFileConv_Ext",
+    StandardPathsBase_Dir_Cache = "expwxStandardPathsBase_Dir_Cache",
+    StandardPathsBase_Dir_Config = "expwxStandardPathsBase_Dir_Config",
+    StandardPathsBase_Dir_Desktop = "expwxStandardPathsBase_Dir_Desktop",
+    StandardPathsBase_Dir_Documents = "expwxStandardPathsBase_Dir_Documents",
+    StandardPathsBase_Dir_Downloads = "expwxStandardPathsBase_Dir_Downloads",
+    StandardPathsBase_Dir_Music = "expwxStandardPathsBase_Dir_Music",
+    StandardPathsBase_Dir_Pictures = "expwxStandardPathsBase_Dir_Pictures",
+    StandardPathsBase_Dir_Videos = "expwxStandardPathsBase_Dir_Videos",
+    StandardPathsBase_FileLayout_Classic = "expwxStandardPathsBase_FileLayout_Classic",
+    StandardPathsBase_FileLayout_XDG = "expwxStandardPathsBase_FileLayout_XDG",
+    StandardPathsBase_ResourceCat_Max = "expwxStandardPathsBase_ResourceCat_Max",
+    StandardPathsBase_ResourceCat_Messages = "expwxStandardPathsBase_ResourceCat_Messages",
+    StandardPathsBase_ResourceCat_None = "expwxStandardPathsBase_ResourceCat_None",
     StaticBitmapBase_Scale_AspectFill = "expwxStaticBitmapBase_Scale_AspectFill",
     StaticBitmapBase_Scale_AspectFit = "expwxStaticBitmapBase_Scale_AspectFit",
     StaticBitmapBase_Scale_Fill = "expwxStaticBitmapBase_Scale_Fill",
     StaticBitmapBase_Scale_None = "expwxStaticBitmapBase_Scale_None",
+    String_both = "expwxString_both",
+    String_exact = "expwxString_exact",
+    String_ignoreCase = "expwxString_ignoreCase",
+    String_leading = "expwxString_leading",
+    String_trailing = "expwxString_trailing",
     Strip_Accel = "expwxStrip_Accel",
     Strip_All = "expwxStrip_All",
     Strip_CJKMnemonics = "expwxStrip_CJKMnemonics",
@@ -4562,6 +5647,14 @@ local _symbols = {
     Style_SignPlus = "expwxStyle_SignPlus",
     Style_SignSpace = "expwxStyle_SignSpace",
     Style_WithThousandsSep = "expwxStyle_WithThousandsSep",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL",
+    SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET = "expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET",
+    SysMetric_CursorSize = "expwxSysMetric_CursorSize",
+    SysMetric_Other = "expwxSysMetric_Other",
     TAB_TRAVERSAL = "expwxTAB_TRAVERSAL",
     TASKBAR_BUTTON_ERROR = "expwxTASKBAR_BUTTON_ERROR",
     TASKBAR_BUTTON_INDETERMINATE = "expwxTASKBAR_BUTTON_INDETERMINATE",
@@ -4571,9 +5664,12 @@ local _symbols = {
     TASKBAR_JUMP_LIST_DESTINATION = "expwxTASKBAR_JUMP_LIST_DESTINATION",
     TASKBAR_JUMP_LIST_SEPARATOR = "expwxTASKBAR_JUMP_LIST_SEPARATOR",
     TASKBAR_JUMP_LIST_TASK = "expwxTASKBAR_JUMP_LIST_TASK",
+    TBI_DEFAULT_TYPE = "expwxTBI_DEFAULT_TYPE",
+    TBI_DOCK = "expwxTBI_DOCK",
     TBK_BUTTONBAR = "expwxTBK_BUTTONBAR",
     TBK_HORZ_LAYOUT = "expwxTBK_HORZ_LAYOUT",
     TB_BOTTOM = "expwxTB_BOTTOM",
+    TB_DEFAULT_STYLE = "expwxTB_DEFAULT_STYLE",
     TB_DOCKABLE = "expwxTB_DOCKABLE",
     TB_FLAT = "expwxTB_FLAT",
     TB_HORIZONTAL = "expwxTB_HORIZONTAL",
@@ -4691,6 +5787,7 @@ local _symbols = {
     TEXT_TYPE_RTF = "expwxTEXT_TYPE_RTF",
     TE_AUTO_URL = "expwxTE_AUTO_URL",
     TE_BESTWRAP = "expwxTE_BESTWRAP",
+    TE_CENTER = "expwxTE_CENTER",
     TE_CENTRE = "expwxTE_CENTRE",
     TE_CHARWRAP = "expwxTE_CHARWRAP",
     TE_DONTWRAP = "expwxTE_DONTWRAP",
@@ -4726,14 +5823,27 @@ local _symbols = {
     TL_NO_HEADER = "expTL_NO_HEADER",
     TL_SINGLE = "expTL_SINGLE",
     TL_USER_3STATE = "expwxTL_USER_3STATE",
+    TOKEN_DEFAULT = "expwxTOKEN_DEFAULT",
+    TOKEN_INVALID = "expwxTOKEN_INVALID",
+    TOKEN_RET_DELIMS = "expwxTOKEN_RET_DELIMS",
     TOKEN_RET_EMPTY = "expwxTOKEN_RET_EMPTY",
+    TOKEN_RET_EMPTY_ALL = "expwxTOKEN_RET_EMPTY_ALL",
+    TOKEN_STRTOK = "expwxTOKEN_STRTOK",
     TOOL_BOTTOM = "expwxTOOL_BOTTOM",
     TOOL_LEFT = "expwxTOOL_LEFT",
     TOOL_RIGHT = "expwxTOOL_RIGHT",
     TOOL_TOP = "expwxTOOL_TOP",
     TOP = "expwxTOP",
     TOUCH_ALL_GESTURES = "expwxTOUCH_ALL_GESTURES",
+    TOUCH_HORIZONTAL_PAN_GESTURE = "expwxTOUCH_HORIZONTAL_PAN_GESTURE",
+    TOUCH_NONE = "expwxTOUCH_NONE",
+    TOUCH_PAN_GESTURES = "expwxTOUCH_PAN_GESTURES",
+    TOUCH_PRESS_GESTURES = "expwxTOUCH_PRESS_GESTURES",
     TOUCH_RAW_EVENTS = "expwxTOUCH_RAW_EVENTS",
+    TOUCH_ROTATE_GESTURE = "expwxTOUCH_ROTATE_GESTURE",
+    TOUCH_VERTICAL_PAN_GESTURE = "expwxTOUCH_VERTICAL_PAN_GESTURE",
+    TOUCH_ZOOM_GESTURE = "expwxTOUCH_ZOOM_GESTURE",
+    TP_DEFAULT = "expwxTP_DEFAULT",
     TRACE_OleCalls = "expwxTRACE_OleCalls",
     TRANSPARENT = "expwxTRANSPARENT",
     TRANSPARENT_BRUSH = "expwxTRANSPARENT_BRUSH",
@@ -4752,6 +5862,8 @@ local _symbols = {
     TREE_HITTEST_ONITEMUPPERPART = "expwxTREE_HITTEST_ONITEMUPPERPART",
     TREE_HITTEST_TOLEFT = "expwxTREE_HITTEST_TOLEFT",
     TREE_HITTEST_TORIGHT = "expwxTREE_HITTEST_TORIGHT",
+    TREE_ITEMSTATE_NEXT = "expwxTREE_ITEMSTATE_NEXT",
+    TREE_ITEMSTATE_NONE = "expwxTREE_ITEMSTATE_NONE",
     TR_DEFAULT_STYLE = "expwxTR_DEFAULT_STYLE",
     TR_EDIT_LABELS = "expwxTR_EDIT_LABELS",
     TR_FULL_ROW_HIGHLIGHT = "expwxTR_FULL_ROW_HIGHLIGHT",
@@ -4776,9 +5888,23 @@ local _symbols = {
     TreeItemIcon_Selected = "expwxTreeItemIcon_Selected",
     TreeItemIcon_SelectedExpanded = "expwxTreeItemIcon_SelectedExpanded",
     UP = "expwxUP",
+    URI_FRAGMENT = "expwxURI_FRAGMENT",
+    URI_IPV4ADDRESS = "expwxURI_IPV4ADDRESS",
+    URI_IPV6ADDRESS = "expwxURI_IPV6ADDRESS",
+    URI_IPVFUTURE = "expwxURI_IPVFUTURE",
+    URI_PATH = "expwxURI_PATH",
+    URI_PORT = "expwxURI_PORT",
+    URI_QUERY = "expwxURI_QUERY",
+    URI_REGNAME = "expwxURI_REGNAME",
+    URI_SCHEME = "expwxURI_SCHEME",
+    URI_SERVER = "expwxURI_SERVER",
+    URI_STRICT = "expwxURI_STRICT",
+    URI_USERINFO = "expwxURI_USERINFO",
     URL_NOERR = "expwxURL_NOERR",
     USER_ATTENTION_ERROR = "expwxUSER_ATTENTION_ERROR",
+    USER_ATTENTION_INFO = "expwxUSER_ATTENTION_INFO",
     VERSION_NUM_DOT_STRING = "expwxVERSION_NUM_DOT_STRING",
+    VERSION_STRING = "expwxVERSION_STRING",
     VERTICAL = "expwxVERTICAL",
     VSCROLL = "expwxVSCROLL",
     WANTS_CHARS = "expwxWANTS_CHARS",
@@ -4821,6 +5947,7 @@ local _symbols = {
     WHITE_PEN = "expwxWHITE_PEN",
     WINDING_RULE = "expwxWINDING_RULE",
     WINDOW_VARIANT_LARGE = "expwxWINDOW_VARIANT_LARGE",
+    WINDOW_VARIANT_MAX = "expwxWINDOW_VARIANT_MAX",
     WINDOW_VARIANT_MINI = "expwxWINDOW_VARIANT_MINI",
     WINDOW_VARIANT_NORMAL = "expwxWINDOW_VARIANT_NORMAL",
     WINDOW_VARIANT_SMALL = "expwxWINDOW_VARIANT_SMALL",
@@ -4832,10 +5959,14 @@ local _symbols = {
     WIZARD_VALIGN_BOTTOM = "expwxWIZARD_VALIGN_BOTTOM",
     WIZARD_VALIGN_CENTRE = "expwxWIZARD_VALIGN_CENTRE",
     WIZARD_VALIGN_TOP = "expwxWIZARD_VALIGN_TOP",
+    WRAPSIZER_DEFAULT_FLAGS = "expwxWRAPSIZER_DEFAULT_FLAGS",
+    WS_EX_BLOCK_EVENTS = "expwxWS_EX_BLOCK_EVENTS",
     WS_EX_VALIDATE_RECURSIVELY = "expwxWS_EX_VALIDATE_RECURSIVELY",
     XML_ELEMENT_NODE = "expwxXML_ELEMENT_NODE",
     XML_TEXT_NODE = "expwxXML_TEXT_NODE",
     XOR = "expwxXOR",
+    XRC_NO_RELOADING = "expwxXRC_NO_RELOADING",
+    XRC_NO_SUBCLASSING = "expwxXRC_NO_SUBCLASSING",
     XRC_USE_ENVVARS = "expwxXRC_USE_ENVVARS",
     XRC_USE_LOCALE = "expwxXRC_USE_LOCALE",
     YELLOW = "expwxYELLOW",

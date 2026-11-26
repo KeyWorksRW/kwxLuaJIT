@@ -47,4 +47,16 @@ function M:SetValue(value)
     _H.wxs_free(_ws_value)
 end
 
+function M:ForceUpper()
+    C.wxTextEntryDialog_ForceUpper(self._ptr)
+end
+
+function M:GetTextValidator()
+    return _H.wrap("wxtextvalidator_gen", C.wxTextEntryDialog_GetTextValidator(self._ptr))
+end
+
+function M:SetMaxLength(len)
+    C.wxTextEntryDialog_SetMaxLength(self._ptr, len)
+end
+
 return M

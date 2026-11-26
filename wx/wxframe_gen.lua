@@ -27,12 +27,21 @@ function M.Create(parent, id, text, left, top, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxFrame_CreateWithBackgroundStyle
+function M.CreateWithBackgroundStyle(parent, id, text, left, top, width, height, style, backgroundStyle)
+    local _ws_text = _H.wxs(text)
+    local ptr = C.wxFrame_CreateWithBackgroundStyle(_H.ptr(parent), id, _ws_text, left, top, width, height, style, backgroundStyle)
+    _H.wxs_free(_ws_text)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Centre(orientation)
     C.wxFrame_Centre(self._ptr, orientation)
 end
 
 function M:GetIcon()
-    return _H.wrap("wxicon_gen", C.wxFrame_GetIcon(self._ptr))
+    return _H.wrap("wxicon_gen", C.wxFrame_GetIcon(self._ptr), true)
 end
 
 function M:GetTitle()
@@ -95,6 +104,18 @@ end
 
 function M:IsClientAreaChild(child)
     return _H.to_bool(C.wxFrame_IsClientAreaChild(self._ptr, _H.ptr(child)))
+end
+
+function M:DoGiveHelp(text, show)
+    C.wxFrame_DoGiveHelp(self._ptr, text, _H.from_bool(show))
+end
+
+function M.UseNativeStatusBar(useNative)
+    C.wxFrame_UseNativeStatusBar(_H.from_bool(useNative))
+end
+
+function M.UsesNativeStatusBar()
+    return _H.to_bool(C.wxFrame_UsesNativeStatusBar())
 end
 
 function M:MSWGetTaskBarButton()

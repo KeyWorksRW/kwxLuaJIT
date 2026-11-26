@@ -131,4 +131,40 @@ function M:GetAttrByRow(row, col, attr)
     return _H.to_bool(C.wxDataViewListStore_GetAttrByRow(self._ptr, row, col, _H.ptr(attr)))
 end
 
+function M:GetCount()
+    return C.wxDataViewListStore_GetCount(self._ptr)
+end
+
+function M:GetItem(row)
+    return _H.wrap("wxdataviewitem_gen", C.wxDataViewListStore_GetItem(self._ptr, row), true)
+end
+
+function M:Reset(new_size)
+    C.wxDataViewListStore_Reset(self._ptr, new_size)
+end
+
+function M:RowAppended()
+    C.wxDataViewListStore_RowAppended(self._ptr)
+end
+
+function M:RowChanged(row)
+    C.wxDataViewListStore_RowChanged(self._ptr, row)
+end
+
+function M:RowDeleted(row)
+    C.wxDataViewListStore_RowDeleted(self._ptr, row)
+end
+
+function M:RowInserted(before)
+    C.wxDataViewListStore_RowInserted(self._ptr, before)
+end
+
+function M:RowPrepended()
+    C.wxDataViewListStore_RowPrepended(self._ptr)
+end
+
+function M:RowValueChanged(row, col)
+    C.wxDataViewListStore_RowValueChanged(self._ptr, row, col)
+end
+
 return M

@@ -45,6 +45,10 @@ function M.CreateFromSVGBase64(base64, len, default_w, default_h)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M.FromSVG(data, width, height)
+    return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromSVG(data, width, height), true)
+end
+
 function M.FromResources(name)
     local _ws_name = _H.wxs(name)
     local _result = _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromResources(_ws_name), true)
@@ -77,6 +81,40 @@ function M.FromSVGFile(file, width, height)
     local _result = _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromSVGFile(_ws_file, width, height), true)
     _H.wxs_free(_ws_file)
     return _result
+end
+
+function M:Clear()
+    C.wxBitmapBundle_Clear(self._ptr)
+end
+
+function M.FromFiles(fullpathname)
+    local _ws_fullpathname = _H.wxs(fullpathname)
+    local _result = _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromFiles(_ws_fullpathname), true)
+    _H.wxs_free(_ws_fullpathname)
+    return _result
+end
+
+function M.FromFilesPath(path, filename, extension)
+    local _ws_path = _H.wxs(path)
+    local _ws_filename = _H.wxs(filename)
+    local _ws_extension = _H.wxs(extension)
+    local _result = _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromFilesPath(_ws_path, _ws_filename, _ws_extension), true)
+    _H.wxs_free(_ws_path)
+    _H.wxs_free(_ws_filename)
+    _H.wxs_free(_ws_extension)
+    return _result
+end
+
+function M:GetImpl()
+    return _H.wrap("wxbitmapbundleimpl_gen", C.wxBitmapBundle_GetImpl(self._ptr))
+end
+
+function M:GetPreferredBitmapSizeAtScale(scale)
+    return _H.wrap("wxsize_gen", C.wxBitmapBundle_GetPreferredBitmapSizeAtScale(self._ptr, scale), true)
+end
+
+function M:MakeDisabled()
+    return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_MakeDisabled(self._ptr), true)
 end
 
 --- Delete the underlying C++ object.

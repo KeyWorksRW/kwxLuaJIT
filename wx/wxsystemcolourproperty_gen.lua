@@ -30,15 +30,23 @@ function M.Create(label, name, value)
 end
 
 function M:GetVal()
-    return _H.wrap("wxcolourpropertyvalue_gen", C.wxSystemColourProperty_GetVal(self._ptr))
+    return _H.wrap("wxcolourpropertyvalue_gen", C.wxSystemColourProperty_GetVal(self._ptr), true)
 end
 
 function M:GetColour(index)
-    return _H.wrap("wxcolour_gen", C.wxSystemColourProperty_GetColour(self._ptr, index))
+    return _H.wrap("wxcolour_gen", C.wxSystemColourProperty_GetColour(self._ptr, index), true)
 end
 
 function M:ColToInd(colour)
     return C.wxSystemColourProperty_ColToInd(self._ptr, _H.ptr(colour))
+end
+
+function M:ColourToString(colour, index, flags)
+    return _H.wxs_to_str(C.wxSystemColourProperty_ColourToString(self._ptr, _H.ptr(colour), index, flags))
+end
+
+function M:GetCustomColourIndex()
+    return C.wxSystemColourProperty_GetCustomColourIndex(self._ptr)
 end
 
 --- Delete the underlying C++ object.

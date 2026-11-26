@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxevent_gen")
+local _parent = require("wxcommandevent_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -24,6 +24,14 @@ end
 
 function M:GetPosition()
     return C.wxScrollEvent_GetPosition(self._ptr)
+end
+
+function M:SetOrientation(orient)
+    C.wxScrollEvent_SetOrientation(self._ptr, orient)
+end
+
+function M:SetPosition(pos)
+    C.wxScrollEvent_SetPosition(self._ptr, pos)
 end
 
 return M

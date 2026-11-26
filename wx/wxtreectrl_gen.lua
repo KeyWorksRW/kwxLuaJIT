@@ -99,6 +99,26 @@ function M:EnableBellOnNoMatch(on)
     C.wxTreeCtrl_EnableBellOnNoMatch(self._ptr, _H.from_bool(on))
 end
 
+function M:EnableSystemTheme(enable)
+    C.wxTreeCtrl_EnableSystemTheme(self._ptr, _H.from_bool(enable))
+end
+
+function M:IsSystemThemeDisabled()
+    return _H.to_bool(C.wxTreeCtrl_IsSystemThemeDisabled(self._ptr))
+end
+
+function M:GetQuickBestSize()
+    return _H.to_bool(C.wxTreeCtrl_GetQuickBestSize(self._ptr))
+end
+
+function M:SetQuickBestSize(quick)
+    C.wxTreeCtrl_SetQuickBestSize(self._ptr, _H.from_bool(quick))
+end
+
+function M:TakeOwnership()
+    C.wxTreeCtrl_TakeOwnership(self._ptr)
+end
+
 function M:AddRoot(text, image, selectedImage, data, item)
     local _ws_text = _H.wxs(text)
     C.wxTreeCtrl_AddRoot(self._ptr, _ws_text, image, selectedImage, _H.ptr(data), _H.ptr(item))
@@ -420,15 +440,15 @@ function M:SetItemState(item, state)
 end
 
 function M:GetItemTextColour(item)
-    return _H.wrap("wxcolour_gen", C.wxTreeCtrl_GetItemTextColour(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxcolour_gen", C.wxTreeCtrl_GetItemTextColour(self._ptr, _H.ptr(item)), true)
 end
 
 function M:GetItemBackgroundColour(item)
-    return _H.wrap("wxcolour_gen", C.wxTreeCtrl_GetItemBackgroundColour(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxcolour_gen", C.wxTreeCtrl_GetItemBackgroundColour(self._ptr, _H.ptr(item)), true)
 end
 
 function M:GetItemFont(item)
-    return _H.wrap("wxfont_gen", C.wxTreeCtrl_GetItemFont(self._ptr, _H.ptr(item)))
+    return _H.wrap("wxfont_gen", C.wxTreeCtrl_GetItemFont(self._ptr, _H.ptr(item)), true)
 end
 
 function M:Delete(item)

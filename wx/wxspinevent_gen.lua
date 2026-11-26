@@ -26,4 +26,12 @@ function M:SetPosition(pos)
     C.wxSpinEvent_SetPosition(self._ptr, pos)
 end
 
+function M:GetValue()
+    return C.wxSpinEvent_GetValue(self._ptr)
+end
+
+function M:SetValue(value)
+    C.wxSpinEvent_SetValue(self._ptr, value)
+end
+
 return M

@@ -37,6 +37,26 @@ function M:GetName()
     return _H.wxs_to_str(C.wxWebViewHandler_GetName(self._ptr))
 end
 
+function M:GetSecurityURL()
+    return _H.cstr_to_str(C.wxWebViewHandler_GetSecurityURL(self._ptr))
+end
+
+function M:GetVirtualHost()
+    return _H.cstr_to_str(C.wxWebViewHandler_GetVirtualHost(self._ptr))
+end
+
+function M:SetSecurityURL(url)
+    local _ws_url = _H.wxs(url)
+    C.wxWebViewHandler_SetSecurityURL(self._ptr, _ws_url)
+    _H.wxs_free(_ws_url)
+end
+
+function M:SetVirtualHost(host)
+    local _ws_host = _H.wxs(host)
+    C.wxWebViewHandler_SetVirtualHost(self._ptr, _ws_host)
+    _H.wxs_free(_ws_host)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

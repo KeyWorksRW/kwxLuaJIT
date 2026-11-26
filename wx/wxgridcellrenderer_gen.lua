@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxgridcellworker_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -16,6 +17,10 @@ end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
+
+function M:Clone()
+    return _H.wrap("wxgridcellrenderer_gen", C.wxGridCellRenderer_Clone(self._ptr))
+end
 
 function M:Draw(grid, attr, dc, x, y, width, height, row, col, is_selected)
     C.wxGridCellRenderer_Draw(self._ptr, _H.ptr(grid), _H.ptr(attr), _H.ptr(dc), x, y, width, height, row, col, _H.from_bool(is_selected))

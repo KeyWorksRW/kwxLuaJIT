@@ -103,4 +103,12 @@ function M.PopProvider()
     return _H.to_bool(C.PopProvider())
 end
 
+function M.GetMessageBoxIcon(flags)
+    return _H.wrap("wxicon_gen", C.wxArtProvider_GetMessageBoxIcon(flags), true)
+end
+
+function M.GetMessageBoxIconId(flags)
+    return _H.cstr_to_str(C.wxArtProvider_GetMessageBoxIconId(flags))
+end
+
 return M

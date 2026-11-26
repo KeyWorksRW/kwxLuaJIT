@@ -70,7 +70,7 @@ function M:SetIcons(icons)
 end
 
 function M:GetIcons()
-    return _H.wrap("wxiconbundle_gen", C.wxAuiMDIChildFrame_GetIcons(self._ptr))
+    return _H.wrap("wxiconbundle_gen", C.wxAuiMDIChildFrame_GetIcons(self._ptr), true)
 end
 
 function M:SetIcon(icon)
@@ -78,11 +78,19 @@ function M:SetIcon(icon)
 end
 
 function M:GetIcon()
-    return _H.wrap("wxicon_gen", C.wxAuiMDIChildFrame_GetIcon(self._ptr))
+    return _H.wrap("wxicon_gen", C.wxAuiMDIChildFrame_GetIcon(self._ptr), true)
 end
 
 function M:GetMDIParent()
     return _H.wrap("wxwindow_gen", C.wxAuiMDIChildFrame_GetMDIParent(self._ptr))
+end
+
+function M:GetMDIParentFrame()
+    return _H.wrap("wxauimdiparentframe_gen", C.wxAuiMDIChildFrame_GetMDIParentFrame(self._ptr))
+end
+
+function M:GetMDIParentFrameBase()
+    return _H.wrap("wxmdiparentframe_gen", C.wxAuiMDIChildFrame_GetMDIParentFrameBase(self._ptr))
 end
 
 return M

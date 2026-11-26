@@ -18,6 +18,10 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetParentWindow()
+    return _H.wrap("wxwindow_gen", C.wxHelpControllerBase_GetParentWindow(self._ptr))
+end
+
 function M:DisplayContents()
     return _H.to_bool(C.wxHelpControllerBase_DisplayContents(self._ptr))
 end

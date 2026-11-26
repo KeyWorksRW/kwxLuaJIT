@@ -69,6 +69,10 @@ function M.GetChild(accessible, childId)
     return C.kwxMSAA_GetChild(_H.ptr(accessible), childId)
 end
 
+function M.GetChildWithStatus(accessible, childId, result)
+    return C.kwxMSAA_GetChildWithStatus(_H.ptr(accessible), childId, result)
+end
+
 function M.GetAccessibleChildCount(accessible)
     return C.kwxMSAA_GetAccessibleChildCount(_H.ptr(accessible))
 end

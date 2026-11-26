@@ -55,6 +55,22 @@ function M:GetDirectory()
     return _H.wxs_to_str(C.wxGenericFileDialog_GetDirectory(self._ptr))
 end
 
+function M:SetDirectory(dir)
+    local _ws_dir = _H.wxs(dir)
+    C.wxGenericFileDialog_SetDirectory(self._ptr, _ws_dir)
+    _H.wxs_free(_ws_dir)
+end
+
+function M:GetMessage()
+    return _H.wxs_to_str(C.wxGenericFileDialog_GetMessage(self._ptr))
+end
+
+function M:SetMessage(message)
+    local _ws_message = _H.wxs(message)
+    C.wxGenericFileDialog_SetMessage(self._ptr, _ws_message)
+    _H.wxs_free(_ws_message)
+end
+
 function M:GetFilename()
     return _H.wxs_to_str(C.wxGenericFileDialog_GetFilename(self._ptr))
 end
@@ -89,6 +105,44 @@ end
 
 function M:GetCurrentlySelectedFilename()
     return _H.wxs_to_str(C.wxGenericFileDialog_GetCurrentlySelectedFilename(self._ptr))
+end
+
+function M:GetExtraControl()
+    return _H.wrap("wxwindow_gen", C.wxGenericFileDialog_GetExtraControl(self._ptr))
+end
+
+function M:HasFdFlag(flag)
+    return _H.to_bool(C.wxGenericFileDialog_HasFdFlag(self._ptr, flag))
+end
+
+function M:SetFilterIndexFromExt(ext)
+    local _ws_ext = _H.wxs(ext)
+    C.wxGenericFileDialog_SetFilterIndexFromExt(self._ptr, _ws_ext)
+    _H.wxs_free(_ws_ext)
+end
+
+function M.AppendExtension(filePath, extensionList)
+    local _ws_filePath = _H.wxs(filePath)
+    local _ws_extensionList = _H.wxs(extensionList)
+    local _result = _H.cstr_to_str(C.wxGenericFileDialog_AppendExtension(_ws_filePath, _ws_extensionList))
+    _H.wxs_free(_ws_filePath)
+    _H.wxs_free(_ws_extensionList)
+    return _result
+end
+
+function M:AddShortcut(directory, flags)
+    local _ws_directory = _H.wxs(directory)
+    local _result = _H.to_bool(C.wxGenericFileDialog_AddShortcut(self._ptr, _ws_directory, flags))
+    _H.wxs_free(_ws_directory)
+    return _result
+end
+
+function M:GetCurrentlySelectedFilterIndex()
+    return C.wxGenericFileDialog_GetCurrentlySelectedFilterIndex(self._ptr)
+end
+
+function M:SupportsExtraControl()
+    return _H.to_bool(C.wxGenericFileDialog_SupportsExtraControl(self._ptr))
 end
 
 --- Delete the underlying C++ object.

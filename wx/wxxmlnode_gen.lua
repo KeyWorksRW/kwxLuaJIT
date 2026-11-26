@@ -156,6 +156,10 @@ function M:SetNoConversion(no_conversion)
     C.wxXmlNode_SetNoConversion(self._ptr, _H.from_bool(no_conversion))
 end
 
+function M:IsWhitespaceOnly()
+    return _H.to_bool(C.wxXmlNode_IsWhitespaceOnly(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

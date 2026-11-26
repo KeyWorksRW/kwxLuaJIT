@@ -34,4 +34,12 @@ function M:SetPosition(pos)
     C.wxScrollWinEvent_SetPosition(self._ptr, pos)
 end
 
+function M:GetPixelOffset()
+    return C.wxScrollWinEvent_GetPixelOffset(self._ptr)
+end
+
+function M:SetPixelOffset(pixelOffset)
+    C.wxScrollWinEvent_SetPixelOffset(self._ptr, pixelOffset)
+end
+
 return M

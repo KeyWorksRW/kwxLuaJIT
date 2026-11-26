@@ -25,6 +25,10 @@ function M.Create(pObject)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetOnOnInit(pFunction)
+    C.kwxAppConsole_SetOnOnInit(self._ptr, _H.ptr(pFunction))
+end
+
 function M:SetOnOnCmdLineParsed(pFunction)
     C.kwxAppConsole_SetOnOnCmdLineParsed(self._ptr, _H.ptr(pFunction))
 end

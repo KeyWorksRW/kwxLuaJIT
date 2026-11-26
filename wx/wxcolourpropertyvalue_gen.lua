@@ -52,7 +52,7 @@ function M:SetType(type)
 end
 
 function M:GetColour()
-    return _H.wrap("wxcolour_gen", C.wxColourPropertyValue_GetColour(self._ptr))
+    return _H.wrap("wxcolour_gen", C.wxColourPropertyValue_GetColour(self._ptr), true)
 end
 
 function M:SetColour(colour)

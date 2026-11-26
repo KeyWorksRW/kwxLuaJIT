@@ -18,8 +18,19 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxSizeEvent_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxSizeEvent_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetSize()
     return _H.wrap("wxsize_gen", C.wxSizeEvent_GetSize(self._ptr), true)
+end
+
+function M:GetRect()
+    return _H.wrap("wxrect_gen", C.wxSizeEvent_GetRect(self._ptr), true)
 end
 
 return M

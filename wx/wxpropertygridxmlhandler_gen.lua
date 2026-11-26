@@ -3,7 +3,7 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local _parent = require("wxobject_gen")
+local _parent = require("wxxmlresourcehandler_gen")
 local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
@@ -23,6 +23,16 @@ function M.Create()
     local ptr = C.wxPropertyGridXmlHandler_Create()
     if ptr == nil then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:AddStyle(name, value)
+    local _ws_name = _H.wxs(name)
+    C.wxPropertyGridXmlHandler_AddStyle(self._ptr, _ws_name, value)
+    _H.wxs_free(_ws_name)
+end
+
+function M:AddWindowStyles()
+    C.wxPropertyGridXmlHandler_AddWindowStyles(self._ptr)
 end
 
 --- Delete the underlying C++ object.

@@ -55,6 +55,22 @@ function M:SetFooterIcon(icon)
     C.wxRichMessageDialog_SetFooterIcon(self._ptr, icon)
 end
 
+function M:GetCheckBoxText()
+    return _H.cstr_to_str(C.wxRichMessageDialog_GetCheckBoxText(self._ptr))
+end
+
+function M:GetDetailedText()
+    return _H.cstr_to_str(C.wxRichMessageDialog_GetDetailedText(self._ptr))
+end
+
+function M:GetFooterIcon()
+    return C.wxRichMessageDialog_GetFooterIcon(self._ptr)
+end
+
+function M:GetFooterText()
+    return _H.cstr_to_str(C.wxRichMessageDialog_GetFooterText(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

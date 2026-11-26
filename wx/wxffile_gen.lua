@@ -17,12 +17,91 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxFFile_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxFFile_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxFFile_Create
+function M.Create(fileName, mode)
+    local _ws_fileName = _H.wxs(fileName)
+    local _ws_mode = _H.wxs(mode)
+    local ptr = C.wxFFile_Create(_ws_fileName, _ws_mode)
+    _H.wxs_free(_ws_fileName)
+    _H.wxs_free(_ws_mode)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:IsOpened()
     return _H.to_bool(C.wxFFile_IsOpened(self._ptr))
 end
 
 function M:ReadAll(str, conv)
     return _H.to_bool(C.wxFFile_ReadAll(self._ptr, _H.ptr(str), _H.ptr(conv)))
+end
+
+function M:Open(fileName, mode)
+    local _ws_fileName = _H.wxs(fileName)
+    local _ws_mode = _H.wxs(mode)
+    local _result = _H.to_bool(C.wxFFile_Open(self._ptr, _ws_fileName, _ws_mode))
+    _H.wxs_free(_ws_fileName)
+    _H.wxs_free(_ws_mode)
+    return _result
+end
+
+function M:Close()
+    return _H.to_bool(C.wxFFile_Close(self._ptr))
+end
+
+function M:Detach()
+    return C.wxFFile_Detach(self._ptr)
+end
+
+function M:fp()
+    return C.wxFFile_fp(self._ptr)
+end
+
+function M:Eof()
+    return _H.to_bool(C.wxFFile_Eof(self._ptr))
+end
+
+function M:Error()
+    return _H.to_bool(C.wxFFile_Error(self._ptr))
+end
+
+function M:Flush()
+    return _H.to_bool(C.wxFFile_Flush(self._ptr))
+end
+
+function M:FlushAndSync()
+    return _H.to_bool(C.wxFFile_FlushAndSync(self._ptr))
+end
+
+function M:GetKind()
+    return C.wxFFile_GetKind(self._ptr)
+end
+
+function M:GetName()
+    return _H.cstr_to_str(C.wxFFile_GetName(self._ptr))
+end
+
+function M:Length()
+    return C.wxFFile_Length(self._ptr)
+end
+
+function M:Tell()
+    return C.wxFFile_Tell(self._ptr)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxFFile_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

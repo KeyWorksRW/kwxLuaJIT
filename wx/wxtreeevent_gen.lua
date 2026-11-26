@@ -50,4 +50,28 @@ function M:GetPoint()
     return _H.wrap("wxpoint_gen", C.wxTreeEvent_GetPoint(self._ptr), true)
 end
 
+function M:GetKeyCode()
+    return C.wxTreeEvent_GetKeyCode(self._ptr)
+end
+
+function M:GetToolTip()
+    return _H.cstr_to_str(C.wxTreeEvent_GetToolTip(self._ptr))
+end
+
+function M:SetEditCanceled(editCancelled)
+    C.wxTreeEvent_SetEditCanceled(self._ptr, _H.from_bool(editCancelled))
+end
+
+function M:SetLabel(label)
+    local _ws_label = _H.wxs(label)
+    C.wxTreeEvent_SetLabel(self._ptr, _ws_label)
+    _H.wxs_free(_ws_label)
+end
+
+function M:SetToolTip(toolTip)
+    local _ws_toolTip = _H.wxs(toolTip)
+    C.wxTreeEvent_SetToolTip(self._ptr, _ws_toolTip)
+    _H.wxs_free(_ws_toolTip)
+end
+
 return M

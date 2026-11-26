@@ -84,6 +84,10 @@ function M:VirtualHeightChanged()
     C.wxPropertyGridPageState_VirtualHeightChanged(self._ptr)
 end
 
+function M:EnsureVirtualHeight()
+    C.wxPropertyGridPageState_EnsureVirtualHeight(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

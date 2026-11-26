@@ -17,6 +17,17 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+function M:GetExpandedCommand(verb, filename, mime_type)
+    local _ws_verb = _H.wxs(verb)
+    local _ws_filename = _H.wxs(filename)
+    local _ws_mime_type = _H.wxs(mime_type)
+    local _result = _H.cstr_to_str(C.wxFileType_GetExpandedCommand(self._ptr, _ws_verb, _ws_filename, _ws_mime_type))
+    _H.wxs_free(_ws_verb)
+    _H.wxs_free(_ws_filename)
+    _H.wxs_free(_ws_mime_type)
+    return _result
+end
+
 function M:ExpandCommand(command, params)
     return _H.wxs_to_str(C.wxFileType_ExpandCommand(self._ptr, _H.ptr(command), _H.ptr(params)))
 end
@@ -47,6 +58,26 @@ end
 
 function M:GetPrintCommand(buffer, params)
     return C.wxFileType_GetPrintCommand(self._ptr, _H.ptr(buffer), _H.ptr(params))
+end
+
+function M:SetCommand(cmd, verb, overwriteprompt)
+    local _ws_cmd = _H.wxs(cmd)
+    local _ws_verb = _H.wxs(verb)
+    local _result = _H.to_bool(C.wxFileType_SetCommand(self._ptr, _ws_cmd, _ws_verb, _H.from_bool(overwriteprompt)))
+    _H.wxs_free(_ws_cmd)
+    _H.wxs_free(_ws_verb)
+    return _result
+end
+
+function M:SetDefaultIcon(cmd, index)
+    local _ws_cmd = _H.wxs(cmd)
+    local _result = _H.to_bool(C.wxFileType_SetDefaultIcon(self._ptr, _ws_cmd, index))
+    _H.wxs_free(_ws_cmd)
+    return _result
+end
+
+function M:Unassociate()
+    return _H.to_bool(C.wxFileType_Unassociate(self._ptr))
 end
 
 --- Delete the underlying C++ object.

@@ -32,6 +32,22 @@ function M.CreateWithAnimation(parent, id, anim, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:IsUsingWindowBackgroundColour()
+    return _H.to_bool(C.wxAnimationCtrl_IsUsingWindowBackgroundColour(self._ptr))
+end
+
+function M:SetUseWindowBackgroundColour(useWinBackground)
+    C.wxAnimationCtrl_SetUseWindowBackgroundColour(self._ptr, _H.from_bool(useWinBackground))
+end
+
+function M:PlayEx(looped)
+    return _H.to_bool(C.wxAnimationCtrl_PlayEx(self._ptr, _H.from_bool(looped)))
+end
+
+function M:GetBackingStore()
+    return _H.wrap("wxbitmap_gen", C.wxAnimationCtrl_GetBackingStore(self._ptr), true)
+end
+
 function M:GetAnimation(anim)
     C.wxAnimationCtrl_GetAnimation(self._ptr, _H.ptr(anim))
 end

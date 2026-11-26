@@ -102,6 +102,10 @@ function M:GetItemCount()
     return C.wxSimpleHtmlListBox_GetItemCount(self._ptr)
 end
 
+function M:GetStrings()
+    return _H.wrap("wxarraystring_gen", C.wxSimpleHtmlListBox_GetStrings(self._ptr), true)
+end
+
 function M:Delete(index)
     C.wxSimpleHtmlListBox_Delete(self._ptr, index)
 end

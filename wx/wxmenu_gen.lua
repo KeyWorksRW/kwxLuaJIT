@@ -67,6 +67,49 @@ function M.LockAccels(locked)
     C.wxMenu_LockAccels(_H.from_bool(locked))
 end
 
+function M:FindAccel(id)
+    return C.wxMenu_FindAccel(self._ptr, id)
+end
+
+function M:GetAccelCount()
+    return C.wxMenu_GetAccelCount(self._ptr)
+end
+
+function M:GetClientObject()
+    return _H.wrap("wxclientdata_gen", C.wxMenu_GetClientObject(self._ptr))
+end
+
+function M:GetHMenu()
+    return C.wxMenu_GetHMenu(self._ptr)
+end
+
+function M:GetMaxAccelWidth()
+    return C.wxMenu_GetMaxAccelWidth(self._ptr)
+end
+
+function M:HasAccels()
+    return _H.to_bool(C.wxMenu_HasAccels(self._ptr))
+end
+
+function M:IsUnlinked()
+    return _H.to_bool(C.wxMenu_IsUnlinked(self._ptr))
+end
+
+function M:ResetMaxAccelWidth()
+    C.wxMenu_ResetMaxAccelWidth(self._ptr)
+end
+
+function M:SendEvent(itemid, checked)
+    return _H.to_bool(C.wxMenu_SendEvent(self._ptr, itemid, checked))
+end
+
+function M.New(title, style)
+    local _ws_title = _H.wxs(title)
+    local _result = _H.wrap("wxmenu_gen", C.wxMenu_New(_ws_title, style), true)
+    _H.wxs_free(_ws_title)
+    return _result
+end
+
 function M:Append(id, text, help, isCheckable)
     local _ws_text = _H.wxs(text)
     local _ws_help = _H.wxs(help)

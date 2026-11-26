@@ -161,6 +161,50 @@ function M:Format(format)
     return _result
 end
 
+function M.Day()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Day(), true)
+end
+
+function M.Days(days)
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Days(days), true)
+end
+
+function M.Hour()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Hour(), true)
+end
+
+function M.Hours(hours)
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Hours(hours), true)
+end
+
+function M.Millisecond()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Millisecond(), true)
+end
+
+function M.Minute()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Minute(), true)
+end
+
+function M.Minutes(minutes)
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Minutes(minutes), true)
+end
+
+function M.Second()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Second(), true)
+end
+
+function M.Week()
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Week(), true)
+end
+
+function M.Weeks(weeks)
+    return _H.wrap("wxtimespan_gen", C.wxTimeSpan_Weeks(weeks), true)
+end
+
+function M:Neg()
+    C.wxTimeSpan_Neg(self._ptr)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

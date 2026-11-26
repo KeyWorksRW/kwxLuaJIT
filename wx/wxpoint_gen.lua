@@ -24,6 +24,13 @@ function M.Create(xx, yy)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxPoint_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxPoint_CreateDefault()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:IsFullySpecified()
     return _H.to_bool(C.wxPoint_IsFullySpecified(self._ptr))
 end

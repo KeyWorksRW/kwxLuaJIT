@@ -37,7 +37,7 @@ function M:SetTitle(title)
 end
 
 function M:GetBitmapBundle()
-    return _H.wrap("wxbitmapbundle_gen", C.wxDataViewColumn_GetBitmapBundle(self._ptr))
+    return _H.wrap("wxbitmapbundle_gen", C.wxDataViewColumn_GetBitmapBundle(self._ptr), true)
 end
 
 function M:SetBitmap(bitmap)
@@ -142,6 +142,34 @@ end
 
 function M:GetRenderer()
     return _H.wrap("wxdataviewrenderer_gen", C.wxDataViewColumn_GetRenderer(self._ptr))
+end
+
+function M:ClearFlag(flag)
+    C.wxDataViewColumn_ClearFlag(self._ptr, flag)
+end
+
+function M:HasFlag(flag)
+    return _H.to_bool(C.wxDataViewColumn_HasFlag(self._ptr, flag))
+end
+
+function M:ToggleFlag(flag)
+    C.wxDataViewColumn_ToggleFlag(self._ptr, flag)
+end
+
+function M:ToggleSortOrder()
+    C.wxDataViewColumn_ToggleSortOrder(self._ptr)
+end
+
+function M:GetOwner()
+    return _H.wrap("wxdataviewctrl_gen", C.wxDataViewColumn_GetOwner(self._ptr))
+end
+
+function M:GetBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxDataViewColumn_GetBitmap(self._ptr), true)
+end
+
+function M:WXGetSpecifiedWidth()
+    return C.wxDataViewColumn_WXGetSpecifiedWidth(self._ptr)
 end
 
 return M

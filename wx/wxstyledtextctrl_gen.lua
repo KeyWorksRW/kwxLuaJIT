@@ -3,7 +3,8 @@ local ffi = require("ffi")
 local C = require("kwxffi_gen")
 local _H = require("kwxffi_helpers_gen")
 
-local M = {}
+local _parent = require("wxcontrol_gen")
+local M = setmetatable({}, { __index = _parent })
 local MT = { __index = M }
 
 --- Wrap an existing C pointer.  The wrapper does not own the native object unless
@@ -13,6 +14,9 @@ function M.FromPtr(ptr, owned)
     if type(ptr) == "table" then return ptr end
     return setmetatable({ _ptr = ptr, _borrowed = not owned }, MT)
 end
+
+local _mixin_wxTextEntry = require("wxtextentry_gen")
+for _k, _v in pairs(_mixin_wxTextEntry) do if M[_k] == nil then M[_k] = _v end end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
@@ -104,11 +108,11 @@ function M:SetWrapVisualFlags(wrapVisualFlags)
 end
 
 function M:StyleGetBackground(style)
-    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_StyleGetBackground(self._ptr, style))
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_StyleGetBackground(self._ptr, style), true)
 end
 
 function M:StyleGetForeground(style)
-    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_StyleGetForeground(self._ptr, style))
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_StyleGetForeground(self._ptr, style), true)
 end
 
 function M:StyleGetSizeFractional(style)
@@ -1488,6 +1492,1661 @@ end
 
 function M:WordStartPosition(pos, onlyWordCharacters)
     return C.wxStyledTextCtrl_WordStartPosition(self._ptr, pos, _H.from_bool(onlyWordCharacters))
+end
+
+function M:AddSelection(caret, anchor)
+    C.wxStyledTextCtrl_AddSelection(self._ptr, caret, anchor)
+end
+
+function M:AddTabStop(line, x)
+    C.wxStyledTextCtrl_AddTabStop(self._ptr, line, x)
+end
+
+function M:AddTextRaw(text, length)
+    C.wxStyledTextCtrl_AddTextRaw(self._ptr, text, length)
+end
+
+function M:AddUndoAction(token, flags)
+    C.wxStyledTextCtrl_AddUndoAction(self._ptr, token, flags)
+end
+
+function M:Allocate(bytes)
+    C.wxStyledTextCtrl_Allocate(self._ptr, bytes)
+end
+
+function M:AllocateExtendedStyles(numberStyles)
+    return C.wxStyledTextCtrl_AllocateExtendedStyles(self._ptr, numberStyles)
+end
+
+function M:AllocateSubStyles(styleBase, numberStyles)
+    return C.wxStyledTextCtrl_AllocateSubStyles(self._ptr, styleBase, numberStyles)
+end
+
+function M:AnnotationClearLine(line)
+    C.wxStyledTextCtrl_AnnotationClearLine(self._ptr, line)
+end
+
+function M:AnnotationGetLines(line)
+    return C.wxStyledTextCtrl_AnnotationGetLines(self._ptr, line)
+end
+
+function M:AnnotationGetStyle(line)
+    return C.wxStyledTextCtrl_AnnotationGetStyle(self._ptr, line)
+end
+
+function M:AnnotationGetStyleOffset()
+    return C.wxStyledTextCtrl_AnnotationGetStyleOffset(self._ptr)
+end
+
+function M:AnnotationGetStyles(line)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_AnnotationGetStyles(self._ptr, line))
+end
+
+function M:AnnotationGetVisible()
+    return C.wxStyledTextCtrl_AnnotationGetVisible(self._ptr)
+end
+
+function M:AnnotationSetStyleOffset(style)
+    C.wxStyledTextCtrl_AnnotationSetStyleOffset(self._ptr, style)
+end
+
+function M:AnnotationSetStyles(line, styles)
+    local _ws_styles = _H.wxs(styles)
+    C.wxStyledTextCtrl_AnnotationSetStyles(self._ptr, line, _ws_styles)
+    _H.wxs_free(_ws_styles)
+end
+
+function M:AppendTextRaw(text, length)
+    C.wxStyledTextCtrl_AppendTextRaw(self._ptr, text, length)
+end
+
+function M:AutoCompGetCaseInsensitiveBehaviour()
+    return C.wxStyledTextCtrl_AutoCompGetCaseInsensitiveBehaviour(self._ptr)
+end
+
+function M:AutoCompGetCurrent()
+    return C.wxStyledTextCtrl_AutoCompGetCurrent(self._ptr)
+end
+
+function M:AutoCompGetCurrentText()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_AutoCompGetCurrentText(self._ptr))
+end
+
+function M:AutoCompGetMaxHeight()
+    return C.wxStyledTextCtrl_AutoCompGetMaxHeight(self._ptr)
+end
+
+function M:AutoCompGetMaxWidth()
+    return C.wxStyledTextCtrl_AutoCompGetMaxWidth(self._ptr)
+end
+
+function M:AutoCompGetMulti()
+    return C.wxStyledTextCtrl_AutoCompGetMulti(self._ptr)
+end
+
+function M:AutoCompGetOrder()
+    return C.wxStyledTextCtrl_AutoCompGetOrder(self._ptr)
+end
+
+function M:AutoCompSetCaseInsensitiveBehaviour(behaviour)
+    C.wxStyledTextCtrl_AutoCompSetCaseInsensitiveBehaviour(self._ptr, behaviour)
+end
+
+function M:AutoCompSetMaxHeight(rowCount)
+    C.wxStyledTextCtrl_AutoCompSetMaxHeight(self._ptr, rowCount)
+end
+
+function M:AutoCompSetMaxWidth(characterCount)
+    C.wxStyledTextCtrl_AutoCompSetMaxWidth(self._ptr, characterCount)
+end
+
+function M:AutoCompSetMulti(multi)
+    C.wxStyledTextCtrl_AutoCompSetMulti(self._ptr, multi)
+end
+
+function M:AutoCompSetOrder(order)
+    C.wxStyledTextCtrl_AutoCompSetOrder(self._ptr, order)
+end
+
+function M:BackTab()
+    C.wxStyledTextCtrl_BackTab(self._ptr)
+end
+
+function M:BraceBadLightIndicator(useSetting, indicator)
+    C.wxStyledTextCtrl_BraceBadLightIndicator(self._ptr, _H.from_bool(useSetting), indicator)
+end
+
+function M:BraceHighlightIndicator(useSetting, indicator)
+    C.wxStyledTextCtrl_BraceHighlightIndicator(self._ptr, _H.from_bool(useSetting), indicator)
+end
+
+function M:BraceMatchNext(pos, startPos)
+    return C.wxStyledTextCtrl_BraceMatchNext(self._ptr, pos, startPos)
+end
+
+function M:CallTipSetPosAtStart(posStart)
+    C.wxStyledTextCtrl_CallTipSetPosAtStart(self._ptr, posStart)
+end
+
+function M:CallTipSetPosition(above)
+    C.wxStyledTextCtrl_CallTipSetPosition(self._ptr, _H.from_bool(above))
+end
+
+function M:CallTipUseStyle(tabSize)
+    C.wxStyledTextCtrl_CallTipUseStyle(self._ptr, tabSize)
+end
+
+function M:Cancel()
+    C.wxStyledTextCtrl_Cancel(self._ptr)
+end
+
+function M:ChangeInsertion(length, text)
+    local _ws_text = _H.wxs(text)
+    C.wxStyledTextCtrl_ChangeInsertion(self._ptr, length, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:ChangeLexerState(start, end_)
+    return C.wxStyledTextCtrl_ChangeLexerState(self._ptr, start, end_)
+end
+
+function M:CharLeft()
+    C.wxStyledTextCtrl_CharLeft(self._ptr)
+end
+
+function M:CharLeftExtend()
+    C.wxStyledTextCtrl_CharLeftExtend(self._ptr)
+end
+
+function M:CharLeftRectExtend()
+    C.wxStyledTextCtrl_CharLeftRectExtend(self._ptr)
+end
+
+function M:CharPositionFromPoint(x, y)
+    return C.wxStyledTextCtrl_CharPositionFromPoint(self._ptr, x, y)
+end
+
+function M:CharPositionFromPointClose(x, y)
+    return C.wxStyledTextCtrl_CharPositionFromPointClose(self._ptr, x, y)
+end
+
+function M:CharRight()
+    C.wxStyledTextCtrl_CharRight(self._ptr)
+end
+
+function M:CharRightExtend()
+    C.wxStyledTextCtrl_CharRightExtend(self._ptr)
+end
+
+function M:CharRightRectExtend()
+    C.wxStyledTextCtrl_CharRightRectExtend(self._ptr)
+end
+
+function M:ClearRepresentation(encodedCharacter)
+    local _ws_encodedCharacter = _H.wxs(encodedCharacter)
+    C.wxStyledTextCtrl_ClearRepresentation(self._ptr, _ws_encodedCharacter)
+    _H.wxs_free(_ws_encodedCharacter)
+end
+
+function M:ClearSelections()
+    C.wxStyledTextCtrl_ClearSelections(self._ptr)
+end
+
+function M:ClearTabStops(line)
+    C.wxStyledTextCtrl_ClearTabStops(self._ptr, line)
+end
+
+function M:ContractedFoldNext(lineStart)
+    return C.wxStyledTextCtrl_ContractedFoldNext(self._ptr, lineStart)
+end
+
+function M:CopyAllowLine()
+    C.wxStyledTextCtrl_CopyAllowLine(self._ptr)
+end
+
+function M:CountCharacters(start, end_)
+    return C.wxStyledTextCtrl_CountCharacters(self._ptr, start, end_)
+end
+
+function M:CountCodeUnits(start, end_)
+    return C.wxStyledTextCtrl_CountCodeUnits(self._ptr, start, end_)
+end
+
+function M:DelWordLeft()
+    C.wxStyledTextCtrl_DelWordLeft(self._ptr)
+end
+
+function M:DelWordRight()
+    C.wxStyledTextCtrl_DelWordRight(self._ptr)
+end
+
+function M:DelWordRightEnd()
+    C.wxStyledTextCtrl_DelWordRightEnd(self._ptr)
+end
+
+function M:DeleteBack()
+    C.wxStyledTextCtrl_DeleteBack(self._ptr)
+end
+
+function M:DeleteBackNotLine()
+    C.wxStyledTextCtrl_DeleteBackNotLine(self._ptr)
+end
+
+function M:DeleteRange(start, lengthDelete)
+    C.wxStyledTextCtrl_DeleteRange(self._ptr, start, lengthDelete)
+end
+
+function M:DescribeKeyWordSets()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_DescribeKeyWordSets(self._ptr))
+end
+
+function M:DescribeProperty(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.cstr_to_str(C.wxStyledTextCtrl_DescribeProperty(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:DescriptionOfStyle(style)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_DescriptionOfStyle(self._ptr, style))
+end
+
+function M:DistanceToSecondaryStyles()
+    return C.wxStyledTextCtrl_DistanceToSecondaryStyles(self._ptr)
+end
+
+function M:DoDragLeave()
+    C.wxStyledTextCtrl_DoDragLeave(self._ptr)
+end
+
+function M:DoDropText(x, y, data)
+    local _ws_data = _H.wxs(data)
+    local _result = _H.to_bool(C.wxStyledTextCtrl_DoDropText(self._ptr, x, y, _ws_data))
+    _H.wxs_free(_ws_data)
+    return _result
+end
+
+function M:DocumentEnd()
+    C.wxStyledTextCtrl_DocumentEnd(self._ptr)
+end
+
+function M:DocumentEndExtend()
+    C.wxStyledTextCtrl_DocumentEndExtend(self._ptr)
+end
+
+function M:DocumentStart()
+    C.wxStyledTextCtrl_DocumentStart(self._ptr)
+end
+
+function M:DocumentStartExtend()
+    C.wxStyledTextCtrl_DocumentStartExtend(self._ptr)
+end
+
+function M:DropSelectionN(selection)
+    C.wxStyledTextCtrl_DropSelectionN(self._ptr, selection)
+end
+
+function M:EOLAnnotationClearAll()
+    C.wxStyledTextCtrl_EOLAnnotationClearAll(self._ptr)
+end
+
+function M:EOLAnnotationGetStyle(line)
+    return C.wxStyledTextCtrl_EOLAnnotationGetStyle(self._ptr, line)
+end
+
+function M:EOLAnnotationGetStyleOffset()
+    return C.wxStyledTextCtrl_EOLAnnotationGetStyleOffset(self._ptr)
+end
+
+function M:EOLAnnotationGetText(line)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_EOLAnnotationGetText(self._ptr, line))
+end
+
+function M:EOLAnnotationGetVisible()
+    return C.wxStyledTextCtrl_EOLAnnotationGetVisible(self._ptr)
+end
+
+function M:EOLAnnotationSetStyle(line, style)
+    C.wxStyledTextCtrl_EOLAnnotationSetStyle(self._ptr, line, style)
+end
+
+function M:EOLAnnotationSetStyleOffset(style)
+    C.wxStyledTextCtrl_EOLAnnotationSetStyleOffset(self._ptr, style)
+end
+
+function M:EOLAnnotationSetText(line, text)
+    local _ws_text = _H.wxs(text)
+    C.wxStyledTextCtrl_EOLAnnotationSetText(self._ptr, line, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:EOLAnnotationSetVisible(visible)
+    C.wxStyledTextCtrl_EOLAnnotationSetVisible(self._ptr, visible)
+end
+
+function M:EditToggleOvertype()
+    C.wxStyledTextCtrl_EditToggleOvertype(self._ptr)
+end
+
+function M:ExpandChildren(line, level)
+    C.wxStyledTextCtrl_ExpandChildren(self._ptr, line, level)
+end
+
+function M:FindColumn(line, column)
+    return C.wxStyledTextCtrl_FindColumn(self._ptr, line, column)
+end
+
+function M:FoldAll(action)
+    C.wxStyledTextCtrl_FoldAll(self._ptr, action)
+end
+
+function M:FoldChildren(line, action)
+    C.wxStyledTextCtrl_FoldChildren(self._ptr, line, action)
+end
+
+function M:FoldDisplayTextGetStyle()
+    return C.wxStyledTextCtrl_FoldDisplayTextGetStyle(self._ptr)
+end
+
+function M:FoldDisplayTextSetStyle(style)
+    C.wxStyledTextCtrl_FoldDisplayTextSetStyle(self._ptr, style)
+end
+
+function M:FoldLine(line, action)
+    C.wxStyledTextCtrl_FoldLine(self._ptr, line, action)
+end
+
+function M:FormFeed()
+    C.wxStyledTextCtrl_FormFeed(self._ptr)
+end
+
+function M:FreeSubStyles()
+    C.wxStyledTextCtrl_FreeSubStyles(self._ptr)
+end
+
+function M:GetAccessibility()
+    return C.wxStyledTextCtrl_GetAccessibility(self._ptr)
+end
+
+function M:GetAdditionalCaretForeground()
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_GetAdditionalCaretForeground(self._ptr), true)
+end
+
+function M:GetAdditionalCaretsBlink()
+    return _H.to_bool(C.wxStyledTextCtrl_GetAdditionalCaretsBlink(self._ptr))
+end
+
+function M:GetAdditionalCaretsVisible()
+    return _H.to_bool(C.wxStyledTextCtrl_GetAdditionalCaretsVisible(self._ptr))
+end
+
+function M:GetAdditionalSelAlpha()
+    return C.wxStyledTextCtrl_GetAdditionalSelAlpha(self._ptr)
+end
+
+function M:GetAllLinesVisible()
+    return _H.to_bool(C.wxStyledTextCtrl_GetAllLinesVisible(self._ptr))
+end
+
+function M:GetAutomaticFold()
+    return C.wxStyledTextCtrl_GetAutomaticFold(self._ptr)
+end
+
+function M:GetCaretLineBackAlpha()
+    return C.wxStyledTextCtrl_GetCaretLineBackAlpha(self._ptr)
+end
+
+function M:GetCaretLineFrame()
+    return C.wxStyledTextCtrl_GetCaretLineFrame(self._ptr)
+end
+
+function M:GetCaretLineVisibleAlways()
+    return _H.to_bool(C.wxStyledTextCtrl_GetCaretLineVisibleAlways(self._ptr))
+end
+
+function M:GetCaretSticky()
+    return C.wxStyledTextCtrl_GetCaretSticky(self._ptr)
+end
+
+function M:GetCaretStyle()
+    return C.wxStyledTextCtrl_GetCaretStyle(self._ptr)
+end
+
+function M:GetCharacterCategoryOptimization()
+    return C.wxStyledTextCtrl_GetCharacterCategoryOptimization(self._ptr)
+end
+
+function M:GetCharacterPointer()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetCharacterPointer(self._ptr))
+end
+
+function M:GetCommandEvents()
+    return _H.to_bool(C.wxStyledTextCtrl_GetCommandEvents(self._ptr))
+end
+
+function M:GetCurLine(OUTPUT)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetCurLine(self._ptr, OUTPUT))
+end
+
+function M:GetDefaultFoldDisplayText()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetDefaultFoldDisplayText(self._ptr))
+end
+
+function M:GetDisplayLineCount()
+    return C.wxStyledTextCtrl_GetDisplayLineCount(self._ptr)
+end
+
+function M:GetDocumentOptions()
+    return C.wxStyledTextCtrl_GetDocumentOptions(self._ptr)
+end
+
+function M:GetExtraAscent()
+    return C.wxStyledTextCtrl_GetExtraAscent(self._ptr)
+end
+
+function M:GetExtraDescent()
+    return C.wxStyledTextCtrl_GetExtraDescent(self._ptr)
+end
+
+function M:GetFontQuality()
+    return C.wxStyledTextCtrl_GetFontQuality(self._ptr)
+end
+
+function M:GetGapPosition()
+    return C.wxStyledTextCtrl_GetGapPosition(self._ptr)
+end
+
+function M:GetHotspotActiveBackground()
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_GetHotspotActiveBackground(self._ptr), true)
+end
+
+function M:GetHotspotActiveForeground()
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_GetHotspotActiveForeground(self._ptr), true)
+end
+
+function M:GetHotspotActiveUnderline()
+    return _H.to_bool(C.wxStyledTextCtrl_GetHotspotActiveUnderline(self._ptr))
+end
+
+function M:GetHotspotSingleLine()
+    return _H.to_bool(C.wxStyledTextCtrl_GetHotspotSingleLine(self._ptr))
+end
+
+function M:GetIMEInteraction()
+    return C.wxStyledTextCtrl_GetIMEInteraction(self._ptr)
+end
+
+function M:GetIdentifier()
+    return C.wxStyledTextCtrl_GetIdentifier(self._ptr)
+end
+
+function M:GetIdleStyling()
+    return C.wxStyledTextCtrl_GetIdleStyling(self._ptr)
+end
+
+function M:GetIndicatorValue()
+    return C.wxStyledTextCtrl_GetIndicatorValue(self._ptr)
+end
+
+function M:GetLexerLanguage()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetLexerLanguage(self._ptr))
+end
+
+function M:GetLineEndTypesActive()
+    return C.wxStyledTextCtrl_GetLineEndTypesActive(self._ptr)
+end
+
+function M:GetLineEndTypesAllowed()
+    return C.wxStyledTextCtrl_GetLineEndTypesAllowed(self._ptr)
+end
+
+function M:GetLineEndTypesSupported()
+    return C.wxStyledTextCtrl_GetLineEndTypesSupported(self._ptr)
+end
+
+function M:GetLineSelEndPosition(line)
+    return C.wxStyledTextCtrl_GetLineSelEndPosition(self._ptr, line)
+end
+
+function M:GetLineSelStartPosition(line)
+    return C.wxStyledTextCtrl_GetLineSelStartPosition(self._ptr, line)
+end
+
+function M:GetMainSelection()
+    return C.wxStyledTextCtrl_GetMainSelection(self._ptr)
+end
+
+function M:GetMarginBackground(margin)
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_GetMarginBackground(self._ptr, margin), true)
+end
+
+function M:GetMarginCount()
+    return C.wxStyledTextCtrl_GetMarginCount(self._ptr)
+end
+
+function M:GetMarginCursor(margin)
+    return C.wxStyledTextCtrl_GetMarginCursor(self._ptr, margin)
+end
+
+function M:GetMarginOptions()
+    return C.wxStyledTextCtrl_GetMarginOptions(self._ptr)
+end
+
+function M:GetMarkerSymbolDefined(markerNumber)
+    return C.wxStyledTextCtrl_GetMarkerSymbolDefined(self._ptr, markerNumber)
+end
+
+function M:GetMouseSelectionRectangularSwitch()
+    return _H.to_bool(C.wxStyledTextCtrl_GetMouseSelectionRectangularSwitch(self._ptr))
+end
+
+function M:GetMouseWheelCaptures()
+    return _H.to_bool(C.wxStyledTextCtrl_GetMouseWheelCaptures(self._ptr))
+end
+
+function M:GetMoveExtendsSelection()
+    return _H.to_bool(C.wxStyledTextCtrl_GetMoveExtendsSelection(self._ptr))
+end
+
+function M:GetMultiEdgeColumn(which)
+    return C.wxStyledTextCtrl_GetMultiEdgeColumn(self._ptr, which)
+end
+
+function M:GetNamedStyles()
+    return C.wxStyledTextCtrl_GetNamedStyles(self._ptr)
+end
+
+function M:GetNextTabStop(line, x)
+    return C.wxStyledTextCtrl_GetNextTabStop(self._ptr, line, x)
+end
+
+function M:GetPasteConvertEndings()
+    return _H.to_bool(C.wxStyledTextCtrl_GetPasteConvertEndings(self._ptr))
+end
+
+function M:GetPhasesDraw()
+    return C.wxStyledTextCtrl_GetPhasesDraw(self._ptr)
+end
+
+function M:GetPositionCacheSize()
+    return C.wxStyledTextCtrl_GetPositionCacheSize(self._ptr)
+end
+
+function M:GetPrimaryStyleFromStyle(style)
+    return C.wxStyledTextCtrl_GetPrimaryStyleFromStyle(self._ptr, style)
+end
+
+function M:GetProperty(key)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.cstr_to_str(C.wxStyledTextCtrl_GetProperty(self._ptr, _ws_key))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:GetPropertyExpanded(key)
+    local _ws_key = _H.wxs(key)
+    local _result = _H.cstr_to_str(C.wxStyledTextCtrl_GetPropertyExpanded(self._ptr, _ws_key))
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:GetPropertyInt(key, defaultValue)
+    local _ws_key = _H.wxs(key)
+    local _result = C.wxStyledTextCtrl_GetPropertyInt(self._ptr, _ws_key, defaultValue)
+    _H.wxs_free(_ws_key)
+    return _result
+end
+
+function M:GetPunctuationChars()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetPunctuationChars(self._ptr))
+end
+
+function M:GetRangePointer(position, rangeLength)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetRangePointer(self._ptr, position, rangeLength))
+end
+
+function M:GetRectangularSelectionAnchor()
+    return C.wxStyledTextCtrl_GetRectangularSelectionAnchor(self._ptr)
+end
+
+function M:GetRectangularSelectionAnchorVirtualSpace()
+    return C.wxStyledTextCtrl_GetRectangularSelectionAnchorVirtualSpace(self._ptr)
+end
+
+function M:GetRectangularSelectionCaret()
+    return C.wxStyledTextCtrl_GetRectangularSelectionCaret(self._ptr)
+end
+
+function M:GetRectangularSelectionCaretVirtualSpace()
+    return C.wxStyledTextCtrl_GetRectangularSelectionCaretVirtualSpace(self._ptr)
+end
+
+function M:GetRectangularSelectionModifier()
+    return C.wxStyledTextCtrl_GetRectangularSelectionModifier(self._ptr)
+end
+
+function M:GetRepresentation(encodedCharacter)
+    local _ws_encodedCharacter = _H.wxs(encodedCharacter)
+    local _result = _H.cstr_to_str(C.wxStyledTextCtrl_GetRepresentation(self._ptr, _ws_encodedCharacter))
+    _H.wxs_free(_ws_encodedCharacter)
+    return _result
+end
+
+function M:GetScrollWidthTracking()
+    return _H.to_bool(C.wxStyledTextCtrl_GetScrollWidthTracking(self._ptr))
+end
+
+function M:GetSelAlpha()
+    return C.wxStyledTextCtrl_GetSelAlpha(self._ptr)
+end
+
+function M:GetSelEOLFilled()
+    return _H.to_bool(C.wxStyledTextCtrl_GetSelEOLFilled(self._ptr))
+end
+
+function M:GetSelectionEmpty()
+    return _H.to_bool(C.wxStyledTextCtrl_GetSelectionEmpty(self._ptr))
+end
+
+function M:GetSelectionMode()
+    return C.wxStyledTextCtrl_GetSelectionMode(self._ptr)
+end
+
+function M:GetSelectionNAnchor(selection)
+    return C.wxStyledTextCtrl_GetSelectionNAnchor(self._ptr, selection)
+end
+
+function M:GetSelectionNAnchorVirtualSpace(selection)
+    return C.wxStyledTextCtrl_GetSelectionNAnchorVirtualSpace(self._ptr, selection)
+end
+
+function M:GetSelectionNCaret(selection)
+    return C.wxStyledTextCtrl_GetSelectionNCaret(self._ptr, selection)
+end
+
+function M:GetSelectionNCaretVirtualSpace(selection)
+    return C.wxStyledTextCtrl_GetSelectionNCaretVirtualSpace(self._ptr, selection)
+end
+
+function M:GetSelectionNEnd(selection)
+    return C.wxStyledTextCtrl_GetSelectionNEnd(self._ptr, selection)
+end
+
+function M:GetSelectionNEndVirtualSpace(selection)
+    return C.wxStyledTextCtrl_GetSelectionNEndVirtualSpace(self._ptr, selection)
+end
+
+function M:GetSelectionNStart(selection)
+    return C.wxStyledTextCtrl_GetSelectionNStart(self._ptr, selection)
+end
+
+function M:GetSelectionNStartVirtualSpace(selection)
+    return C.wxStyledTextCtrl_GetSelectionNStartVirtualSpace(self._ptr, selection)
+end
+
+function M:GetSelections()
+    return C.wxStyledTextCtrl_GetSelections(self._ptr)
+end
+
+function M:GetStyleFromSubStyle(subStyle)
+    return C.wxStyledTextCtrl_GetStyleFromSubStyle(self._ptr, subStyle)
+end
+
+function M:GetStyledText(startPos, endPos)
+    return _H.wrap("wxmemorybuffer_gen", C.wxStyledTextCtrl_GetStyledText(self._ptr, startPos, endPos), true)
+end
+
+function M:GetSubStyleBases()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetSubStyleBases(self._ptr))
+end
+
+function M:GetSubStylesLength(styleBase)
+    return C.wxStyledTextCtrl_GetSubStylesLength(self._ptr, styleBase)
+end
+
+function M:GetSubStylesStart(styleBase)
+    return C.wxStyledTextCtrl_GetSubStylesStart(self._ptr, styleBase)
+end
+
+function M:GetTabDrawMode()
+    return C.wxStyledTextCtrl_GetTabDrawMode(self._ptr)
+end
+
+function M:GetTabMinimumWidth()
+    return C.wxStyledTextCtrl_GetTabMinimumWidth(self._ptr)
+end
+
+function M:GetTag(tagNumber)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetTag(self._ptr, tagNumber))
+end
+
+function M:GetTargetEndVirtualSpace()
+    return C.wxStyledTextCtrl_GetTargetEndVirtualSpace(self._ptr)
+end
+
+function M:GetTargetStartVirtualSpace()
+    return C.wxStyledTextCtrl_GetTargetStartVirtualSpace(self._ptr)
+end
+
+function M:GetTargetText()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetTargetText(self._ptr))
+end
+
+function M:GetTechnology()
+    return C.wxStyledTextCtrl_GetTechnology(self._ptr)
+end
+
+function M:GetUseAntiAliasing()
+    return _H.to_bool(C.wxStyledTextCtrl_GetUseAntiAliasing(self._ptr))
+end
+
+function M:GetVirtualSpaceOptions()
+    return C.wxStyledTextCtrl_GetVirtualSpaceOptions(self._ptr)
+end
+
+function M:GetWhitespaceChars()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetWhitespaceChars(self._ptr))
+end
+
+function M:GetWhitespaceSize()
+    return C.wxStyledTextCtrl_GetWhitespaceSize(self._ptr)
+end
+
+function M:GetWordChars()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetWordChars(self._ptr))
+end
+
+function M:GetWrapIndentMode()
+    return C.wxStyledTextCtrl_GetWrapIndentMode(self._ptr)
+end
+
+function M:GetWrapStartIndent()
+    return C.wxStyledTextCtrl_GetWrapStartIndent(self._ptr)
+end
+
+function M:GetWrapVisualFlags()
+    return C.wxStyledTextCtrl_GetWrapVisualFlags(self._ptr)
+end
+
+function M:GetWrapVisualFlagsLocation()
+    return C.wxStyledTextCtrl_GetWrapVisualFlagsLocation(self._ptr)
+end
+
+function M:Home()
+    C.wxStyledTextCtrl_Home(self._ptr)
+end
+
+function M:HomeExtend()
+    C.wxStyledTextCtrl_HomeExtend(self._ptr)
+end
+
+function M:HomeRectExtend()
+    C.wxStyledTextCtrl_HomeRectExtend(self._ptr)
+end
+
+function M:HomeWrap()
+    C.wxStyledTextCtrl_HomeWrap(self._ptr)
+end
+
+function M:HomeWrapExtend()
+    C.wxStyledTextCtrl_HomeWrapExtend(self._ptr)
+end
+
+function M:IndicatorAllOnFor(pos)
+    return C.wxStyledTextCtrl_IndicatorAllOnFor(self._ptr, pos)
+end
+
+function M:IndicatorEnd(indicator, pos)
+    return C.wxStyledTextCtrl_IndicatorEnd(self._ptr, indicator, pos)
+end
+
+function M:IndicatorGetAlpha(indicator)
+    return C.wxStyledTextCtrl_IndicatorGetAlpha(self._ptr, indicator)
+end
+
+function M:IndicatorGetFlags(indicator)
+    return C.wxStyledTextCtrl_IndicatorGetFlags(self._ptr, indicator)
+end
+
+function M:IndicatorGetHoverForeground(indicator)
+    return _H.wrap("wxcolour_gen", C.wxStyledTextCtrl_IndicatorGetHoverForeground(self._ptr, indicator), true)
+end
+
+function M:IndicatorGetHoverStyle(indicator)
+    return C.wxStyledTextCtrl_IndicatorGetHoverStyle(self._ptr, indicator)
+end
+
+function M:IndicatorGetOutlineAlpha(indicator)
+    return C.wxStyledTextCtrl_IndicatorGetOutlineAlpha(self._ptr, indicator)
+end
+
+function M:IndicatorGetUnder(indicator)
+    return _H.to_bool(C.wxStyledTextCtrl_IndicatorGetUnder(self._ptr, indicator))
+end
+
+function M:IndicatorSetAlpha(indicator, alpha)
+    C.wxStyledTextCtrl_IndicatorSetAlpha(self._ptr, indicator, alpha)
+end
+
+function M:IndicatorSetFlags(indicator, flags)
+    C.wxStyledTextCtrl_IndicatorSetFlags(self._ptr, indicator, flags)
+end
+
+function M:IndicatorSetHoverStyle(indicator, indicatorStyle)
+    C.wxStyledTextCtrl_IndicatorSetHoverStyle(self._ptr, indicator, indicatorStyle)
+end
+
+function M:IndicatorSetOutlineAlpha(indicator, alpha)
+    C.wxStyledTextCtrl_IndicatorSetOutlineAlpha(self._ptr, indicator, alpha)
+end
+
+function M:IndicatorSetUnder(indicator, under)
+    C.wxStyledTextCtrl_IndicatorSetUnder(self._ptr, indicator, _H.from_bool(under))
+end
+
+function M:IndicatorStart(indicator, pos)
+    return C.wxStyledTextCtrl_IndicatorStart(self._ptr, indicator, pos)
+end
+
+function M:IndicatorValueAt(indicator, pos)
+    return C.wxStyledTextCtrl_IndicatorValueAt(self._ptr, indicator, pos)
+end
+
+function M:InsertTextRaw(pos, text)
+    C.wxStyledTextCtrl_InsertTextRaw(self._ptr, pos, text)
+end
+
+function M:IsRangeWord(start, end_)
+    return _H.to_bool(C.wxStyledTextCtrl_IsRangeWord(self._ptr, start, end_))
+end
+
+function M:LineCut()
+    C.wxStyledTextCtrl_LineCut(self._ptr)
+end
+
+function M:LineDelete()
+    C.wxStyledTextCtrl_LineDelete(self._ptr)
+end
+
+function M:LineDownExtend()
+    C.wxStyledTextCtrl_LineDownExtend(self._ptr)
+end
+
+function M:LineDownRectExtend()
+    C.wxStyledTextCtrl_LineDownRectExtend(self._ptr)
+end
+
+function M:LineEnd()
+    C.wxStyledTextCtrl_LineEnd(self._ptr)
+end
+
+function M:LineEndExtend()
+    C.wxStyledTextCtrl_LineEndExtend(self._ptr)
+end
+
+function M:LineEndRectExtend()
+    C.wxStyledTextCtrl_LineEndRectExtend(self._ptr)
+end
+
+function M:LineEndWrap()
+    C.wxStyledTextCtrl_LineEndWrap(self._ptr)
+end
+
+function M:LineEndWrapExtend()
+    C.wxStyledTextCtrl_LineEndWrapExtend(self._ptr)
+end
+
+function M:LineReverse()
+    C.wxStyledTextCtrl_LineReverse(self._ptr)
+end
+
+function M:LineScrollDown()
+    C.wxStyledTextCtrl_LineScrollDown(self._ptr)
+end
+
+function M:LineScrollUp()
+    C.wxStyledTextCtrl_LineScrollUp(self._ptr)
+end
+
+function M:LineTranspose()
+    C.wxStyledTextCtrl_LineTranspose(self._ptr)
+end
+
+function M:LineUpExtend()
+    C.wxStyledTextCtrl_LineUpExtend(self._ptr)
+end
+
+function M:LineUpRectExtend()
+    C.wxStyledTextCtrl_LineUpRectExtend(self._ptr)
+end
+
+function M:LoadFileWithType(filename, fileType)
+    local _ws_filename = _H.wxs(filename)
+    local _result = _H.to_bool(C.wxStyledTextCtrl_LoadFileWithType(self._ptr, _ws_filename, fileType))
+    _H.wxs_free(_ws_filename)
+    return _result
+end
+
+function M:LoadLexerLibrary(path)
+    local _ws_path = _H.wxs(path)
+    C.wxStyledTextCtrl_LoadLexerLibrary(self._ptr, _ws_path)
+    _H.wxs_free(_ws_path)
+end
+
+function M:LowerCase()
+    C.wxStyledTextCtrl_LowerCase(self._ptr)
+end
+
+function M:MarginGetStyle(line)
+    return C.wxStyledTextCtrl_MarginGetStyle(self._ptr, line)
+end
+
+function M:MarginGetStyleOffset()
+    return C.wxStyledTextCtrl_MarginGetStyleOffset(self._ptr)
+end
+
+function M:MarginGetStyles(line)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_MarginGetStyles(self._ptr, line))
+end
+
+function M:MarginGetText(line)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_MarginGetText(self._ptr, line))
+end
+
+function M:MarginSetStyle(line, style)
+    C.wxStyledTextCtrl_MarginSetStyle(self._ptr, line, style)
+end
+
+function M:MarginSetStyleOffset(style)
+    C.wxStyledTextCtrl_MarginSetStyleOffset(self._ptr, style)
+end
+
+function M:MarginSetStyles(line, styles)
+    local _ws_styles = _H.wxs(styles)
+    C.wxStyledTextCtrl_MarginSetStyles(self._ptr, line, _ws_styles)
+    _H.wxs_free(_ws_styles)
+end
+
+function M:MarginSetText(line, text)
+    local _ws_text = _H.wxs(text)
+    C.wxStyledTextCtrl_MarginSetText(self._ptr, line, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:MarginTextClearAll()
+    C.wxStyledTextCtrl_MarginTextClearAll(self._ptr)
+end
+
+function M:MarkerAddSet(line, markerSet)
+    C.wxStyledTextCtrl_MarkerAddSet(self._ptr, line, markerSet)
+end
+
+function M:MarkerDefineRGBAImage(markerNumber, pixels)
+    C.wxStyledTextCtrl_MarkerDefineRGBAImage(self._ptr, markerNumber, pixels)
+end
+
+function M:MarkerEnableHighlight(enabled)
+    C.wxStyledTextCtrl_MarkerEnableHighlight(self._ptr, _H.from_bool(enabled))
+end
+
+function M:MarkerHandleFromLine(line, which)
+    return C.wxStyledTextCtrl_MarkerHandleFromLine(self._ptr, line, which)
+end
+
+function M:MarkerNumberFromLine(line, which)
+    return C.wxStyledTextCtrl_MarkerNumberFromLine(self._ptr, line, which)
+end
+
+function M:MarkerSetAlpha(markerNumber, alpha)
+    C.wxStyledTextCtrl_MarkerSetAlpha(self._ptr, markerNumber, alpha)
+end
+
+function M:MoveSelectedLinesDown()
+    C.wxStyledTextCtrl_MoveSelectedLinesDown(self._ptr)
+end
+
+function M:MoveSelectedLinesUp()
+    C.wxStyledTextCtrl_MoveSelectedLinesUp(self._ptr)
+end
+
+function M:MultiEdgeClearAll()
+    C.wxStyledTextCtrl_MultiEdgeClearAll(self._ptr)
+end
+
+function M:MultipleSelectAddEach()
+    C.wxStyledTextCtrl_MultipleSelectAddEach(self._ptr)
+end
+
+function M:MultipleSelectAddNext()
+    C.wxStyledTextCtrl_MultipleSelectAddNext(self._ptr)
+end
+
+function M:NameOfStyle(style)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_NameOfStyle(self._ptr, style))
+end
+
+function M:NewLine()
+    C.wxStyledTextCtrl_NewLine(self._ptr)
+end
+
+function M:PageDownExtend()
+    C.wxStyledTextCtrl_PageDownExtend(self._ptr)
+end
+
+function M:PageDownRectExtend()
+    C.wxStyledTextCtrl_PageDownRectExtend(self._ptr)
+end
+
+function M:PageUpExtend()
+    C.wxStyledTextCtrl_PageUpExtend(self._ptr)
+end
+
+function M:PageUpRectExtend()
+    C.wxStyledTextCtrl_PageUpRectExtend(self._ptr)
+end
+
+function M:ParaDown()
+    C.wxStyledTextCtrl_ParaDown(self._ptr)
+end
+
+function M:ParaDownExtend()
+    C.wxStyledTextCtrl_ParaDownExtend(self._ptr)
+end
+
+function M:ParaUp()
+    C.wxStyledTextCtrl_ParaUp(self._ptr)
+end
+
+function M:ParaUpExtend()
+    C.wxStyledTextCtrl_ParaUpExtend(self._ptr)
+end
+
+function M:PositionRelative(pos, relative)
+    return C.wxStyledTextCtrl_PositionRelative(self._ptr, pos, relative)
+end
+
+function M:PositionRelativeCodeUnits(pos, relative)
+    return C.wxStyledTextCtrl_PositionRelativeCodeUnits(self._ptr, pos, relative)
+end
+
+function M:PositionToCoords(pos)
+    return _H.wrap("wxpoint_gen", C.wxStyledTextCtrl_PositionToCoords(self._ptr, pos), true)
+end
+
+function M:PropertyNames()
+    return _H.cstr_to_str(C.wxStyledTextCtrl_PropertyNames(self._ptr))
+end
+
+function M:PropertyType(name)
+    local _ws_name = _H.wxs(name)
+    local _result = C.wxStyledTextCtrl_PropertyType(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M:RGBAImageSetHeight(height)
+    C.wxStyledTextCtrl_RGBAImageSetHeight(self._ptr, height)
+end
+
+function M:RGBAImageSetScale(scalePercent)
+    C.wxStyledTextCtrl_RGBAImageSetScale(self._ptr, scalePercent)
+end
+
+function M:RGBAImageSetWidth(width)
+    C.wxStyledTextCtrl_RGBAImageSetWidth(self._ptr, width)
+end
+
+function M:RegisterRGBAImage(type, pixels)
+    C.wxStyledTextCtrl_RegisterRGBAImage(self._ptr, type, pixels)
+end
+
+function M:ReleaseAllExtendedStyles()
+    C.wxStyledTextCtrl_ReleaseAllExtendedStyles(self._ptr)
+end
+
+function M:ReplaceSelectionRaw(text)
+    C.wxStyledTextCtrl_ReplaceSelectionRaw(self._ptr, text)
+end
+
+function M:ReplaceTargetRERaw(text, length)
+    return C.wxStyledTextCtrl_ReplaceTargetRERaw(self._ptr, text, length)
+end
+
+function M:ReplaceTargetRaw(text, length)
+    return C.wxStyledTextCtrl_ReplaceTargetRaw(self._ptr, text, length)
+end
+
+function M:RotateSelection()
+    C.wxStyledTextCtrl_RotateSelection(self._ptr)
+end
+
+function M:SaveFileWithType(filename, fileType)
+    local _ws_filename = _H.wxs(filename)
+    local _result = _H.to_bool(C.wxStyledTextCtrl_SaveFileWithType(self._ptr, _ws_filename, fileType))
+    _H.wxs_free(_ws_filename)
+    return _result
+end
+
+function M:ScrollRange(secondary, primary)
+    C.wxStyledTextCtrl_ScrollRange(self._ptr, secondary, primary)
+end
+
+function M:ScrollToEnd()
+    C.wxStyledTextCtrl_ScrollToEnd(self._ptr)
+end
+
+function M:ScrollToStart()
+    C.wxStyledTextCtrl_ScrollToStart(self._ptr)
+end
+
+function M:SelectionDuplicate()
+    C.wxStyledTextCtrl_SelectionDuplicate(self._ptr)
+end
+
+function M:SetAccessibility(accessibility)
+    C.wxStyledTextCtrl_SetAccessibility(self._ptr, accessibility)
+end
+
+function M:SetAdditionalCaretsBlink(additionalCaretsBlink)
+    C.wxStyledTextCtrl_SetAdditionalCaretsBlink(self._ptr, _H.from_bool(additionalCaretsBlink))
+end
+
+function M:SetAdditionalCaretsVisible(additionalCaretsVisible)
+    C.wxStyledTextCtrl_SetAdditionalCaretsVisible(self._ptr, _H.from_bool(additionalCaretsVisible))
+end
+
+function M:SetAdditionalSelAlpha(alpha)
+    C.wxStyledTextCtrl_SetAdditionalSelAlpha(self._ptr, alpha)
+end
+
+function M:SetAutomaticFold(automaticFold)
+    C.wxStyledTextCtrl_SetAutomaticFold(self._ptr, automaticFold)
+end
+
+function M:SetCaretLineBackAlpha(alpha)
+    C.wxStyledTextCtrl_SetCaretLineBackAlpha(self._ptr, alpha)
+end
+
+function M:SetCaretLineFrame(width)
+    C.wxStyledTextCtrl_SetCaretLineFrame(self._ptr, width)
+end
+
+function M:SetCaretLineVisibleAlways(alwaysVisible)
+    C.wxStyledTextCtrl_SetCaretLineVisibleAlways(self._ptr, _H.from_bool(alwaysVisible))
+end
+
+function M:SetCaretSticky(useCaretStickyBehaviour)
+    C.wxStyledTextCtrl_SetCaretSticky(self._ptr, useCaretStickyBehaviour)
+end
+
+function M:SetCaretStyle(caretStyle)
+    C.wxStyledTextCtrl_SetCaretStyle(self._ptr, caretStyle)
+end
+
+function M:SetCharacterCategoryOptimization(countCharacters)
+    C.wxStyledTextCtrl_SetCharacterCategoryOptimization(self._ptr, countCharacters)
+end
+
+function M:SetCharsDefault()
+    C.wxStyledTextCtrl_SetCharsDefault(self._ptr)
+end
+
+function M:SetCommandEvents(commandEvents)
+    C.wxStyledTextCtrl_SetCommandEvents(self._ptr, _H.from_bool(commandEvents))
+end
+
+function M:SetCustomDrawn(customDrawn)
+    C.wxStyledTextCtrl_SetCustomDrawn(self._ptr, _H.from_bool(customDrawn))
+end
+
+function M:SetDefaultFoldDisplayText(text)
+    local _ws_text = _H.wxs(text)
+    C.wxStyledTextCtrl_SetDefaultFoldDisplayText(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:SetEmptySelection(caret)
+    C.wxStyledTextCtrl_SetEmptySelection(self._ptr, caret)
+end
+
+function M:SetExtraAscent(extraAscent)
+    C.wxStyledTextCtrl_SetExtraAscent(self._ptr, extraAscent)
+end
+
+function M:SetExtraDescent(extraDescent)
+    C.wxStyledTextCtrl_SetExtraDescent(self._ptr, extraDescent)
+end
+
+function M:SetFirstVisibleLine(displayLine)
+    C.wxStyledTextCtrl_SetFirstVisibleLine(self._ptr, displayLine)
+end
+
+function M:SetFontQuality(fontQuality)
+    C.wxStyledTextCtrl_SetFontQuality(self._ptr, fontQuality)
+end
+
+function M:SetHotspotSingleLine(singleLine)
+    C.wxStyledTextCtrl_SetHotspotSingleLine(self._ptr, _H.from_bool(singleLine))
+end
+
+function M:SetIMEInteraction(imeInteraction)
+    C.wxStyledTextCtrl_SetIMEInteraction(self._ptr, imeInteraction)
+end
+
+function M:SetIdentifier(identifier)
+    C.wxStyledTextCtrl_SetIdentifier(self._ptr, identifier)
+end
+
+function M:SetIdentifiers(style, identifiers)
+    local _ws_identifiers = _H.wxs(identifiers)
+    C.wxStyledTextCtrl_SetIdentifiers(self._ptr, style, _ws_identifiers)
+    _H.wxs_free(_ws_identifiers)
+end
+
+function M:SetIdleStyling(idleStyling)
+    C.wxStyledTextCtrl_SetIdleStyling(self._ptr, idleStyling)
+end
+
+function M:SetIndicatorCurrent(indicator)
+    C.wxStyledTextCtrl_SetIndicatorCurrent(self._ptr, indicator)
+end
+
+function M:SetIndicatorValue(value)
+    C.wxStyledTextCtrl_SetIndicatorValue(self._ptr, value)
+end
+
+function M:SetLineEndTypesAllowed(lineEndBitSet)
+    C.wxStyledTextCtrl_SetLineEndTypesAllowed(self._ptr, lineEndBitSet)
+end
+
+function M:SetMainSelection(selection)
+    C.wxStyledTextCtrl_SetMainSelection(self._ptr, selection)
+end
+
+function M:SetMarginCount(margins)
+    C.wxStyledTextCtrl_SetMarginCount(self._ptr, margins)
+end
+
+function M:SetMarginCursor(margin, cursor)
+    C.wxStyledTextCtrl_SetMarginCursor(self._ptr, margin, cursor)
+end
+
+function M:SetMarginOptions(marginOptions)
+    C.wxStyledTextCtrl_SetMarginOptions(self._ptr, marginOptions)
+end
+
+function M:SetModified(modified)
+    C.wxStyledTextCtrl_SetModified(self._ptr, _H.from_bool(modified))
+end
+
+function M:SetMouseSelectionRectangularSwitch(mouseSelectionRectangularSwitch)
+    C.wxStyledTextCtrl_SetMouseSelectionRectangularSwitch(self._ptr, _H.from_bool(mouseSelectionRectangularSwitch))
+end
+
+function M:SetMouseWheelCaptures(captures)
+    C.wxStyledTextCtrl_SetMouseWheelCaptures(self._ptr, _H.from_bool(captures))
+end
+
+function M:SetPasteConvertEndings(convert)
+    C.wxStyledTextCtrl_SetPasteConvertEndings(self._ptr, _H.from_bool(convert))
+end
+
+function M:SetPhasesDraw(phases)
+    C.wxStyledTextCtrl_SetPhasesDraw(self._ptr, phases)
+end
+
+function M:SetPositionCacheSize(size)
+    C.wxStyledTextCtrl_SetPositionCacheSize(self._ptr, size)
+end
+
+function M:SetPunctuationChars(characters)
+    local _ws_characters = _H.wxs(characters)
+    C.wxStyledTextCtrl_SetPunctuationChars(self._ptr, _ws_characters)
+    _H.wxs_free(_ws_characters)
+end
+
+function M:SetRectangularSelectionAnchor(anchor)
+    C.wxStyledTextCtrl_SetRectangularSelectionAnchor(self._ptr, anchor)
+end
+
+function M:SetRectangularSelectionAnchorVirtualSpace(space)
+    C.wxStyledTextCtrl_SetRectangularSelectionAnchorVirtualSpace(self._ptr, space)
+end
+
+function M:SetRectangularSelectionCaret(caret)
+    C.wxStyledTextCtrl_SetRectangularSelectionCaret(self._ptr, caret)
+end
+
+function M:SetRectangularSelectionCaretVirtualSpace(space)
+    C.wxStyledTextCtrl_SetRectangularSelectionCaretVirtualSpace(self._ptr, space)
+end
+
+function M:SetRectangularSelectionModifier(modifier)
+    C.wxStyledTextCtrl_SetRectangularSelectionModifier(self._ptr, modifier)
+end
+
+function M:SetRepresentation(encodedCharacter, representation)
+    local _ws_encodedCharacter = _H.wxs(encodedCharacter)
+    local _ws_representation = _H.wxs(representation)
+    C.wxStyledTextCtrl_SetRepresentation(self._ptr, _ws_encodedCharacter, _ws_representation)
+    _H.wxs_free(_ws_encodedCharacter)
+    _H.wxs_free(_ws_representation)
+end
+
+function M:SetScrollWidthTracking(tracking)
+    C.wxStyledTextCtrl_SetScrollWidthTracking(self._ptr, _H.from_bool(tracking))
+end
+
+function M:SetSelAlpha(alpha)
+    C.wxStyledTextCtrl_SetSelAlpha(self._ptr, alpha)
+end
+
+function M:SetSelEOLFilled(filled)
+    C.wxStyledTextCtrl_SetSelEOLFilled(self._ptr, _H.from_bool(filled))
+end
+
+function M:SetSelectionMode(selectionMode)
+    C.wxStyledTextCtrl_SetSelectionMode(self._ptr, selectionMode)
+end
+
+function M:SetSelectionNAnchor(selection, anchor)
+    C.wxStyledTextCtrl_SetSelectionNAnchor(self._ptr, selection, anchor)
+end
+
+function M:SetSelectionNAnchorVirtualSpace(selection, space)
+    C.wxStyledTextCtrl_SetSelectionNAnchorVirtualSpace(self._ptr, selection, space)
+end
+
+function M:SetSelectionNCaret(selection, caret)
+    C.wxStyledTextCtrl_SetSelectionNCaret(self._ptr, selection, caret)
+end
+
+function M:SetSelectionNCaretVirtualSpace(selection, space)
+    C.wxStyledTextCtrl_SetSelectionNCaretVirtualSpace(self._ptr, selection, space)
+end
+
+function M:SetSelectionNEnd(selection, caret)
+    C.wxStyledTextCtrl_SetSelectionNEnd(self._ptr, selection, caret)
+end
+
+function M:SetSelectionNStart(selection, anchor)
+    C.wxStyledTextCtrl_SetSelectionNStart(self._ptr, selection, anchor)
+end
+
+function M:SetTabDrawMode(tabDrawMode)
+    C.wxStyledTextCtrl_SetTabDrawMode(self._ptr, tabDrawMode)
+end
+
+function M:SetTabMinimumWidth(pixels)
+    C.wxStyledTextCtrl_SetTabMinimumWidth(self._ptr, pixels)
+end
+
+function M:SetTargetEndVirtualSpace(space)
+    C.wxStyledTextCtrl_SetTargetEndVirtualSpace(self._ptr, space)
+end
+
+function M:SetTargetRange(start, end_)
+    C.wxStyledTextCtrl_SetTargetRange(self._ptr, start, end_)
+end
+
+function M:SetTargetStartVirtualSpace(space)
+    C.wxStyledTextCtrl_SetTargetStartVirtualSpace(self._ptr, space)
+end
+
+function M:SetTextRaw(text)
+    C.wxStyledTextCtrl_SetTextRaw(self._ptr, text)
+end
+
+function M:SetUseAntiAliasing(useAA)
+    C.wxStyledTextCtrl_SetUseAntiAliasing(self._ptr, _H.from_bool(useAA))
+end
+
+function M:SetVirtualSpaceOptions(virtualSpaceOptions)
+    C.wxStyledTextCtrl_SetVirtualSpaceOptions(self._ptr, virtualSpaceOptions)
+end
+
+function M:SetWhitespaceChars(characters)
+    local _ws_characters = _H.wxs(characters)
+    C.wxStyledTextCtrl_SetWhitespaceChars(self._ptr, _ws_characters)
+    _H.wxs_free(_ws_characters)
+end
+
+function M:SetWhitespaceSize(size)
+    C.wxStyledTextCtrl_SetWhitespaceSize(self._ptr, size)
+end
+
+function M:SetWrapIndentMode(wrapIndentMode)
+    C.wxStyledTextCtrl_SetWrapIndentMode(self._ptr, wrapIndentMode)
+end
+
+function M:SetWrapStartIndent(indent)
+    C.wxStyledTextCtrl_SetWrapStartIndent(self._ptr, indent)
+end
+
+function M:SetWrapVisualFlagsLocation(wrapVisualFlagsLocation)
+    C.wxStyledTextCtrl_SetWrapVisualFlagsLocation(self._ptr, wrapVisualFlagsLocation)
+end
+
+function M:StutteredPageDown()
+    C.wxStyledTextCtrl_StutteredPageDown(self._ptr)
+end
+
+function M:StutteredPageDownExtend()
+    C.wxStyledTextCtrl_StutteredPageDownExtend(self._ptr)
+end
+
+function M:StutteredPageUp()
+    C.wxStyledTextCtrl_StutteredPageUp(self._ptr)
+end
+
+function M:StutteredPageUpExtend()
+    C.wxStyledTextCtrl_StutteredPageUpExtend(self._ptr)
+end
+
+function M:StyleGetBold(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetBold(self._ptr, style))
+end
+
+function M:StyleGetCase(style)
+    return C.wxStyledTextCtrl_StyleGetCase(self._ptr, style)
+end
+
+function M:StyleGetChangeable(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetChangeable(self._ptr, style))
+end
+
+function M:StyleGetCharacterSet(style)
+    return C.wxStyledTextCtrl_StyleGetCharacterSet(self._ptr, style)
+end
+
+function M:StyleGetEOLFilled(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetEOLFilled(self._ptr, style))
+end
+
+function M:StyleGetFaceName(style)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_StyleGetFaceName(self._ptr, style))
+end
+
+function M:StyleGetFont(style)
+    return _H.wrap("wxfont_gen", C.wxStyledTextCtrl_StyleGetFont(self._ptr, style), true)
+end
+
+function M:StyleGetHotSpot(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetHotSpot(self._ptr, style))
+end
+
+function M:StyleGetItalic(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetItalic(self._ptr, style))
+end
+
+function M:StyleGetSize(style)
+    return C.wxStyledTextCtrl_StyleGetSize(self._ptr, style)
+end
+
+function M:StyleGetUnderline(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetUnderline(self._ptr, style))
+end
+
+function M:StyleGetVisible(style)
+    return _H.to_bool(C.wxStyledTextCtrl_StyleGetVisible(self._ptr, style))
+end
+
+function M:StyleGetWeight(style)
+    return C.wxStyledTextCtrl_StyleGetWeight(self._ptr, style)
+end
+
+function M:StyleSetWeight(style, weight)
+    C.wxStyledTextCtrl_StyleSetWeight(self._ptr, style, weight)
+end
+
+function M:SwapMainAnchorCaret()
+    C.wxStyledTextCtrl_SwapMainAnchorCaret(self._ptr)
+end
+
+function M:Tab()
+    C.wxStyledTextCtrl_Tab(self._ptr)
+end
+
+function M:TagsOfStyle(style)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_TagsOfStyle(self._ptr, style))
+end
+
+function M:TargetWholeDocument()
+    C.wxStyledTextCtrl_TargetWholeDocument(self._ptr)
+end
+
+function M:ToggleCaretSticky()
+    C.wxStyledTextCtrl_ToggleCaretSticky(self._ptr)
+end
+
+function M:ToggleFoldShowText(line, text)
+    local _ws_text = _H.wxs(text)
+    C.wxStyledTextCtrl_ToggleFoldShowText(self._ptr, line, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:UpperCase()
+    C.wxStyledTextCtrl_UpperCase(self._ptr)
+end
+
+function M:VCHome()
+    C.wxStyledTextCtrl_VCHome(self._ptr)
+end
+
+function M:VCHomeDisplay()
+    C.wxStyledTextCtrl_VCHomeDisplay(self._ptr)
+end
+
+function M:VCHomeDisplayExtend()
+    C.wxStyledTextCtrl_VCHomeDisplayExtend(self._ptr)
+end
+
+function M:VCHomeExtend()
+    C.wxStyledTextCtrl_VCHomeExtend(self._ptr)
+end
+
+function M:VCHomeRectExtend()
+    C.wxStyledTextCtrl_VCHomeRectExtend(self._ptr)
+end
+
+function M:VCHomeWrap()
+    C.wxStyledTextCtrl_VCHomeWrap(self._ptr)
+end
+
+function M:VCHomeWrapExtend()
+    C.wxStyledTextCtrl_VCHomeWrapExtend(self._ptr)
+end
+
+function M:VerticalCentreCaret()
+    C.wxStyledTextCtrl_VerticalCentreCaret(self._ptr)
+end
+
+function M:WordLeft()
+    C.wxStyledTextCtrl_WordLeft(self._ptr)
+end
+
+function M:WordLeftEnd()
+    C.wxStyledTextCtrl_WordLeftEnd(self._ptr)
+end
+
+function M:WordLeftEndExtend()
+    C.wxStyledTextCtrl_WordLeftEndExtend(self._ptr)
+end
+
+function M:WordLeftExtend()
+    C.wxStyledTextCtrl_WordLeftExtend(self._ptr)
+end
+
+function M:WordRight()
+    C.wxStyledTextCtrl_WordRight(self._ptr)
+end
+
+function M:WordRightEnd()
+    C.wxStyledTextCtrl_WordRightEnd(self._ptr)
+end
+
+function M:WordRightEndExtend()
+    C.wxStyledTextCtrl_WordRightEndExtend(self._ptr)
+end
+
+function M:WordRightExtend()
+    C.wxStyledTextCtrl_WordRightExtend(self._ptr)
+end
+
+function M:WrapCount(docLine)
+    return C.wxStyledTextCtrl_WrapCount(self._ptr, docLine)
+end
+
+function M:ZoomIn()
+    C.wxStyledTextCtrl_ZoomIn(self._ptr)
+end
+
+function M:ZoomOut()
+    C.wxStyledTextCtrl_ZoomOut(self._ptr)
+end
+
+function M.GetLexerVersionInfo()
+    return _H.wrap("wxversioninfo_gen", C.wxStyledTextCtrl_GetLexerVersionInfo(), true)
+end
+
+function M.GetLibraryVersionInfo()
+    return _H.wrap("wxversioninfo_gen", C.wxStyledTextCtrl_GetLibraryVersionInfo(), true)
+end
+
+function M:DiscardEdits()
+    C.wxStyledTextCtrl_DiscardEdits(self._ptr)
+end
+
+function M:GetLineLength(lineNo)
+    return C.wxStyledTextCtrl_GetLineLength(self._ptr, lineNo)
+end
+
+function M:GetLineText(lineNo)
+    return _H.cstr_to_str(C.wxStyledTextCtrl_GetLineText(self._ptr, lineNo))
+end
+
+function M:GetNumberOfLines()
+    return C.wxStyledTextCtrl_GetNumberOfLines(self._ptr)
+end
+
+function M:IsModified()
+    return _H.to_bool(C.wxStyledTextCtrl_IsModified(self._ptr))
+end
+
+function M:MarkDirty()
+    C.wxStyledTextCtrl_MarkDirty(self._ptr)
+end
+
+function M:PositionToXY(pos, x, y)
+    return _H.to_bool(C.wxStyledTextCtrl_PositionToXY(self._ptr, pos, x, y))
+end
+
+function M:ShowPosition(pos)
+    C.wxStyledTextCtrl_ShowPosition(self._ptr, pos)
+end
+
+function M:XYToPosition(x, y)
+    return C.wxStyledTextCtrl_XYToPosition(self._ptr, x, y)
 end
 
 return M

@@ -37,4 +37,20 @@ function M:SetActiveColour(colour)
     C.wxAuiGenericTabArt_SetActiveColour(self._ptr, _H.ptr(colour))
 end
 
+function M:GetNormalFont()
+    return _H.wrap("wxfont_gen", C.wxAuiGenericTabArt_GetNormalFont(self._ptr), true)
+end
+
+function M:GetSelectedFont()
+    return _H.wrap("wxfont_gen", C.wxAuiGenericTabArt_GetSelectedFont(self._ptr), true)
+end
+
+function M:UpdateColoursFromSystem()
+    C.wxAuiGenericTabArt_UpdateColoursFromSystem(self._ptr)
+end
+
+function M:UpdateDpi()
+    C.wxAuiGenericTabArt_UpdateDpi(self._ptr)
+end
+
 return M

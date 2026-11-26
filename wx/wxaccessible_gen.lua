@@ -220,6 +220,16 @@ function M:SetGetFocusResult(childId, child)
     C.wxAccessible_SetGetFocusResult(self._ptr, childId, _H.ptr(child))
 end
 
+function M:GetNameOverride()
+    return _H.cstr_to_str(C.wxAccessible_GetNameOverride(self._ptr))
+end
+
+function M:SetNameOverride(name)
+    local _ws_name = _H.wxs(name)
+    C.wxAccessible_SetNameOverride(self._ptr, _ws_name)
+    _H.wxs_free(_ws_name)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -22,6 +22,42 @@ function M:RegisterHandler(handler)
     C.wxWebView_RegisterHandler(self._ptr, _H.ptr(handler))
 end
 
+function M.GetBackendVersionInfo(backend, context)
+    local _ws_backend = _H.wxs(backend)
+    local _result = _H.wrap("wxversioninfo_gen", C.wxWebView_GetBackendVersionInfo(_ws_backend, context), true)
+    _H.wxs_free(_ws_backend)
+    return _result
+end
+
+function M:GetBackwardHistory()
+    return _H.wrap("kwxwebviewhistory_gen", C.wxWebView_GetBackwardHistory(self._ptr), true)
+end
+
+function M:GetForwardHistory()
+    return _H.wrap("kwxwebviewhistory_gen", C.wxWebView_GetForwardHistory(self._ptr), true)
+end
+
+function M:LoadHistoryItem(item)
+    C.wxWebView_LoadHistoryItem(self._ptr, _H.ptr(item))
+end
+
+function M:EnableBrowserAcceleratorKeys(enable)
+    C.wxWebView_EnableBrowserAcceleratorKeys(self._ptr, _H.from_bool(enable))
+end
+
+function M:PrintToPDF(filePath)
+    local _ws_filePath = _H.wxs(filePath)
+    local _result = _H.to_bool(C.wxWebView_PrintToPDF(self._ptr, _ws_filePath))
+    _H.wxs_free(_ws_filePath)
+    return _result
+end
+
+function M:RunScriptAsync(javascript)
+    local _ws_javascript = _H.wxs(javascript)
+    C.wxWebView_RunScriptAsync(self._ptr, _ws_javascript)
+    _H.wxs_free(_ws_javascript)
+end
+
 function M.New(parent, id, url, x, y, width, height, backend, style)
     local _ws_url = _H.wxs(url)
     local _ws_backend = _H.wxs(backend)
@@ -83,7 +119,7 @@ end
 
 function M.NewConfiguration(backend)
     local _ws_backend = _H.wxs(backend)
-    local _result = C.wxWebView_NewConfiguration(_ws_backend)
+    local _result = _H.wrap("wxwebviewconfiguration_gen", C.wxWebView_NewConfiguration(_ws_backend), true)
     _H.wxs_free(_ws_backend)
     return _result
 end
@@ -289,6 +325,17 @@ end
 
 function M:IsEditable()
     return _H.to_bool(C.wxWebView_IsEditable(self._ptr))
+end
+
+function M:RemoveAllUserScripts()
+    C.wxWebView_RemoveAllUserScripts(self._ptr)
+end
+
+function M:RemoveScriptMessageHandler(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxWebView_RemoveScriptMessageHandler(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
 end
 
 return M

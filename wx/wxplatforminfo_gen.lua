@@ -25,11 +25,11 @@ function M.Create()
 end
 
 function M.Get()
-    return _H.wrap("wxplatforminfo_gen", C.wxPlatformInfo_Get())
+    return _H.wrap("wxplatforminfo_gen", C.wxPlatformInfo_Get(), true)
 end
 
 function M.GetCurrent()
-    return _H.wrap("wxplatforminfo_gen", C.wxPlatformInfo_GetCurrent())
+    return _H.wrap("wxplatforminfo_gen", C.wxPlatformInfo_GetCurrent(), true)
 end
 
 function M.GetOperatingSystemIdFromName(name)
@@ -226,6 +226,38 @@ function M:SetDesktopEnvironment(desktop_environment)
     local _ws_desktop_environment = _H.wxs(desktop_environment)
     C.wxPlatformInfo_SetDesktopEnvironment(self._ptr, _ws_desktop_environment)
     _H.wxs_free(_ws_desktop_environment)
+end
+
+function M:CheckOSVersion(major, minor, micro)
+    return _H.to_bool(C.wxPlatformInfo_CheckOSVersion(self._ptr, major, minor, micro))
+end
+
+function M:CheckToolkitVersion(major, minor, micro)
+    return _H.to_bool(C.wxPlatformInfo_CheckToolkitVersion(self._ptr, major, minor, micro))
+end
+
+function M:GetLinuxDistributionInfoId()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoId(self._ptr))
+end
+
+function M:GetLinuxDistributionInfoRelease()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoRelease(self._ptr))
+end
+
+function M:GetLinuxDistributionInfoCodeName()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoCodeName(self._ptr))
+end
+
+function M:GetLinuxDistributionInfoDescription()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoDescription(self._ptr))
+end
+
+function M:GetLinuxDistributionInfoParentName()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoParentName(self._ptr))
+end
+
+function M:GetLinuxDistributionInfoParentCodeName()
+    return _H.cstr_to_str(C.wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(self._ptr))
 end
 
 --- Delete the underlying C++ object.

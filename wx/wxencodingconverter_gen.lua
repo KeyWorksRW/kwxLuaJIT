@@ -48,6 +48,13 @@ function M:Init(input_enc, output_enc, method)
     return C.wxEncodingConverter_Init(self._ptr, input_enc, output_enc, method)
 end
 
+function M:ConvertUtf8(input)
+    local _ws_input = _H.wxs(input)
+    local _result = _H.cstr_to_str(C.wxEncodingConverter_ConvertUtf8(self._ptr, _ws_input))
+    _H.wxs_free(_ws_input)
+    return _result
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

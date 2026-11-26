@@ -30,4 +30,8 @@ function M:IsPopup()
     return _H.to_bool(C.wxMenuEvent_IsPopup(self._ptr))
 end
 
+function M:GetMenuItem()
+    return _H.wrap("wxmenuitem_gen", C.wxMenuEvent_GetMenuItem(self._ptr))
+end
+
 return M

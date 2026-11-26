@@ -31,6 +31,88 @@ function M.CreateDefault()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:AllFlags(flags)
+    C.wxFontInfo_AllFlags(self._ptr, flags)
+end
+
+function M:AntiAliased(antiAliased)
+    C.wxFontInfo_AntiAliased(self._ptr, _H.from_bool(antiAliased))
+end
+
+function M:Bold(bold)
+    C.wxFontInfo_Bold(self._ptr, _H.from_bool(bold))
+end
+
+function M:Encoding(encoding)
+    C.wxFontInfo_Encoding(self._ptr, encoding)
+end
+
+function M:FaceName(faceName)
+    local _ws_faceName = _H.wxs(faceName)
+    C.wxFontInfo_FaceName(self._ptr, _ws_faceName)
+    _H.wxs_free(_ws_faceName)
+end
+
+function M:Family(family)
+    C.wxFontInfo_Family(self._ptr, family)
+end
+
+function M:Italic(italic)
+    C.wxFontInfo_Italic(self._ptr, _H.from_bool(italic))
+end
+
+function M:Light(light)
+    C.wxFontInfo_Light(self._ptr, _H.from_bool(light))
+end
+
+function M:Slant(slant)
+    C.wxFontInfo_Slant(self._ptr, _H.from_bool(slant))
+end
+
+function M:Style(style)
+    C.wxFontInfo_Style(self._ptr, style)
+end
+
+function M:Strikethrough(strikethrough)
+    C.wxFontInfo_Strikethrough(self._ptr, _H.from_bool(strikethrough))
+end
+
+function M:Underlined(underlined)
+    C.wxFontInfo_Underlined(self._ptr, _H.from_bool(underlined))
+end
+
+function M:Weight(weight)
+    C.wxFontInfo_Weight(self._ptr, weight)
+end
+
+function M:GetPixelSize()
+    return _H.wrap("wxsize_gen", C.wxFontInfo_GetPixelSize(self._ptr), true)
+end
+
+function M:GetPointSize()
+    return C.wxFontInfo_GetPointSize(self._ptr)
+end
+
+function M:GetWeight()
+    return C.wxFontInfo_GetWeight(self._ptr)
+end
+
+function M.GetWeightClosestToNumericValue(numWeight)
+    return C.wxFontInfo_GetWeightClosestToNumericValue(numWeight)
+end
+
+function M:HasFaceName()
+    return _H.to_bool(C.wxFontInfo_HasFaceName(self._ptr))
+end
+
+function M:IsAntiAliased()
+    return _H.to_bool(C.wxFontInfo_IsAntiAliased(self._ptr))
+end
+
+function M:IsUsingSizeInPixels()
+    return _H.to_bool(C.wxFontInfo_IsUsingSizeInPixels(self._ptr))
+end
+
 function M:SetFamily(family)
     C.wxFontInfo_SetFamily(self._ptr, family)
 end

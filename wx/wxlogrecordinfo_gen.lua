@@ -45,4 +45,21 @@ function M:GetMask()
     return _H.wxs_to_str(C.wxLogRecordInfo_GetMask(self._ptr))
 end
 
+function M:StoreValue(key, value)
+    local _ws_key = _H.wxs(key)
+    local _ws_value = _H.wxs(value)
+    C.wxLogRecordInfo_StoreValue(self._ptr, _ws_key, _ws_value)
+    _H.wxs_free(_ws_key)
+    _H.wxs_free(_ws_value)
+end
+
+function M:GetStrValue(key, value)
+    local _ws_key = _H.wxs(key)
+    local _ws_value = _H.wxs(value)
+    local _result = _H.to_bool(C.wxLogRecordInfo_GetStrValue(self._ptr, _ws_key, _ws_value))
+    _H.wxs_free(_ws_key)
+    _H.wxs_free(_ws_value)
+    return _result
+end
+
 return M

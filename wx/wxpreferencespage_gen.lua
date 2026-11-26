@@ -41,6 +41,14 @@ function M:SetOnGetIconResult(bundle)
     C.wxPreferencesPage_SetOnGetIconResult(self._ptr, _H.ptr(bundle))
 end
 
+function M:GetIcon()
+    return _H.wrap("wxbitmapbundle_gen", C.wxPreferencesPage_GetIcon(self._ptr), true)
+end
+
+function M:GetLargeIcon()
+    return _H.wrap("wxbitmap_gen", C.wxPreferencesPage_GetLargeIcon(self._ptr), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

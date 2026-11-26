@@ -22,7 +22,7 @@ function M:AddCheckTool(toolid, label, bitmap, bmpDisabled, shortHelp, longHelp,
     local _ws_label = _H.wxs(label)
     local _ws_shortHelp = _H.wxs(shortHelp)
     local _ws_longHelp = _H.wxs(longHelp)
-    local _result = C.wxToolBarBase_AddCheckTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), _ws_shortHelp, _ws_longHelp, _H.ptr(clientData))
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddCheckTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), _ws_shortHelp, _ws_longHelp, _H.ptr(clientData)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_shortHelp)
     _H.wxs_free(_ws_longHelp)
@@ -40,7 +40,7 @@ function M:AddRadioTool(toolid, label, bitmap, bmpDisabled, shortHelp, longHelp,
     local _ws_label = _H.wxs(label)
     local _ws_shortHelp = _H.wxs(shortHelp)
     local _ws_longHelp = _H.wxs(longHelp)
-    local _result = C.wxToolBarBase_AddRadioTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), _ws_shortHelp, _ws_longHelp, _H.ptr(clientData))
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddRadioTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), _ws_shortHelp, _ws_longHelp, _H.ptr(clientData)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_shortHelp)
     _H.wxs_free(_ws_longHelp)
@@ -48,18 +48,18 @@ function M:AddRadioTool(toolid, label, bitmap, bmpDisabled, shortHelp, longHelp,
 end
 
 function M:AddSeparator()
-    return C.wxToolBarBase_AddSeparator(self._ptr)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddSeparator(self._ptr))
 end
 
 function M:AddStretchableSpace()
-    return C.wxToolBarBase_AddStretchableSpace(self._ptr)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddStretchableSpace(self._ptr))
 end
 
 function M:AddTool(toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp, clientData)
     local _ws_label = _H.wxs(label)
     local _ws_shortHelp = _H.wxs(shortHelp)
     local _ws_longHelp = _H.wxs(longHelp)
-    local _result = C.wxToolBarBase_AddTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(clientData))
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddTool(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(clientData)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_shortHelp)
     _H.wxs_free(_ws_longHelp)
@@ -94,7 +94,7 @@ function M:InsertTool(pos, toolid, label, bitmap, bmpDisabled, kind, shortHelp, 
     local _ws_label = _H.wxs(label)
     local _ws_shortHelp = _H.wxs(shortHelp)
     local _ws_longHelp = _H.wxs(longHelp)
-    local _result = C.wxToolBarBase_InsertTool(self._ptr, pos, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(clientData))
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_InsertTool(self._ptr, pos, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(clientData)))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_shortHelp)
     _H.wxs_free(_ws_longHelp)
@@ -110,7 +110,7 @@ function M:Realize()
 end
 
 function M:RemoveTool(toolid)
-    return C.wxToolBarBase_RemoveTool(self._ptr, toolid)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_RemoveTool(self._ptr, toolid))
 end
 
 function M:SetDropdownMenu(toolid, menu)
@@ -141,6 +141,112 @@ end
 
 function M:ToggleTool(toolid, toggle)
     C.wxToolBarBase_ToggleTool(self._ptr, toolid, _H.from_bool(toggle))
+end
+
+function M:FindById(toolid)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_FindById(self._ptr, toolid))
+end
+
+function M:GetToolByPos(pos)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_GetToolByPos(self._ptr, pos))
+end
+
+function M:GetDirection()
+    return C.wxToolBarBase_GetDirection(self._ptr)
+end
+
+function M:GetMargins()
+    return _H.wrap("wxsize_gen", C.wxToolBarBase_GetMargins(self._ptr), true)
+end
+
+function M:GetMaxCols()
+    return C.wxToolBarBase_GetMaxCols(self._ptr)
+end
+
+function M:GetMaxRows()
+    return C.wxToolBarBase_GetMaxRows(self._ptr)
+end
+
+function M:SetMaxRowsCols(rows, cols)
+    C.wxToolBarBase_SetMaxRowsCols(self._ptr, rows, cols)
+end
+
+function M:ClearTools()
+    C.wxToolBarBase_ClearTools(self._ptr)
+end
+
+function M:DeleteToolByPos(pos)
+    return _H.to_bool(C.wxToolBarBase_DeleteToolByPos(self._ptr, pos))
+end
+
+function M:FindControl(toolid)
+    return _H.wrap("wxcontrol_gen", C.wxToolBarBase_FindControl(self._ptr, toolid))
+end
+
+function M:GetToolBitmapSize()
+    return _H.wrap("wxsize_gen", C.wxToolBarBase_GetToolBitmapSize(self._ptr), true)
+end
+
+function M:GetToolClientData(toolid)
+    return _H.wrap("wxobject_gen", C.wxToolBarBase_GetToolClientData(self._ptr, toolid))
+end
+
+function M:GetToolLongHelp(toolid)
+    return _H.wxs_to_str(C.wxToolBarBase_GetToolLongHelp(self._ptr, toolid))
+end
+
+function M:GetToolMargins()
+    return _H.wrap("wxsize_gen", C.wxToolBarBase_GetToolMargins(self._ptr), true)
+end
+
+function M:GetToolPos(id)
+    return C.wxToolBarBase_GetToolPos(self._ptr, id)
+end
+
+function M:GetToolSeparation()
+    return C.wxToolBarBase_GetToolSeparation(self._ptr)
+end
+
+function M:GetToolShortHelp(toolid)
+    return _H.wxs_to_str(C.wxToolBarBase_GetToolShortHelp(self._ptr, toolid))
+end
+
+function M:GetToolSize()
+    return _H.wrap("wxsize_gen", C.wxToolBarBase_GetToolSize(self._ptr), true)
+end
+
+function M:InsertSeparator(pos)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_InsertSeparator(self._ptr, pos))
+end
+
+function M:InsertStretchableSpace(pos)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_InsertStretchableSpace(self._ptr, pos))
+end
+
+function M:OnLeftClick(toolid, toggleDown)
+    return _H.to_bool(C.wxToolBarBase_OnLeftClick(self._ptr, toolid, _H.from_bool(toggleDown)))
+end
+
+function M:OnMouseEnter(toolid)
+    C.wxToolBarBase_OnMouseEnter(self._ptr, toolid)
+end
+
+function M:OnRightClick(toolid, x, y)
+    C.wxToolBarBase_OnRightClick(self._ptr, toolid, x, y)
+end
+
+function M:SetToggle(toolid, toggle)
+    C.wxToolBarBase_SetToggle(self._ptr, toolid, _H.from_bool(toggle))
+end
+
+function M:SetToolLongHelp(toolid, helpString)
+    local _ws_helpString = _H.wxs(helpString)
+    C.wxToolBarBase_SetToolLongHelp(self._ptr, toolid, _ws_helpString)
+    _H.wxs_free(_ws_helpString)
+end
+
+function M:SetToolPacking(packing)
+    C.wxToolBarBase_SetToolPacking(self._ptr, packing)
 end
 
 return M

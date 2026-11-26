@@ -23,7 +23,7 @@ function M:GetGallery()
 end
 
 function M:GetGalleryItem()
-    return C.wxRibbonGalleryEvent_GetGalleryItem(self._ptr)
+    return _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGalleryEvent_GetGalleryItem(self._ptr))
 end
 
 function M:SetGallery(gallery)

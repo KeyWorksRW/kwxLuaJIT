@@ -184,6 +184,264 @@ function M.GetExtWildcard(combine, save, types)
     return _H.wxs_to_str(C.wxRichTextBuffer_GetExtWildcard(_H.from_bool(combine), _H.from_bool(save), _H.ptr(types)))
 end
 
+function M:BeginBold()
+    return _H.to_bool(C.wxRichTextBuffer_BeginBold(self._ptr))
+end
+
+function M:BeginCharacterStyle(characterStyle)
+    local _ws_characterStyle = _H.wxs(characterStyle)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginCharacterStyle(self._ptr, _ws_characterStyle))
+    _H.wxs_free(_ws_characterStyle)
+    return _result
+end
+
+function M:BeginFontSize(pointSize)
+    return _H.to_bool(C.wxRichTextBuffer_BeginFontSize(self._ptr, pointSize))
+end
+
+function M:BeginItalic()
+    return _H.to_bool(C.wxRichTextBuffer_BeginItalic(self._ptr))
+end
+
+function M:BeginLeftIndent(leftIndent, leftSubIndent)
+    return _H.to_bool(C.wxRichTextBuffer_BeginLeftIndent(self._ptr, leftIndent, leftSubIndent))
+end
+
+function M:BeginLineSpacing(lineSpacing)
+    return _H.to_bool(C.wxRichTextBuffer_BeginLineSpacing(self._ptr, lineSpacing))
+end
+
+function M:BeginListStyle(listStyle, level, number)
+    local _ws_listStyle = _H.wxs(listStyle)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginListStyle(self._ptr, _ws_listStyle, level, number))
+    _H.wxs_free(_ws_listStyle)
+    return _result
+end
+
+function M:BeginNumberedBullet(bulletNumber, leftIndent, leftSubIndent, bulletStyle)
+    return _H.to_bool(C.wxRichTextBuffer_BeginNumberedBullet(self._ptr, bulletNumber, leftIndent, leftSubIndent, bulletStyle))
+end
+
+function M:BeginParagraphSpacing(before, after)
+    return _H.to_bool(C.wxRichTextBuffer_BeginParagraphSpacing(self._ptr, before, after))
+end
+
+function M:BeginParagraphStyle(paragraphStyle)
+    local _ws_paragraphStyle = _H.wxs(paragraphStyle)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginParagraphStyle(self._ptr, _ws_paragraphStyle))
+    _H.wxs_free(_ws_paragraphStyle)
+    return _result
+end
+
+function M:BeginRightIndent(rightIndent)
+    return _H.to_bool(C.wxRichTextBuffer_BeginRightIndent(self._ptr, rightIndent))
+end
+
+function M:BeginStandardBullet(bulletName, leftIndent, leftSubIndent, bulletStyle)
+    local _ws_bulletName = _H.wxs(bulletName)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginStandardBullet(self._ptr, _ws_bulletName, leftIndent, leftSubIndent, bulletStyle))
+    _H.wxs_free(_ws_bulletName)
+    return _result
+end
+
+function M:BeginSymbolBullet(symbol, leftIndent, leftSubIndent, bulletStyle)
+    local _ws_symbol = _H.wxs(symbol)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginSymbolBullet(self._ptr, _ws_symbol, leftIndent, leftSubIndent, bulletStyle))
+    _H.wxs_free(_ws_symbol)
+    return _result
+end
+
+function M:BeginURL(url, characterStyle)
+    local _ws_url = _H.wxs(url)
+    local _ws_characterStyle = _H.wxs(characterStyle)
+    local _result = _H.to_bool(C.wxRichTextBuffer_BeginURL(self._ptr, _ws_url, _ws_characterStyle))
+    _H.wxs_free(_ws_url)
+    _H.wxs_free(_ws_characterStyle)
+    return _result
+end
+
+function M:BeginUnderline()
+    return _H.to_bool(C.wxRichTextBuffer_BeginUnderline(self._ptr))
+end
+
+function M:EndAlignment()
+    return _H.to_bool(C.wxRichTextBuffer_EndAlignment(self._ptr))
+end
+
+function M:EndBold()
+    return _H.to_bool(C.wxRichTextBuffer_EndBold(self._ptr))
+end
+
+function M:EndCharacterStyle()
+    return _H.to_bool(C.wxRichTextBuffer_EndCharacterStyle(self._ptr))
+end
+
+function M:EndFont()
+    return _H.to_bool(C.wxRichTextBuffer_EndFont(self._ptr))
+end
+
+function M:EndFontSize()
+    return _H.to_bool(C.wxRichTextBuffer_EndFontSize(self._ptr))
+end
+
+function M:EndItalic()
+    return _H.to_bool(C.wxRichTextBuffer_EndItalic(self._ptr))
+end
+
+function M:EndLeftIndent()
+    return _H.to_bool(C.wxRichTextBuffer_EndLeftIndent(self._ptr))
+end
+
+function M:EndLineSpacing()
+    return _H.to_bool(C.wxRichTextBuffer_EndLineSpacing(self._ptr))
+end
+
+function M:EndListStyle()
+    return _H.to_bool(C.wxRichTextBuffer_EndListStyle(self._ptr))
+end
+
+function M:EndNumberedBullet()
+    return _H.to_bool(C.wxRichTextBuffer_EndNumberedBullet(self._ptr))
+end
+
+function M:EndParagraphSpacing()
+    return _H.to_bool(C.wxRichTextBuffer_EndParagraphSpacing(self._ptr))
+end
+
+function M:EndParagraphStyle()
+    return _H.to_bool(C.wxRichTextBuffer_EndParagraphStyle(self._ptr))
+end
+
+function M:EndRightIndent()
+    return _H.to_bool(C.wxRichTextBuffer_EndRightIndent(self._ptr))
+end
+
+function M:EndStandardBullet()
+    return _H.to_bool(C.wxRichTextBuffer_EndStandardBullet(self._ptr))
+end
+
+function M:EndSymbolBullet()
+    return _H.to_bool(C.wxRichTextBuffer_EndSymbolBullet(self._ptr))
+end
+
+function M:EndTextColour()
+    return _H.to_bool(C.wxRichTextBuffer_EndTextColour(self._ptr))
+end
+
+function M:EndURL()
+    return _H.to_bool(C.wxRichTextBuffer_EndURL(self._ptr))
+end
+
+function M:EndUnderline()
+    return _H.to_bool(C.wxRichTextBuffer_EndUnderline(self._ptr))
+end
+
+function M:EndAllStyles()
+    return _H.to_bool(C.wxRichTextBuffer_EndAllStyles(self._ptr))
+end
+
+function M:EndStyle()
+    return _H.to_bool(C.wxRichTextBuffer_EndStyle(self._ptr))
+end
+
+function M:ClearStyleStack()
+    C.wxRichTextBuffer_ClearStyleStack(self._ptr)
+end
+
+function M:GetStyleStackSize()
+    return C.wxRichTextBuffer_GetStyleStackSize(self._ptr)
+end
+
+function M:ClearEventHandlers()
+    C.wxRichTextBuffer_ClearEventHandlers(self._ptr)
+end
+
+function M:GetCommandProcessor()
+    return _H.wrap("wxcommandprocessor_gen", C.wxRichTextBuffer_GetCommandProcessor(self._ptr))
+end
+
+function M:GetScale()
+    return C.wxRichTextBuffer_GetScale(self._ptr)
+end
+
+function M:SetScale(scale)
+    C.wxRichTextBuffer_SetScale(self._ptr, scale)
+end
+
+function M:IsDirty()
+    return _H.to_bool(C.wxRichTextBuffer_IsDirty(self._ptr))
+end
+
+function M:IsModified()
+    return _H.to_bool(C.wxRichTextBuffer_IsModified(self._ptr))
+end
+
+function M:Modify(modify)
+    C.wxRichTextBuffer_Modify(self._ptr, _H.from_bool(modify))
+end
+
+function M:CanPasteFromClipboard()
+    return _H.to_bool(C.wxRichTextBuffer_CanPasteFromClipboard(self._ptr))
+end
+
+function M:PasteFromClipboard(position)
+    return _H.to_bool(C.wxRichTextBuffer_PasteFromClipboard(self._ptr, position))
+end
+
+function M.CleanUpDrawingHandlers()
+    C.wxRichTextBuffer_CleanUpDrawingHandlers()
+end
+
+function M.CleanUpFieldTypes()
+    C.wxRichTextBuffer_CleanUpFieldTypes()
+end
+
+function M.CleanUpHandlers()
+    C.wxRichTextBuffer_CleanUpHandlers()
+end
+
+function M.FindHandler(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.wrap("wxrichtextfilehandler_gen", C.wxRichTextBuffer_FindHandler(_ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.RemoveHandler(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxRichTextBuffer_RemoveHandler(_ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
+function M.InitStandardHandlers()
+    C.wxRichTextBuffer_InitStandardHandlers()
+end
+
+function M.GetBulletProportion()
+    return C.wxRichTextBuffer_GetBulletProportion()
+end
+
+function M.GetBulletRightMargin()
+    return C.wxRichTextBuffer_GetBulletRightMargin()
+end
+
+function M.SetBulletRightMargin(margin)
+    C.wxRichTextBuffer_SetBulletRightMargin(margin)
+end
+
+function M.GetFloatingLayoutMode()
+    return _H.to_bool(C.wxRichTextBuffer_GetFloatingLayoutMode())
+end
+
+function M.SetFloatingLayoutMode(mode)
+    C.wxRichTextBuffer_SetFloatingLayoutMode(_H.from_bool(mode))
+end
+
+function M.GetRenderer()
+    return C.wxRichTextBuffer_GetRenderer()
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

@@ -18,12 +18,31 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxIdleEvent_Create
+function M.Create()
+    local ptr = C.wxIdleEvent_Create()
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:MoreRequested()
     return _H.to_bool(C.wxIdleEvent_MoreRequested(self._ptr))
 end
 
 function M:RequestMore(needMore)
     C.wxIdleEvent_RequestMore(self._ptr, _H.from_bool(needMore))
+end
+
+function M.GetMode()
+    return C.wxIdleEvent_GetMode()
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxIdleEvent_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

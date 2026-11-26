@@ -88,4 +88,20 @@ function M:GetBestTabCtrlSize(window, pages, width, height)
     return C.wxAuiSimpleTabArt_GetBestTabCtrlSize(self._ptr, _H.ptr(window), _H.ptr(pages), width, height)
 end
 
+function M:GetNormalFont()
+    return _H.wrap("wxfont_gen", C.wxAuiSimpleTabArt_GetNormalFont(self._ptr), true)
+end
+
+function M:GetSelectedFont()
+    return _H.wrap("wxfont_gen", C.wxAuiSimpleTabArt_GetSelectedFont(self._ptr), true)
+end
+
+function M:UpdateColoursFromSystem()
+    C.wxAuiSimpleTabArt_UpdateColoursFromSystem(self._ptr)
+end
+
+function M:UpdateDpi()
+    C.wxAuiSimpleTabArt_UpdateDpi(self._ptr)
+end
+
 return M

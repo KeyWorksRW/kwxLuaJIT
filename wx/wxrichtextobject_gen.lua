@@ -104,6 +104,138 @@ function M:Show(show)
     C.wxRichTextObject_Show(self._ptr, _H.from_bool(show))
 end
 
+function M:Clone()
+    return _H.wrap("wxrichtextobject_gen", C.wxRichTextObject_Clone(self._ptr), true)
+end
+
+function M:GetBuffer()
+    return _H.wrap("wxrichtextbuffer_gen", C.wxRichTextObject_GetBuffer(self._ptr))
+end
+
+function M:GetDescent()
+    return C.wxRichTextObject_GetDescent(self._ptr)
+end
+
+function M:SetDescent(descent)
+    C.wxRichTextObject_SetDescent(self._ptr, descent)
+end
+
+function M:GetOwnRange()
+    return _H.wrap("wxrichtextrange_gen", C.wxRichTextObject_GetOwnRange(self._ptr))
+end
+
+function M:GetOwnRangeIfTopLevel()
+    return _H.wrap("wxrichtextrange_gen", C.wxRichTextObject_GetOwnRangeIfTopLevel(self._ptr), true)
+end
+
+function M.ConvertPixelsToTenthsMM(ppi, pixels, scale)
+    return C.wxRichTextObject_ConvertPixelsToTenthsMM(ppi, pixels, scale)
+end
+
+function M.ConvertTenthsMMToPixels(ppi, units, scale)
+    return C.wxRichTextObject_ConvertTenthsMMToPixels(ppi, units, scale)
+end
+
+function M:AcceptsFocus()
+    return _H.to_bool(C.wxRichTextObject_AcceptsFocus(self._ptr))
+end
+
+function M:CalculateRange(start, end_)
+    C.wxRichTextObject_CalculateRange(self._ptr, start, end_)
+end
+
+function M:CanEditProperties()
+    return _H.to_bool(C.wxRichTextObject_CanEditProperties(self._ptr))
+end
+
+function M:GetAbsolutePosition()
+    return _H.wrap("wxpoint_gen", C.wxRichTextObject_GetAbsolutePosition(self._ptr), true)
+end
+
+function M:GetBestSize()
+    return _H.wrap("wxsize_gen", C.wxRichTextObject_GetBestSize(self._ptr), true)
+end
+
+function M:GetBottomMargin()
+    return C.wxRichTextObject_GetBottomMargin(self._ptr)
+end
+
+function M:GetCachedSize()
+    return _H.wrap("wxsize_gen", C.wxRichTextObject_GetCachedSize(self._ptr), true)
+end
+
+function M:GetContainer()
+    return _H.wrap("wxrichtextparagraphlayoutbox_gen", C.wxRichTextObject_GetContainer(self._ptr))
+end
+
+function M:GetFloatDirection()
+    return C.wxRichTextObject_GetFloatDirection(self._ptr)
+end
+
+function M:GetLeftMargin()
+    return C.wxRichTextObject_GetLeftMargin(self._ptr)
+end
+
+function M:GetMaxSize()
+    return _H.wrap("wxsize_gen", C.wxRichTextObject_GetMaxSize(self._ptr), true)
+end
+
+function M:GetMinSize()
+    return _H.wrap("wxsize_gen", C.wxRichTextObject_GetMinSize(self._ptr), true)
+end
+
+function M:GetNaturalSize()
+    return _H.wrap("wxtextattrsize_gen", C.wxRichTextObject_GetNaturalSize(self._ptr), true)
+end
+
+function M:GetParentContainer()
+    return _H.wrap("wxrichtextparagraphlayoutbox_gen", C.wxRichTextObject_GetParentContainer(self._ptr))
+end
+
+function M:GetPropertiesMenuLabel()
+    return _H.cstr_to_str(C.wxRichTextObject_GetPropertiesMenuLabel(self._ptr))
+end
+
+function M:GetRightMargin()
+    return C.wxRichTextObject_GetRightMargin(self._ptr)
+end
+
+function M:GetTopMargin()
+    return C.wxRichTextObject_GetTopMargin(self._ptr)
+end
+
+function M:GetXMLNodeName()
+    return _H.wxs_to_str(C.wxRichTextObject_GetXMLNodeName(self._ptr))
+end
+
+function M:HandlesChildSelections()
+    return _H.to_bool(C.wxRichTextObject_HandlesChildSelections(self._ptr))
+end
+
+function M:IsAtomic()
+    return _H.to_bool(C.wxRichTextObject_IsAtomic(self._ptr))
+end
+
+function M:IsFloatable()
+    return _H.to_bool(C.wxRichTextObject_IsFloatable(self._ptr))
+end
+
+function M:IsFloating()
+    return _H.to_bool(C.wxRichTextObject_IsFloating(self._ptr))
+end
+
+function M:SetMargins(leftMargin, rightMargin, topMargin, bottomMargin)
+    C.wxRichTextObject_SetMargins(self._ptr, leftMargin, rightMargin, topMargin, bottomMargin)
+end
+
+function M:SetMarginsEx(margin)
+    C.wxRichTextObject_SetMarginsEx(self._ptr, margin)
+end
+
+function M:UsesParagraphAttributes()
+    return _H.to_bool(C.wxRichTextObject_UsesParagraphAttributes(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

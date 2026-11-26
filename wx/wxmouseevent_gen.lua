@@ -194,4 +194,92 @@ function M:ShiftDown()
     return _H.to_bool(C.wxMouseEvent_ShiftDown(self._ptr))
 end
 
+function M:GetPositionLong(x, y)
+    C.wxMouseEvent_GetPositionLong(self._ptr, x, y)
+end
+
+function M:CmdDown()
+    return _H.to_bool(C.wxMouseEvent_CmdDown(self._ptr))
+end
+
+function M:GetClickCount()
+    return C.wxMouseEvent_GetClickCount(self._ptr)
+end
+
+function M:GetColumnsPerAction()
+    return C.wxMouseEvent_GetColumnsPerAction(self._ptr)
+end
+
+function M:GetLinesPerAction()
+    return C.wxMouseEvent_GetLinesPerAction(self._ptr)
+end
+
+function M:GetMagnification()
+    return C.wxMouseEvent_GetMagnification(self._ptr)
+end
+
+function M:HasAnyModifiers()
+    return _H.to_bool(C.wxMouseEvent_HasAnyModifiers(self._ptr))
+end
+
+function M:HasModifiers()
+    return _H.to_bool(C.wxMouseEvent_HasModifiers(self._ptr))
+end
+
+function M:IsPageScroll()
+    return _H.to_bool(C.wxMouseEvent_IsPageScroll(self._ptr))
+end
+
+function M:IsSynthesized()
+    return _H.to_bool(C.wxMouseEvent_IsSynthesized(self._ptr))
+end
+
+function M:Magnify()
+    return _H.to_bool(C.wxMouseEvent_Magnify(self._ptr))
+end
+
+function M:RawControlDown()
+    return _H.to_bool(C.wxMouseEvent_RawControlDown(self._ptr))
+end
+
+function M:SetAltDown(down)
+    C.wxMouseEvent_SetAltDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetAux1Down(down)
+    C.wxMouseEvent_SetAux1Down(self._ptr, _H.from_bool(down))
+end
+
+function M:SetAux2Down(down)
+    C.wxMouseEvent_SetAux2Down(self._ptr, _H.from_bool(down))
+end
+
+function M:SetControlDown(down)
+    C.wxMouseEvent_SetControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetLeftDown(down)
+    C.wxMouseEvent_SetLeftDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMetaDown(down)
+    C.wxMouseEvent_SetMetaDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetMiddleDown(down)
+    C.wxMouseEvent_SetMiddleDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRawControlDown(down)
+    C.wxMouseEvent_SetRawControlDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetRightDown(down)
+    C.wxMouseEvent_SetRightDown(self._ptr, _H.from_bool(down))
+end
+
+function M:SetShiftDown(down)
+    C.wxMouseEvent_SetShiftDown(self._ptr, _H.from_bool(down))
+end
+
 return M

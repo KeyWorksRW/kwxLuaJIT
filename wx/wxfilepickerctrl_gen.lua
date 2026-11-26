@@ -31,6 +31,22 @@ function M.Create(parent, id, x, y, width, height, path, message, wildcard, styl
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:SetFocusIgnoringChildren()
+    C.wxFilePickerCtrl_SetFocusIgnoringChildren(self._ptr)
+end
+
+function M:GetEventType()
+    return C.wxFilePickerCtrl_GetEventType(self._ptr)
+end
+
+function M:GetTextCtrlValue()
+    return _H.cstr_to_str(C.wxFilePickerCtrl_GetTextCtrlValue(self._ptr))
+end
+
+function M:IsCwdToUpdate()
+    return _H.to_bool(C.wxFilePickerCtrl_IsCwdToUpdate(self._ptr))
+end
+
 function M:GetPath()
     return _H.wxs_to_str(C.wxFilePickerCtrl_GetPath(self._ptr))
 end

@@ -53,6 +53,14 @@ function M:SetType(typ)
     C.wxDataFormat_SetType(self._ptr, typ)
 end
 
+function M:GetFormatId()
+    return C.wxDataFormat_GetFormatId(self._ptr)
+end
+
+function M:IsStandard()
+    return _H.to_bool(C.wxDataFormat_IsStandard(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

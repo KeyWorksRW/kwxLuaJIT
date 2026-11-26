@@ -24,6 +24,18 @@ function M.Create(proportion)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:Centre()
+    C.wxSizerFlags_Centre(self._ptr)
+end
+
+function M:CentreHorizontal()
+    C.wxSizerFlags_CentreHorizontal(self._ptr)
+end
+
+function M:CentreVertical()
+    C.wxSizerFlags_CentreVertical(self._ptr)
+end
+
 function M:Proportion(proportion)
     C.wxSizerFlags_Proportion(self._ptr, proportion)
 end

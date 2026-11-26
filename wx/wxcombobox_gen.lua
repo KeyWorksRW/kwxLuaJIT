@@ -32,6 +32,10 @@ function M.Create(parent, id, text, left, top, width, height, n, str, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:IsTextEmpty()
+    return _H.to_bool(C.wxComboBox_IsTextEmpty(self._ptr))
+end
+
 function M:Append(item)
     local _ws_item = _H.wxs(item)
     C.wxComboBox_Append(self._ptr, _ws_item)

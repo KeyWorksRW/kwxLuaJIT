@@ -62,6 +62,13 @@ function M.CreateRGB(red, green, blue, alpha)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxColour_CreateUTF8
+function M.CreateUTF8(colourName)
+    local ptr = C.wxColour_CreateUTF8(colourName)
+    if ptr == nil then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetInt()
     return C.wxColour_GetInt(self._ptr)
 end
@@ -118,6 +125,66 @@ end
 
 function M.ValidName(name)
     return _H.to_bool(C.wxColour_ValidName(name))
+end
+
+function M:ChangeLightness(alpha)
+    return _H.wrap("wxcolour_gen", C.wxColour_ChangeLightness(self._ptr, alpha), true)
+end
+
+function M:GetRed()
+    return C.wxColour_GetRed(self._ptr)
+end
+
+function M:GetGreen()
+    return C.wxColour_GetGreen(self._ptr)
+end
+
+function M:GetBlue()
+    return C.wxColour_GetBlue(self._ptr)
+end
+
+function M:GetAlpha()
+    return C.wxColour_GetAlpha(self._ptr)
+end
+
+function M:GetLuminance()
+    return C.wxColour_GetLuminance(self._ptr)
+end
+
+function M:GetRGB()
+    return C.wxColour_GetRGB(self._ptr)
+end
+
+function M:GetRGBA()
+    return C.wxColour_GetRGBA(self._ptr)
+end
+
+function M:IsOpaque()
+    return _H.to_bool(C.wxColour_IsOpaque(self._ptr))
+end
+
+function M:IsTranslucent()
+    return _H.to_bool(C.wxColour_IsTranslucent(self._ptr))
+end
+
+function M:IsTransparent()
+    return _H.to_bool(C.wxColour_IsTransparent(self._ptr))
+end
+
+function M:IsSolid()
+    return _H.to_bool(C.wxColour_IsSolid(self._ptr))
+end
+
+function M:Ok()
+    return _H.to_bool(C.wxColour_Ok(self._ptr))
+end
+
+function M:MakeDisabledInPlace(brightness)
+    C.wxColour_MakeDisabledInPlace(self._ptr, brightness)
+end
+
+function M.AlphaBlend(foreground, background, alpha)
+    return C.wxColour_AlphaBlend(foreground, background, alpha)
 end
 
 --- Delete the underlying C++ object.

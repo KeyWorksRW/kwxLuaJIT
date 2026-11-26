@@ -79,4 +79,8 @@ function M:SetMetric(id, new_val)
     C.wxAuiDockArt_SetMetric(self._ptr, id, new_val)
 end
 
+function M:UpdateColoursFromSystem()
+    C.wxAuiDockArt_UpdateColoursFromSystem(self._ptr)
+end
+
 return M

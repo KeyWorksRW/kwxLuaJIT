@@ -25,6 +25,14 @@ function M.Create(win, beginHelp)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:EventLoop()
+    return _H.to_bool(C.wxContextHelp_EventLoop(self._ptr))
+end
+
+function M:SetStatus(status)
+    C.wxContextHelp_SetStatus(self._ptr, _H.from_bool(status))
+end
+
 function M:BeginContextHelp(win)
     return _H.to_bool(C.wxContextHelp_BeginContextHelp(self._ptr, _H.ptr(win)))
 end

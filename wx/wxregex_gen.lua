@@ -104,6 +104,24 @@ function M:ReplaceFirst(text, replacement)
     return _result
 end
 
+function M.QuoteMeta(str)
+    local _ws_str = _H.wxs(str)
+    local _result = _H.cstr_to_str(C.wxRegEx_QuoteMeta(_ws_str))
+    _H.wxs_free(_ws_str)
+    return _result
+end
+
+function M.ConvertFromBasic(basic_expr)
+    local _ws_basic_expr = _H.wxs(basic_expr)
+    local _result = _H.cstr_to_str(C.wxRegEx_ConvertFromBasic(_ws_basic_expr))
+    _H.wxs_free(_ws_basic_expr)
+    return _result
+end
+
+function M.GetLibraryVersionInfo()
+    return _H.wrap("wxversioninfo_gen", C.wxRegEx_GetLibraryVersionInfo(), true)
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

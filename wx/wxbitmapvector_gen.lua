@@ -33,7 +33,7 @@ function M:Add(item)
 end
 
 function M:Item(index)
-    return _H.wrap("wxbitmap_gen", C.wxBitmapVector_Item(self._ptr, index))
+    return _H.wrap("wxbitmap_gen", C.wxBitmapVector_Item(self._ptr, index), true)
 end
 
 --- Delete the underlying C++ object.

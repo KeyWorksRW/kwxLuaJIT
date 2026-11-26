@@ -53,6 +53,21 @@ function M:SetCustomColour(index, colour)
     C.wxColourData_SetCustomColour(self._ptr, index, _H.ptr(colour))
 end
 
+function M:FromString(str)
+    local _ws_str = _H.wxs(str)
+    local _result = _H.to_bool(C.wxColourData_FromString(self._ptr, _ws_str))
+    _H.wxs_free(_ws_str)
+    return _result
+end
+
+function M:ToString()
+    return _H.cstr_to_str(C.wxColourData_ToString(self._ptr))
+end
+
+function M:GetChooseAlpha()
+    return _H.to_bool(C.wxColourData_GetChooseAlpha(self._ptr))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then
