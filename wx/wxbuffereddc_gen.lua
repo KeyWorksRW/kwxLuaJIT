@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBufferedDC_CreateByDCAndSize
 function M.CreateByDCAndSize(dc, width, height, style)
     local ptr = C.wxBufferedDC_CreateByDCAndSize(_H.ptr(dc), width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBufferedDC_CreateByDCAndBitmap
 function M.CreateByDCAndBitmap(dc, bitmap, style)
     local ptr = C.wxBufferedDC_CreateByDCAndBitmap(_H.ptr(dc), _H.ptr(bitmap), style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

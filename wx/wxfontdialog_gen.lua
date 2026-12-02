@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFontDialog_Create
 function M.Create(parent, fnt)
     local ptr = C.wxFontDialog_Create(_H.ptr(parent), _H.ptr(fnt))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

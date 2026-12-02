@@ -16,7 +16,9 @@ function M.FromPtr(ptr, owned)
 end
 
 local _mixin_wxTextEntry = require("wxtextentry_gen")
-for _k, _v in pairs(_mixin_wxTextEntry) do if M[_k] == nil then M[_k] = _v end end
+-- rawget, not M[_k]: a mixin member outranks one reachable only through
+-- the parent chain.  Members defined below still outrank the mixin.
+for _k, _v in pairs(_mixin_wxTextEntry) do if rawget(M, _k) == nil then M[_k] = _v end end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
@@ -26,7 +28,7 @@ function M.Create(parent, id, text, left, top, width, height, style)
     local _ws_text = _H.wxs(text)
     local ptr = C.wxTextCtrl_Create(_H.ptr(parent), id, _ws_text, left, top, width, height, style)
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -29,7 +29,7 @@ function M.Create(url, input, action, curl)
     _H.wxs_free(_ws_input)
     _H.wxs_free(_ws_action)
     _H.wxs_free(_ws_curl)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -42,7 +42,7 @@ function M.CreateDefault(url, input, action)
     _H.wxs_free(_ws_url)
     _H.wxs_free(_ws_input)
     _H.wxs_free(_ws_action)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -23,7 +23,7 @@ function M.Create(parent, document_title, x, y, width, height, style)
     local _ws_document_title = _H.wxs(document_title)
     local ptr = C.wxPrintAbortDialog_Create(_H.ptr(parent), _ws_document_title, x, y, width, height, style)
     _H.wxs_free(_ws_document_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

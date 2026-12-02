@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGLContext_Create
 function M.Create(win, other)
     local ptr = C.wxGLContext_Create(_H.ptr(win), _H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGLContext_CreateFromNull
 function M.CreateFromNull(win)
     local ptr = C.wxGLContext_CreateFromNull(_H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

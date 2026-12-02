@@ -25,7 +25,7 @@ function M.Create(parent, id, label, url, x, y, width, height, style)
     local ptr = C.wxHyperlinkCtrl_Create(_H.ptr(parent), id, _ws_label, _ws_url, x, y, width, height, style)
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_url)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

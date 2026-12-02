@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDatePickerCtrlGeneric_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxDatePickerCtrlGeneric_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.Create(parent, id, date, x, y, width, height, style, validator, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxDatePickerCtrlGeneric_Create(_H.ptr(parent), id, _H.ptr(date), x, y, width, height, style, _H.ptr(validator), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

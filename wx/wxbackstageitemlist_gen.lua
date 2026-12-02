@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBackstageItemList_Create
 function M.Create(parent, id)
     local ptr = C.wxBackstageItemList_Create(_H.ptr(parent), id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBackstageItemList_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxBackstageItemList_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,28 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBrush_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxBrush_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBrush_CreateFromBitmap
 function M.CreateFromBitmap(bitmap)
     local ptr = C.wxBrush_CreateFromBitmap(_H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBrush_CreateFromColour
 function M.CreateFromColour(col, style)
     local ptr = C.wxBrush_CreateFromColour(_H.ptr(col), style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBrush_CreateFromStock
 function M.CreateFromStock(id)
     local ptr = C.wxBrush_CreateFromStock(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

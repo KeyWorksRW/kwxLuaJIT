@@ -23,7 +23,7 @@ function M.Create(parent, id, label, icon, x, y, width, height, style)
     local _ws_label = _H.wxs(label)
     local ptr = C.wxRibbonPanel_Create(_H.ptr(parent), id, _ws_label, _H.ptr(icon), x, y, width, height, style)
     _H.wxs_free(_ws_label)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,28 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGCDC_Create
 function M.Create(dc)
     local ptr = C.wxGCDC_Create(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGCDC_CreateFromMemory
 function M.CreateFromMemory(dc)
     local ptr = C.wxGCDC_CreateFromMemory(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGCDC_CreateFromPrinter
 function M.CreateFromPrinter(dc)
     local ptr = C.wxGCDC_CreateFromPrinter(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGCDC_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxGCDC_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

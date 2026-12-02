@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxColourDialogEvent_Create
 function M.Create(id, dialog, colour)
     local ptr = C.wxColourDialogEvent_Create(id, _H.ptr(dialog), _H.ptr(colour))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWindow_Create
 function M.Create(parent, id, x, y, width, height, style)
     local ptr = C.wxWindow_Create(_H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWindow_CreateWithBackgroundStyle
 function M.CreateWithBackgroundStyle(parent, id, x, y, width, height, style, backgroundStyle)
     local ptr = C.wxWindow_CreateWithBackgroundStyle(_H.ptr(parent), id, x, y, width, height, style, backgroundStyle)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -1096,6 +1096,16 @@ end
 
 function M:ScrollWindowRect(dx, dy, x, y, width, height)
     C.wxWindow_ScrollWindowRect(self._ptr, dx, dy, x, y, width, height)
+end
+
+--- SetOnDoGetBestClientSize is a hook setter of the kwxWindow subclass, not of the plain wxWindow this module creates.
+--- The C wxWindow_SetOnDoGetBestClientSize export casts its receiver to kwxWindow
+--- and writes members past the end of a plain wxWindow allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxwindow_gen").Create(nil)
+---     obj:SetOnDoGetBestClientSize(fn)
+function M:SetOnDoGetBestClientSize(pFunction)
+    error("SetOnDoGetBestClientSize is only available on the hook-carrying kwxWindow; create it with require(\"kwxwindow_gen\").Create(nil)")
 end
 
 function M:SetAcceleratorTable(accel)

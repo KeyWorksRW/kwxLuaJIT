@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxLogChain_Create
 function M.Create(logger)
     local ptr = C.wxLogChain_Create(_H.ptr(logger))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

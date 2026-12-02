@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxCondition_Create
 function M.Create(mutex)
     local ptr = C.wxCondition_Create(_H.ptr(mutex))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

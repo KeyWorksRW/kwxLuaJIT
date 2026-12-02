@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFindReplaceData_Create
 function M.Create(flags)
     local ptr = C.wxFindReplaceData_Create(flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFindReplaceData_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFindReplaceData_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

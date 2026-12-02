@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTextValidator_Create
 function M.Create(style, val)
     local ptr = C.wxTextValidator_Create(style, _H.ptr(val))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

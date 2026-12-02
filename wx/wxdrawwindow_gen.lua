@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDrawWindow_Create
 function M.Create(parent, id, left, top, width, height, style)
     local ptr = C.wxDrawWindow_Create(_H.ptr(parent), id, left, top, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

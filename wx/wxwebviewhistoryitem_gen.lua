@@ -24,7 +24,7 @@ function M.Create(url, title)
     local ptr = C.wxWebViewHistoryItem_Create(_ws_url, _ws_title)
     _H.wxs_free(_ws_url)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

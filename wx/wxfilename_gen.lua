@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileName_Create
 function M.Create()
     local ptr = C.wxFileName_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.CreateFromPath(full_path, format)
     local _ws_full_path = _H.wxs(full_path)
     local ptr = C.wxFileName_CreateFromPath(_ws_full_path, format)
     _H.wxs_free(_ws_full_path)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -40,7 +40,7 @@ function M.CreateWithName(path, name, format)
     local ptr = C.wxFileName_CreateWithName(_ws_path, _ws_name, format)
     _H.wxs_free(_ws_path)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -53,7 +53,7 @@ function M.CreateWithExt(path, name, ext, format)
     _H.wxs_free(_ws_path)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_ext)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -68,7 +68,7 @@ function M.CreateFull(volume, path, name, ext, format)
     _H.wxs_free(_ws_path)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_ext)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

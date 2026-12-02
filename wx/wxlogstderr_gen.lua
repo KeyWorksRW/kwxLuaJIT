@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxLogStderr_Create
 function M.Create()
     local ptr = C.wxLogStderr_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxLogStderr_CreateStdOut
 function M.CreateStdOut()
     local ptr = C.wxLogStderr_CreateStdOut()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

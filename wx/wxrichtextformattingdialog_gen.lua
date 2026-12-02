@@ -23,7 +23,7 @@ function M.Create(flags, parent, title, id, x, y, w, h, style)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxRichTextFormattingDialog_Create(flags, _H.ptr(parent), _ws_title, id, x, y, w, h, style)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPrintDialogData_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPrintDialogData_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPrintDialogData_CreateFromData
 function M.CreateFromData(printData)
     local ptr = C.wxPrintDialogData_CreateFromData(_H.ptr(printData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

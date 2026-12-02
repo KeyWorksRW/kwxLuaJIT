@@ -23,7 +23,7 @@ function M.Create(text)
     local _ws_text = _H.wxs(text)
     local ptr = C.TextDataObject_Create(_ws_text)
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -34,16 +34,6 @@ end
 function M:SetText(text)
     local _ws_text = _H.wxs(text)
     C.wxTextDataObject_SetText(self._ptr, _ws_text)
-    _H.wxs_free(_ws_text)
-end
-
-function M:GetText()
-    return _H.wxs_to_str(C.TextDataObject_GetText(self._ptr))
-end
-
-function M:SetText(text)
-    local _ws_text = _H.wxs(text)
-    C.TextDataObject_SetText(self._ptr, _ws_text)
     _H.wxs_free(_ws_text)
 end
 

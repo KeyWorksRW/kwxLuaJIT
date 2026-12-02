@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFontPickerEvent_Create
 function M.Create(generator, id, font)
     local ptr = C.wxFontPickerEvent_Create(_H.ptr(generator), id, _H.ptr(font))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

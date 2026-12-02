@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPopupWindow_Create
 function M.Create(parent, flags)
     local ptr = C.wxPopupWindow_Create(_H.ptr(parent), flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

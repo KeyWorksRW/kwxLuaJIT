@@ -27,7 +27,7 @@ function M.Create(pObject, url, input, action)
     _H.wxs_free(_ws_url)
     _H.wxs_free(_ws_input)
     _H.wxs_free(_ws_action)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTimer_Create
 function M.Create(parent, id)
     local ptr = C.wxTimer_Create(_H.ptr(parent), id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -61,8 +61,14 @@ function M:Stop()
     C.wxTimer_Stop(self._ptr)
 end
 
+--- SetOnNotify is a hook setter of the kwxTimer subclass, not of the plain wxTimer this module creates.
+--- The C wxTimer_SetOnNotify export casts its receiver to kwxTimer
+--- and writes members past the end of a plain wxTimer allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxtimer_gen").Create(nil)
+---     obj:SetOnNotify(fn)
 function M:SetOnNotify(pFunction)
-    C.wxTimer_SetOnNotify(self._ptr, _H.ptr(pFunction))
+    error("SetOnNotify is only available on the hook-carrying kwxTimer; create it with require(\"kwxtimer_gen\").Create(nil)")
 end
 
 --- Delete the underlying C++ object.

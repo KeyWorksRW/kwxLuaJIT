@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHtmlWidgetCell_Create
 function M.Create(wnd, width)
     local ptr = C.wxHtmlWidgetCell_Create(_H.ptr(wnd), width)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridBagSizer_Create
 function M.Create(vgap, hgap)
     local ptr = C.wxGridBagSizer_Create(vgap, hgap)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

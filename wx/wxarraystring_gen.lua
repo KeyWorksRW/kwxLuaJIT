@@ -21,28 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxArrayString_Create
 function M.Create()
     local ptr = C.wxArrayString_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxArrayString_CreateFromStrings
 function M.CreateFromStrings(count, strings)
     local ptr = C.wxArrayString_CreateFromStrings(count, strings)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxArrayString_CreateFromArray
 function M.CreateFromArray(arg)
     local ptr = C.wxArrayString_CreateFromArray(arg)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxArrayString_CreateCount
 function M.CreateCount(count)
     local ptr = C.wxArrayString_CreateCount(count)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

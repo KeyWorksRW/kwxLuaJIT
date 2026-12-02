@@ -21,21 +21,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMemoryDC_Create
 function M.Create()
     local ptr = C.wxMemoryDC_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMemoryDC_CreateCompatible
 function M.CreateCompatible(dc)
     local ptr = C.wxMemoryDC_CreateCompatible(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMemoryDC_CreateWithBitmap
 function M.CreateWithBitmap(bitmap)
     local ptr = C.wxMemoryDC_CreateWithBitmap(_H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

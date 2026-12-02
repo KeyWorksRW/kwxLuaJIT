@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxValidator_Create
 function M.Create()
     local ptr = C.wxValidator_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -53,20 +53,44 @@ function M:Validate(parent)
     return _H.to_bool(C.wxValidator_Validate(self._ptr, _H.ptr(parent)))
 end
 
+--- SetOnClone is a hook setter of the kwxValidator subclass, not of the plain wxValidator this module creates.
+--- The C wxValidator_SetOnClone export casts its receiver to kwxValidator
+--- and writes members past the end of a plain wxValidator allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxvalidator_gen").Create(nil)
+---     obj:SetOnClone(fn)
 function M:SetOnClone(pFunction)
-    C.wxValidator_SetOnClone(self._ptr, _H.ptr(pFunction))
+    error("SetOnClone is only available on the hook-carrying kwxValidator; create it with require(\"kwxvalidator_gen\").Create(nil)")
 end
 
+--- SetOnValidate is a hook setter of the kwxValidator subclass, not of the plain wxValidator this module creates.
+--- The C wxValidator_SetOnValidate export casts its receiver to kwxValidator
+--- and writes members past the end of a plain wxValidator allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxvalidator_gen").Create(nil)
+---     obj:SetOnValidate(fn)
 function M:SetOnValidate(pFunction)
-    C.wxValidator_SetOnValidate(self._ptr, _H.ptr(pFunction))
+    error("SetOnValidate is only available on the hook-carrying kwxValidator; create it with require(\"kwxvalidator_gen\").Create(nil)")
 end
 
+--- SetOnTransferFromWindow is a hook setter of the kwxValidator subclass, not of the plain wxValidator this module creates.
+--- The C wxValidator_SetOnTransferFromWindow export casts its receiver to kwxValidator
+--- and writes members past the end of a plain wxValidator allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxvalidator_gen").Create(nil)
+---     obj:SetOnTransferFromWindow(fn)
 function M:SetOnTransferFromWindow(pFunction)
-    C.wxValidator_SetOnTransferFromWindow(self._ptr, _H.ptr(pFunction))
+    error("SetOnTransferFromWindow is only available on the hook-carrying kwxValidator; create it with require(\"kwxvalidator_gen\").Create(nil)")
 end
 
+--- SetOnTransferToWindow is a hook setter of the kwxValidator subclass, not of the plain wxValidator this module creates.
+--- The C wxValidator_SetOnTransferToWindow export casts its receiver to kwxValidator
+--- and writes members past the end of a plain wxValidator allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxvalidator_gen").Create(nil)
+---     obj:SetOnTransferToWindow(fn)
 function M:SetOnTransferToWindow(pFunction)
-    C.wxValidator_SetOnTransferToWindow(self._ptr, _H.ptr(pFunction))
+    error("SetOnTransferToWindow is only available on the hook-carrying kwxValidator; create it with require(\"kwxvalidator_gen\").Create(nil)")
 end
 
 --- Delete the underlying C++ object.

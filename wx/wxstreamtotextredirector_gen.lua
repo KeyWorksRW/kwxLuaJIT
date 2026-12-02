@@ -20,8 +20,12 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStreamToTextRedirector_Create
 function M.Create(textctrl)
     local ptr = C.wxStreamToTextRedirector_Create(_H.ptr(textctrl))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:WriteString(buffer, len)
+    C.wxStreamToTextRedirector_WriteString(self._ptr, buffer, len)
 end
 
 --- Delete the underlying C++ object.

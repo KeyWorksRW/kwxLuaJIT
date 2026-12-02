@@ -23,14 +23,14 @@ function M.Create(parent, id, title, x, y, width, height, style)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxPropertySheetDialog_Create(_H.ptr(parent), id, _ws_title, x, y, width, height, style)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPropertySheetDialog_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPropertySheetDialog_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -24,14 +24,14 @@ function M.Create(pObject, name, path)
     local ptr = C.wxSingleInstanceChecker_Create(_H.ptr(pObject), _ws_name, _ws_path)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_path)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSingleInstanceChecker_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxSingleInstanceChecker_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

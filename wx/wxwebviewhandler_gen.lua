@@ -22,7 +22,7 @@ function M.Create(scheme)
     local _ws_scheme = _H.wxs(scheme)
     local ptr = C.wxWebViewHandler_Create(_ws_scheme)
     _H.wxs_free(_ws_scheme)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

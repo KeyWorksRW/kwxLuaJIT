@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxToolBar_Create
 function M.Create(parent, id, left, top, width, height, style)
     local ptr = C.wxToolBar_Create(_H.ptr(parent), id, left, top, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -75,8 +75,11 @@ function M:OnMouseEnter(toolid)
     C.wxToolBar_OnMouseEnter(self._ptr, toolid)
 end
 
-function M:AddControl(ctrl)
-    return _H.to_bool(C.wxToolBar_AddControl(self._ptr, _H.ptr(ctrl)))
+function M:AddControl(ctrl, label)
+    local _ws_label = _H.wxs(label)
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddControl(self._ptr, _H.ptr(ctrl), _ws_label))
+    _H.wxs_free(_ws_label)
+    return _result
 end
 
 function M:AddSeparator()
@@ -94,8 +97,23 @@ function M:AddTool(toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp
     return _result
 end
 
+function M:AddToolBundle(toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp, data)
+    local _ws_label = _H.wxs(label)
+    local _ws_shortHelp = _H.wxs(shortHelp)
+    local _ws_longHelp = _H.wxs(longHelp)
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddToolBundle(self._ptr, toolid, _ws_label, _H.ptr(bitmap), _H.ptr(bmpDisabled), kind, _ws_shortHelp, _ws_longHelp, _H.ptr(data)))
+    _H.wxs_free(_ws_label)
+    _H.wxs_free(_ws_shortHelp)
+    _H.wxs_free(_ws_longHelp)
+    return _result
+end
+
 function M:DeleteTool(id)
     return _H.to_bool(C.wxToolBar_DeleteTool(self._ptr, id))
+end
+
+function M:DeleteDetachedTool(tool)
+    C.wxToolBar_DeleteDetachedTool(self._ptr, _H.ptr(tool))
 end
 
 function M:DeleteToolByPos(pos)
@@ -156,6 +174,10 @@ end
 
 function M:RemoveTool(id)
     return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_RemoveTool(self._ptr, id))
+end
+
+function M:AddDetachedTool(tool)
+    return _H.wrap("wxtoolbartoolbase_gen", C.wxToolBar_AddDetachedTool(self._ptr, _H.ptr(tool)))
 end
 
 function M:SetMargins(x, y)

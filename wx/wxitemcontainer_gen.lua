@@ -110,6 +110,14 @@ function M:AppendItems(count, items)
     return C.wxItemContainer_AppendItems(self._ptr, count, _H.ptr(items))
 end
 
+function M:AppendItemsWithData(count, items, data)
+    return C.wxItemContainer_AppendItemsWithData(self._ptr, count, _H.ptr(items), _H.ptr(data))
+end
+
+function M:AppendItemsWithClientObject(count, items, clientObjects)
+    return C.wxItemContainer_AppendItemsWithClientObject(self._ptr, count, _H.ptr(items), _H.ptr(clientObjects))
+end
+
 function M:Insert(item, pos)
     local _ws_item = _H.wxs(item)
     local _result = C.wxItemContainer_Insert(self._ptr, _ws_item, pos)
@@ -121,8 +129,16 @@ function M:InsertItems(count, items, pos)
     return C.wxItemContainer_InsertItems(self._ptr, count, _H.ptr(items), pos)
 end
 
+function M:InsertStrings(count, items, pos)
+    C.wxItemContainer_InsertStrings(self._ptr, count, items, pos)
+end
+
 function M:Set(count, items)
     C.wxItemContainer_Set(self._ptr, count, _H.ptr(items))
+end
+
+function M:SetStrings(count, items)
+    C.wxItemContainer_SetStrings(self._ptr, count, items)
 end
 
 function M:Clear()

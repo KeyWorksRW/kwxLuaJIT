@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSemaphore_Create
 function M.Create(initial, maxCount)
     local ptr = C.wxSemaphore_Create(initial, maxCount)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

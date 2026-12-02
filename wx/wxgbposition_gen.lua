@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGBPosition_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxGBPosition_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGBPosition_Create
 function M.Create(row, col)
     local ptr = C.wxGBPosition_Create(row, col)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

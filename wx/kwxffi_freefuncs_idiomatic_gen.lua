@@ -610,6 +610,10 @@ function M.wxCheckCast(obj, class_info)
     return C.wxCheckCast(_H.ptr(obj), _H.ptr(class_info))
 end
 
+function M.wxDynamicCast(obj, class_name)
+    return _H.wrap("wxobject_gen", C.wxDynamicCast(_H.ptr(obj), class_name))
+end
+
 function M.wxGetApp()
     return C.wxGetApp()
 end
@@ -903,11 +907,11 @@ function M.wxIslower(character)
 end
 
 function M.wxMakeFloatingPointValidator(value, style)
-    return C.wxMakeFloatingPointValidator(value, style)
+    return _H.wrap("wxvalidator_gen", C.wxMakeFloatingPointValidator(value, style), true)
 end
 
 function M.wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
-    return C.wxMakeFloatingPointValidatorWithPrecision(precision, value, style)
+    return _H.wrap("wxvalidator_gen", C.wxMakeFloatingPointValidatorWithPrecision(precision, value, style), true)
 end
 
 function M.wxFloatingPointValidator_SetPrecision(validator, precision)
@@ -940,6 +944,18 @@ end
 
 function M.wxFloatingPointValidator_SetRange(validator, min, max)
     C.wxFloatingPointValidator_SetRange(_H.ptr(validator), min, max)
+end
+
+function M.wxFloatingPointValidatorFloat_Create(value, style)
+    return _H.wrap("wxvalidator_gen", C.wxFloatingPointValidatorFloat_Create(value, style), true)
+end
+
+function M.wxFloatingPointValidatorFloat_SetPrecision(validator, precision)
+    C.wxFloatingPointValidatorFloat_SetPrecision(_H.ptr(validator), precision)
+end
+
+function M.wxFloatingPointValidatorFloat_SetFactor(validator, factor)
+    C.wxFloatingPointValidatorFloat_SetFactor(_H.ptr(validator), factor)
 end
 
 function M.wxMutexGuiEnter()

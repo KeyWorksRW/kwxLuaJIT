@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTaskBarIconEvent_Create
 function M.Create(event_type, task_bar_icon)
     local ptr = C.wxTaskBarIconEvent_Create(event_type, _H.ptr(task_bar_icon))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

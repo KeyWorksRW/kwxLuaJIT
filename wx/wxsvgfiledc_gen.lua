@@ -23,7 +23,7 @@ function M.Create(fileName)
     local _ws_fileName = _H.wxs(fileName)
     local ptr = C.wxSVGFileDC_Create(_ws_fileName)
     _H.wxs_free(_ws_fileName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +32,7 @@ function M.CreateWithSize(fileName, width, height)
     local _ws_fileName = _H.wxs(fileName)
     local ptr = C.wxSVGFileDC_CreateWithSize(_ws_fileName, width, height)
     _H.wxs_free(_ws_fileName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -41,7 +41,7 @@ function M.CreateWithSizeAndResolution(fileName, width, height, a_dpi)
     local _ws_fileName = _H.wxs(fileName)
     local ptr = C.wxSVGFileDC_CreateWithSizeAndResolution(_ws_fileName, width, height, a_dpi)
     _H.wxs_free(_ws_fileName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -52,7 +52,7 @@ function M.CreateWithTitle(fileName, title)
     local ptr = C.wxSVGFileDC_CreateWithTitle(_ws_fileName, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -63,7 +63,7 @@ function M.CreateWithSizeAndTitle(fileName, width, height, title)
     local ptr = C.wxSVGFileDC_CreateWithSizeAndTitle(_ws_fileName, width, height, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -74,14 +74,14 @@ function M.CreateWithSizeResolutionAndTitle(fileName, width, height, a_dpi, titl
     local ptr = C.wxSVGFileDC_CreateWithSizeResolutionAndTitle(_ws_fileName, width, height, a_dpi, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSVGFileDC_CreateFromSize
 function M.CreateFromSize(width, height)
     local ptr = C.wxSVGFileDC_CreateFromSize(width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -92,7 +92,7 @@ function M.CreateFromSizeWithFileAndTitle(width, height, fileName, title)
     local ptr = C.wxSVGFileDC_CreateFromSizeWithFileAndTitle(width, height, _ws_fileName, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -103,7 +103,7 @@ function M.CreateFromSizeWithFileTitleAndResolution(width, height, fileName, tit
     local ptr = C.wxSVGFileDC_CreateFromSizeWithFileTitleAndResolution(width, height, _ws_fileName, _ws_title, a_dpi)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

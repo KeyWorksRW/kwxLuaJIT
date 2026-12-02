@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxNativePixelData_Create
 function M.Create(bitmap)
     local ptr = C.kwxNativePixelData_Create(_H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: kwxNativePixelData_CreateRect
 function M.CreateRect(bitmap, x, y, width, height)
     local ptr = C.kwxNativePixelData_CreateRect(_H.ptr(bitmap), x, y, width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

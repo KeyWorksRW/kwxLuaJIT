@@ -21,21 +21,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRichTextAttr_Create
 function M.Create()
     local ptr = C.wxRichTextAttr_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRichTextAttr_CreateFromTextAttr
 function M.CreateFromTextAttr(attr)
     local ptr = C.wxRichTextAttr_CreateFromTextAttr(_H.ptr(attr))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRichTextAttr_CreateCopy
 function M.CreateCopy(attr)
     local ptr = C.wxRichTextAttr_CreateCopy(_H.ptr(attr))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

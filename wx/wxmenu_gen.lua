@@ -18,19 +18,28 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxMenu_New
+function M.New(title, style)
+    local _ws_title = _H.wxs(title)
+    local ptr = C.wxMenu_New(_ws_title, style)
+    _H.wxs_free(_ws_title)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxMenu_Create
 function M.Create(title, style)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxMenu_Create(_ws_title, style)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMenu_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxMenu_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -101,13 +110,6 @@ end
 
 function M:SendEvent(itemid, checked)
     return _H.to_bool(C.wxMenu_SendEvent(self._ptr, itemid, checked))
-end
-
-function M.New(title, style)
-    local _ws_title = _H.wxs(title)
-    local _result = _H.wrap("wxmenu_gen", C.wxMenu_New(_ws_title, style), true)
-    _H.wxs_free(_ws_title)
-    return _result
 end
 
 function M:Append(id, text, help, isCheckable)

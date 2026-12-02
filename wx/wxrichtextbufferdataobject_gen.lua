@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRichTextBufferDataObject_Create
 function M.Create(richTextBuffer)
     local ptr = C.wxRichTextBufferDataObject_Create(_H.ptr(richTextBuffer))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

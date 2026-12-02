@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStringTokenizer_Create
 function M.Create()
     local ptr = C.wxStringTokenizer_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,14 +32,14 @@ function M.CreateFor(str, delimiters, mode)
     local ptr = C.wxStringTokenizer_CreateFor(_ws_str, _ws_delimiters, mode)
     _H.wxs_free(_ws_str)
     _H.wxs_free(_ws_delimiters)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxStringTokenizer_CreateFromTokenizer
 function M.CreateFromTokenizer(src)
     local ptr = C.wxStringTokenizer_CreateFromTokenizer(_H.ptr(src))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -50,7 +50,7 @@ function M.CreateRetDelims(to_tokenize, delims, ret_delim)
     local ptr = C.wxStringTokenizer_CreateRetDelims(_ws_to_tokenize, _ws_delims, _H.from_bool(ret_delim))
     _H.wxs_free(_ws_to_tokenize)
     _H.wxs_free(_ws_delims)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

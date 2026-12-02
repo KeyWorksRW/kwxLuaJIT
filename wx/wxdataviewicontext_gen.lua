@@ -23,14 +23,14 @@ function M.Create(text, icon)
     local _ws_text = _H.wxs(text)
     local ptr = C.wxDataViewIconText_Create(_ws_text, _H.ptr(icon))
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDataViewIconText_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxDataViewIconText_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAutomationObject_CreateDefault
 function M.CreateDefault(dispatchPtr)
     local ptr = C.wxAutomationObject_CreateDefault(_H.ptr(dispatchPtr))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

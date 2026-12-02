@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMask_Create
 function M.Create(bitmap)
     local ptr = C.wxMask_Create(_H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMask_CreateColoured
 function M.CreateColoured(bitmap, colour)
     local ptr = C.wxMask_CreateColoured(_H.ptr(bitmap), _H.ptr(colour))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

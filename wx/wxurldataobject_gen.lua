@@ -23,14 +23,14 @@ function M.Create(url)
     local _ws_url = _H.wxs(url)
     local ptr = C.wxURLDataObject_Create(_ws_url)
     _H.wxs_free(_ws_url)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxURLDataObject_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxURLDataObject_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -16,7 +16,9 @@ function M.FromPtr(ptr, owned)
 end
 
 local _mixin_wxComboPopup = require("wxcombopopup_gen")
-for _k, _v in pairs(_mixin_wxComboPopup) do if M[_k] == nil then M[_k] = _v end end
+-- rawget, not M[_k]: a mixin member outranks one reachable only through
+-- the parent chain.  Members defined below still outrank the mixin.
+for _k, _v in pairs(_mixin_wxComboPopup) do if rawget(M, _k) == nil then M[_k] = _v end end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
@@ -24,14 +26,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTreeCtrl_Create2
 function M.Create2(parent, id, x, y, width, height, style)
     local ptr = C.wxTreeCtrl_Create2(_H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTreeCtrl_Create
 function M.Create(pObject, compareFunc, parent, id, left, top, width, height, style)
     local ptr = C.wxTreeCtrl_Create(_H.ptr(pObject), _H.ptr(compareFunc), _H.ptr(parent), id, left, top, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

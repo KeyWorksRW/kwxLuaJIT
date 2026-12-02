@@ -20,49 +20,49 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTimeSpan_Create
 function M.Create(hours, minutes)
     local ptr = C.wxTimeSpan_Create(hours, minutes)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromHours
 function M.CreateFromHours(hours)
     local ptr = C.wxTimeSpan_CreateFromHours(hours)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromMinutes
 function M.CreateFromMinutes(minutes)
     local ptr = C.wxTimeSpan_CreateFromMinutes(minutes)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromSeconds
 function M.CreateFromSeconds(seconds)
     local ptr = C.wxTimeSpan_CreateFromSeconds(seconds)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromMilliseconds
 function M.CreateFromMilliseconds(milliseconds)
     local ptr = C.wxTimeSpan_CreateFromMilliseconds(milliseconds)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromDays
 function M.CreateFromDays(days)
     local ptr = C.wxTimeSpan_CreateFromDays(days)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTimeSpan_CreateFromWeeks
 function M.CreateFromWeeks(weeks)
     local ptr = C.wxTimeSpan_CreateFromWeeks(weeks)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

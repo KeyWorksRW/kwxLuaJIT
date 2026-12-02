@@ -21,21 +21,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSizerItem_Create
 function M.Create(width, height, option, flag, border, userData)
     local ptr = C.wxSizerItem_Create(width, height, option, flag, border, _H.ptr(userData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSizerItem_CreateInSizer
 function M.CreateInSizer(sizer, option, flag, border, userData)
     local ptr = C.wxSizerItem_CreateInSizer(_H.ptr(sizer), option, flag, border, _H.ptr(userData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSizerItem_CreateInWindow
 function M.CreateInWindow(window, option, flag, border, userData)
     local ptr = C.wxSizerItem_CreateInWindow(_H.ptr(window), option, flag, border, _H.ptr(userData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

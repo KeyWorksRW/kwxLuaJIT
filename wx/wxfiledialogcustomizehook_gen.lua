@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileDialogCustomizeHook_Create
 function M.Create(pObject, add_custom_controls_func, update_custom_controls_func, transfer_data_func)
     local ptr = C.wxFileDialogCustomizeHook_Create(_H.ptr(pObject), _H.ptr(add_custom_controls_func), _H.ptr(update_custom_controls_func), _H.ptr(transfer_data_func))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

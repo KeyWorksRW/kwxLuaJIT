@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxClosure_Create
 function M.Create(fun, data)
     local ptr = C.wxClosure_Create(fun, _H.ptr(data))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

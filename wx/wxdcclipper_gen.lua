@@ -20,21 +20,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDCClipper_Create
 function M.Create(dc, x, y, width, height)
     local ptr = C.wxDCClipper_Create(_H.ptr(dc), x, y, width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDCClipper_CreateFromRect
 function M.CreateFromRect(dc, rect)
     local ptr = C.wxDCClipper_CreateFromRect(_H.ptr(dc), _H.ptr(rect))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDCClipper_CreateFromRegion
 function M.CreateFromRegion(dc, region)
     local ptr = C.wxDCClipper_CreateFromRegion(_H.ptr(dc), _H.ptr(region))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

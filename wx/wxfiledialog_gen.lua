@@ -29,7 +29,7 @@ function M.Create(parent, message, directory, files, weekday, left, top, style, 
     _H.wxs_free(_ws_directory)
     _H.wxs_free(_ws_files)
     _H.wxs_free(_ws_weekday)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

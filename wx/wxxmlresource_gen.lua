@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxXmlResource_Create
 function M.Create(flags)
     local ptr = C.wxXmlResource_Create(flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateFromFile(filemask, flags)
     local _ws_filemask = _H.wxs(filemask)
     local ptr = C.wxXmlResource_CreateFromFile(_ws_filemask, flags)
     _H.wxs_free(_ws_filemask)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

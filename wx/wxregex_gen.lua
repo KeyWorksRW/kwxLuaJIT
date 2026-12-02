@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRegEx_Create
 function M.Create()
     local ptr = C.wxRegEx_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.CreateCompiled(pattern, flags)
     local _ws_pattern = _H.wxs(pattern)
     local ptr = C.wxRegEx_CreateCompiled(_ws_pattern, flags)
     _H.wxs_free(_ws_pattern)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

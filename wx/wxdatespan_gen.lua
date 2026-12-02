@@ -20,35 +20,35 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDateSpan_Create
 function M.Create(years, months)
     local ptr = C.wxDateSpan_Create(years, months)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateSpan_CreateFromYears
 function M.CreateFromYears(years)
     local ptr = C.wxDateSpan_CreateFromYears(years)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateSpan_CreateFromMonths
 function M.CreateFromMonths(months)
     local ptr = C.wxDateSpan_CreateFromMonths(months)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateSpan_CreateFromWeeks
 function M.CreateFromWeeks(weeks)
     local ptr = C.wxDateSpan_CreateFromWeeks(weeks)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateSpan_CreateFromDays
 function M.CreateFromDays(days)
     local ptr = C.wxDateSpan_CreateFromDays(days)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

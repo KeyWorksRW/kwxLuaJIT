@@ -21,70 +21,77 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGenericValidator_CreateInt
 function M.CreateInt(value)
     local ptr = C.wxGenericValidator_CreateInt(value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateBool
 function M.CreateBool(value)
     local ptr = C.wxGenericValidator_CreateBool(value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxGenericValidator_CreateBoolPointer
+function M.CreateBoolPointer(value)
+    local ptr = C.wxGenericValidator_CreateBoolPointer(_H.ptr(value))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateString
 function M.CreateString(value)
     local ptr = C.wxGenericValidator_CreateString(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateArrayInt
 function M.CreateArrayInt(value)
     local ptr = C.wxGenericValidator_CreateArrayInt(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateDateTime
 function M.CreateDateTime(value)
     local ptr = C.wxGenericValidator_CreateDateTime(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateFileName
 function M.CreateFileName(value)
     local ptr = C.wxGenericValidator_CreateFileName(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateFloat
 function M.CreateFloat(value)
     local ptr = C.wxGenericValidator_CreateFloat(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateDouble
 function M.CreateDouble(value)
     local ptr = C.wxGenericValidator_CreateDouble(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateColour
 function M.CreateColour(value)
     local ptr = C.wxGenericValidator_CreateColour(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGenericValidator_CreateCheckBoxState
 function M.CreateCheckBoxState(value)
     local ptr = C.wxGenericValidator_CreateCheckBoxState(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

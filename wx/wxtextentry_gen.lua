@@ -214,4 +214,8 @@ function M:AutoCompleteCompleter(completer)
     return _H.to_bool(C.wxTextEntry_AutoCompleteCompleter(self._ptr, _H.ptr(completer)))
 end
 
+function M:SetCompleter(completer)
+    C.wxTextEntry_SetCompleter(self._ptr, _H.ptr(completer))
+end
+
 return M

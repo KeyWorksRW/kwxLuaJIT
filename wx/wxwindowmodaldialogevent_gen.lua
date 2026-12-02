@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWindowModalDialogEvent_Create
 function M.Create(id, dialog)
     local ptr = C.wxWindowModalDialogEvent_Create(id, _H.ptr(dialog))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

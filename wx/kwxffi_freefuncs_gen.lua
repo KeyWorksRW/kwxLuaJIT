@@ -117,6 +117,7 @@ ffi.cdef[[
     void LogTrace(void* mask, void* message);
     void* wxCheckDynamicCast(void* obj, void* class_info);
     void* wxCheckCast(void* obj, void* class_info);
+    void* wxDynamicCast(void* obj, const char* class_name);
     void* wxGetApp();
     void wxInitAllImageHandlers();
     void wxUnusedVar(void* value);
@@ -179,6 +180,9 @@ ffi.cdef[[
     void wxFloatingPointValidator_SetMax(void* validator, double max);
     double wxFloatingPointValidator_GetMax(void* validator);
     void wxFloatingPointValidator_SetRange(void* validator, double min, double max);
+    void* wxFloatingPointValidatorFloat_Create(void* value, int style);
+    void wxFloatingPointValidatorFloat_SetPrecision(void* validator, int precision);
+    void wxFloatingPointValidatorFloat_SetFactor(void* validator, double factor);
     void wxMutexGuiEnter();
     void wxMutexGuiLeave();
     int wxPlatformIs(int platform);

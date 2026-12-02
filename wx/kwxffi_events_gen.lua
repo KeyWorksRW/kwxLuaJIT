@@ -389,6 +389,7 @@ ffi.cdef[[
     int exp_wxEVT_TREE_STATE_IMAGE_CLICK();
     int exp_wxEVT_TWO_FINGER_TAP();
     int exp_wxEVT_UPDATE_UI();
+    int exp_wxEVT_UPDATE_UI_RANGE();
     int exp_wxEVT_USER_FIRST();
     int exp_wxEVT_VLBOX();
     int exp_wxEVT_WEBREQUEST_DATA();
@@ -421,6 +422,8 @@ ffi.cdef[[
 local C = ffi.C
 
 local _wstring = {}
+
+local _borrowed_wstring = {}
 
 -- Event identifiers exported through EVT_* accessors.  Each name resolves through its C accessor on first use and is cached in the
 -- table.
@@ -812,6 +815,7 @@ local _symbols = {
     EVT_TREE_STATE_IMAGE_CLICK = "exp_wxEVT_TREE_STATE_IMAGE_CLICK",
     EVT_TWO_FINGER_TAP = "exp_wxEVT_TWO_FINGER_TAP",
     EVT_UPDATE_UI = "exp_wxEVT_UPDATE_UI",
+    EVT_UPDATE_UI_RANGE = "exp_wxEVT_UPDATE_UI_RANGE",
     EVT_USER_FIRST = "exp_wxEVT_USER_FIRST",
     EVT_VLBOX = "exp_wxEVT_VLBOX",
     EVT_WEBREQUEST_DATA = "exp_wxEVT_WEBREQUEST_DATA",
@@ -850,6 +854,8 @@ local M = setmetatable({}, {
         local value = C[symbol]()
         if _wstring[name] then
             value = _ws_to_str(value)
+        elseif _borrowed_wstring[name] then
+            value = _borrow_ws(value)
         end
         rawset(self, name, value)
         return value

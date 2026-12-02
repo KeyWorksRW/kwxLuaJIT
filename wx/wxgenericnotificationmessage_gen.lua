@@ -25,7 +25,7 @@ function M.Create(title, message, parent)
     local ptr = C.wxGenericNotificationMessage_Create(_ws_title, _ws_message, _H.ptr(parent))
     _H.wxs_free(_ws_title)
     _H.wxs_free(_ws_message)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,28 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPlatform_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPlatform_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPlatform_Create
 function M.Create(platform)
     local ptr = C.wxPlatform_Create(_H.ptr(platform))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPlatform_Create2
 function M.Create2(defValue)
     local ptr = C.wxPlatform_Create2(defValue)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPlatform_Create3
 function M.Create3(defValue)
     local ptr = C.wxPlatform_Create3(defValue)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -50,14 +50,14 @@ function M.Create4(defValue)
     local _ws_defValue = _H.wxs(defValue)
     local ptr = C.wxPlatform_Create4(_ws_defValue)
     _H.wxs_free(_ws_defValue)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPlatform_Create5
 function M.Create5(defValue)
     local ptr = C.wxPlatform_Create5(defValue)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

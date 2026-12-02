@@ -20,28 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxULongLong_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxULongLong_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxULongLong_Create
 function M.Create(ll)
     local ptr = C.wxULongLong_Create(ll)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxULongLong_Create2
 function M.Create2(hi, lo)
     local ptr = C.wxULongLong_Create2(hi, lo)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxULongLong_CreateFromInt64
 function M.CreateFromInt64(value)
     local ptr = C.wxULongLong_CreateFromInt64(value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

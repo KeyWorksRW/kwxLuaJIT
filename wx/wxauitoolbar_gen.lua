@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAuiToolBar_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxAuiToolBar_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAuiToolBar_Create
 function M.Create(parent, id, x, y, width, height, style)
     local ptr = C.wxAuiToolBar_Create(_H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

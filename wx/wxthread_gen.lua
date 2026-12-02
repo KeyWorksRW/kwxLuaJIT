@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxThread_Create
 function M.Create(pObject, entryFunc, flags)
     local ptr = C.wxThread_Create(_H.ptr(pObject), _H.ptr(entryFunc), flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

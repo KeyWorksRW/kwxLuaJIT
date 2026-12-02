@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDataViewCustomRenderer_Create
 function M.Create(variantType, mode, align)
     local ptr = C.wxDataViewCustomRenderer_Create(variantType, mode, align)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

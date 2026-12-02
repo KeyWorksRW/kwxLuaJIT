@@ -25,7 +25,7 @@ function M.Create(parent, id, mainLabel, note, x, y, width, height, style)
     local ptr = C.wxCommandLinkButton_Create(_H.ptr(parent), id, _ws_mainLabel, _ws_note, x, y, width, height, style)
     _H.wxs_free(_ws_mainLabel)
     _H.wxs_free(_ws_note)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

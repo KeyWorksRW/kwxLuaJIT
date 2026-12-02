@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxClipboardLocker_CreateDefault
 function M.CreateDefault(clipboard)
     local ptr = C.wxClipboardLocker_CreateDefault(_H.ptr(clipboard))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

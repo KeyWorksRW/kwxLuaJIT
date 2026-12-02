@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxProcessEvent_Create
 function M.Create(id, pid, exitcode)
     local ptr = C.wxProcessEvent_Create(id, pid, exitcode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

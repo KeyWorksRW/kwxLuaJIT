@@ -25,7 +25,7 @@ function M.Create(parent, message, caption, n, choices, style, x, y)
     local ptr = C.wxMultiChoiceDialog_Create(_H.ptr(parent), _ws_message, _ws_caption, n, choices, style, x, y)
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_caption)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

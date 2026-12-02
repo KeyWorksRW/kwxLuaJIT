@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBufferedPaintDC_Create
 function M.Create(window, style)
     local ptr = C.wxBufferedPaintDC_Create(_H.ptr(window), style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBufferedPaintDC_CreateWithBitmap
 function M.CreateWithBitmap(window, bitmap, style)
     local ptr = C.wxBufferedPaintDC_CreateWithBitmap(_H.ptr(window), _H.ptr(bitmap), style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

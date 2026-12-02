@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPGMultiButton_Create
 function M.Create(propgrid, width, height)
     local ptr = C.wxPGMultiButton_Create(_H.ptr(propgrid), width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

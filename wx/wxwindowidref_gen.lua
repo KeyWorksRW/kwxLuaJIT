@@ -20,28 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWindowIDRef_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxWindowIDRef_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWindowIDRef_Create
 function M.Create(id)
     local ptr = C.wxWindowIDRef_Create(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWindowIDRef_Create2
 function M.Create2(id)
     local ptr = C.wxWindowIDRef_Create2(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWindowIDRef_Create3
 function M.Create3(id)
     local ptr = C.wxWindowIDRef_Create3(_H.ptr(id))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

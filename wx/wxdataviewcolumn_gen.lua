@@ -22,7 +22,7 @@ function M.CreateWithRenderer(title, renderer, modelColumn, width, align, flags)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxDataViewColumn_CreateWithRenderer(_ws_title, _H.ptr(renderer), modelColumn, width, align, flags)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

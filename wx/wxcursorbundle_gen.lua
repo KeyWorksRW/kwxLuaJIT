@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxCursorBundle_Create
 function M.Create(bitmaps, hotSpotX, hotSpotY)
     local ptr = C.wxCursorBundle_Create(_H.ptr(bitmaps), hotSpotX, hotSpotY)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxCursorBundle_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxCursorBundle_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

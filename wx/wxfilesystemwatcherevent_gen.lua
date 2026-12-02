@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileSystemWatcherEvent_Create
 function M.Create(changeType, watchid)
     local ptr = C.wxFileSystemWatcherEvent_Create(changeType, watchid)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

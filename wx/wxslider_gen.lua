@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSlider_Create
 function M.Create(parent, id, init, minVal, maxVal, left, top, width, height, style)
     local ptr = C.wxSlider_Create(_H.ptr(parent), id, init, minVal, maxVal, left, top, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

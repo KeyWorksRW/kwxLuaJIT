@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxIconBundle_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxIconBundle_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,28 +29,28 @@ function M.CreateFromFile(file, type)
     local _ws_file = _H.wxs(file)
     local ptr = C.wxIconBundle_CreateFromFile(_ws_file, type)
     _H.wxs_free(_ws_file)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxIconBundle_CreateFromIcon
 function M.CreateFromIcon(icon)
     local ptr = C.wxIconBundle_CreateFromIcon(_H.ptr(icon))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxIconBundle_CreateFromData
 function M.CreateFromData(data, size, bitmap_type)
     local ptr = C.wxIconBundle_CreateFromData(data, size, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxIconBundle_CreateFromBase64
 function M.CreateFromBase64(base64, len, bitmap_type)
     local ptr = C.wxIconBundle_CreateFromBase64(base64, len, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

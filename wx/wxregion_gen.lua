@@ -21,28 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRegion_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxRegion_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRegion_CreateFromRect
 function M.CreateFromRect(x, y, width, height)
     local ptr = C.wxRegion_CreateFromRect(x, y, width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRegion_CreateFromBitmap
 function M.CreateFromBitmap(bmp, transColour, tolerance)
     local ptr = C.wxRegion_CreateFromBitmap(_H.ptr(bmp), _H.ptr(transColour), tolerance)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRegion_CreateFromBitmapMask
 function M.CreateFromBitmapMask(bmp)
     local ptr = C.wxRegion_CreateFromBitmapMask(_H.ptr(bmp))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -17,8 +17,11 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxTaskBarButton_New
 function M.New(parent)
-    return _H.wrap("wxtaskbarbutton_gen", C.wxTaskBarButton_New(_H.ptr(parent)))
+    local ptr = C.wxTaskBarButton_New(_H.ptr(parent))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
 end
 
 function M:AppendThumbBarButton(button)

@@ -23,7 +23,7 @@ function M.Create(tip)
     local _ws_tip = _H.wxs(tip)
     local ptr = C.wxToolTip_Create(_ws_tip)
     _H.wxs_free(_ws_tip)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxIcon_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxIcon_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,21 +30,21 @@ function M.CreateLoad(name, type, width, height)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxIcon_CreateLoad(_ws_name, type, width, height)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxIcon_CreateFromXPMData
 function M.CreateFromXPMData(xpm)
     local ptr = C.wxIcon_CreateFromXPMData(_H.ptr(xpm))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxIcon_CreateFromXPMString
 function M.CreateFromXPMString(xpm)
     local ptr = C.wxIcon_CreateFromXPMString(xpm)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

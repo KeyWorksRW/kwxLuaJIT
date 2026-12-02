@@ -23,7 +23,7 @@ function M.Create(filePath)
     local _ws_filePath = _H.wxs(filePath)
     local ptr = C.wxMetafile_Create(_ws_filePath)
     _H.wxs_free(_ws_filePath)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

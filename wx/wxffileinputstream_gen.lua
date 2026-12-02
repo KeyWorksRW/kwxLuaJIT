@@ -25,7 +25,7 @@ function M.Create(fileName, mode)
     local ptr = C.wxFFileInputStream_Create(_ws_fileName, _ws_mode)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_mode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

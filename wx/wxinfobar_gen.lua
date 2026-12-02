@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxInfoBar_Create
 function M.Create(parent, id)
     local ptr = C.wxInfoBar_Create(_H.ptr(parent), id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxInfoBar_CreateEx
 function M.CreateEx(parent, id, style)
     local ptr = C.wxInfoBar_CreateEx(_H.ptr(parent), id, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

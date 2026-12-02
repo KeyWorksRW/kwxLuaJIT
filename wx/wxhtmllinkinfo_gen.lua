@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHtmlLinkInfo_Create
 function M.Create()
     local ptr = C.wxHtmlLinkInfo_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +32,7 @@ function M.CreateWithHref(href, target)
     local ptr = C.wxHtmlLinkInfo_CreateWithHref(_ws_href, _ws_target)
     _H.wxs_free(_ws_href)
     _H.wxs_free(_ws_target)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxControl_Create
 function M.Create(parent, id, pos_x, pos_y, width, height, style)
     local ptr = C.wxControl_Create(_H.ptr(parent), id, pos_x, pos_y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

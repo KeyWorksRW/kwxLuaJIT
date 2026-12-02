@@ -22,14 +22,14 @@ function M.CreateFromString(str)
     local _ws_str = _H.wxs(str)
     local ptr = C.wxAcceleratorEntry_CreateFromString(_ws_str)
     _H.wxs_free(_ws_str)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAcceleratorEntry_Create
 function M.Create(flags, keyCode, cmd)
     local ptr = C.wxAcceleratorEntry_Create(flags, keyCode, cmd)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

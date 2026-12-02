@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDCPenChanger_Create
 function M.Create(dc, pen)
     local ptr = C.wxDCPenChanger_Create(_H.ptr(dc), _H.ptr(pen))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

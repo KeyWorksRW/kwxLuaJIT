@@ -130,6 +130,8 @@ local C = ffi.C
 
 local _wstring = {}
 
+local _borrowed_wstring = {}
+
 -- Key codes exported as K_* accessors.  Each name resolves through its C accessor on first use and is cached in the
 -- table.
 local _symbols = {
@@ -266,6 +268,8 @@ local M = setmetatable({}, {
         local value = C[symbol]()
         if _wstring[name] then
             value = _ws_to_str(value)
+        elseif _borrowed_wstring[name] then
+            value = _borrow_ws(value)
         end
         rawset(self, name, value)
         return value

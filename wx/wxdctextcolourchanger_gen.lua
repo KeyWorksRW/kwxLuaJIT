@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDCTextColourChanger_Create
 function M.Create(dc, colour)
     local ptr = C.wxDCTextColourChanger_Create(_H.ptr(dc), _H.ptr(colour))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

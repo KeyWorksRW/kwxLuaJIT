@@ -25,7 +25,7 @@ function M.Create(parent, message, directory, left, top, style)
     local ptr = C.wxDirDialog_Create(_H.ptr(parent), _ws_message, _ws_directory, left, top, style)
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_directory)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

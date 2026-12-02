@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWizardPageSimple_Create
 function M.Create(parent, prev, next, bitmap)
     local ptr = C.wxWizardPageSimple_Create(_H.ptr(parent), _H.ptr(prev), _H.ptr(next), _H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWizardPageSimple_CreateWithBundle
 function M.CreateWithBundle(parent, prev, next, bitmap)
     local ptr = C.wxWizardPageSimple_CreateWithBundle(_H.ptr(parent), _H.ptr(prev), _H.ptr(next), _H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxNotificationMessageBase_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxNotificationMessageBase_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +32,7 @@ function M.Create(title, message, parent, flags)
     local ptr = C.wxNotificationMessageBase_Create(_ws_title, _ws_message, _H.ptr(parent), flags)
     _H.wxs_free(_ws_title)
     _H.wxs_free(_ws_message)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

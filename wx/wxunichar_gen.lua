@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxUniChar_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxUniChar_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxUniChar_Create2
 function M.Create2(c)
     local ptr = C.wxUniChar_Create2(c)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

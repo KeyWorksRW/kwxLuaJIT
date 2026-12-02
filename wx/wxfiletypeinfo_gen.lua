@@ -22,21 +22,21 @@ function M.Create(mimeType)
     local _ws_mimeType = _H.wxs(mimeType)
     local ptr = C.wxFileTypeInfo_Create(_ws_mimeType)
     _H.wxs_free(_ws_mimeType)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFileTypeInfo_Create2
 function M.Create2(sArray)
     local ptr = C.wxFileTypeInfo_Create2(_H.ptr(sArray))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFileTypeInfo_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFileTypeInfo_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

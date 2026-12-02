@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxWebViewHistory_Create
 function M.Create(web_view, backward)
     local ptr = C.kwxWebViewHistory_Create(_H.ptr(web_view), _H.from_bool(backward))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

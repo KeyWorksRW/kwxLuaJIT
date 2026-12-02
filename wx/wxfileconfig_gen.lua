@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileConfig_Create
 function M.Create(inp)
     local ptr = C.wxFileConfig_Create(_H.ptr(inp))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,7 +36,7 @@ function M.CreateFor(app_name, vendor_name, local_filename, global_filename, sty
     _H.wxs_free(_ws_vendor_name)
     _H.wxs_free(_ws_local_filename)
     _H.wxs_free(_ws_global_filename)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

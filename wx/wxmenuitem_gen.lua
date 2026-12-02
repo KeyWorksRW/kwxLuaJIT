@@ -25,7 +25,7 @@ function M.CreateEx(id, text, helpstr, itemkind, submenu)
     local ptr = C.wxMenuItem_CreateEx(id, _ws_text, _ws_helpstr, itemkind, _H.ptr(submenu))
     _H.wxs_free(_ws_text)
     _H.wxs_free(_ws_helpstr)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,21 +36,21 @@ function M.CreateExWithParent(parentMenu, id, text, helpstr, itemkind, subMenu)
     local ptr = C.wxMenuItem_CreateExWithParent(_H.ptr(parentMenu), id, _ws_text, _ws_helpstr, itemkind, _H.ptr(subMenu))
     _H.wxs_free(_ws_text)
     _H.wxs_free(_ws_helpstr)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMenuItem_CreateSeparator
 function M.CreateSeparator()
     local ptr = C.wxMenuItem_CreateSeparator()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMenuItem_Create
 function M.Create()
     local ptr = C.wxMenuItem_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

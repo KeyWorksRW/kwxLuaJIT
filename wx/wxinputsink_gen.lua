@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxInputSink_Create
 function M.Create(input, evtHandler, bufferLen)
     local ptr = C.wxInputSink_Create(_H.ptr(input), _H.ptr(evtHandler), bufferLen)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

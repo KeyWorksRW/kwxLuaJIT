@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPanel_Create
 function M.Create(parent, id, left, top, width, height, style)
     local ptr = C.wxPanel_Create(_H.ptr(parent), id, left, top, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -45,20 +45,44 @@ function M:SetFocusIgnoringChildren()
     C.wxPanel_SetFocusIgnoringChildren(self._ptr)
 end
 
+--- SetOnTransferDataFromWindow is a hook setter of the kwxPanel subclass, not of the plain wxPanel this module creates.
+--- The C wxPanel_SetOnTransferDataFromWindow export casts its receiver to kwxPanel
+--- and writes members past the end of a plain wxPanel allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpanel_gen").Create(nil)
+---     obj:SetOnTransferDataFromWindow(fn)
 function M:SetOnTransferDataFromWindow(pFunction)
-    C.wxPanel_SetOnTransferDataFromWindow(self._ptr, _H.ptr(pFunction))
+    error("SetOnTransferDataFromWindow is only available on the hook-carrying kwxPanel; create it with require(\"kwxpanel_gen\").Create(nil)")
 end
 
+--- SetOnTransferDataToWindow is a hook setter of the kwxPanel subclass, not of the plain wxPanel this module creates.
+--- The C wxPanel_SetOnTransferDataToWindow export casts its receiver to kwxPanel
+--- and writes members past the end of a plain wxPanel allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpanel_gen").Create(nil)
+---     obj:SetOnTransferDataToWindow(fn)
 function M:SetOnTransferDataToWindow(pFunction)
-    C.wxPanel_SetOnTransferDataToWindow(self._ptr, _H.ptr(pFunction))
+    error("SetOnTransferDataToWindow is only available on the hook-carrying kwxPanel; create it with require(\"kwxpanel_gen\").Create(nil)")
 end
 
+--- SetOnDoGetBestClientSize is a hook setter of the kwxPanel subclass, not of the plain wxPanel this module creates.
+--- The C wxPanel_SetOnDoGetBestClientSize export casts its receiver to kwxPanel
+--- and writes members past the end of a plain wxPanel allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpanel_gen").Create(nil)
+---     obj:SetOnDoGetBestClientSize(fn)
 function M:SetOnDoGetBestClientSize(pFunction)
-    C.wxPanel_SetOnDoGetBestClientSize(self._ptr, _H.ptr(pFunction))
+    error("SetOnDoGetBestClientSize is only available on the hook-carrying kwxPanel; create it with require(\"kwxpanel_gen\").Create(nil)")
 end
 
+--- SetOnScrollWindow is a hook setter of the kwxPanel subclass, not of the plain wxPanel this module creates.
+--- The C wxPanel_SetOnScrollWindow export casts its receiver to kwxPanel
+--- and writes members past the end of a plain wxPanel allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpanel_gen").Create(nil)
+---     obj:SetOnScrollWindow(fn)
 function M:SetOnScrollWindow(pFunction)
-    C.wxPanel_SetOnScrollWindow(self._ptr, _H.ptr(pFunction))
+    error("SetOnScrollWindow is only available on the hook-carrying kwxPanel; create it with require(\"kwxpanel_gen\").Create(nil)")
 end
 
 return M

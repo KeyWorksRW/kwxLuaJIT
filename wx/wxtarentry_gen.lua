@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTarEntry_Create
 function M.Create()
     local ptr = C.wxTarEntry_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateNamed(entry_name)
     local _ws_entry_name = _H.wxs(entry_name)
     local ptr = C.wxTarEntry_CreateNamed(_ws_entry_name)
     _H.wxs_free(_ws_entry_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

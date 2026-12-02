@@ -23,14 +23,14 @@ function M.CreateFromResource(resource)
     local _ws_resource = _H.wxs(resource)
     local ptr = C.wxAcceleratorTable_CreateFromResource(_ws_resource)
     _H.wxs_free(_ws_resource)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAcceleratorTable_Create
 function M.Create(count, entries)
     local ptr = C.wxAcceleratorTable_Create(count, _H.ptr(entries))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

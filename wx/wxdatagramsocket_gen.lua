@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDatagramSocket_Create
 function M.Create(addr, flags)
     local ptr = C.wxDatagramSocket_Create(_H.ptr(addr), flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

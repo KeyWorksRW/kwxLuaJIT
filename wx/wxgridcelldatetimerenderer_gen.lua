@@ -25,7 +25,7 @@ function M.Create(out_format, in_format)
     local ptr = C.wxGridCellDateTimeRenderer_Create(_ws_out_format, _ws_in_format)
     _H.wxs_free(_ws_out_format)
     _H.wxs_free(_ws_in_format)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

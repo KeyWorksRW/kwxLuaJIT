@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxServer_Create
 function M.Create(kwxObject, connectFunc)
     local ptr = C.kwxServer_Create(_H.ptr(kwxObject), _H.ptr(connectFunc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

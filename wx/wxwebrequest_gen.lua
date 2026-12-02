@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWebRequest_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxWebRequest_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWebRequest_Create
 function M.Create(other)
     local ptr = C.wxWebRequest_Create(_H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

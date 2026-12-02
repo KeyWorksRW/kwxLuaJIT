@@ -187,6 +187,18 @@ function M:ExitMainLoop()
     C.wxApp_ExitMainLoop(self._ptr)
 end
 
+function M:GetArgc()
+    return C.wxApp_GetArgc(self._ptr)
+end
+
+function M:GetCommandLine()
+    return _H.wxs_to_str(C.wxApp_GetCommandLine(self._ptr))
+end
+
+function M:GetArgvArray()
+    return _H.wrap("wxarraystring_gen", C.wxApp_GetArgvArray(self._ptr), true)
+end
+
 function M:OnInit()
     return _H.to_bool(C.wxApp_OnInit(self._ptr))
 end

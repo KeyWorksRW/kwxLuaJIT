@@ -22,7 +22,7 @@ function M.Create(title)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxcPrintout_Create(_ws_title)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

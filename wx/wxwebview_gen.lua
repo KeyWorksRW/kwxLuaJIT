@@ -18,6 +18,17 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxWebView_New
+function M.New(parent, id, url, x, y, width, height, backend, style)
+    local _ws_url = _H.wxs(url)
+    local _ws_backend = _H.wxs(backend)
+    local ptr = C.wxWebView_New(_H.ptr(parent), id, _ws_url, x, y, width, height, _ws_backend, style)
+    _H.wxs_free(_ws_url)
+    _H.wxs_free(_ws_backend)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:RegisterHandler(handler)
     C.wxWebView_RegisterHandler(self._ptr, _H.ptr(handler))
 end
@@ -56,15 +67,6 @@ function M:RunScriptAsync(javascript)
     local _ws_javascript = _H.wxs(javascript)
     C.wxWebView_RunScriptAsync(self._ptr, _ws_javascript)
     _H.wxs_free(_ws_javascript)
-end
-
-function M.New(parent, id, url, x, y, width, height, backend, style)
-    local _ws_url = _H.wxs(url)
-    local _ws_backend = _H.wxs(backend)
-    local _result = _H.wrap("wxwebview_gen", C.wxWebView_New(_H.ptr(parent), id, _ws_url, x, y, width, height, _ws_backend, style))
-    _H.wxs_free(_ws_url)
-    _H.wxs_free(_ws_backend)
-    return _result
 end
 
 function M:AddScriptMessageHandler(name)

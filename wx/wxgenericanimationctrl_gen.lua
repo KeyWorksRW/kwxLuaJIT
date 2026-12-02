@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGenericAnimationCtrl_CreateCompatibleAnimation
 function M.CreateCompatibleAnimation()
     local ptr = C.wxGenericAnimationCtrl_CreateCompatibleAnimation()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateWithAnimation(parent, id, anim, x, y, width, height, style, nam
     local _ws_name = _H.wxs(name)
     local ptr = C.wxGenericAnimationCtrl_CreateWithAnimation(_H.ptr(parent), id, _H.ptr(anim), x, y, width, height, style, _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

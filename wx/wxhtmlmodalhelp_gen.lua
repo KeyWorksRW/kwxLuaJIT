@@ -24,7 +24,7 @@ function M.Create(parent, helpFile, topic, style)
     local ptr = C.wxHtmlModalHelp_Create(_H.ptr(parent), _ws_helpFile, _ws_topic, style)
     _H.wxs_free(_ws_helpFile)
     _H.wxs_free(_ws_topic)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

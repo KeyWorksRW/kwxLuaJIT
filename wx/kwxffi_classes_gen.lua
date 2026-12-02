@@ -291,6 +291,7 @@ ffi.cdef[[
     void wxColourPickerCtrl_UpdateTextCtrlFromPicker(void* pObject);
     void wxColourPickerCtrl_OnColourChange(void* pObject, void* value);
     void wxColourPickerCtrl_SetFocusIgnoringChildren(void* pObject);
+    void* wxColourPickerCtrl_New(void* parent, int id, void* col, int x, int y, int width, int height, long style);
 ]]
 
 -- wxDatagramSocket
@@ -2249,6 +2250,7 @@ ffi.cdef[[
     void* wxWindow_ScreenToClient(void* pObject, int x, int y);
     void wxWindow_ScrollWindow(void* pObject, int dx, int dy);
     void wxWindow_ScrollWindowRect(void* pObject, int dx, int dy, int x, int y, int width, int height);
+    void wxWindow_SetOnDoGetBestClientSize(void* pObject, void* pFunction);
     void wxWindow_SetAcceleratorTable(void* pObject, void* accel);
     void wxWindow_SetAutoLayout(void* pObject, int autoLayout);
     int wxWindow_SetBackgroundColour(void* pObject, void* colour);
@@ -2889,7 +2891,7 @@ ffi.cdef[[
     void wxDateTime_MakeGMT(void* pObject, int noDST);
     void wxDateTime_MakeTimezone(void* pObject, int timeZone, int noDST);
     void wxDateTime_Now(void* dateTime);
-    void* wxDateTime_ParseDate(void* pObject, void* date);
+    void* wxDateTime_ParseDate(void* pObject, const char* date);
     void* wxDateTime_ParseDateTime(void* pObject, void* datetime);
     void* wxDateTime_ParseFormat(void* pObject, void* date, void* format, void* dateDef);
     void* wxDateTime_ParseRfc822Date(void* pObject, void* date);
@@ -3117,6 +3119,8 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxEvent_GetCallbackUserData(void* pObject);
     void wxEvent_SetCallbackUserData(void* pObject, void* obj);
+    int wxEvent_AltDown(void* pObject);
+    int wxEvent_ControlDown(void* pObject);
     void* wxEvent_GetEventObject(void* pObject);
     int wxEvent_GetEventType(void* pObject);
     int wxEvent_GetId(void* pObject);
@@ -3124,11 +3128,13 @@ ffi.cdef[[
     int wxEvent_GetTimestamp(void* pObject);
     int wxEvent_IsCommandEvent(void* pObject);
     int wxEvent_IsOfClass(void* pObject, const char* className);
+    int wxEvent_MetaDown(void* pObject);
     int wxEvent_NewEventType();
     void wxEvent_SetEventObject(void* pObject, void* obj);
     void wxEvent_SetEventType(void* pObject, int typ);
     void wxEvent_SetId(void* pObject, int Id);
     void wxEvent_SetTimestamp(void* pObject, int timestamp);
+    int wxEvent_ShiftDown(void* pObject);
     void wxEvent_Skip(void* pObject, int skip);
     int wxEvent_StopPropagation(void* pObject);
     void wxEvent_ResumePropagation(void* pObject, int propagationLevel);
@@ -3291,6 +3297,7 @@ ffi.cdef[[
     void wxGenericDirCtrl_SetFilter(void* pObject, void* filter);
     void wxGenericDirCtrl_SetFilterIndex(void* pObject, int index);
     void wxGenericDirCtrl_SetPath(void* pObject, void* path);
+    void wxGenericDirCtrl_SetFlags(void* pObject, long flags);
     void wxGenericDirCtrl_ShowHidden(void* pObject, int show);
     void wxGenericDirCtrl_UnselectAll(void* pObject);
     void* wxGenericDirCtrl_GetPathForItem(void* pObject, void* item);
@@ -3571,6 +3578,22 @@ ffi.cdef[[
     void* wxGridCellTextEnterEditor_Ctor();
 ]]
 
+-- wxHeaderColumn
+ffi.cdef[[
+    int wxHeaderColumn_GetAlignment(void* pObject);
+    int wxHeaderColumn_GetFlags(void* pObject);
+    int wxHeaderColumn_GetMinWidth(void* pObject);
+    void* wxHeaderColumn_GetTitle(void* pObject);
+    int wxHeaderColumn_GetWidth(void* pObject);
+    int wxHeaderColumn_IsHidden(void* pObject);
+    int wxHeaderColumn_IsReorderable(void* pObject);
+    int wxHeaderColumn_IsResizeable(void* pObject);
+    int wxHeaderColumn_IsShown(void* pObject);
+    int wxHeaderColumn_IsSortable(void* pObject);
+    int wxHeaderColumn_IsSortKey(void* pObject);
+    int wxHeaderColumn_IsSortOrderAscending(void* pObject);
+]]
+
 -- wxHeaderColumnSimple
 ffi.cdef[[
     void* wxHeaderColumnSimple_Create(void* title, int width, int align, int flags);
@@ -3630,6 +3653,8 @@ ffi.cdef[[
     void wxHeaderCtrlSimple_HideColumn(void* pObject, unsigned int idx);
     void wxHeaderCtrlSimple_InsertColumn(void* pObject, void* col, unsigned int idx);
     void wxHeaderCtrlSimple_RemoveSortIndicator(void* pObject);
+    void wxHeaderCtrlSimple_AddColumn(void* pObject, void* col);
+    void wxHeaderCtrlSimple_SetColumn(void* pObject, unsigned int idx, void* col);
     void wxHeaderCtrlSimple_ShowColumn(void* pObject, unsigned int idx, int show);
     void wxHeaderCtrlSimple_ShowSortIndicator(void* pObject, unsigned int idx, int ascending);
     void wxHeaderCtrlSimple_DeleteAllColumns(void* pObject);
@@ -4459,24 +4484,29 @@ ffi.cdef[[
 ffi.cdef[[
     int wxOwnerDrawnComboBox_Append(void* pObject, void* item);
     int wxOwnerDrawnComboBox_AppendWithClientData(void* pObject, void* item, void* clientData);
+    int wxOwnerDrawnComboBox_AppendWithClientObject(void* pObject, void* item, void* clientObject);
     void wxOwnerDrawnComboBox_Clear(void* pObject);
     void* wxOwnerDrawnComboBox_Create(void* parent, int id, void* value, int x, int y, int width, int height, long style);
     void* wxOwnerDrawnComboBox_CreateWithChoices(void* parent, int id, void* value, int x, int y, int width, int height, int count, void* choices, long style);
     void wxOwnerDrawnComboBox_Delete(void* pObject, unsigned int index);
     int wxOwnerDrawnComboBox_FindString(void* pObject, void* str, int caseSensitive);
     void* wxOwnerDrawnComboBox_GetClientData(void* pObject, unsigned int index);
+    void* wxOwnerDrawnComboBox_GetClientObject(void* pObject, unsigned int index);
     unsigned int wxOwnerDrawnComboBox_GetCount(void* pObject);
     int wxOwnerDrawnComboBox_GetSelection(void* pObject);
     void* wxOwnerDrawnComboBox_GetString(void* pObject, unsigned int index);
     void* wxOwnerDrawnComboBox_GetStringSelection(void* pObject);
+    int wxOwnerDrawnComboBox_HasClientObjectData(void* pObject);
     int wxOwnerDrawnComboBox_Insert(void* pObject, void* item, unsigned int pos);
     int wxOwnerDrawnComboBox_InsertWithClientData(void* pObject, void* item, unsigned int pos, void* clientData);
     int wxOwnerDrawnComboBox_IsListEmpty(void* pObject);
     int wxOwnerDrawnComboBox_IsTextEmpty(void* pObject);
     void wxOwnerDrawnComboBox_SetClientData(void* pObject, unsigned int index, void* data);
+    void wxOwnerDrawnComboBox_SetClientObject(void* pObject, unsigned int index, void* data);
     void wxOwnerDrawnComboBox_SetSelection(void* pObject, int index);
     void wxOwnerDrawnComboBox_SetString(void* pObject, unsigned int index, void* str);
     void wxOwnerDrawnComboBox_SetStringSelection(void* pObject, void* str);
+    void wxOwnerDrawnComboBox_SetPopupControl(void* pObject, void* popup);
     int wxOwnerDrawnComboBox_GetWidestItem(void* pObject);
     int wxOwnerDrawnComboBox_GetWidestItemWidth(void* pObject);
     int wxOwnerDrawnComboBox_IsSorted(void* pObject);
@@ -5820,12 +5850,14 @@ ffi.cdef[[
     int wxToolBar_OnLeftClick(void* pObject, int toolid, int toggleDown);
     void wxToolBar_OnRightClick(void* pObject, int toolid, long x, long y);
     void wxToolBar_OnMouseEnter(void* pObject, int toolid);
-    int wxToolBar_AddControl(void* pObject, void* ctrl);
+    void* wxToolBar_AddControl(void* pObject, void* ctrl, void* label);
     void* wxToolBar_AddSeparator(void* pObject);
     void* wxToolBar_AddTool(void* pObject, int toolid, void* label, void* bitmap, void* bmpDisabled, int kind, void* shortHelp, void* longHelp, void* data);
+    void* wxToolBar_AddToolBundle(void* pObject, int toolid, void* label, void* bitmap, void* bmpDisabled, int kind, void* shortHelp, void* longHelp, void* data);
     void* wxToolBar_Create(void* parent, int id, int left, int top, int width, int height, int style);
     void wxToolBar_Delete(void* pObject);
     int wxToolBar_DeleteTool(void* pObject, int id);
+    void wxToolBar_DeleteDetachedTool(void* pObject, void* tool);
     int wxToolBar_DeleteToolByPos(void* pObject, int pos);
     void wxToolBar_EnableTool(void* pObject, int id, int enable);
     void* wxToolBar_GetMargins(void* pObject);
@@ -5841,6 +5873,7 @@ ffi.cdef[[
     void wxToolBar_InsertSeparator(void* pObject, int pos);
     int wxToolBar_Realize(void* pObject);
     void* wxToolBar_RemoveTool(void* pObject, int id);
+    void* wxToolBar_AddDetachedTool(void* pObject, void* tool);
     void wxToolBar_SetMargins(void* pObject, int x, int y);
     void wxToolBar_SetToolBitmapSize(void* pObject, int x, int y);
     void wxToolBar_SetToolClientData(void* pObject, int id, void* data);
@@ -6268,6 +6301,11 @@ ffi.cdef[[
     void kwxOwnerDrawnComboBox_SetOnDrawBackground(void* pObject, void* pFunction);
     void kwxOwnerDrawnComboBox_SetOnMeasureItem(void* pObject, void* pFunction);
     void kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(void* pObject, void* pFunction);
+    void kwxOwnerDrawnComboBox_SetOnDrawItemWithData(void* pObject, void* pFunction, void* data);
+    void kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(void* pObject, void* pFunction, void* data);
+    int kwxOwnerDrawnComboBox_GetPendingItem(void* pObject);
+    int kwxOwnerDrawnComboBox_GetPendingFlags(void* pObject);
+    void kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(void* pObject, void* dc, int x, int y, int width, int height);
 ]]
 
 -- kwxListViewComboPopup
@@ -6282,6 +6320,42 @@ ffi.cdef[[
     void* kwxTreeCtrlComboPopup_Create();
     void kwxTreeCtrlComboPopup_AddRoot(void* pObject, void* text, void* result);
     void kwxTreeCtrlComboPopup_AppendItem(void* pObject, void* parent, void* text, void* result);
+]]
+
+-- wxVListBoxComboPopup
+ffi.cdef[[
+    void* wxVListBoxComboPopup_Create();
+    void wxVListBoxComboPopup_Delete(void* pObject);
+    int wxVListBoxComboPopup_Append(void* pObject, void* item);
+    void wxVListBoxComboPopup_Insert(void* pObject, void* item, int pos);
+    void wxVListBoxComboPopup_Clear(void* pObject);
+    void wxVListBoxComboPopup_Remove(void* pObject, unsigned int item);
+    unsigned int wxVListBoxComboPopup_GetCount(void* pObject);
+    void* wxVListBoxComboPopup_GetString(void* pObject, unsigned int item);
+    void wxVListBoxComboPopup_SetString(void* pObject, unsigned int item, void* text);
+    int wxVListBoxComboPopup_FindString(void* pObject, void* item, int case_sensitive);
+    void wxVListBoxComboPopup_SetSelection(void* pObject, int item);
+    int wxVListBoxComboPopup_GetSelection(void* pObject);
+    void wxVListBoxComboPopup_SetStringValue(void* pObject, void* value);
+    void* wxVListBoxComboPopup_GetStringValue(void* pObject);
+]]
+
+-- kwxVListBoxComboPopup
+ffi.cdef[[
+    void* kwxVListBoxComboPopup_Create(void* pObject);
+    void kwxVListBoxComboPopup_Delete(void* pObject);
+    void kwxVListBoxComboPopup_SetOnDrawItem(void* pObject, void* pFunction);
+    void kwxVListBoxComboPopup_SetOnDrawBackground(void* pObject, void* pFunction);
+    void kwxVListBoxComboPopup_SetOnMeasureItem(void* pObject, void* pFunction);
+    void kwxVListBoxComboPopup_SetOnMeasureItemWidth(void* pObject, void* pFunction);
+    void kwxVListBoxComboPopup_SetOnDrawItemWithData(void* pObject, void* pFunction, void* data);
+    void kwxVListBoxComboPopup_SetOnDrawBackgroundWithData(void* pObject, void* pFunction, void* data);
+    void kwxVListBoxComboPopup_SetOnMeasureItemWithData(void* pObject, void* pFunction, void* data);
+    void kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData(void* pObject, void* pFunction, void* data);
+    void kwxVListBoxComboPopup_SetMeasureItemResult(void* pObject, int height);
+    void kwxVListBoxComboPopup_SetMeasureItemWidthResult(void* pObject, int width);
+    int kwxVListBoxComboPopup_GetPendingItem(void* pObject);
+    int kwxVListBoxComboPopup_GetPendingFlags(void* pObject);
 ]]
 
 -- wxPlatformInfo
@@ -7269,6 +7343,20 @@ ffi.cdef[[
     void wxNumValidator_Delete(void* pObject);
 ]]
 
+-- wxIntegerValidator
+ffi.cdef[[
+    void* wxIntegerValidator_Create(int min_value, int max_value, int style);
+    void* wxIntegerValidator_CreateWithValue(unsigned int* value, int min_value, int max_value, int style);
+    void* wxIntegerValidator_CreateWithInt(int* value, int min_value, int max_value, int style);
+    void* wxIntegerValidator_CreateWithUShort(void* value, int min_value, int max_value, int style);
+    void wxIntegerValidator_Delete(void* pObject);
+    int wxIntegerValidator_GetStyle(void* pObject);
+    int wxIntegerValidator_GetValue(void* pObject);
+    void wxIntegerValidator_SetRange(void* pObject, int min_value, int max_value);
+    void wxIntegerValidator_SetStyle(void* pObject, int style);
+    void wxIntegerValidator_SetValue(void* pObject, int value);
+]]
+
 -- wxRichToolTip
 ffi.cdef[[
     void* wxRichToolTip_Create(void* title, void* message);
@@ -8090,6 +8178,13 @@ ffi.cdef[[
     void kwxObject_SetOnGetClassInfo(void* pObject, void* pFunction);
 ]]
 
+-- kwxWindow
+ffi.cdef[[
+    void* kwxWindow_Create(void* pObject, void* parent, int id, int x, int y, int width, int height, long style);
+    void kwxWindow_Delete(void* pObject);
+    void kwxWindow_SetOnDoGetBestClientSize(void* pObject, void* pFunction);
+]]
+
 -- kwxPanel
 ffi.cdef[[
     void* kwxPanel_Create(void* pObject, void* parent, int id, int x, int y, int width, int height, long style);
@@ -8121,8 +8216,14 @@ ffi.cdef[[
 -- kwxNativeWindow
 ffi.cdef[[
     void* kwxNativeWindow_Create(void* pObject, void* parent, int id, void* handle);
+    void* kwxNativeWindow_CreateWithSplitButton(void* pObject, void* parent, int id, void* text, int width, int height);
+    void* kwxNativeWindow_MakeNativeHandle(void* parent, void* class_name, void* caption, int x, int y, int width, int height, int style, int id);
+    void kwxNativeWindow_DestroyNativeHandle(void* handle);
     void kwxNativeWindow_Delete(void* pObject);
     void kwxNativeWindow_SetOnMSWNotify(void* pObject, void* pFunction);
+    int kwxNativeWindow_GetNotifyCode(void* pObject, void* lParam);
+    void kwxNativeWindow_GetNotifyButtonRect(void* pObject, void* lParam, int* x, int* y, int* width, int* height);
+    void kwxNativeWindow_SetNotifyResult(void* pObject, void* result, uintptr_t value);
 ]]
 
 -- kwxEvtHandler
@@ -8365,6 +8466,20 @@ ffi.cdef[[
     void wxTextCompleterSimple_SetOnGetCompletions(void* pObject, void* pFunction);
     int wxTextCompleterSimple_Start(void* pObject, void* prefix);
     void* wxTextCompleterSimple_GetNext(void* pObject);
+]]
+
+-- kwxClientData
+ffi.cdef[[
+    void* kwxClientData_CreateTracked(void* pObject);
+    void kwxClientData_SetOnDelete(void* pObject, void* pFunction);
+    void kwxClientData_DeleteTracked(void* pObject);
+]]
+
+-- wxClientData
+ffi.cdef[[
+    void wxClientData_SetOnDelete(void* pObject, void* pFunction);
+    void* wxClientData_Create();
+    void wxClientData_Delete(void* pObject);
 ]]
 
 -- kwxHtmlTagsModule
@@ -10019,6 +10134,7 @@ ffi.cdef[[
     int wxTextEntry_AutoCompleteFileNames(void* self);
     int wxTextEntry_AutoCompleteDirectories(void* self);
     int wxTextEntry_AutoCompleteCompleter(void* self, void* completer);
+    void wxTextEntry_SetCompleter(void* self, void* completer);
 ]]
 
 -- wxItemContainer
@@ -10043,9 +10159,13 @@ ffi.cdef[[
     void wxItemContainer_Select(void* self, int n);
     int wxItemContainer_Append(void* self, void* item);
     int wxItemContainer_AppendItems(void* self, int count, void* items);
+    int wxItemContainer_AppendItemsWithData(void* self, int count, void* items, void* data);
+    int wxItemContainer_AppendItemsWithClientObject(void* self, int count, void* items, void* clientObjects);
     int wxItemContainer_Insert(void* self, void* item, unsigned int pos);
     int wxItemContainer_InsertItems(void* self, int count, void* items, unsigned int pos);
+    void wxItemContainer_InsertStrings(void* self, int count, void* items, unsigned int pos);
     void wxItemContainer_Set(void* self, int count, void* items);
+    void wxItemContainer_SetStrings(void* self, int count, void* items);
     void wxItemContainer_Clear(void* self);
     void wxItemContainer_Delete(void* self, unsigned int pos);
     int wxItemContainer_IsSorted(void* self);
@@ -10495,6 +10615,9 @@ ffi.cdef[[
     int wxListBox_HitTest(void* pObject, int x, int y);
     int wxListBox_GetTopItem(void* pObject);
     int wxListBox_GetCountPerPage(void* pObject);
+    void wxListBox_Sort(void* pObject);
+    void wxListBox_SetStrings(void* pObject, void* strings);
+    void wxListBox_Set(void* pObject, void* items);
 ]]
 
 -- wxComboBox
@@ -10559,6 +10682,7 @@ ffi.cdef[[
     int wxRadioBox_IsItemEnabled(void* pObject, int item);
     int wxRadioBox_IsItemShown(void* pObject, int item);
     int wxRadioBox_GetCount(void* pObject);
+    void wxRadioBox_SetString(void* pObject, int item, void* label);
 ]]
 
 -- wxFontInfo
@@ -14733,6 +14857,7 @@ ffi.cdef[[
     void* wxBitmapBundle_GetImpl(void* pObject);
     void* wxBitmapBundle_GetPreferredBitmapSizeAtScale(void* pObject, double scale);
     void* wxBitmapBundle_MakeDisabled(void* pObject);
+    void* wxBitmapBundle_FromImplFactory(void* callbacks, void* userData);
 ]]
 
 -- wxAppConsoleBase
@@ -14804,6 +14929,9 @@ ffi.cdef[[
     void* wxApp_GetTopWindow(void* pObject);
     void* wxApp_GetTraits(void* pObject);
     void wxApp_ExitMainLoop(void* pObject);
+    int wxApp_GetArgc(void* pObject);
+    void* wxApp_GetCommandLine(void* pObject);
+    void* wxApp_GetArgvArray(void* pObject);
     int wxApp_OnInit(void* pObject);
     int wxApp_OnExit(void* pObject);
     int wxApp_OnRun(void* pObject);
@@ -15187,6 +15315,7 @@ ffi.cdef[[
     void* kwxCommand_Create(int canUndo, void* name, void* pObject, void* callback);
     void kwxCommand_Delete(void* pObject);
     void* kwxCommand_GetName(void* pObject);
+    void kwxCommand_SetDoResult(void* pObject, int result);
 ]]
 
 -- kwxConnection
@@ -16526,12 +16655,6 @@ ffi.cdef[[
     void wxClientDC_Delete(void* pObject);
 ]]
 
--- wxClientData
-ffi.cdef[[
-    void* wxClientData_Create();
-    void wxClientData_Delete(void* pObject);
-]]
-
 -- wxClientDataContainer
 ffi.cdef[[
     void* wxClientDataContainer_Create();
@@ -16981,6 +17104,7 @@ ffi.cdef[[
     void* wxFFile_GetName(void* pObject);
     int64_t wxFFile_Length(void* pObject);
     int64_t wxFFile_Tell(void* pObject);
+    int wxFFile_Write(void* pObject, void* text);
 ]]
 
 -- wxFFileInputStream
@@ -17212,6 +17336,7 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxGenericValidator_CreateInt(void* value);
     void* wxGenericValidator_CreateBool(void* value);
+    void* wxGenericValidator_CreateBoolPointer(void* value);
     void* wxGenericValidator_CreateString(void* value);
     void* wxGenericValidator_CreateArrayInt(void* value);
     void* wxGenericValidator_CreateDateTime(void* value);
@@ -18466,6 +18591,7 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxStreamToTextRedirector_Create(void* textctrl);
     void wxStreamToTextRedirector_Delete(void* pObject);
+    void wxStreamToTextRedirector_WriteString(void* pObject, const char* buffer, int len);
 ]]
 
 -- wxString
@@ -18901,5 +19027,15 @@ ffi.cdef[[
     void wxWizardPageSimple_SetPrev(void* pObject, void* prev);
     void* wxWizardPageSimple_Chain(void* pObject, void* next);
     void* wxWizardPageSimple_CreateWithBundle(void* parent, void* prev, void* next, void* bitmap);
+]]
+
+-- wxBitmapBundleImplCallbacks
+ffi.cdef[[
+    void* wxBitmapBundleImplCallbacks_Create();
+    void wxBitmapBundleImplCallbacks_Delete(void* pObject);
+    void wxBitmapBundleImplCallbacks_SetGetDefaultSize(void* pObject, void* pFunction);
+    void wxBitmapBundleImplCallbacks_SetGetPreferredSize(void* pObject, void* pFunction);
+    void wxBitmapBundleImplCallbacks_SetGetBitmap(void* pObject, void* pFunction);
+    void wxBitmapBundleImplCallbacks_SetDestroy(void* pObject, void* pFunction);
 ]]
 

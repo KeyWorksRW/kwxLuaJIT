@@ -21,42 +21,42 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBitmap_CreateFromImage
 function M.CreateFromImage(image, depth)
     local ptr = C.wxBitmap_CreateFromImage(_H.ptr(image), depth)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_Create
 function M.Create(data, type, width, height, depth)
     local ptr = C.wxBitmap_Create(_H.ptr(data), type, width, height, depth)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxBitmap_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateEmpty
 function M.CreateEmpty(width, height, depth)
     local ptr = C.wxBitmap_CreateEmpty(width, height, depth)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromXPM
 function M.CreateFromXPM(data)
     local ptr = C.wxBitmap_CreateFromXPM(_H.ptr(data))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromXPMString
 function M.CreateFromXPMString(xpm)
     local ptr = C.wxBitmap_CreateFromXPMString(xpm)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -65,35 +65,35 @@ function M.CreateLoad(name, type)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxBitmap_CreateLoad(_ws_name, type)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromData
 function M.CreateFromData(data, size, bitmap_type)
     local ptr = C.wxBitmap_CreateFromData(data, size, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromBase64
 function M.CreateFromBase64(base64, len, bitmap_type)
     local ptr = C.wxBitmap_CreateFromBase64(base64, len, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromIcon
 function M.CreateFromIcon(icon)
     local ptr = C.wxBitmap_CreateFromIcon(_H.ptr(icon))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmap_CreateFromXBMData
 function M.CreateFromXBMData(bits, width, height)
     local ptr = C.wxBitmap_CreateFromXBMData(_H.ptr(bits), width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

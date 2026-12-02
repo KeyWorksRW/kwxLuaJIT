@@ -23,14 +23,14 @@ function M.Create(filePath)
     local _ws_filePath = _H.wxs(filePath)
     local ptr = C.wxMetafileDC_Create(_ws_filePath)
     _H.wxs_free(_ws_filePath)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMetafileDC_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxMetafileDC_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -39,7 +39,7 @@ function M.CreateWithExtent(filePath, xext, yext, xorg, yorg)
     local _ws_filePath = _H.wxs(filePath)
     local ptr = C.wxMetafileDC_CreateWithExtent(_ws_filePath, xext, yext, xorg, yorg)
     _H.wxs_free(_ws_filePath)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

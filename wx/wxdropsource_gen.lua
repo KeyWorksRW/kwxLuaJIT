@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: DropSource_Create
 function M.Create(data, win, copy, move, none)
     local ptr = C.DropSource_Create(_H.ptr(data), _H.ptr(win), _H.ptr(copy), _H.ptr(move), _H.ptr(none))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: DropSource_CreateDefault
 function M.CreateDefault(data, win)
     local ptr = C.DropSource_CreateDefault(_H.ptr(data), _H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

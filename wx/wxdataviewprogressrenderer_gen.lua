@@ -23,7 +23,7 @@ function M.Create(label, variantType, mode, align)
     local _ws_label = _H.wxs(label)
     local ptr = C.wxDataViewProgressRenderer_Create(_ws_label, variantType, mode, align)
     _H.wxs_free(_ws_label)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

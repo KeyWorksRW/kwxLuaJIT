@@ -22,7 +22,7 @@ function M.Create(parent, id, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.kwxHtmlWindow_Create(_H.ptr(parent), id, x, y, width, height, style, _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRealPoint_Create
 function M.Create(x, y)
     local ptr = C.wxRealPoint_Create(x, y)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRealPoint_CreateFromPoint
 function M.CreateFromPoint(point)
     local ptr = C.wxRealPoint_CreateFromPoint(_H.ptr(point))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxLocale_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxLocale_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -33,14 +33,14 @@ function M.CreateFromName(name, short_name, locale, load_default)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_short_name)
     _H.wxs_free(_ws_locale)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxLocale_Create
 function M.Create(name, flags)
     local ptr = C.wxLocale_Create(name, flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

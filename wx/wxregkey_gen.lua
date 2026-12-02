@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRegKey_CreateDefault
 function M.CreateDefault(viewMode)
     local ptr = C.wxRegKey_CreateDefault(viewMode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.Create(strKey, viewMode)
     local _ws_strKey = _H.wxs(strKey)
     local ptr = C.wxRegKey_Create(_ws_strKey, viewMode)
     _H.wxs_free(_ws_strKey)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -38,7 +38,7 @@ function M.Create2(keyParent, strKey, viewMode)
     local _ws_strKey = _H.wxs(strKey)
     local ptr = C.wxRegKey_Create2(keyParent, _ws_strKey, viewMode)
     _H.wxs_free(_ws_strKey)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -47,7 +47,7 @@ function M.Create3(keyParent, strKey)
     local _ws_strKey = _H.wxs(strKey)
     local ptr = C.wxRegKey_Create3(_H.ptr(keyParent), _ws_strKey)
     _H.wxs_free(_ws_strKey)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

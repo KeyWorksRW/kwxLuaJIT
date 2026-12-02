@@ -23,7 +23,7 @@ function M.Create(canUndo, name, pObject, callback)
     local _ws_name = _H.wxs(name)
     local ptr = C.kwxCommand_Create(canUndo, _ws_name, _H.ptr(pObject), _H.ptr(callback))
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -33,6 +33,10 @@ end
 
 function M:GetName()
     return _H.wxs_to_str(C.kwxCommand_GetName(self._ptr))
+end
+
+function M:SetDoResult(result)
+    C.kwxCommand_SetDoResult(self._ptr, _H.from_bool(result))
 end
 
 --- Delete the underlying C++ object.

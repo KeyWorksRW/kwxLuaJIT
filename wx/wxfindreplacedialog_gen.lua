@@ -23,7 +23,7 @@ function M.Create(parent, data, title, style)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxFindReplaceDialog_Create(_H.ptr(parent), _H.ptr(data), _ws_title, style)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

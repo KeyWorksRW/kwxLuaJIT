@@ -24,7 +24,7 @@ function M.Create(node_type, name, content, line_number)
     local ptr = C.wxXmlNode_Create(node_type, _ws_name, _ws_content, line_number)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_content)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

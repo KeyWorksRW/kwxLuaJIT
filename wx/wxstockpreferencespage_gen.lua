@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStockPreferencesPage_Create
 function M.Create(kind)
     local ptr = C.wxStockPreferencesPage_Create(kind)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxStockPreferencesPage_CreateWithState
 function M.CreateWithState(kind, pObject)
     local ptr = C.wxStockPreferencesPage_CreateWithState(kind, _H.ptr(pObject))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

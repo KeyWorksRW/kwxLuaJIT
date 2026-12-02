@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDCFontChanger_Create
 function M.Create(dc, font)
     local ptr = C.wxDCFontChanger_Create(_H.ptr(dc), _H.ptr(font))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

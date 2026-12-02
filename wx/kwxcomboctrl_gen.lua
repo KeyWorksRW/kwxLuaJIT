@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxComboCtrl_CreateDefault
 function M.CreateDefault(pObject)
     local ptr = C.kwxComboCtrl_CreateDefault(_H.ptr(pObject))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateWith(pObject, parent, id, value, x, y, width, height, style)
     local _ws_value = _H.wxs(value)
     local ptr = C.kwxComboCtrl_CreateWith(_H.ptr(pObject), _H.ptr(parent), id, _ws_value, x, y, width, height, style)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

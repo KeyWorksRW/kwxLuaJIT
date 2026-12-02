@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxPopupTransientWindow_Create
 function M.Create(pObject, parent, style)
     local ptr = C.kwxPopupTransientWindow_Create(_H.ptr(pObject), _H.ptr(parent), style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

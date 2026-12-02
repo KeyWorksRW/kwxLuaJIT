@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxTreeItemData_Create
 function M.Create(closure)
     local ptr = C.kwxTreeItemData_Create(_H.ptr(closure))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

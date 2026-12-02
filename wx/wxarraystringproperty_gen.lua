@@ -25,7 +25,7 @@ function M.Create(label, name, count, values)
     local ptr = C.wxArrayStringProperty_Create(_ws_label, _ws_name, count, values)
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,7 +36,7 @@ function M.CreateFromArray(label, name, value)
     local ptr = C.wxArrayStringProperty_CreateFromArray(_ws_label, _ws_name, _H.ptr(value))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

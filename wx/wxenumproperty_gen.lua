@@ -25,7 +25,7 @@ function M.Create(label, name, label_count, labels, value_count, values, value)
     local ptr = C.wxEnumProperty_Create(_ws_label, _ws_name, label_count, labels, value_count, values, value)
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,7 +36,7 @@ function M.CreateWithChoices(label, name, choices, value)
     local ptr = C.wxEnumProperty_CreateWithChoices(_ws_label, _ws_name, _H.ptr(choices), value)
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

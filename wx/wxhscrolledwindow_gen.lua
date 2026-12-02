@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHScrolledWindow_CreateWithHooks
 function M.CreateWithHooks(pObject, parent, id, x, y, width, height, style)
     local ptr = C.wxHScrolledWindow_CreateWithHooks(_H.ptr(pObject), _H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

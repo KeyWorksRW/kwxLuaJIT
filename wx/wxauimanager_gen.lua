@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAuiManager_Create
 function M.Create(managedWnd, flags)
     local ptr = C.wxAuiManager_Create(_H.ptr(managedWnd), flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

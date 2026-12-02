@@ -201,6 +201,17 @@ EXPORTS
     expLB_LEFT
     expLB_RIGHT
     expLB_TOP
+    expLOG_Debug
+    expLOG_Error
+    expLOG_FatalError
+    expLOG_Info
+    expLOG_Max
+    expLOG_Message
+    expLOG_Progress
+    expLOG_Status
+    expLOG_Trace
+    expLOG_User
+    expLOG_Warning
     expNB_BOTTOM
     expNB_DEFAULT
     expNB_LEFT
@@ -663,6 +674,7 @@ EXPORTS
     exp_wxEVT_TREE_STATE_IMAGE_CLICK
     exp_wxEVT_TWO_FINGER_TAP
     exp_wxEVT_UPDATE_UI
+    exp_wxEVT_UPDATE_UI_RANGE
     exp_wxEVT_USER_FIRST
     exp_wxEVT_VLBOX
     exp_wxEVT_WEBREQUEST_DATA
@@ -2926,6 +2938,7 @@ EXPORTS
     expwxSL_MIN_MAX_LABELS
     expwxSL_RIGHT
     expwxSL_SELRANGE
+    expwxSL_TICKS
     expwxSL_TOP
     expwxSL_VALUE_LABEL
     expwxSL_VERTICAL
@@ -3608,8 +3621,38 @@ EXPORTS
     kwxAppTraits_SetLogTarget
     kwxAppTraits_SetOnCreateLogTarget
     kwxAppTraits_SetOnCreateRenderer
+    kwxApp_Bell
+    kwxApp_ClearPostDispatchHook
     kwxApp_Create
     kwxApp_Delete
+    kwxApp_Dispatch
+    kwxApp_EnableTooltips
+    kwxApp_ExitMainLoop
+    kwxApp_FindWindowById
+    kwxApp_FindWindowByLabel
+    kwxApp_FindWindowByName
+    kwxApp_FreeString
+    kwxApp_GetAppName
+    kwxApp_GetDisplaySize
+    kwxApp_GetExitOnFrameDelete
+    kwxApp_GetIdleInterval
+    kwxApp_GetMousePosition
+    kwxApp_GetOsDescription
+    kwxApp_GetOsVersion
+    kwxApp_GetTopWindow
+    kwxApp_GetUserId
+    kwxApp_GetUserName
+    kwxApp_GetVendorName
+    kwxApp_InitAllImageHandlers
+    kwxApp_Initialize
+    kwxApp_IsTerminating
+    kwxApp_MainLoop
+    kwxApp_MilliSleep
+    kwxApp_Pending
+    kwxApp_SafeYield
+    kwxApp_SetAppName
+    kwxApp_SetExitOnFrameDelete
+    kwxApp_SetIdleCallback
     kwxApp_SetOnCreateTraits
     kwxApp_SetOnFilterEvent
     kwxApp_SetOnGetClassInfo
@@ -3624,6 +3667,13 @@ EXPORTS
     kwxApp_SetOnOnUnhandledException
     kwxApp_SetOnRethrowStoredException
     kwxApp_SetOnStoreCurrentException
+    kwxApp_SetPostDispatchHook
+    kwxApp_SetTooltipDelay
+    kwxApp_SetTopWindow
+    kwxApp_SetVendorName
+    kwxApp_Shutdown
+    kwxApp_Sleep
+    kwxApp_Yield
     kwxArtProv_Create
     kwxArtProv_GetRequestedHeight
     kwxArtProv_GetRequestedWidth
@@ -3677,6 +3727,9 @@ EXPORTS
     kwxBeginBusyCursor
     kwxBell
     kwxBitmapFromBase64
+    kwxClientData_CreateTracked
+    kwxClientData_DeleteTracked
+    kwxClientData_SetOnDelete
     kwxClient_Create
     kwxClient_Delete
     kwxClient_MakeConnection
@@ -3696,6 +3749,7 @@ EXPORTS
     kwxCommand_Create
     kwxCommand_Delete
     kwxCommand_GetName
+    kwxCommand_SetDoResult
     kwxConnection_Advise
     kwxConnection_Compress
     kwxConnection_Create
@@ -4015,16 +4069,27 @@ EXPORTS
     kwxNativePixelData_SetGreen
     kwxNativePixelData_SetRed
     kwxNativeWindow_Create
+    kwxNativeWindow_CreateWithSplitButton
     kwxNativeWindow_Delete
+    kwxNativeWindow_DestroyNativeHandle
+    kwxNativeWindow_GetNotifyButtonRect
+    kwxNativeWindow_GetNotifyCode
+    kwxNativeWindow_MakeNativeHandle
+    kwxNativeWindow_SetNotifyResult
     kwxNativeWindow_SetOnMSWNotify
     kwxObject_Create
     kwxObject_Delete
     kwxObject_SetOnGetClassInfo
+    kwxOwnerDrawnComboBox_CallBaseOnDrawBackground
     kwxOwnerDrawnComboBox_Create
     kwxOwnerDrawnComboBox_CreateDefault
     kwxOwnerDrawnComboBox_CreateWith
+    kwxOwnerDrawnComboBox_GetPendingFlags
+    kwxOwnerDrawnComboBox_GetPendingItem
     kwxOwnerDrawnComboBox_SetOnDrawBackground
+    kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData
     kwxOwnerDrawnComboBox_SetOnDrawItem
+    kwxOwnerDrawnComboBox_SetOnDrawItemWithData
     kwxOwnerDrawnComboBox_SetOnMeasureItem
     kwxOwnerDrawnComboBox_SetOnMeasureItemWidth
     kwxPGProperty_Create
@@ -4216,6 +4281,20 @@ EXPORTS
     kwxUtf8Buffer_Create
     kwxUtf8Buffer_Data
     kwxUtf8Buffer_Delete
+    kwxVListBoxComboPopup_Create
+    kwxVListBoxComboPopup_Delete
+    kwxVListBoxComboPopup_GetPendingFlags
+    kwxVListBoxComboPopup_GetPendingItem
+    kwxVListBoxComboPopup_SetMeasureItemResult
+    kwxVListBoxComboPopup_SetMeasureItemWidthResult
+    kwxVListBoxComboPopup_SetOnDrawBackground
+    kwxVListBoxComboPopup_SetOnDrawBackgroundWithData
+    kwxVListBoxComboPopup_SetOnDrawItem
+    kwxVListBoxComboPopup_SetOnDrawItemWithData
+    kwxVListBoxComboPopup_SetOnMeasureItem
+    kwxVListBoxComboPopup_SetOnMeasureItemWidth
+    kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData
+    kwxVListBoxComboPopup_SetOnMeasureItemWithData
     kwxVListBox_Create
     kwxVListBox_Delete
     kwxVListBox_SetOnOnDrawItem
@@ -4253,6 +4332,9 @@ EXPORTS
     kwxWebViewHistory_Delete
     kwxWebViewHistory_GetCount
     kwxWebViewHistory_GetItem
+    kwxWindow_Create
+    kwxWindow_Delete
+    kwxWindow_SetOnDoGetBestClientSize
     kwxWizardPageSimple_Create
     kwxWizardPageSimple_Delete
     kwxWizardPageSimple_SetOnGetNext
@@ -4610,8 +4692,11 @@ EXPORTS
     wxApp_GetApp
     wxApp_GetAppDisplayName
     wxApp_GetAppName
+    wxApp_GetArgc
+    wxApp_GetArgvArray
     wxApp_GetClassName
     wxApp_GetComCtl32Version
+    wxApp_GetCommandLine
     wxApp_GetErrorExitCode
     wxApp_GetExitOnFrameDelete
     wxApp_GetFatalErrorExitCode
@@ -5594,6 +5679,12 @@ EXPORTS
     wxBitmapBundleBuilder_AddData
     wxBitmapBundleBuilder_Build
     wxBitmapBundleBuilder_Create
+    wxBitmapBundleImplCallbacks_Create
+    wxBitmapBundleImplCallbacks_Delete
+    wxBitmapBundleImplCallbacks_SetDestroy
+    wxBitmapBundleImplCallbacks_SetGetBitmap
+    wxBitmapBundleImplCallbacks_SetGetDefaultSize
+    wxBitmapBundleImplCallbacks_SetGetPreferredSize
     wxBitmapBundleImpl_DecRef
     wxBitmapBundleImpl_GetBitmap
     wxBitmapBundleImpl_GetDefaultSize
@@ -5609,6 +5700,7 @@ EXPORTS
     wxBitmapBundle_FromBitmaps
     wxBitmapBundle_FromFiles
     wxBitmapBundle_FromFilesPath
+    wxBitmapBundle_FromImplFactory
     wxBitmapBundle_FromResources
     wxBitmapBundle_FromSVG
     wxBitmapBundle_FromSVGFile
@@ -6009,6 +6101,7 @@ EXPORTS
     wxClientDataContainer_SetClientObject
     wxClientData_Create
     wxClientData_Delete
+    wxClientData_SetOnDelete
     wxClipboardLocker_CreateDefault
     wxClipboardLocker_Delete
     wxClipboardTextEvent_Clone
@@ -6115,6 +6208,7 @@ EXPORTS
     wxColourDialog_GetColourData
     wxColourPickerCtrl_Create
     wxColourPickerCtrl_GetColour
+    wxColourPickerCtrl_New
     wxColourPickerCtrl_OnColourChange
     wxColourPickerCtrl_SetColour
     wxColourPickerCtrl_SetColour2
@@ -7748,6 +7842,7 @@ EXPORTS
     wxDropTarget_OnDrop
     wxDropTarget_OnLeave
     wxDropTarget_SetDataObject
+    wxDynamicCast
     wxDynamicLibraryDetails_GetAddress
     wxDynamicLibraryDetails_GetLength
     wxDynamicLibraryDetails_GetName
@@ -7828,6 +7923,8 @@ EXPORTS
     wxEventLoopBase_WakeUpIdle
     wxEventLoopBase_Yield
     wxEventLoopBase_YieldFor
+    wxEvent_AltDown
+    wxEvent_ControlDown
     wxEvent_GetCallbackUserData
     wxEvent_GetEventObject
     wxEvent_GetEventType
@@ -7836,6 +7933,7 @@ EXPORTS
     wxEvent_GetTimestamp
     wxEvent_IsCommandEvent
     wxEvent_IsOfClass
+    wxEvent_MetaDown
     wxEvent_NewEventType
     wxEvent_ResumePropagation
     wxEvent_SetCallbackUserData
@@ -7844,6 +7942,7 @@ EXPORTS
     wxEvent_SetId
     wxEvent_SetOnClone
     wxEvent_SetTimestamp
+    wxEvent_ShiftDown
     wxEvent_Skip
     wxEvent_StopPropagation
     wxEvtHandler_AddFilter
@@ -7912,6 +8011,7 @@ EXPORTS
     wxFFile_Open
     wxFFile_ReadAll
     wxFFile_Tell
+    wxFFile_Write
     wxFFile_fp
     wxFSFile_Delete
     wxFSFile_DetachStream
@@ -8378,6 +8478,9 @@ EXPORTS
     wxFloatProperty_Delete
     wxFloatProperty_GetClassValidator
     wxFloatProperty_UseSpinMotion
+    wxFloatingPointValidatorFloat_Create
+    wxFloatingPointValidatorFloat_SetFactor
+    wxFloatingPointValidatorFloat_SetPrecision
     wxFloatingPointValidator_GetMax
     wxFloatingPointValidator_GetMin
     wxFloatingPointValidator_SetFactor
@@ -8806,6 +8909,7 @@ EXPORTS
     wxGenericDirCtrl_SetDefaultPath
     wxGenericDirCtrl_SetFilter
     wxGenericDirCtrl_SetFilterIndex
+    wxGenericDirCtrl_SetFlags
     wxGenericDirCtrl_SetPath
     wxGenericDirCtrl_SetupSections
     wxGenericDirCtrl_ShowHidden
@@ -9016,6 +9120,7 @@ EXPORTS
     wxGenericTreeCtrl_UnselectAll
     wxGenericValidator_CreateArrayInt
     wxGenericValidator_CreateBool
+    wxGenericValidator_CreateBoolPointer
     wxGenericValidator_CreateCheckBoxState
     wxGenericValidator_CreateColour
     wxGenericValidator_CreateDateTime
@@ -10090,6 +10195,18 @@ EXPORTS
     wxHeaderColumnSimple_ToggleFlag
     wxHeaderColumnSimple_ToggleSortOrder
     wxHeaderColumnSimple_UnsetAsSortKey
+    wxHeaderColumn_GetAlignment
+    wxHeaderColumn_GetFlags
+    wxHeaderColumn_GetMinWidth
+    wxHeaderColumn_GetTitle
+    wxHeaderColumn_GetWidth
+    wxHeaderColumn_IsHidden
+    wxHeaderColumn_IsReorderable
+    wxHeaderColumn_IsResizeable
+    wxHeaderColumn_IsShown
+    wxHeaderColumn_IsSortKey
+    wxHeaderColumn_IsSortOrderAscending
+    wxHeaderColumn_IsSortable
     wxHeaderCtrlEvent_Create
     wxHeaderCtrlEvent_Delete
     wxHeaderCtrlEvent_GetColumn
@@ -10098,6 +10215,7 @@ EXPORTS
     wxHeaderCtrlEvent_SetColumn
     wxHeaderCtrlEvent_SetNewOrder
     wxHeaderCtrlEvent_SetWidth
+    wxHeaderCtrlSimple_AddColumn
     wxHeaderCtrlSimple_AppendColumn
     wxHeaderCtrlSimple_Create
     wxHeaderCtrlSimple_DeleteAllColumns
@@ -10105,6 +10223,7 @@ EXPORTS
     wxHeaderCtrlSimple_HideColumn
     wxHeaderCtrlSimple_InsertColumn
     wxHeaderCtrlSimple_RemoveSortIndicator
+    wxHeaderCtrlSimple_SetColumn
     wxHeaderCtrlSimple_ShowColumn
     wxHeaderCtrlSimple_ShowSortIndicator
     wxHeaderCtrl_GetColumnAt
@@ -10732,6 +10851,16 @@ EXPORTS
     wxIntProperty_Delete
     wxIntProperty_GetClassValidator
     wxIntProperty_UseSpinMotion
+    wxIntegerValidator_Create
+    wxIntegerValidator_CreateWithInt
+    wxIntegerValidator_CreateWithUShort
+    wxIntegerValidator_CreateWithValue
+    wxIntegerValidator_Delete
+    wxIntegerValidator_GetStyle
+    wxIntegerValidator_GetValue
+    wxIntegerValidator_SetRange
+    wxIntegerValidator_SetStyle
+    wxIntegerValidator_SetValue
     wxInternetFSHandler_CanOpen
     wxInternetFSHandler_OpenFile
     wxIsDefined
@@ -10771,6 +10900,8 @@ EXPORTS
     wxItemContainerImmutable_SetStringSelection
     wxItemContainer_Append
     wxItemContainer_AppendItems
+    wxItemContainer_AppendItemsWithClientObject
+    wxItemContainer_AppendItemsWithData
     wxItemContainer_AppendString
     wxItemContainer_Clear
     wxItemContainer_Delete
@@ -10789,6 +10920,7 @@ EXPORTS
     wxItemContainer_HasClientUntypedData
     wxItemContainer_Insert
     wxItemContainer_InsertItems
+    wxItemContainer_InsertStrings
     wxItemContainer_IsEmpty
     wxItemContainer_IsSorted
     wxItemContainer_Select
@@ -10798,6 +10930,7 @@ EXPORTS
     wxItemContainer_SetSelection
     wxItemContainer_SetString
     wxItemContainer_SetStringSelection
+    wxItemContainer_SetStrings
     wxJPEGHandler_Create
     wxJPEGHandler_GetLibraryVersionInfo
     wxJoin
@@ -10926,6 +11059,7 @@ EXPORTS
     wxListBox_InsertItems
     wxListBox_IsSelected
     wxListBox_RefreshItem
+    wxListBox_Set
     wxListBox_SetClientData
     wxListBox_SetFirstItem
     wxListBox_SetFirstItemString
@@ -10934,6 +11068,8 @@ EXPORTS
     wxListBox_SetSelection
     wxListBox_SetString
     wxListBox_SetStringSelection
+    wxListBox_SetStrings
+    wxListBox_Sort
     wxListCtrl_AppendColumn
     wxListCtrl_Arrange
     wxListCtrl_AssignImageList
@@ -11872,24 +12008,29 @@ EXPORTS
     wxOverlay_SetOpacity
     wxOwnerDrawnComboBox_Append
     wxOwnerDrawnComboBox_AppendWithClientData
+    wxOwnerDrawnComboBox_AppendWithClientObject
     wxOwnerDrawnComboBox_Clear
     wxOwnerDrawnComboBox_Create
     wxOwnerDrawnComboBox_CreateWithChoices
     wxOwnerDrawnComboBox_Delete
     wxOwnerDrawnComboBox_FindString
     wxOwnerDrawnComboBox_GetClientData
+    wxOwnerDrawnComboBox_GetClientObject
     wxOwnerDrawnComboBox_GetCount
     wxOwnerDrawnComboBox_GetSelection
     wxOwnerDrawnComboBox_GetString
     wxOwnerDrawnComboBox_GetStringSelection
     wxOwnerDrawnComboBox_GetWidestItem
     wxOwnerDrawnComboBox_GetWidestItemWidth
+    wxOwnerDrawnComboBox_HasClientObjectData
     wxOwnerDrawnComboBox_Insert
     wxOwnerDrawnComboBox_InsertWithClientData
     wxOwnerDrawnComboBox_IsListEmpty
     wxOwnerDrawnComboBox_IsSorted
     wxOwnerDrawnComboBox_IsTextEmpty
     wxOwnerDrawnComboBox_SetClientData
+    wxOwnerDrawnComboBox_SetClientObject
+    wxOwnerDrawnComboBox_SetPopupControl
     wxOwnerDrawnComboBox_SetSelection
     wxOwnerDrawnComboBox_SetString
     wxOwnerDrawnComboBox_SetStringSelection
@@ -12993,6 +13134,7 @@ EXPORTS
     wxRadioBox_SetItemToolTip
     wxRadioBox_SetNumberOfRowsOrCols
     wxRadioBox_SetSelection
+    wxRadioBox_SetString
     wxRadioBox_SetStringSelection
     wxRadioBox_Show
     wxRadioBox_ShowItem
@@ -15270,6 +15412,7 @@ EXPORTS
     wxStreamBuffer_Write
     wxStreamToTextRedirector_Create
     wxStreamToTextRedirector_Delete
+    wxStreamToTextRedirector_WriteString
     wxStringClientData_Create
     wxStringClientData_CreateWithData
     wxStringClientData_Delete
@@ -16772,6 +16915,7 @@ EXPORTS
     wxTextEntry_Replace
     wxTextEntry_SelectAll
     wxTextEntry_SelectNone
+    wxTextEntry_SetCompleter
     wxTextEntry_SetEditable
     wxTextEntry_SetHint
     wxTextEntry_SetInsertionPoint
@@ -17089,14 +17233,17 @@ EXPORTS
     wxToolBarToolBase_ToggleOn
     wxToolBar_AddCheckTool
     wxToolBar_AddControl
+    wxToolBar_AddDetachedTool
     wxToolBar_AddRadioTool
     wxToolBar_AddSeparator
     wxToolBar_AddStretchableSpace
     wxToolBar_AddTool
     wxToolBar_AddTool2
+    wxToolBar_AddToolBundle
     wxToolBar_ClearTools
     wxToolBar_Create
     wxToolBar_Delete
+    wxToolBar_DeleteDetachedTool
     wxToolBar_DeleteTool
     wxToolBar_DeleteToolByPos
     wxToolBar_EnableTool
@@ -17702,6 +17849,20 @@ EXPORTS
     wxUpdateUIEvent_SetText
     wxUpdateUIEvent_SetUpdateInterval
     wxUpdateUIEvent_Show
+    wxVListBoxComboPopup_Append
+    wxVListBoxComboPopup_Clear
+    wxVListBoxComboPopup_Create
+    wxVListBoxComboPopup_Delete
+    wxVListBoxComboPopup_FindString
+    wxVListBoxComboPopup_GetCount
+    wxVListBoxComboPopup_GetSelection
+    wxVListBoxComboPopup_GetString
+    wxVListBoxComboPopup_GetStringValue
+    wxVListBoxComboPopup_Insert
+    wxVListBoxComboPopup_Remove
+    wxVListBoxComboPopup_SetSelection
+    wxVListBoxComboPopup_SetString
+    wxVListBoxComboPopup_SetStringValue
     wxVListBox_CalcScrolledPosition
     wxVListBox_CalcUnscrolledPosition
     wxVListBox_Clear
@@ -18491,6 +18652,7 @@ EXPORTS
     wxWindow_SetMinClientSize
     wxWindow_SetMinSize
     wxWindow_SetName
+    wxWindow_SetOnDoGetBestClientSize
     wxWindow_SetOwnBackgroundColour
     wxWindow_SetOwnFont
     wxWindow_SetOwnForegroundColour

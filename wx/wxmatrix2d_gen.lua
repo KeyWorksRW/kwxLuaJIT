@@ -20,21 +20,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMatrix2D_Create
 function M.Create(m11, m12, m21, m22)
     local ptr = C.wxMatrix2D_Create(m11, m12, m21, m22)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMatrix2D_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxMatrix2D_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMatrix2D_CreateCopy
 function M.CreateCopy(other)
     local ptr = C.wxMatrix2D_CreateCopy(_H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

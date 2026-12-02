@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDataViewSpinRenderer_Create
 function M.Create(min, max, mode, align)
     local ptr = C.wxDataViewSpinRenderer_Create(min, max, mode, align)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

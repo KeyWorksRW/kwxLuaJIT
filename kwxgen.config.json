@@ -4,5 +4,6 @@
     "defs_file":   "../kwxffi/src/kwx_defs.cpp",
     "lang":        "lua",
     "out_path":    "./wx/",
+    "app_out_path": "./wx",
     "exports":     true
 }

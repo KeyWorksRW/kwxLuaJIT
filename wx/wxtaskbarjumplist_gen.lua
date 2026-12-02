@@ -22,7 +22,7 @@ function M.CreateDefault(appID)
     local _ws_appID = _H.wxs(appID)
     local ptr = C.wxTaskBarJumpList_CreateDefault(_ws_appID)
     _H.wxs_free(_ws_appID)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

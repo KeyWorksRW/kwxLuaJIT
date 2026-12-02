@@ -22,7 +22,7 @@ function M.CreateFile(filename, current_tip)
     local _ws_filename = _H.wxs(filename)
     local ptr = C.wxTipProvider_CreateFile(_ws_filename, current_tip)
     _H.wxs_free(_ws_filename)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

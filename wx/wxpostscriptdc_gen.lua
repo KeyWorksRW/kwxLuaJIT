@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPostScriptDC_Create
 function M.Create(data)
     local ptr = C.wxPostScriptDC_Create(_H.ptr(data))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGBSpan_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxGBSpan_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGBSpan_Create
 function M.Create(rowspan, colspan)
     local ptr = C.wxGBSpan_Create(rowspan, colspan)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

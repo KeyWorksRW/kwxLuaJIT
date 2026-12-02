@@ -23,7 +23,7 @@ function M.Create(choices)
     local _ws_choices = _H.wxs(choices)
     local ptr = C.wxGridCellEnumRenderer_Create(_ws_choices)
     _H.wxs_free(_ws_choices)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

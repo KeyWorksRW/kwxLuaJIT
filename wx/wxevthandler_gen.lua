@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxEvtHandler_Create
 function M.Create()
     local ptr = C.wxEvtHandler_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -33,8 +33,14 @@ function M:SetClientClosure(closure)
     C.wxEvtHandler_SetClientClosure(self._ptr, _H.ptr(closure))
 end
 
+--- SetOnProcessEvent is a hook setter of the kwxEvtHandler subclass, not of the plain wxEvtHandler this module creates.
+--- The C wxEvtHandler_SetOnProcessEvent export casts its receiver to kwxEvtHandler
+--- and writes members past the end of a plain wxEvtHandler allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxevthandler_gen").Create(nil)
+---     obj:SetOnProcessEvent(fn)
 function M:SetOnProcessEvent(pFunction)
-    C.wxEvtHandler_SetOnProcessEvent(self._ptr, _H.ptr(pFunction))
+    error("SetOnProcessEvent is only available on the hook-carrying kwxEvtHandler; create it with require(\"kwxevthandler_gen\").Create(nil)")
 end
 
 function M.AddFilter(filter)

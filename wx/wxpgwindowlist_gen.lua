@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPGWindowList_Create
 function M.Create(primary, secondary)
     local ptr = C.wxPGWindowList_Create(_H.ptr(primary), _H.ptr(secondary))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

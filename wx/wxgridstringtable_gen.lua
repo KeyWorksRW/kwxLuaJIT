@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridStringTable_Create
 function M.Create(num_rows, num_cols)
     local ptr = C.wxGridStringTable_Create(num_rows, num_cols)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

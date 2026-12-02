@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTextOutputStream_Create
 function M.Create(outputStream, mode)
     local ptr = C.wxTextOutputStream_Create(_H.ptr(outputStream), mode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

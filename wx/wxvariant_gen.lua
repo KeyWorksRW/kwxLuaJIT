@@ -23,7 +23,7 @@ function M.CreateFromBool(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromBool(_H.from_bool(value), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +32,7 @@ function M.CreateFromLong(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromLong(value, _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -41,7 +41,7 @@ function M.CreateFromDouble(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromDouble(value, _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -52,7 +52,7 @@ function M.CreateFromString(value, name)
     local ptr = C.wxVariant_CreateFromString(_ws_value, _ws_name)
     _H.wxs_free(_ws_value)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -61,7 +61,7 @@ function M.CreateFromDateTime(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromDateTime(_H.ptr(value), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -70,7 +70,7 @@ function M.CreateFromChar(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromChar(value, _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -79,7 +79,7 @@ function M.CreateFromVoidPtr(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromVoidPtr(_H.ptr(value), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -88,7 +88,7 @@ function M.CreateFromObject(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromObject(_H.ptr(value), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -97,7 +97,7 @@ function M.CreateFromArrayString(value, name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxVariant_CreateFromArrayString(_H.ptr(value), _ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -108,7 +108,7 @@ function M.CreateFromDataViewIconText(text, icon, name)
     local ptr = C.wxVariant_CreateFromDataViewIconText(_ws_text, _H.ptr(icon), _ws_name)
     _H.wxs_free(_ws_text)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -119,14 +119,14 @@ function M.CreateFromDataViewCheckIconText(text, icon, checkedState, name)
     local ptr = C.wxVariant_CreateFromDataViewCheckIconText(_ws_text, _H.ptr(icon), checkedState, _ws_name)
     _H.wxs_free(_ws_text)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxVariant_Create
 function M.Create()
     local ptr = C.wxVariant_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

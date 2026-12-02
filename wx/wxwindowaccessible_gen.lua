@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWindowAccessible_Create
 function M.Create(win)
     local ptr = C.wxWindowAccessible_Create(_H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

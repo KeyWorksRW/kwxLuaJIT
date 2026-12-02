@@ -25,7 +25,7 @@ function M.CreateWithName(label, name)
     local ptr = C.wxPropertyCategory_CreateWithName(_ws_label, _ws_name)
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -34,7 +34,7 @@ function M.Create(label)
     local _ws_label = _H.wxs(label)
     local ptr = C.wxPropertyCategory_Create(_ws_label)
     _H.wxs_free(_ws_label)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

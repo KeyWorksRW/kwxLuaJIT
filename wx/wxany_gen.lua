@@ -20,35 +20,35 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAny_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxAny_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAny_Create2
 function M.Create2(value)
     local ptr = C.wxAny_Create2(value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAny_Create3
 function M.Create3(value)
     local ptr = C.wxAny_Create3(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAny_Create4
 function M.Create4(any)
     local ptr = C.wxAny_Create4(_H.ptr(any))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAny_Create5
 function M.Create5(variant)
     local ptr = C.wxAny_Create5(_H.ptr(variant))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -57,7 +57,7 @@ function M.CreateFromString(value)
     local _ws_value = _H.wxs(value)
     local ptr = C.wxAny_CreateFromString(_ws_value)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

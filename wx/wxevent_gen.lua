@@ -26,6 +26,14 @@ function M:SetCallbackUserData(obj)
     C.wxEvent_SetCallbackUserData(self._ptr, _H.ptr(obj))
 end
 
+function M:AltDown()
+    return _H.to_bool(C.wxEvent_AltDown(self._ptr))
+end
+
+function M:ControlDown()
+    return _H.to_bool(C.wxEvent_ControlDown(self._ptr))
+end
+
 function M:GetEventObject()
     return _H.wrap("wxobject_gen", C.wxEvent_GetEventObject(self._ptr))
 end
@@ -54,6 +62,10 @@ function M:IsOfClass(className)
     return _H.to_bool(C.wxEvent_IsOfClass(self._ptr, className))
 end
 
+function M:MetaDown()
+    return _H.to_bool(C.wxEvent_MetaDown(self._ptr))
+end
+
 function M.NewEventType()
     return C.wxEvent_NewEventType()
 end
@@ -72,6 +84,10 @@ end
 
 function M:SetTimestamp(timestamp)
     C.wxEvent_SetTimestamp(self._ptr, timestamp)
+end
+
+function M:ShiftDown()
+    return _H.to_bool(C.wxEvent_ShiftDown(self._ptr))
 end
 
 function M:Skip(skip)

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHeaderCtrlSimple_Create
 function M.Create(parent, id, x, y, width, height, style)
     local ptr = C.wxHeaderCtrlSimple_Create(_H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -43,6 +43,14 @@ end
 
 function M:RemoveSortIndicator()
     C.wxHeaderCtrlSimple_RemoveSortIndicator(self._ptr)
+end
+
+function M:AddColumn(col)
+    C.wxHeaderCtrlSimple_AddColumn(self._ptr, _H.ptr(col))
+end
+
+function M:SetColumn(idx, col)
+    C.wxHeaderCtrlSimple_SetColumn(self._ptr, idx, _H.ptr(col))
 end
 
 function M:ShowColumn(idx, show)

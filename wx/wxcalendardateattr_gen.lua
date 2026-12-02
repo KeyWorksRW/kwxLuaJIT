@@ -20,21 +20,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxCalendarDateAttr_Create
 function M.Create(textColour, backColour, borderColour, font, border)
     local ptr = C.wxCalendarDateAttr_Create(_H.ptr(textColour), _H.ptr(backColour), _H.ptr(borderColour), _H.ptr(font), border)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxCalendarDateAttr_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxCalendarDateAttr_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxCalendarDateAttr_CreateBorder
 function M.CreateBorder(border, colBorder)
     local ptr = C.wxCalendarDateAttr_CreateBorder(border, _H.ptr(colBorder))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

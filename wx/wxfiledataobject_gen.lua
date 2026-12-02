@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: FileDataObject_Create
 function M.Create(count, list)
     local ptr = C.FileDataObject_Create(count, list)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,12 +29,6 @@ function M:AddFile(files)
     local _ws_files = _H.wxs(files)
     C.FileDataObject_AddFile(self._ptr, _ws_files)
     _H.wxs_free(_ws_files)
-end
-
-function M:AddFile(filename)
-    local _ws_filename = _H.wxs(filename)
-    C.wxFileDataObject_AddFile(self._ptr, _ws_filename)
-    _H.wxs_free(_ws_filename)
 end
 
 function M:GetFilenames(list, capacity)

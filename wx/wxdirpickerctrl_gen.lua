@@ -25,7 +25,7 @@ function M.Create(parent, id, x, y, width, height, path, message, style)
     local ptr = C.wxDirPickerCtrl_Create(_H.ptr(parent), id, x, y, width, height, _ws_path, _ws_message, style)
     _H.wxs_free(_ws_path)
     _H.wxs_free(_ws_message)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

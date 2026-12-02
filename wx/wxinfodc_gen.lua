@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxInfoDC_Create
 function M.Create(win)
     local ptr = C.wxInfoDC_Create(_H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

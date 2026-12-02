@@ -25,7 +25,7 @@ function M.Create(pObject, name, label, displayStyle)
     local ptr = C.kwxRichTextFieldTypeStandard_Create(_H.ptr(pObject), _ws_name, _ws_label, displayStyle)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_label)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -34,7 +34,7 @@ function M.CreateWithBitmap(pObject, name, bitmap, displayStyle)
     local _ws_name = _H.wxs(name)
     local ptr = C.kwxRichTextFieldTypeStandard_CreateWithBitmap(_H.ptr(pObject), _ws_name, _H.ptr(bitmap), displayStyle)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRichTextStyleSheet_Create
 function M.Create()
     local ptr = C.wxRichTextStyleSheet_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRichTextStyleSheet_CreateCopy
 function M.CreateCopy(sheet)
     local ptr = C.wxRichTextStyleSheet_CreateCopy(_H.ptr(sheet))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

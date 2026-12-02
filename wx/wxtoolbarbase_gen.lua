@@ -31,7 +31,7 @@ end
 
 function M:AddControl(control, label)
     local _ws_label = _H.wxs(label)
-    local _result = C.wxToolBarBase_AddControl(self._ptr, _H.ptr(control), _ws_label)
+    local _result = _H.wrap("wxtoolbartoolbase_gen", C.wxToolBarBase_AddControl(self._ptr, _H.ptr(control), _ws_label))
     _H.wxs_free(_ws_label)
     return _result
 end

@@ -22,14 +22,14 @@ function M.Create(title, width, align, flags)
     local _ws_title = _H.wxs(title)
     local ptr = C.wxHeaderColumnSimple_Create(_ws_title, width, align, flags)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxHeaderColumnSimple_CreateWithBitmap
 function M.CreateWithBitmap(bitmap, width, align, flags)
     local ptr = C.wxHeaderColumnSimple_CreateWithBitmap(_H.ptr(bitmap), width, align, flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

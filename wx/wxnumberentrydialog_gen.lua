@@ -27,7 +27,7 @@ function M.Create(parent, message, prompt, caption, value, min_value, max_value,
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_prompt)
     _H.wxs_free(_ws_caption)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

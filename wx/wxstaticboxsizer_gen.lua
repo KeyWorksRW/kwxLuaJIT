@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStaticBoxSizer_Create
 function M.Create(box, orient)
     local ptr = C.wxStaticBoxSizer_Create(_H.ptr(box), orient)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

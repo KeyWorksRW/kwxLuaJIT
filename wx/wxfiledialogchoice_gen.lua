@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileDialogChoice_Create
 function M.Create(impl)
     local ptr = C.wxFileDialogChoice_Create(_H.ptr(impl))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxOwnerDrawnComboBox_CreateDefault
 function M.CreateDefault(pObject)
     local ptr = C.kwxOwnerDrawnComboBox_CreateDefault(_H.ptr(pObject))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateWith(pObject, parent, id, value, x, y, width, height, style)
     local _ws_value = _H.wxs(value)
     local ptr = C.kwxOwnerDrawnComboBox_CreateWith(_H.ptr(pObject), _H.ptr(parent), id, _ws_value, x, y, width, height, style)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -55,6 +55,26 @@ end
 
 function M:SetOnMeasureItemWidth(pFunction)
     C.kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self._ptr, _H.ptr(pFunction))
+end
+
+function M:SetOnDrawItemWithData(pFunction, data)
+    C.kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:SetOnDrawBackgroundWithData(pFunction, data)
+    C.kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+end
+
+function M:GetPendingItem()
+    return C.kwxOwnerDrawnComboBox_GetPendingItem(self._ptr)
+end
+
+function M:GetPendingFlags()
+    return C.kwxOwnerDrawnComboBox_GetPendingFlags(self._ptr)
+end
+
+function M:CallBaseOnDrawBackground(dc, x, y, width, height)
+    C.kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(self._ptr, _H.ptr(dc), x, y, width, height)
 end
 
 return M

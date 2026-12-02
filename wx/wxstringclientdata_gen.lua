@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStringClientData_Create
 function M.Create()
     local ptr = C.wxStringClientData_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateWithData(data)
     local _ws_data = _H.wxs(data)
     local ptr = C.wxStringClientData_CreateWithData(_ws_data)
     _H.wxs_free(_ws_data)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

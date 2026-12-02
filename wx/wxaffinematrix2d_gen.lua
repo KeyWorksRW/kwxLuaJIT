@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAffineMatrix2D_Create
 function M.Create()
     local ptr = C.wxAffineMatrix2D_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAffineMatrix2D_CreateCopy
 function M.CreateCopy(other)
     local ptr = C.wxAffineMatrix2D_CreateCopy(_H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

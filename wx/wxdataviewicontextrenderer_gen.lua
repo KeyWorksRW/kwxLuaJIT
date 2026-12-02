@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDataViewIconTextRenderer_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxDataViewIconTextRenderer_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDataViewIconTextRenderer_Create
 function M.Create(variantType, mode, align)
     local ptr = C.wxDataViewIconTextRenderer_Create(variantType, mode, align)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDisplay_Create
 function M.Create(index)
     local ptr = C.wxDisplay_Create(index)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDisplay_CreateFromWindow
 function M.CreateFromWindow(win)
     local ptr = C.wxDisplay_CreateFromWindow(_H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

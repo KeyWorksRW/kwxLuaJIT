@@ -30,7 +30,7 @@ function M.CreateDefault(parentCategory, type, title, filePath, arguments, toolt
     _H.wxs_free(_ws_arguments)
     _H.wxs_free(_ws_tooltip)
     _H.wxs_free(_ws_iconPath)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

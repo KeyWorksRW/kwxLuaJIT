@@ -1,7 +1,7 @@
 // wxLuaJit - LuaJIT-based wxWidgets scripting
 // Entry point using kwxApp pure C interface for wxWidgets lifecycle
 //
-// Uses kwxFFI's kwxApp interface (examples/CApp/kwxApp.h) instead of
+// Uses kwxFFI's kwxApp interface (include/kwxapp_host.h) instead of
 // subclassing wxApp in C++. This eliminates linker conflicts and
 // simplifies the application architecture.
 
@@ -15,7 +15,7 @@
 #include <windows.h>
 #endif
 
-#include "kwxApp.h"
+#include "kwxapp_host.h"
 
 extern "C"
 {

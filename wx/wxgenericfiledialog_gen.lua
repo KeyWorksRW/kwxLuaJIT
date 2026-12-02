@@ -29,7 +29,7 @@ function M.Create(parent, message, directory, filename, wildcard, style)
     _H.wxs_free(_ws_directory)
     _H.wxs_free(_ws_filename)
     _H.wxs_free(_ws_wildcard)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

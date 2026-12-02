@@ -23,7 +23,7 @@ function M.Create(parent, id, value, x, y, width, height, style, min, max, initi
     local _ws_value = _H.wxs(value)
     local ptr = C.wxSpinCtrlDouble_Create(_H.ptr(parent), id, _ws_value, x, y, width, height, style, min, max, initial, inc)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

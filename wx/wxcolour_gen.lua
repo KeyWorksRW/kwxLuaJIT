@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxColour_CreateFromInt
 function M.CreateFromInt(rgb)
     local ptr = C.wxColour_CreateFromInt(rgb)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColour_CreateFromUnsignedInt
 function M.CreateFromUnsignedInt(rgba)
     local ptr = C.wxColour_CreateFromUnsignedInt(rgba)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -37,35 +37,35 @@ function M.CreateByName(name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxColour_CreateByName(_ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColour_CreateEmpty
 function M.CreateEmpty()
     local ptr = C.wxColour_CreateEmpty()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColour_CreateFromStock
 function M.CreateFromStock(id)
     local ptr = C.wxColour_CreateFromStock(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColour_CreateRGB
 function M.CreateRGB(red, green, blue, alpha)
     local ptr = C.wxColour_CreateRGB(red, green, blue, alpha)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColour_CreateUTF8
 function M.CreateUTF8(colourName)
     local ptr = C.wxColour_CreateUTF8(colourName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -23,7 +23,7 @@ function M.Create(doc, view, parent, id, title, x, y, width, height, style)
     local _ws_title = _H.wxs(title)
     local ptr = C.kwxDocAuiChildFrame_Create(_H.ptr(doc), _H.ptr(view), _H.ptr(parent), id, _ws_title, x, y, width, height, style)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

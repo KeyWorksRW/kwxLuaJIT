@@ -29,7 +29,7 @@ function M.Create(symbol, fontName, normalTextFont, parent, id, caption, x, y, w
     _H.wxs_free(_ws_fontName)
     _H.wxs_free(_ws_normalTextFont)
     _H.wxs_free(_ws_caption)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTreeItemId_CreateFromValue
 function M.CreateFromValue(value)
     local ptr = C.wxTreeItemId_CreateFromValue(value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTreeItemId_Create
 function M.Create()
     local ptr = C.wxTreeItemId_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

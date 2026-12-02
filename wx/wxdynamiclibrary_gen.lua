@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDynamicLibrary_Create
 function M.Create()
     local ptr = C.wxDynamicLibrary_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.CreateFromName(libname, flags)
     local _ws_libname = _H.wxs(libname)
     local ptr = C.wxDynamicLibrary_CreateFromName(_ws_libname, flags)
     _H.wxs_free(_ws_libname)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

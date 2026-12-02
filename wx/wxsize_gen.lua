@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSize_Create
 function M.Create(width, height)
     local ptr = C.wxSize_Create(width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSize_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxSize_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

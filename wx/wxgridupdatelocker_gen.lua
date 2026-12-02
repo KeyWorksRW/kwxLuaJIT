@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridUpdateLocker_CreateDefault
 function M.CreateDefault(grid)
     local ptr = C.wxGridUpdateLocker_CreateDefault(_H.ptr(grid))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

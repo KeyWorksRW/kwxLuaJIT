@@ -23,7 +23,7 @@ function M.Create(text)
     local _ws_text = _H.wxs(text)
     local ptr = C.wxRichTextPlainText_Create(_ws_text)
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

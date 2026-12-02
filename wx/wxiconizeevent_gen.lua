@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxIconizeEvent_Create
 function M.Create(winid, iconized)
     local ptr = C.wxIconizeEvent_Create(winid, _H.from_bool(iconized))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

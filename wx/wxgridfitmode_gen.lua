@@ -20,28 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridFitMode_Create
 function M.Create()
     local ptr = C.wxGridFitMode_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGridFitMode_CreateClip
 function M.CreateClip()
     local ptr = C.wxGridFitMode_CreateClip()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGridFitMode_CreateOverflow
 function M.CreateOverflow()
     local ptr = C.wxGridFitMode_CreateOverflow()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGridFitMode_CreateEllipsize
 function M.CreateEllipsize(ellipsizeMode)
     local ptr = C.wxGridFitMode_CreateEllipsize(ellipsizeMode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

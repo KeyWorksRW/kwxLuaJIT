@@ -18,20 +18,22 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxTipWindow_New
+function M.New(parent, text, maxLength, rectBound)
+    local _ws_text = _H.wxs(text)
+    local ptr = C.wxTipWindow_New(_H.ptr(parent), _ws_text, maxLength, _H.ptr(rectBound))
+    _H.wxs_free(_ws_text)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxTipWindow_Create
 function M.Create(parent, text, maxLength)
     local _ws_text = _H.wxs(text)
     local ptr = C.wxTipWindow_Create(_H.ptr(parent), _ws_text, maxLength)
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
-end
-
-function M.New(parent, text, maxLength, rectBound)
-    local _ws_text = _H.wxs(text)
-    local _result = _H.wrap("wxtipwindow_gen", C.wxTipWindow_New(_H.ptr(parent), _ws_text, maxLength, _H.ptr(rectBound)))
-    _H.wxs_free(_ws_text)
-    return _result
 end
 
 function M:CanDismiss()

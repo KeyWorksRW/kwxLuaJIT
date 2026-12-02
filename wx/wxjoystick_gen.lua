@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxJoystick_Create
 function M.Create(joystick)
     local ptr = C.wxJoystick_Create(joystick)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

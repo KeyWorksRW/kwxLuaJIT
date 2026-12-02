@@ -23,14 +23,14 @@ function M.Create(ofileName)
     local _ws_ofileName = _H.wxs(ofileName)
     local ptr = C.wxFileOutputStream_Create(_ws_ofileName)
     _H.wxs_free(_ws_ofileName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFileOutputStream_CreateFromFd
 function M.CreateFromFd(file_descriptor)
     local ptr = C.wxFileOutputStream_CreateFromFd(file_descriptor)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

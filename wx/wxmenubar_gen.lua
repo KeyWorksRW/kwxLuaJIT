@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMenuBar_Create
 function M.Create(style)
     local ptr = C.wxMenuBar_Create(style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

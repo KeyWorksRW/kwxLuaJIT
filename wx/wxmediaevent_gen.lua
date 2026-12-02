@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMediaEvent_Create
 function M.Create(command_type, win_id)
     local ptr = C.wxMediaEvent_Create(command_type, win_id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

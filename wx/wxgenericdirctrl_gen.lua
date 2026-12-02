@@ -25,7 +25,7 @@ function M.Create(parent, id, dir, x, y, width, height, style, filter, defaultFi
     local ptr = C.wxGenericDirCtrl_Create(_H.ptr(parent), id, _ws_dir, x, y, width, height, style, _ws_filter, defaultFilter)
     _H.wxs_free(_ws_dir)
     _H.wxs_free(_ws_filter)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -117,6 +117,10 @@ function M:SetPath(path)
     local _ws_path = _H.wxs(path)
     C.wxGenericDirCtrl_SetPath(self._ptr, _ws_path)
     _H.wxs_free(_ws_path)
+end
+
+function M:SetFlags(flags)
+    C.wxGenericDirCtrl_SetFlags(self._ptr, flags)
 end
 
 function M:ShowHidden(show)

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxArtProv_Create
 function M.Create(pObject, callback)
     local ptr = C.kwxArtProv_Create(_H.ptr(pObject), _H.ptr(callback))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -23,35 +23,44 @@ function M.Create(pointSize, family, style, weight, underlined, face, enc)
     local _ws_face = _H.wxs(face)
     local ptr = C.wxFont_Create(pointSize, family, style, weight, _H.from_bool(underlined), _ws_face, enc)
     _H.wxs_free(_ws_face)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFont_CreateFromStock
 function M.CreateFromStock(id)
     local ptr = C.wxFont_CreateFromStock(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFont_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFont_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFont_CreateFromInfo
 function M.CreateFromInfo(info)
     local ptr = C.wxFont_CreateFromInfo(_H.ptr(info))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFont_CreateFromFont
 function M.CreateFromFont(other)
     local ptr = C.wxFont_CreateFromFont(_H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxFont_New
+function M.New(nativeFontDesc)
+    local _ws_nativeFontDesc = _H.wxs(nativeFontDesc)
+    local ptr = C.wxFont_New(_ws_nativeFontDesc)
+    _H.wxs_free(_ws_nativeFontDesc)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -293,13 +302,6 @@ end
 
 function M:SetWeight(weight)
     C.wxFont_SetWeight(self._ptr, weight)
-end
-
-function M.New(nativeFontDesc)
-    local _ws_nativeFontDesc = _H.wxs(nativeFontDesc)
-    local _result = _H.wrap("wxfont_gen", C.wxFont_New(_ws_nativeFontDesc), true)
-    _H.wxs_free(_ws_nativeFontDesc)
-    return _result
 end
 
 --- Delete the underlying C++ object.

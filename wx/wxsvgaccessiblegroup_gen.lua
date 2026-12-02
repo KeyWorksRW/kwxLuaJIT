@@ -24,7 +24,7 @@ function M.Create(dc, attributes, title, desc)
     local ptr = C.wxSVGAccessibleGroup_Create(_H.ptr(dc), _H.ptr(attributes), _ws_title, _ws_desc)
     _H.wxs_free(_ws_title)
     _H.wxs_free(_ws_desc)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

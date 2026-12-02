@@ -25,7 +25,7 @@ function M.Create(name, ext, type)
     local ptr = C.wxRichTextXMLHandler_Create(_ws_name, _ws_ext, type)
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_ext)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

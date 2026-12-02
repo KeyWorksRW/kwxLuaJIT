@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPenInfo_CreateDefault
 function M.CreateDefault(colour, width, style)
     local ptr = C.wxPenInfo_CreateDefault(_H.ptr(colour), width, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

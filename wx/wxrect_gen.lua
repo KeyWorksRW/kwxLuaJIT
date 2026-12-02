@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRect_Create
 function M.Create(x, y, width, height)
     local ptr = C.wxRect_Create(x, y, width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRect_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxRect_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

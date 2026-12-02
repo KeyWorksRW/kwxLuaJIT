@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHelpControllerHelpProvider_Create
 function M.Create(ctr)
     local ptr = C.wxHelpControllerHelpProvider_Create(_H.ptr(ctr))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

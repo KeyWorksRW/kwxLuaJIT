@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFileHistory_Create
 function M.Create(maxFiles)
     local ptr = C.wxFileHistory_Create(maxFiles)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFileHistory_CreateEx
 function M.CreateEx(maxFiles, idBase)
     local ptr = C.wxFileHistory_CreateEx(maxFiles, idBase)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

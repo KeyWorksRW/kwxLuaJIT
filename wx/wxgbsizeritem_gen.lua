@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGBSizerItem_Create
 function M.Create()
     local ptr = C.wxGBSizerItem_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGBSizerItem_CreateSpacer
 function M.CreateSpacer(width, height, row, col, rowspan, colspan, flag, border, user_data)
     local ptr = C.wxGBSizerItem_CreateSpacer(width, height, row, col, rowspan, colspan, flag, border, _H.ptr(user_data))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -15,6 +15,11 @@ function M.FromPtr(ptr, owned)
     return setmetatable({ _ptr = ptr, _borrowed = not owned }, MT)
 end
 
+local _mixin_wxItemContainer = require("wxitemcontainer_gen")
+-- rawget, not M[_k]: a mixin member outranks one reachable only through
+-- the parent chain.  Members defined below still outrank the mixin.
+for _k, _v in pairs(_mixin_wxItemContainer) do if rawget(M, _k) == nil then M[_k] = _v end end
+
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
@@ -23,7 +28,7 @@ function M.Create(parent, id, value, x, y, width, height, style)
     local _ws_value = _H.wxs(value)
     local ptr = C.wxOwnerDrawnComboBox_Create(_H.ptr(parent), id, _ws_value, x, y, width, height, style)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +37,7 @@ function M.CreateWithChoices(parent, id, value, x, y, width, height, count, choi
     local _ws_value = _H.wxs(value)
     local ptr = C.wxOwnerDrawnComboBox_CreateWithChoices(_H.ptr(parent), id, _ws_value, x, y, width, height, count, choices, style)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -46,6 +51,13 @@ end
 function M:AppendWithClientData(item, clientData)
     local _ws_item = _H.wxs(item)
     local _result = C.wxOwnerDrawnComboBox_AppendWithClientData(self._ptr, _ws_item, _H.ptr(clientData))
+    _H.wxs_free(_ws_item)
+    return _result
+end
+
+function M:AppendWithClientObject(item, clientObject)
+    local _ws_item = _H.wxs(item)
+    local _result = C.wxOwnerDrawnComboBox_AppendWithClientObject(self._ptr, _ws_item, _H.ptr(clientObject))
     _H.wxs_free(_ws_item)
     return _result
 end
@@ -65,6 +77,10 @@ function M:GetClientData(index)
     return _H.wrap("wxclientdata_gen", C.wxOwnerDrawnComboBox_GetClientData(self._ptr, index))
 end
 
+function M:GetClientObject(index)
+    return _H.wrap("wxclientdata_gen", C.wxOwnerDrawnComboBox_GetClientObject(self._ptr, index))
+end
+
 function M:GetCount()
     return C.wxOwnerDrawnComboBox_GetCount(self._ptr)
 end
@@ -79,6 +95,10 @@ end
 
 function M:GetStringSelection()
     return _H.wxs_to_str(C.wxOwnerDrawnComboBox_GetStringSelection(self._ptr))
+end
+
+function M:HasClientObjectData()
+    return _H.to_bool(C.wxOwnerDrawnComboBox_HasClientObjectData(self._ptr))
 end
 
 function M:Insert(item, pos)
@@ -107,6 +127,10 @@ function M:SetClientData(index, data)
     C.wxOwnerDrawnComboBox_SetClientData(self._ptr, index, _H.ptr(data))
 end
 
+function M:SetClientObject(index, data)
+    C.wxOwnerDrawnComboBox_SetClientObject(self._ptr, index, _H.ptr(data))
+end
+
 function M:SetSelection(index)
     C.wxOwnerDrawnComboBox_SetSelection(self._ptr, index)
 end
@@ -121,6 +145,10 @@ function M:SetStringSelection(str)
     local _ws_str = _H.wxs(str)
     C.wxOwnerDrawnComboBox_SetStringSelection(self._ptr, _ws_str)
     _H.wxs_free(_ws_str)
+end
+
+function M:SetPopupControl(popup)
+    C.wxOwnerDrawnComboBox_SetPopupControl(self._ptr, _H.ptr(popup))
 end
 
 function M:GetWidestItem()

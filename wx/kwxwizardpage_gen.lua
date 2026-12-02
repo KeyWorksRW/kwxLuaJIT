@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxWizardPage_Create
 function M.Create(pObject)
     local ptr = C.kwxWizardPage_Create(_H.ptr(pObject))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

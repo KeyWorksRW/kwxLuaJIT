@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPrintPageRange_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPrintPageRange_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPrintPageRange_Create
 function M.Create(from, to)
     local ptr = C.wxPrintPageRange_Create(from, to)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

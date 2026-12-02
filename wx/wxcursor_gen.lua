@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: Cursor_CreateFromStock
 function M.CreateFromStock(id)
     local ptr = C.Cursor_CreateFromStock(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: Cursor_CreateFromImage
 function M.CreateFromImage(image)
     local ptr = C.Cursor_CreateFromImage(_H.ptr(image))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -37,14 +37,14 @@ function M.CreateLoad(name, type, width, height)
     local _ws_name = _H.wxs(name)
     local ptr = C.Cursor_CreateLoad(_ws_name, type, width, height)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: Cursor_CreateFromXPMString
 function M.CreateFromXPMString(xpm)
     local ptr = C.Cursor_CreateFromXPMString(xpm)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

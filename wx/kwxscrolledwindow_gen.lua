@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxScrolledWindow_Create
 function M.Create(pObject, parent, id, x, y, width, height, style)
     local ptr = C.kwxScrolledWindow_Create(_H.ptr(pObject), _H.ptr(parent), id, x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: kwxScrolledWindow_CreateDefault
 function M.CreateDefault(pObject, parent, id)
     local ptr = C.kwxScrolledWindow_CreateDefault(_H.ptr(pObject), _H.ptr(parent), id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxArrayInt_CreateCount
 function M.CreateCount(count)
     local ptr = C.wxArrayInt_CreateCount(count)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxArrayInt_Create
 function M.Create()
     local ptr = C.wxArrayInt_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

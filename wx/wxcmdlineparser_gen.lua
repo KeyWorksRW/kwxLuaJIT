@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxCmdLineParser_Create
 function M.Create()
     local ptr = C.wxCmdLineParser_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxCmdLineParser_CreateFromArgv
 function M.CreateFromArgv(argc, argv)
     local ptr = C.wxCmdLineParser_CreateFromArgv(argc, argv)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,7 +36,7 @@ function M.CreateFromString(cmdline)
     local _ws_cmdline = _H.wxs(cmdline)
     local ptr = C.wxCmdLineParser_CreateFromString(_ws_cmdline)
     _H.wxs_free(_ws_cmdline)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

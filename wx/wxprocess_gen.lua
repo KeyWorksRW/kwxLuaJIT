@@ -21,21 +21,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxProcess_CreateFlags
 function M.CreateFlags(flags)
     local ptr = C.wxProcess_CreateFlags(flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxProcess_CreateDefault
 function M.CreateDefault(parent, id)
     local ptr = C.wxProcess_CreateDefault(_H.ptr(parent), id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxProcess_CreateRedirect
 function M.CreateRedirect(parent, redirect)
     local ptr = C.wxProcess_CreateRedirect(_H.ptr(parent), _H.from_bool(redirect))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

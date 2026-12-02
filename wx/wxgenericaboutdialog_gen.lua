@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGenericAboutDialog_Create
 function M.Create(info, parent)
     local ptr = C.wxGenericAboutDialog_Create(_H.ptr(info), _H.ptr(parent))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

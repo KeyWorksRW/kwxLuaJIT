@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDataViewChoiceByIndexRenderer_Create
 function M.Create(choices, mode, align)
     local ptr = C.wxDataViewChoiceByIndexRenderer_Create(_H.ptr(choices), mode, align)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

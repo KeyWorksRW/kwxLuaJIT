@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxPreviewFrame_Create
 function M.Create(pObject, init, createCanvas, createToolbar, preview, parent, title, x, y, width, height, style)
     local ptr = C.kwxPreviewFrame_Create(_H.ptr(pObject), _H.ptr(init), _H.ptr(createCanvas), _H.ptr(createToolbar), _H.ptr(preview), _H.ptr(parent), _H.ptr(title), x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

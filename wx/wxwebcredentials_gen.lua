@@ -22,7 +22,7 @@ function M.CreateDefault(user, password)
     local _ws_user = _H.wxs(user)
     local ptr = C.wxWebCredentials_CreateDefault(_ws_user, _H.ptr(password))
     _H.wxs_free(_ws_user)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

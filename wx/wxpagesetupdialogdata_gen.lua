@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPageSetupDialogData_Create
 function M.Create()
     local ptr = C.wxPageSetupDialogData_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPageSetupDialogData_CreateFromData
 function M.CreateFromData(printData)
     local ptr = C.wxPageSetupDialogData_CreateFromData(_H.ptr(printData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

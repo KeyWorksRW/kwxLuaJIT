@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxThumbBarButton_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxThumbBarButton_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.Create(id, icon, tooltip, enable, dismissOnClick, hasBackground, show
     local _ws_tooltip = _H.wxs(tooltip)
     local ptr = C.wxThumbBarButton_Create(id, _H.ptr(icon), _ws_tooltip, _H.from_bool(enable), _H.from_bool(dismissOnClick), _H.from_bool(hasBackground), _H.from_bool(shown), _H.from_bool(interactive))
     _H.wxs_free(_ws_tooltip)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSVGGraphicsContext_Create
 function M.Create(dc)
     local ptr = C.wxSVGGraphicsContext_Create(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -32,7 +32,7 @@ function M.CreateFromFile(fileName, width, height, a_dpi, title)
     local ptr = C.wxSVGGraphicsContext_CreateFromFile(_ws_fileName, width, height, a_dpi, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -43,7 +43,7 @@ function M.CreateFromSize(width, height, fileName, title)
     local ptr = C.wxSVGGraphicsContext_CreateFromSize(width, height, _ws_fileName, _ws_title)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

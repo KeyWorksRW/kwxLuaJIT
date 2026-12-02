@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMetafileDataObject_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxMetafileDataObject_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxMetafileDataObject_Create
 function M.Create(metafile)
     local ptr = C.wxMetafileDataObject_Create(_H.ptr(metafile))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

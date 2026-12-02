@@ -25,7 +25,7 @@ function M.Create(parent, message, caption, style)
     local ptr = C.wxRichMessageDialog_Create(_H.ptr(parent), _ws_message, _ws_caption, style)
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_caption)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

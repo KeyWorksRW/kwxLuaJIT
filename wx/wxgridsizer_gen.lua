@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridSizer_Create
 function M.Create(rows, cols, vgap, hgap)
     local ptr = C.wxGridSizer_Create(rows, cols, vgap, hgap)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGridSizer_Create2
 function M.Create2(rows, cols, vgap, hgap)
     local ptr = C.wxGridSizer_Create2(rows, cols, vgap, hgap)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

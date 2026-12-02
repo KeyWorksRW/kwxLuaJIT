@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxZipInputStream_Create
 function M.Create(stream)
     local ptr = C.wxZipInputStream_Create(_H.ptr(stream))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSplitterEvent_Create
 function M.Create(event_type, splitter)
     local ptr = C.wxSplitterEvent_Create(event_type, _H.ptr(splitter))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

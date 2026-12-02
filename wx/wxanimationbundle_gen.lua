@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAnimationBundle_Create
 function M.Create()
     local ptr = C.wxAnimationBundle_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxAnimationBundle_CreateFromAnimation
 function M.CreateFromAnimation(anim)
     local ptr = C.wxAnimationBundle_CreateFromAnimation(_H.ptr(anim))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -36,7 +36,7 @@ function M.CreateFromFile(filename, type)
     local _ws_filename = _H.wxs(filename)
     local ptr = C.wxAnimationBundle_CreateFromFile(_ws_filename, type)
     _H.wxs_free(_ws_filename)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

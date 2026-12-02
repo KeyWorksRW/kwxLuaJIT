@@ -97,7 +97,6 @@ message(STATUS "wxWidgets build: ${WX_BUILD_DIR}")
 # ###################### wxLuaJit Executable #######################
 set(KWXLUA_SOURCES
     src/main.cpp
-    src/kwxApp.cpp
 )
 
 # Add Windows resource file for manifest and version info

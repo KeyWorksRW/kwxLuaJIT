@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSecretString_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxSecretString_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,14 +29,14 @@ function M.Create(value)
     local _ws_value = _H.wxs(value)
     local ptr = C.wxSecretString_Create(_ws_value)
     _H.wxs_free(_ws_value)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSecretString_Create2
 function M.Create2(value)
     local ptr = C.wxSecretString_Create2(_H.ptr(value))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

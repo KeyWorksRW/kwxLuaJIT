@@ -21,42 +21,42 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxImage_CreateFromDataEx
 function M.CreateFromDataEx(width, height, data, isStaticData)
     local ptr = C.wxImage_CreateFromDataEx(width, height, _H.ptr(data), _H.from_bool(isStaticData))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxImage_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromBitmap
 function M.CreateFromBitmap(bitmap)
     local ptr = C.wxImage_CreateFromBitmap(_H.ptr(bitmap))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromByteString
 function M.CreateFromByteString(width, height, data)
     local ptr = C.wxImage_CreateFromByteString(width, height, data)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromLazyByteString
 function M.CreateFromLazyByteString(width, height, data)
     local ptr = C.wxImage_CreateFromLazyByteString(width, height, data)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromData
 function M.CreateFromData(width, height, data)
     local ptr = C.wxImage_CreateFromData(width, height, _H.ptr(data))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -65,28 +65,28 @@ function M.CreateFromFile(name)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxImage_CreateFromFile(_ws_name)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromDataEncoded
 function M.CreateFromDataEncoded(data, size, bitmap_type)
     local ptr = C.wxImage_CreateFromDataEncoded(data, size, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateFromBase64
 function M.CreateFromBase64(base64, len, bitmap_type)
     local ptr = C.wxImage_CreateFromBase64(base64, len, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxImage_CreateSized
 function M.CreateSized(width, height)
     local ptr = C.wxImage_CreateSized(width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -16,7 +16,9 @@ function M.FromPtr(ptr, owned)
 end
 
 local _mixin_wxPropertyGridInterface = require("wxpropertygridinterface_gen")
-for _k, _v in pairs(_mixin_wxPropertyGridInterface) do if M[_k] == nil then M[_k] = _v end end
+-- rawget, not M[_k]: a mixin member outranks one reachable only through
+-- the parent chain.  Members defined below still outrank the mixin.
+for _k, _v in pairs(_mixin_wxPropertyGridInterface) do if rawget(M, _k) == nil then M[_k] = _v end end
 
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
@@ -24,7 +26,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPropertyGridPage_Create
 function M.Create()
     local ptr = C.wxPropertyGridPage_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

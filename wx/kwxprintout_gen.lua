@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxPrintout_Create
 function M.Create(title, self, fnBeginDocument, fnEndDocument, fnBeginPrinting, fnEndPrinting, fnPreparePrinting, fnPrintPage, fnHasPage, DoOnPageInfo)
     local ptr = C.kwxPrintout_Create(_H.ptr(title), _H.ptr(self), _H.ptr(fnBeginDocument), _H.ptr(fnEndDocument), _H.ptr(fnBeginPrinting), _H.ptr(fnEndPrinting), _H.ptr(fnPreparePrinting), _H.ptr(fnPrintPage), _H.ptr(fnHasPage), _H.ptr(DoOnPageInfo))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

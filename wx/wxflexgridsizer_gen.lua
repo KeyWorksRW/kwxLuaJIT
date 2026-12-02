@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFlexGridSizer_Create
 function M.Create(rows, cols, vgap, hgap)
     local ptr = C.wxFlexGridSizer_Create(rows, cols, vgap, hgap)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

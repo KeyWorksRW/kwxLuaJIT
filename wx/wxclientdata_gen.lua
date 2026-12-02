@@ -20,8 +20,18 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxClientData_Create
 function M.Create()
     local ptr = C.wxClientData_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- SetOnDelete is a hook setter of the kwxClientData subclass, not of the plain wxClientData this module creates.
+--- The C wxClientData_SetOnDelete export casts its receiver to kwxClientData
+--- and writes members past the end of a plain wxClientData allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxclientdata_gen").Create(nil)
+---     obj:SetOnDelete(fn)
+function M:SetOnDelete(pFunction)
+    error("SetOnDelete is only available on the hook-carrying kwxClientData; create it with require(\"kwxclientdata_gen\").Create(nil)")
 end
 
 --- Delete the underlying C++ object.

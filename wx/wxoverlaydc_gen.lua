@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxOverlayDC_Create
 function M.Create(overlay, win)
     local ptr = C.wxOverlayDC_Create(_H.ptr(overlay), _H.ptr(win))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxOverlayDC_CreateWithRect
 function M.CreateWithRect(overlay, win, x, y, width, height)
     local ptr = C.wxOverlayDC_CreateWithRect(_H.ptr(overlay), _H.ptr(win), x, y, width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

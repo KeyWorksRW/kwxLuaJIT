@@ -21,21 +21,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxColourPropertyValue_Create
 function M.Create()
     local ptr = C.wxColourPropertyValue_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColourPropertyValue_CreateWithType
 function M.CreateWithType(type, colour)
     local ptr = C.wxColourPropertyValue_CreateWithType(type, _H.ptr(colour))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxColourPropertyValue_CreateFromColour
 function M.CreateFromColour(colour)
     local ptr = C.wxColourPropertyValue_CreateFromColour(_H.ptr(colour))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

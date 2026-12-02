@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxTextAttr_Create
 function M.Create(colText, colBack, font)
     local ptr = C.wxTextAttr_Create(_H.ptr(colText), _H.ptr(colBack), _H.ptr(font))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxTextAttr_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxTextAttr_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

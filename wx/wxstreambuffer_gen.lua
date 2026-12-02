@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStreamBuffer_CreateRead
 function M.CreateRead(stream, buffer_size)
     local ptr = C.wxStreamBuffer_CreateRead(_H.ptr(stream), buffer_size)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxStreamBuffer_CreateWrite
 function M.CreateWrite(stream, buffer_size)
     local ptr = C.wxStreamBuffer_CreateWrite(_H.ptr(stream), buffer_size)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

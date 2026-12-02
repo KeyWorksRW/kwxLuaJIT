@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGridCellFloatRenderer_Create
 function M.Create(width, precision, format)
     local ptr = C.wxGridCellFloatRenderer_Create(width, precision, format)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

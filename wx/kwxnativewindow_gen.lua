@@ -21,12 +21,46 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxNativeWindow_Create
 function M.Create(pObject, parent, id, handle)
     local ptr = C.kwxNativeWindow_Create(_H.ptr(pObject), _H.ptr(parent), id, _H.ptr(handle))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: kwxNativeWindow_CreateWithSplitButton
+function M.CreateWithSplitButton(pObject, parent, id, text, width, height)
+    local _ws_text = _H.wxs(text)
+    local ptr = C.kwxNativeWindow_CreateWithSplitButton(_H.ptr(pObject), _H.ptr(parent), id, _ws_text, width, height)
+    _H.wxs_free(_ws_text)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M.MakeNativeHandle(parent, class_name, caption, x, y, width, height, style, id)
+    local _ws_class_name = _H.wxs(class_name)
+    local _ws_caption = _H.wxs(caption)
+    local _result = C.kwxNativeWindow_MakeNativeHandle(_H.ptr(parent), _ws_class_name, _ws_caption, x, y, width, height, style, id)
+    _H.wxs_free(_ws_class_name)
+    _H.wxs_free(_ws_caption)
+    return _result
+end
+
+function M.DestroyNativeHandle(handle)
+    C.kwxNativeWindow_DestroyNativeHandle(_H.ptr(handle))
 end
 
 function M:SetOnMSWNotify(pFunction)
     C.kwxNativeWindow_SetOnMSWNotify(self._ptr, _H.ptr(pFunction))
+end
+
+function M:GetNotifyCode(lParam)
+    return C.kwxNativeWindow_GetNotifyCode(self._ptr, _H.ptr(lParam))
+end
+
+function M:GetNotifyButtonRect(lParam, x, y, width, height)
+    C.kwxNativeWindow_GetNotifyButtonRect(self._ptr, _H.ptr(lParam), x, y, width, height)
+end
+
+function M:SetNotifyResult(result, value)
+    C.kwxNativeWindow_SetNotifyResult(self._ptr, _H.ptr(result), value)
 end
 
 --- Delete the underlying C++ object.

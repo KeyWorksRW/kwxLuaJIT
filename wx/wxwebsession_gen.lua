@@ -20,26 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxWebSession_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxWebSession_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxWebSession_Create
 function M.Create(other)
     local ptr = C.wxWebSession_Create(_H.ptr(other))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxWebSession_New
+function M.New(backend)
+    local _ws_backend = _H.wxs(backend)
+    local ptr = C.wxWebSession_New(_ws_backend)
+    _H.wxs_free(_ws_backend)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 function M.GetDefault()
     return _H.wrap("wxwebsession_gen", C.wxWebSession_GetDefault())
-end
-
-function M.New(backend)
-    local _ws_backend = _H.wxs(backend)
-    local _result = _H.wrap("wxwebsession_gen", C.wxWebSession_New(_ws_backend), true)
-    _H.wxs_free(_ws_backend)
-    return _result
 end
 
 function M:CreateRequest(handler, url, id)

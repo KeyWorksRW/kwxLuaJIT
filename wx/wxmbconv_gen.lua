@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxMBConvUTF8_Create
 function M.Create(options)
     local ptr = C.wxMBConvUTF8_Create(options)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

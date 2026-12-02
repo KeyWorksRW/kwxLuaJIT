@@ -22,7 +22,7 @@ function M.CreateFromTag(tag)
     local _ws_tag = _H.wxs(tag)
     local ptr = C.wxUILocale_CreateFromTag(_ws_tag)
     _H.wxs_free(_ws_tag)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -20,14 +20,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFontEnumerator_Create
 function M.Create(pObject, pFunction)
     local ptr = C.wxFontEnumerator_Create(_H.ptr(pObject), _H.ptr(pFunction))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFontEnumerator_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFontEnumerator_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

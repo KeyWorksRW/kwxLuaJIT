@@ -21,28 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPen_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPen_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPen_CreateFromBitmap
 function M.CreateFromBitmap(stipple, width)
     local ptr = C.wxPen_CreateFromBitmap(_H.ptr(stipple), width)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPen_CreateFromColour
 function M.CreateFromColour(col, width, style)
     local ptr = C.wxPen_CreateFromColour(_H.ptr(col), width, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPen_CreateFromStock
 function M.CreateFromStock(id)
     local ptr = C.wxPen_CreateFromStock(id)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

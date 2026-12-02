@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: kwxGridTable_Create
 function M.Create(pObject, fnGetNumberRows, fnGetNumberCols, fnGetValue, fnSetValue, fnIsEmptyCell, fnClear, fnInsertRows, fnAppendRows, fnDeleteRows, fnInsertCols, fnAppendCols, fnDeleteCols, fnSetRowLabelValue, fnSetColLabelValue, fnGetRowLabelValue, fnGetColLabelValue)
     local ptr = C.kwxGridTable_Create(_H.ptr(pObject), _H.ptr(fnGetNumberRows), _H.ptr(fnGetNumberCols), _H.ptr(fnGetValue), _H.ptr(fnSetValue), _H.ptr(fnIsEmptyCell), _H.ptr(fnClear), _H.ptr(fnInsertRows), _H.ptr(fnAppendRows), _H.ptr(fnDeleteRows), _H.ptr(fnInsertCols), _H.ptr(fnAppendCols), _H.ptr(fnDeleteCols), _H.ptr(fnSetRowLabelValue), _H.ptr(fnSetColLabelValue), _H.ptr(fnGetRowLabelValue), _H.ptr(fnGetColLabelValue))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

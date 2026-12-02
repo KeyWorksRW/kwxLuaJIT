@@ -23,7 +23,7 @@ function M.Create(str)
     local _ws_str = _H.wxs(str)
     local ptr = C.wxStringInputStream_Create(_ws_str)
     _H.wxs_free(_ws_str)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

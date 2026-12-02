@@ -22,7 +22,7 @@ function M.Create(file_name, index)
     local _ws_file_name = _H.wxs(file_name)
     local ptr = C.wxIconLocation_Create(_ws_file_name, index)
     _H.wxs_free(_ws_file_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

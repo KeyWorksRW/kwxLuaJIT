@@ -22,14 +22,14 @@ function M.Create(file_name, mode)
     local _ws_file_name = _H.wxs(file_name)
     local ptr = C.wxFile_Create(_ws_file_name, mode)
     _H.wxs_free(_ws_file_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxFile_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFile_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

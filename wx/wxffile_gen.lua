@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxFFile_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxFFile_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -31,7 +31,7 @@ function M.Create(fileName, mode)
     local ptr = C.wxFFile_Create(_ws_fileName, _ws_mode)
     _H.wxs_free(_ws_fileName)
     _H.wxs_free(_ws_mode)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -94,6 +94,13 @@ end
 
 function M:Tell()
     return C.wxFFile_Tell(self._ptr)
+end
+
+function M:Write(text)
+    local _ws_text = _H.wxs(text)
+    local _result = _H.to_bool(C.wxFFile_Write(self._ptr, _ws_text))
+    _H.wxs_free(_ws_text)
+    return _result
 end
 
 --- Delete the underlying C++ object.

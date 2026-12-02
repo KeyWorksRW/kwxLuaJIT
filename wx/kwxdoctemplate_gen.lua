@@ -33,7 +33,7 @@ function M.Create(pObject, manager, descr, filter, dir, ext, docTypeName, viewTy
     _H.wxs_free(_ws_ext)
     _H.wxs_free(_ws_docTypeName)
     _H.wxs_free(_ws_viewTypeName)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: ImageDataObject_Create
 function M.Create(image)
     local ptr = C.ImageDataObject_Create(_H.ptr(image))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: ImageDataObject_CreateEmpty
 function M.CreateEmpty()
     local ptr = C.ImageDataObject_CreateEmpty()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

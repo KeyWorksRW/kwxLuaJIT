@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPrintPaperType_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPrintPaperType_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.Create(paperId, platformId, name, w, h)
     local _ws_name = _H.wxs(name)
     local ptr = C.wxPrintPaperType_Create(paperId, platformId, _ws_name, w, h)
     _H.wxs_free(_ws_name)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

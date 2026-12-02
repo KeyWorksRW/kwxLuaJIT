@@ -20,21 +20,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPGVIterator_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxPGVIterator_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPGVIterator_Create
 function M.Create(obj)
     local ptr = C.wxPGVIterator_Create(_H.ptr(obj))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxPGVIterator_Create2
 function M.Create2(it)
     local ptr = C.wxPGVIterator_Create2(_H.ptr(it))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

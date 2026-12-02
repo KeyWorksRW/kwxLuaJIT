@@ -25,8 +25,9 @@ local ffi = require("ffi")
 -- then returns the library handle from ffi.load("kwxFFI").
 require("kwxffi_gen")
 
--- kwxApp functions are statically linked into the wxLuaJit executable.
--- kwxgen does not generate bindings for these — declare them here.
+-- kwxApp functions come from the kwxFFI bridge (include/kwxapp_host.h), which
+-- is linked into the wxLuaJit executable.  kwxgen does not generate bindings for
+-- these — declare them here.
 ffi.cdef[[
     int   kwxApp_MainLoop(void);
     void  kwxApp_ExitMainLoop(void);
@@ -44,27 +45,27 @@ ffi.cdef[[
 
     void  kwxApp_GetDisplaySize(int* width, int* height);
     void  kwxApp_GetMousePosition(int* x, int* y);
-    void  kwxApp_GetOsVersion(int* major, int* minor, int* micro);
-    const char* kwxApp_GetOsDescription(void);
-    const char* kwxApp_GetUserId(void);
-    const char* kwxApp_GetUserName(void);
+    int   kwxApp_GetOsVersion(int* major, int* minor);
+    char* kwxApp_GetOsDescription(void);
+    char* kwxApp_GetUserId(void);
+    char* kwxApp_GetUserName(void);
 
     int   kwxApp_Pending(void);
     void  kwxApp_Dispatch(void);
     int   kwxApp_Yield(void);
-    int   kwxApp_SafeYield(void* window, int onlyIfNeeded);
+    int   kwxApp_SafeYield(void* window);
 
     void  kwxApp_InitAllImageHandlers(void);
     void  kwxApp_EnableTooltips(int flag);
-    void  kwxApp_SetTooltipDelay(long msec);
+    void  kwxApp_SetTooltipDelay(int milliseconds);
     void  kwxApp_Bell(void);
-    void  kwxApp_Sleep(int secs);
-    void  kwxApp_MilliSleep(unsigned long ms);
+    void  kwxApp_Sleep(int seconds);
+    void  kwxApp_MilliSleep(int milliseconds);
 
-    void* kwxApp_FindWindowById(long id, void* parent);
+    void* kwxApp_FindWindowById(int id, void* parent);
     void* kwxApp_FindWindowByLabel(const char* label, void* parent);
     void* kwxApp_FindWindowByName(const char* name, void* parent);
-    void  kwxApp_FreeString(const char* str);
+    void  kwxApp_FreeString(char* str);
 ]]
 
 -- Default C namespace — includes exe symbols + all loaded DLLs (Windows).

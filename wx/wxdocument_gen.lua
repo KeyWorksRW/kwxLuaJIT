@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDocument_CreateWithParent
 function M.CreateWithParent(pObject, parent)
     local ptr = C.wxDocument_CreateWithParent(_H.ptr(pObject), _H.ptr(parent))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -115,84 +115,186 @@ function M:CanClose()
     return _H.to_bool(C.wxDocument_CanClose(self._ptr))
 end
 
+--- SetOnDoOpenDocument is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnDoOpenDocument export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnDoOpenDocument(fn)
 function M:SetOnDoOpenDocument(pFunction)
-    C.wxDocument_SetOnDoOpenDocument(self._ptr, _H.ptr(pFunction))
+    error("SetOnDoOpenDocument is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnDoSaveDocument is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnDoSaveDocument export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnDoSaveDocument(fn)
 function M:SetOnDoSaveDocument(pFunction)
-    C.wxDocument_SetOnDoSaveDocument(self._ptr, _H.ptr(pFunction))
+    error("SetOnDoSaveDocument is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnGetClassInfo is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnGetClassInfo export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnGetClassInfo(fn)
 function M:SetOnGetClassInfo(pFunction)
-    C.wxDocument_SetOnGetClassInfo(self._ptr, _H.ptr(pFunction))
+    error("SetOnGetClassInfo is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnIsModified is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnIsModified export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnIsModified(fn)
 function M:SetOnIsModified(pFunction)
-    C.wxDocument_SetOnIsModified(self._ptr, _H.ptr(pFunction))
+    error("SetOnIsModified is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnModify is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnModify export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnModify(fn)
 function M:SetOnModify(pFunction)
-    C.wxDocument_SetOnModify(self._ptr, _H.ptr(pFunction))
+    error("SetOnModify is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnOnCreate is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnOnCreate export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnOnCreate(fn)
 function M:SetOnOnCreate(pFunction)
-    C.wxDocument_SetOnOnCreate(self._ptr, _H.ptr(pFunction))
+    error("SetOnOnCreate is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnOnOpenDocument is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnOnOpenDocument export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnOnOpenDocument(fn)
 function M:SetOnOnOpenDocument(pFunction)
-    C.wxDocument_SetOnOnOpenDocument(self._ptr, _H.ptr(pFunction))
+    error("SetOnOnOpenDocument is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnDoOpenDocumentWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnDoOpenDocumentWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnDoOpenDocumentWithData(fn)
 function M:SetOnDoOpenDocumentWithData(pFunction, data)
-    C.wxDocument_SetOnDoOpenDocumentWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnDoOpenDocumentWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
 function M:SetDoOpenDocumentResult(result)
     C.wxDocument_SetDoOpenDocumentResult(self._ptr, _H.from_bool(result))
 end
 
+--- SetOnDoSaveDocumentWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnDoSaveDocumentWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnDoSaveDocumentWithData(fn)
 function M:SetOnDoSaveDocumentWithData(pFunction, data)
-    C.wxDocument_SetOnDoSaveDocumentWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnDoSaveDocumentWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
 function M:SetDoSaveDocumentResult(result)
     C.wxDocument_SetDoSaveDocumentResult(self._ptr, _H.from_bool(result))
 end
 
+--- SetOnIsModifiedWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnIsModifiedWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnIsModifiedWithData(fn)
 function M:SetOnIsModifiedWithData(pFunction, data)
-    C.wxDocument_SetOnIsModifiedWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnIsModifiedWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
 function M:SetIsModifiedResult(result)
     C.wxDocument_SetIsModifiedResult(self._ptr, _H.from_bool(result))
 end
 
+--- SetOnModifyWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnModifyWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnModifyWithData(fn)
 function M:SetOnModifyWithData(pFunction, data)
-    C.wxDocument_SetOnModifyWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnModifyWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnOnCreateWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnOnCreateWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnOnCreateWithData(fn)
 function M:SetOnOnCreateWithData(pFunction, data)
-    C.wxDocument_SetOnOnCreateWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnOnCreateWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnCreateResult is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnCreateResult export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnCreateResult(fn)
 function M:SetOnCreateResult(result)
-    C.wxDocument_SetOnCreateResult(self._ptr, _H.from_bool(result))
+    error("SetOnCreateResult is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnOnOpenDocumentWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnOnOpenDocumentWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnOnOpenDocumentWithData(fn)
 function M:SetOnOnOpenDocumentWithData(pFunction, data)
-    C.wxDocument_SetOnOnOpenDocumentWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnOnOpenDocumentWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnOpenDocumentResult is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnOpenDocumentResult export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnOpenDocumentResult(fn)
 function M:SetOnOpenDocumentResult(result)
-    C.wxDocument_SetOnOpenDocumentResult(self._ptr, _H.from_bool(result))
+    error("SetOnOpenDocumentResult is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnLoadObjectWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnLoadObjectWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnLoadObjectWithData(fn)
 function M:SetOnLoadObjectWithData(pFunction, data)
-    C.wxDocument_SetOnLoadObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnLoadObjectWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
+--- SetOnSaveObjectWithData is a hook setter of the kwxDocument subclass, not of the plain wxDocument this module creates.
+--- The C wxDocument_SetOnSaveObjectWithData export casts its receiver to kwxDocument
+--- and writes members past the end of a plain wxDocument allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxdocument_gen").Create(nil)
+---     obj:SetOnSaveObjectWithData(fn)
 function M:SetOnSaveObjectWithData(pFunction, data)
-    C.wxDocument_SetOnSaveObjectWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
+    error("SetOnSaveObjectWithData is only available on the hook-carrying kwxDocument; create it with require(\"kwxdocument_gen\").Create(nil)")
 end
 
 function M:OnCreateBase(path, flags)

@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPreviewControlBar_Create
 function M.Create(preview, buttons, parent, x, y, width, height, style)
     local ptr = C.wxPreviewControlBar_Create(_H.ptr(preview), buttons, _H.ptr(parent), x, y, width, height, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

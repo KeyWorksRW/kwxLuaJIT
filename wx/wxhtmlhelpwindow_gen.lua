@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxHtmlHelpWindow_Create
 function M.Create(parent, id, x, y, width, height, style, helpStyle)
     local ptr = C.wxHtmlHelpWindow_Create(_H.ptr(parent), id, x, y, width, height, style, helpStyle)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

@@ -21,14 +21,14 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxRichTextProperties_Create
 function M.Create()
     local ptr = C.wxRichTextProperties_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxRichTextProperties_CreateCopy
 function M.CreateCopy(props)
     local ptr = C.wxRichTextProperties_CreateCopy(_H.ptr(props))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

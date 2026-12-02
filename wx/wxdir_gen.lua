@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDir_Create
 function M.Create()
     local ptr = C.wxDir_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -29,7 +29,7 @@ function M.CreateFromPath(directory)
     local _ws_directory = _H.wxs(directory)
     local ptr = C.wxDir_CreateFromPath(_ws_directory)
     _H.wxs_free(_ws_directory)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

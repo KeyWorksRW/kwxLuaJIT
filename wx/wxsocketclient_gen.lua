@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxSocketClient_Create
 function M.Create(flags)
     local ptr = C.wxSocketClient_Create(flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

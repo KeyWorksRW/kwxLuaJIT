@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxStyledTextCtrlMiniMap_CreateDefault
 function M.CreateDefault(parent, edit)
     local ptr = C.wxStyledTextCtrlMiniMap_CreateDefault(_H.ptr(parent), _H.ptr(edit))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

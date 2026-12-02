@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxCaret_Create
 function M.Create(window, width, height)
     local ptr = C.wxCaret_Create(_H.ptr(window), width, height)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

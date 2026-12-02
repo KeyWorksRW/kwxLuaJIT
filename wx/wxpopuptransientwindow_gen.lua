@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxPopupTransientWindow_Create
 function M.Create(parent, flags)
     local ptr = C.wxPopupTransientWindow_Create(_H.ptr(parent), flags)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -33,20 +33,44 @@ function M:Popup(focus)
     C.wxPopupTransientWindow_Popup(self._ptr, _H.ptr(focus))
 end
 
+--- SetOnPopup is a hook setter of the kwxPopupTransientWindow subclass, not of the plain wxPopupTransientWindow this module creates.
+--- The C wxPopupTransientWindow_SetOnPopup export casts its receiver to kwxPopupTransientWindow
+--- and writes members past the end of a plain wxPopupTransientWindow allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpopuptransientwindow_gen").Create(nil)
+---     obj:SetOnPopup(fn)
 function M:SetOnPopup(pFunction)
-    C.wxPopupTransientWindow_SetOnPopup(self._ptr, _H.ptr(pFunction))
+    error("SetOnPopup is only available on the hook-carrying kwxPopupTransientWindow; create it with require(\"kwxpopuptransientwindow_gen\").Create(nil)")
 end
 
+--- SetOnShow is a hook setter of the kwxPopupTransientWindow subclass, not of the plain wxPopupTransientWindow this module creates.
+--- The C wxPopupTransientWindow_SetOnShow export casts its receiver to kwxPopupTransientWindow
+--- and writes members past the end of a plain wxPopupTransientWindow allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpopuptransientwindow_gen").Create(nil)
+---     obj:SetOnShow(fn)
 function M:SetOnShow(pFunction)
-    C.wxPopupTransientWindow_SetOnShow(self._ptr, _H.ptr(pFunction))
+    error("SetOnShow is only available on the hook-carrying kwxPopupTransientWindow; create it with require(\"kwxpopuptransientwindow_gen\").Create(nil)")
 end
 
+--- SetOnProcessLeftDown is a hook setter of the kwxPopupTransientWindow subclass, not of the plain wxPopupTransientWindow this module creates.
+--- The C wxPopupTransientWindow_SetOnProcessLeftDown export casts its receiver to kwxPopupTransientWindow
+--- and writes members past the end of a plain wxPopupTransientWindow allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpopuptransientwindow_gen").Create(nil)
+---     obj:SetOnProcessLeftDown(fn)
 function M:SetOnProcessLeftDown(pFunction)
-    C.wxPopupTransientWindow_SetOnProcessLeftDown(self._ptr, _H.ptr(pFunction))
+    error("SetOnProcessLeftDown is only available on the hook-carrying kwxPopupTransientWindow; create it with require(\"kwxpopuptransientwindow_gen\").Create(nil)")
 end
 
+--- SetOnOnDismiss is a hook setter of the kwxPopupTransientWindow subclass, not of the plain wxPopupTransientWindow this module creates.
+--- The C wxPopupTransientWindow_SetOnOnDismiss export casts its receiver to kwxPopupTransientWindow
+--- and writes members past the end of a plain wxPopupTransientWindow allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxpopuptransientwindow_gen").Create(nil)
+---     obj:SetOnOnDismiss(fn)
 function M:SetOnOnDismiss(pFunction)
-    C.wxPopupTransientWindow_SetOnOnDismiss(self._ptr, _H.ptr(pFunction))
+    error("SetOnOnDismiss is only available on the hook-carrying kwxPopupTransientWindow; create it with require(\"kwxpopuptransientwindow_gen\").Create(nil)")
 end
 
 function M:ProcessLeftDown(event)

@@ -26,7 +26,7 @@ end
 --- @param ws_ptr cdata wxString pointer returned by a C wrapper
 --- @return string
 function M.wxs_to_str(ws_ptr)
-    if ws_ptr == nil then return "" end
+    if ws_ptr == nil or tonumber(ws_ptr) == 0 then return "" end
     local buf = C.kwxUtf8Buffer_Create(ws_ptr)
     local str = ffi.string(C.kwxUtf8Buffer_Data(buf))
     C.kwxUtf8Buffer_Delete(buf)
@@ -40,7 +40,7 @@ end
 --- @param ws_ptr cdata wxString pointer owned by the callee
 --- @return string
 function M.borrow_wxs(ws_ptr)
-    if ws_ptr == nil then return "" end
+    if ws_ptr == nil or tonumber(ws_ptr) == 0 then return "" end
     local buf = C.kwxUtf8Buffer_Create(ws_ptr)
     local str = ffi.string(C.kwxUtf8Buffer_Data(buf))
     C.kwxUtf8Buffer_Delete(buf)
@@ -100,6 +100,7 @@ M._wrap_cache = {}
 function M.wrap(module_name, ptr, owned)
     if ptr == nil then return nil end
     if type(ptr) == "table" then return ptr end
+    if tonumber(ptr) == 0 then return nil end
     local mod = M._wrap_cache[module_name]
     if mod == nil then
         mod = require(module_name)

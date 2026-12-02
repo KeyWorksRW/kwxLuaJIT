@@ -23,7 +23,7 @@ function M.Create(flags, sheet, ctrl, parent, id, caption, x, y, w, h, style)
     local _ws_caption = _H.wxs(caption)
     local ptr = C.wxRichTextStyleOrganiserDialog_Create(flags, _H.ptr(sheet), _H.ptr(ctrl), _H.ptr(parent), id, _ws_caption, x, y, w, h, style)
     _H.wxs_free(_ws_caption)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

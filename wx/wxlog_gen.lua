@@ -21,16 +21,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxLog_Create
 function M.Create()
     local ptr = C.wxLog_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- SetOnDoLogRecord is a hook setter of the kwxLog subclass, not of the plain wxLog this module creates.
+--- The C wxLog_SetOnDoLogRecord export casts its receiver to kwxLog
+--- and writes members past the end of a plain wxLog allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxlog_gen").Create(nil)
+---     obj:SetOnDoLogRecord(fn)
 function M:SetOnDoLogRecord(pFunction)
-    C.wxLog_SetOnDoLogRecord(self._ptr, _H.ptr(pFunction))
+    error("SetOnDoLogRecord is only available on the hook-carrying kwxLog; create it with require(\"kwxlog_gen\").Create(nil)")
 end
 
+--- SetOnDoLogTextAtLevel is a hook setter of the kwxLog subclass, not of the plain wxLog this module creates.
+--- The C wxLog_SetOnDoLogTextAtLevel export casts its receiver to kwxLog
+--- and writes members past the end of a plain wxLog allocation, so calling it here corrupts the heap.
+--- Create the hook-carrying object and set the callback on that:
+---     local obj = require("kwxlog_gen").Create(nil)
+---     obj:SetOnDoLogTextAtLevel(fn)
 function M:SetOnDoLogTextAtLevel(pFunction)
-    C.wxLog_SetOnDoLogTextAtLevel(self._ptr, _H.ptr(pFunction))
+    error("SetOnDoLogTextAtLevel is only available on the hook-carrying kwxLog; create it with require(\"kwxlog_gen\").Create(nil)")
 end
 
 function M:LogTextAtLevel(level, msg)

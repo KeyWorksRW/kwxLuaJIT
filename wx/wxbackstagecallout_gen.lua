@@ -25,14 +25,14 @@ function M.Create(parent, id, title, message)
     local ptr = C.wxBackstageCallout_Create(_H.ptr(parent), id, _ws_title, _ws_message)
     _H.wxs_free(_ws_title)
     _H.wxs_free(_ws_message)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBackstageCallout_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxBackstageCallout_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

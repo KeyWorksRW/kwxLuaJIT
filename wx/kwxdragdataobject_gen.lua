@@ -22,7 +22,7 @@ function M.Create(pObject, format, fnGetDataSize, fnGetDataHere, fnSetData)
     local _ws_format = _H.wxs(format)
     local ptr = C.kwxDragDataObject_Create(_H.ptr(pObject), _ws_format, _H.ptr(fnGetDataSize), _H.ptr(fnGetDataHere), _H.ptr(fnSetData))
     _H.wxs_free(_ws_format)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

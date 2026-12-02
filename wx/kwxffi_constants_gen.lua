@@ -10,6 +10,17 @@ ffi.cdef[[
     int expGridActivationMouse();
     int expGridActivationProgram();
     int expGridActivationShowEditor();
+    int expLOG_Debug();
+    int expLOG_Error();
+    int expLOG_FatalError();
+    int expLOG_Info();
+    int expLOG_Max();
+    int expLOG_Message();
+    int expLOG_Progress();
+    int expLOG_Status();
+    int expLOG_Trace();
+    int expLOG_User();
+    int expLOG_Warning();
     int expPGMAN_DEFAULT_STYLE();
     int expPU_CONTAINS_CONTROLS();
     int expRIBBON_BAR_ALWAYS_SHOW_TABS();
@@ -2274,6 +2285,7 @@ ffi.cdef[[
     int expwxSL_MIN_MAX_LABELS();
     int expwxSL_RIGHT();
     int expwxSL_SELRANGE();
+    int expwxSL_TICKS();
     int expwxSL_TOP();
     int expwxSL_VALUE_LABEL();
     int expwxSL_VERTICAL();
@@ -3067,7 +3079,9 @@ local _wstring = {
     VERSION_STRING = true,
 }
 
--- Scalar and wxString constants exported as accessors.  Each name resolves through its C accessor on first use and is cached in the
+local _borrowed_wstring = {}
+
+-- Scalar, wxString and pointer constants exported as accessors.  Each name resolves through its C accessor on first use and is cached in the
 -- table.
 local _symbols = {
     ACCEL_ALT = "expwxACCEL_ALT",
@@ -3606,6 +3620,7 @@ local _symbols = {
     CURSOR_CHAR = "expwxCURSOR_CHAR",
     CURSOR_CROSS = "expwxCURSOR_CROSS",
     CURSOR_HAND = "expwxCURSOR_HAND",
+    CURSOR_HOURGLASS = "expwxCURSOR_WATCH",
     CURSOR_IBEAM = "expwxCURSOR_IBEAM",
     CURSOR_LEFT_BUTTON = "expwxCURSOR_LEFT_BUTTON",
     CURSOR_MAGNIFIER = "expwxCURSOR_MAGNIFIER",
@@ -4678,6 +4693,17 @@ local _symbols = {
     LOCALE_LOAD_DEFAULT = "expwxLOCALE_LOAD_DEFAULT",
     LOCALE_NAME_LOCALE = "expwxLOCALE_NAME_LOCALE",
     LOCALE_THOUSANDS_SEP = "expwxLOCALE_THOUSANDS_SEP",
+    LOG_Debug = "expLOG_Debug",
+    LOG_Error = "expLOG_Error",
+    LOG_FatalError = "expLOG_FatalError",
+    LOG_Info = "expLOG_Info",
+    LOG_Max = "expLOG_Max",
+    LOG_Message = "expLOG_Message",
+    LOG_Progress = "expLOG_Progress",
+    LOG_Status = "expLOG_Status",
+    LOG_Trace = "expLOG_Trace",
+    LOG_User = "expLOG_User",
+    LOG_Warning = "expLOG_Warning",
     Layout_Default = "expwxLayout_Default",
     Layout_LeftToRight = "expwxLayout_LeftToRight",
     Layout_RightToLeft = "expwxLayout_RightToLeft",
@@ -5333,6 +5359,7 @@ local _symbols = {
     SL_MIN_MAX_LABELS = "expwxSL_MIN_MAX_LABELS",
     SL_RIGHT = "expwxSL_RIGHT",
     SL_SELRANGE = "expwxSL_SELRANGE",
+    SL_TICKS = "expwxSL_TICKS",
     SL_TOP = "expwxSL_TOP",
     SL_VALUE_LABEL = "expwxSL_VALUE_LABEL",
     SL_VERTICAL = "expwxSL_VERTICAL",
@@ -5987,6 +6014,8 @@ local M = setmetatable({}, {
         local value = C[symbol]()
         if _wstring[name] then
             value = _ws_to_str(value)
+        elseif _borrowed_wstring[name] then
+            value = _borrow_ws(value)
         end
         rawset(self, name, value)
         return value

@@ -22,14 +22,14 @@ function M.Create(secret)
     local _ws_secret = _H.wxs(secret)
     local ptr = C.wxSecretValue_Create(_ws_secret)
     _H.wxs_free(_ws_secret)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxSecretValue_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxSecretValue_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

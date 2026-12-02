@@ -22,14 +22,14 @@ function M.Create(text, parent)
     local _ws_text = _H.wxs(text)
     local ptr = C.wxBusyInfo_Create(_ws_text, _H.ptr(parent))
     _H.wxs_free(_ws_text)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBusyInfo_CreateWithFlags
 function M.CreateWithFlags(flags)
     local ptr = C.wxBusyInfo_CreateWithFlags(_H.ptr(flags))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

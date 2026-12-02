@@ -20,21 +20,21 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxDateTime_CreateFromTimeT
 function M.CreateFromTimeT(ticks)
     local ptr = C.wxDateTime_CreateFromTimeT(ticks)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateTime_CreateFromJDN
 function M.CreateFromJDN(julian_day)
     local ptr = C.wxDateTime_CreateFromJDN(julian_day)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxDateTime_Create
 function M.Create()
     local ptr = C.wxDateTime_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -388,7 +388,7 @@ function M:Now()
 end
 
 function M:ParseDate(date)
-    return C.wxDateTime_ParseDate(self._ptr, _H.ptr(date))
+    return C.wxDateTime_ParseDate(self._ptr, date)
 end
 
 function M:ParseDateTime(datetime)

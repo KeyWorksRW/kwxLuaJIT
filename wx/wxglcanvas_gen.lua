@@ -23,7 +23,7 @@ function M.Create(parent, windowID, attributes, x, y, width, height, style, titl
     local _ws_title = _H.wxs(title)
     local ptr = C.wxGLCanvas_Create(_H.ptr(parent), windowID, attributes, x, y, width, height, style, _ws_title, _H.ptr(palette))
     _H.wxs_free(_ws_title)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

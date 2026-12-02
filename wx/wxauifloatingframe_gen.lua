@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxAuiFloatingFrame_Create
 function M.Create(parent, ownerMgr, pane, id, style)
     local ptr = C.wxAuiFloatingFrame_Create(_H.ptr(parent), _H.ptr(ownerMgr), _H.ptr(pane), id, style)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

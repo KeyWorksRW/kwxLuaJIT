@@ -20,7 +20,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxVersionInfo_Create
 function M.Create()
     local ptr = C.wxVersionInfo_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -33,7 +33,7 @@ function M.CreateFromVersion(name, major, minor, micro, revision, description, c
     _H.wxs_free(_ws_name)
     _H.wxs_free(_ws_description)
     _H.wxs_free(_ws_copyright)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

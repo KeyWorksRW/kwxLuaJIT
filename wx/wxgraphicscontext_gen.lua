@@ -21,49 +21,49 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxGraphicsContext_CreateFromUnknownDC
 function M.CreateFromUnknownDC(dc)
     local ptr = C.wxGraphicsContext_CreateFromUnknownDC(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_Create
 function M.Create(dc)
     local ptr = C.wxGraphicsContext_Create(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_CreateFromMemory
 function M.CreateFromMemory(dc)
     local ptr = C.wxGraphicsContext_CreateFromMemory(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_CreateFromNative
 function M.CreateFromNative(context)
     local ptr = C.wxGraphicsContext_CreateFromNative(_H.ptr(context))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_CreateFromNativeWindow
 function M.CreateFromNativeWindow(window)
     local ptr = C.wxGraphicsContext_CreateFromNativeWindow(_H.ptr(window))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_CreateFromPrinter
 function M.CreateFromPrinter(dc)
     local ptr = C.wxGraphicsContext_CreateFromPrinter(_H.ptr(dc))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxGraphicsContext_CreateFromWindow
 function M.CreateFromWindow(window)
     local ptr = C.wxGraphicsContext_CreateFromWindow(_H.ptr(window))
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 

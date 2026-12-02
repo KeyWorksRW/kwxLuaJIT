@@ -20,28 +20,28 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxBitmapBundle_CreateFromData
 function M.CreateFromData(data, size, bitmap_type)
     local ptr = C.wxBitmapBundle_CreateFromData(data, size, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmapBundle_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxBitmapBundle_CreateDefault()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmapBundle_CreateFromBase64
 function M.CreateFromBase64(base64, len, bitmap_type)
     local ptr = C.wxBitmapBundle_CreateFromBase64(base64, len, bitmap_type)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
 --- Constructor: wxBitmapBundle_CreateFromSVGBase64
 function M.CreateFromSVGBase64(base64, len, default_w, default_h)
     local ptr = C.wxBitmapBundle_CreateFromSVGBase64(base64, len, default_w, default_h)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -115,6 +115,10 @@ end
 
 function M:MakeDisabled()
     return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_MakeDisabled(self._ptr), true)
+end
+
+function M.FromImplFactory(callbacks, userData)
+    return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromImplFactory(callbacks, _H.ptr(userData)))
 end
 
 --- Delete the underlying C++ object.

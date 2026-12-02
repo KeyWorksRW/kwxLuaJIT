@@ -21,7 +21,7 @@ function M:Ptr() return self._ptr end
 --- Constructor: wxURL_Create
 function M.Create()
     local ptr = C.wxURL_Create()
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
@@ -30,7 +30,7 @@ function M.CreateFromString(url)
     local _ws_url = _H.wxs(url)
     local ptr = C.wxURL_CreateFromString(_ws_url)
     _H.wxs_free(_ws_url)
-    if ptr == nil then return nil end
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
     return setmetatable({ _ptr = ptr }, MT)
 end
 
