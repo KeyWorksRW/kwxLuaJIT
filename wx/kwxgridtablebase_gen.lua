@@ -73,4 +73,8 @@ function M:SetOnSetValueAsBool(pFunction)
     C.kwxGridTableBase_SetOnSetValueAsBool(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxGridTableBase_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 return M

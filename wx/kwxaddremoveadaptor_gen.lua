@@ -44,6 +44,10 @@ function M:SetOnRemove(pFunction)
     C.kwxAddRemoveAdaptor_SetOnRemove(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxAddRemoveAdaptor_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetItemsCtrl(ctrl)
     C.kwxAddRemoveAdaptor_SetItemsCtrl(self._ptr, _H.ptr(ctrl))
 end

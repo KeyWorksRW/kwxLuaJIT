@@ -41,6 +41,10 @@ function M:SetOnOnDismiss(pFunction)
     C.kwxPopupTransientWindow_SetOnOnDismiss(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxPopupTransientWindow_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:CallBasePopup(focus)
     C.kwxPopupTransientWindow_CallBasePopup(self._ptr, _H.ptr(focus))
 end

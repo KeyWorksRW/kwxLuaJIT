@@ -29,6 +29,10 @@ function M:SetOnGetClassInfo(pFunction)
     C.kwxObject_SetOnGetClassInfo(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxObject_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

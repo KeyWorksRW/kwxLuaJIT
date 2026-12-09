@@ -44,6 +44,10 @@ function M:SetOnGetClassInfo(pFunction)
     C.kwxDocument_SetOnGetClassInfo(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxDocument_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnIsModified(pFunction)
     C.kwxDocument_SetOnIsModified(self._ptr, _H.ptr(pFunction))
 end

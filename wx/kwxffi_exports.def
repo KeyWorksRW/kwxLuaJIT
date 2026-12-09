@@ -2563,6 +2563,14 @@ EXPORTS
     expwxPEN_STOCK_RED
     expwxPEN_STOCK_TRANSPARENT
     expwxPEN_STOCK_WHITE
+    expwxPGEditor_CheckBox
+    expwxPGEditor_Choice
+    expwxPGEditor_ChoiceAndButton
+    expwxPGEditor_ComboBox
+    expwxPGEditor_DatePickerCtrl
+    expwxPGEditor_SpinCtrl
+    expwxPGEditor_TextCtrl
+    expwxPGEditor_TextCtrlAndButton
     expwxPG_ARRAY_DELIMITER
     expwxPG_ATTR_AUTOCOMPLETE
     expwxPG_ATTR_DEFAULT_VALUE
@@ -3578,6 +3586,7 @@ EXPORTS
     kwxAddRemoveAdaptor_Delete
     kwxAddRemoveAdaptor_SetCanAdd
     kwxAddRemoveAdaptor_SetCanRemove
+    kwxAddRemoveAdaptor_SetHookResult
     kwxAddRemoveAdaptor_SetItemsCtrl
     kwxAddRemoveAdaptor_SetOnAdd
     kwxAddRemoveAdaptor_SetOnCanAdd
@@ -3603,6 +3612,7 @@ EXPORTS
     kwxAlphaPixelData_SetRed
     kwxAppConsole_Create
     kwxAppConsole_Delete
+    kwxAppConsole_SetHookResult
     kwxAppConsole_SetOnCreateTraits
     kwxAppConsole_SetOnOnAssertFailure
     kwxAppConsole_SetOnOnCmdLineParsed
@@ -3618,6 +3628,7 @@ EXPORTS
     kwxAppConsole_SetOnStoreCurrentException
     kwxAppTraits_Create
     kwxAppTraits_Delete
+    kwxAppTraits_SetHookResult
     kwxAppTraits_SetLogTarget
     kwxAppTraits_SetOnCreateLogTarget
     kwxAppTraits_SetOnCreateRenderer
@@ -3652,6 +3663,7 @@ EXPORTS
     kwxApp_SafeYield
     kwxApp_SetAppName
     kwxApp_SetExitOnFrameDelete
+    kwxApp_SetHookResult
     kwxApp_SetIdleCallback
     kwxApp_SetOnCreateTraits
     kwxApp_SetOnFilterEvent
@@ -3741,6 +3753,7 @@ EXPORTS
     kwxComboCtrl_Create
     kwxComboCtrl_CreateDefault
     kwxComboCtrl_CreateWith
+    kwxComboCtrl_SetHookResult
     kwxComboCtrl_SetOnAnimateShow
     kwxComboCtrl_SetOnButtonClick
     kwxComboCtrl_SetOnDoSetPopupControl
@@ -3759,6 +3772,7 @@ EXPORTS
     kwxConnection_Execute
     kwxConnection_Poke
     kwxConnection_Request
+    kwxConnection_SetHookResult
     kwxConnection_SetOnAdvise
     kwxConnection_SetOnDisconnect
     kwxConnection_SetOnExecute
@@ -3794,6 +3808,7 @@ EXPORTS
     kwxDialogOnTransferDataFromWindowBase
     kwxDialogOnTransferDataToWindowBase
     kwxDialog_Create
+    kwxDialog_SetHookResult
     kwxDialog_SetOnTransferDataFromWindow
     kwxDialog_SetOnTransferDataToWindow
     kwxDocAuiChildFrame_Create
@@ -3819,6 +3834,7 @@ EXPORTS
     kwxDocument_OnOpenDocumentBase
     kwxDocument_SetDoOpenDocumentResult
     kwxDocument_SetDoSaveDocumentResult
+    kwxDocument_SetHookResult
     kwxDocument_SetIsModifiedResult
     kwxDocument_SetOnCreateResult
     kwxDocument_SetOnDoOpenDocument
@@ -3863,9 +3879,11 @@ EXPORTS
     kwxEndBusyCursor
     kwxEvent_Create
     kwxEvent_Delete
+    kwxEvent_SetHookResult
     kwxEvent_SetOnClone
     kwxEvtHandler_Create
     kwxEvtHandler_Delete
+    kwxEvtHandler_SetHookResult
     kwxEvtHandler_SetOnProcessEvent
     kwxFileDropTarget_Create
     kwxFileDropTarget_Delete
@@ -3889,6 +3907,7 @@ EXPORTS
     kwxFileDropTarget_SetOnLeaveWithData
     kwxFileSystemHandler_Create
     kwxFileSystemHandler_Delete
+    kwxFileSystemHandler_SetHookResult
     kwxFileSystemHandler_SetOnCanOpen
     kwxFileSystemHandler_SetOnOpenFile
     kwxFrame_Create
@@ -3926,6 +3945,7 @@ EXPORTS
     kwxGridColumnHeaderRendererHook_SetOnDrawBorder
     kwxGridColumnHeaderRendererHook_SetOnDrawHighlighted
     kwxGridColumnHeaderRendererHook_SetOnDrawLabel
+    kwxGridTableBase_SetHookResult
     kwxGridTableBase_SetOnCanGetValueAs
     kwxGridTableBase_SetOnCanSetValueAs
     kwxGridTableBase_SetOnGetColLabelValue
@@ -3944,6 +3964,7 @@ EXPORTS
     kwxGridTable_Delete
     kwxGridTable_GetView
     kwxGridTable_SendTableMessage
+    kwxGridTable_SetHookResult
     kwxGridTable_SetOnCanGetValueAs
     kwxGridTable_SetOnCanSetValueAs
     kwxGridTable_SetOnGetColLabelValue
@@ -3966,12 +3987,14 @@ EXPORTS
     kwxHtmlEvent_GetTarget
     kwxHtmlListBox_Create
     kwxHtmlListBox_Delete
+    kwxHtmlListBox_SetHookResult
     kwxHtmlListBox_SetOnGetSelectedTextColour
     kwxHtmlListBox_SetOnOnGetItem
     kwxHtmlTagHandler_Create
     kwxHtmlTagHandler_Delete
     kwxHtmlTagHandler_GetParser
     kwxHtmlTagHandler_SetHandleTagResult
+    kwxHtmlTagHandler_SetHookResult
     kwxHtmlTagHandler_SetOnGetSupportedTags
     kwxHtmlTagHandler_SetOnHandleTag
     kwxHtmlTagHandler_SetOnHandleTagWithData
@@ -4051,6 +4074,7 @@ EXPORTS
     kwxModalDialogHook_CaptureEnterDialog
     kwxModalDialogHook_Create
     kwxModalDialogHook_Delete
+    kwxModalDialogHook_SetHookResult
     kwxModalDialogHook_SetOnEnter
     kwxModalDialogHook_SetOnExit
     kwxNativePixelData_Create
@@ -4075,10 +4099,12 @@ EXPORTS
     kwxNativeWindow_GetNotifyButtonRect
     kwxNativeWindow_GetNotifyCode
     kwxNativeWindow_MakeNativeHandle
+    kwxNativeWindow_SetHookResult
     kwxNativeWindow_SetNotifyResult
     kwxNativeWindow_SetOnMSWNotify
     kwxObject_Create
     kwxObject_Delete
+    kwxObject_SetHookResult
     kwxObject_SetOnGetClassInfo
     kwxOwnerDrawnComboBox_CallBaseOnDrawBackground
     kwxOwnerDrawnComboBox_Create
@@ -4086,6 +4112,7 @@ EXPORTS
     kwxOwnerDrawnComboBox_CreateWith
     kwxOwnerDrawnComboBox_GetPendingFlags
     kwxOwnerDrawnComboBox_GetPendingItem
+    kwxOwnerDrawnComboBox_SetHookResult
     kwxOwnerDrawnComboBox_SetOnDrawBackground
     kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData
     kwxOwnerDrawnComboBox_SetOnDrawItem
@@ -4115,6 +4142,7 @@ EXPORTS
     kwxPanelScrollWindowBase
     kwxPanel_Create
     kwxPanel_Delete
+    kwxPanel_SetHookResult
     kwxPanel_SetOnDoGetBestClientSize
     kwxPanel_SetOnScrollWindow
     kwxPanel_SetOnTransferDataFromWindow
@@ -4125,6 +4153,7 @@ EXPORTS
     kwxPopupTransientWindow_CallBaseShow
     kwxPopupTransientWindow_Create
     kwxPopupTransientWindow_Delete
+    kwxPopupTransientWindow_SetHookResult
     kwxPopupTransientWindow_SetOnOnDismiss
     kwxPopupTransientWindow_SetOnPopup
     kwxPopupTransientWindow_SetOnProcessLeftDown
@@ -4168,6 +4197,7 @@ EXPORTS
     kwxPropertyGridPage_SetOnOnShow
     kwxRendererNative_Create
     kwxRendererNative_Delete
+    kwxRendererNative_SetHookResult
     kwxRendererNative_SetOnDrawHeaderButton
     kwxRendererNative_SetOnGetVersion
     kwxRichTextCtrl_BeginLock
@@ -4226,6 +4256,7 @@ EXPORTS
     kwxScrolledWindow_Create
     kwxScrolledWindow_CreateDefault
     kwxScrolledWindow_Delete
+    kwxScrolledWindow_SetHookResult
     kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget
     kwxScrolledWindow_SetOnOnDraw
     kwxScrolledWindow_SetOnScrollWindow
@@ -4297,15 +4328,20 @@ EXPORTS
     kwxVListBoxComboPopup_SetOnMeasureItemWithData
     kwxVListBox_Create
     kwxVListBox_Delete
+    kwxVListBox_SetHookResult
     kwxVListBox_SetOnOnDrawItem
     kwxVListBox_SetOnOnDrawSeparator
     kwxVListBox_SetOnOnMeasureItem
     kwxValidator_Create
     kwxValidator_Delete
+    kwxValidator_SetCloneResult
     kwxValidator_SetOnClone
     kwxValidator_SetOnTransferFromWindow
     kwxValidator_SetOnTransferToWindow
     kwxValidator_SetOnValidate
+    kwxValidator_SetTransferFromWindowResult
+    kwxValidator_SetTransferToWindowResult
+    kwxValidator_SetValidateResult
     kwxVarHScrollHelper_Create
     kwxVarHScrollHelper_Delete
     kwxVarHScrollHelper_SetOnOnGetColumnWidth
@@ -4314,6 +4350,7 @@ EXPORTS
     kwxVarVScrollHelper_SetOnOnGetRowHeight
     kwxVariantData_Create
     kwxVariantData_Delete
+    kwxVariantData_SetHookResult
     kwxVariantData_SetOnEq
     kwxVariantData_SetOnGetType
     kwxView_Create
@@ -4337,6 +4374,7 @@ EXPORTS
     kwxWindow_SetOnDoGetBestClientSize
     kwxWizardPageSimple_Create
     kwxWizardPageSimple_Delete
+    kwxWizardPageSimple_SetHookResult
     kwxWizardPageSimple_SetOnGetNext
     kwxWizardPageSimple_SetOnGetNextOut
     kwxWizardPageSimple_SetOnGetPrev
@@ -4348,6 +4386,7 @@ EXPORTS
     kwxWizardPage_Create
     kwxWizardPage_Create2
     kwxWizardPage_Delete
+    kwxWizardPage_SetHookResult
     kwxWizardPage_SetOnGetNext
     kwxWizardPage_SetOnGetNextOut
     kwxWizardPage_SetOnGetPrev
@@ -11641,7 +11680,6 @@ EXPORTS
     wxMenu_PrependRadioItem
     wxMenu_PrependSeparator
     wxMenu_PrependSub
-    wxMenu_RemoveById
     wxMenu_RemoveByItem
     wxMenu_RemoveItem
     wxMenu_ResetMaxAccelWidth
@@ -17043,6 +17081,7 @@ EXPORTS
     wxThread_Resume
     wxThread_Run
     wxThread_SetConcurrency
+    wxThread_SetHookResult
     wxThread_SetNameForCurrent
     wxThread_SetOnExit
     wxThread_SetOnTestDestroy

@@ -1910,6 +1910,14 @@ ffi.cdef[[
     int expwxPEN_STOCK_RED();
     int expwxPEN_STOCK_TRANSPARENT();
     int expwxPEN_STOCK_WHITE();
+    void* expwxPGEditor_CheckBox();
+    void* expwxPGEditor_Choice();
+    void* expwxPGEditor_ChoiceAndButton();
+    void* expwxPGEditor_ComboBox();
+    void* expwxPGEditor_DatePickerCtrl();
+    void* expwxPGEditor_SpinCtrl();
+    void* expwxPGEditor_TextCtrl();
+    void* expwxPGEditor_TextCtrlAndButton();
     void* expwxPG_ARRAY_DELIMITER();
     void* expwxPG_ATTR_AUTOCOMPLETE();
     void* expwxPG_ATTR_DEFAULT_VALUE();
@@ -4965,6 +4973,14 @@ local _symbols = {
     PEN_STOCK_RED = "expwxPEN_STOCK_RED",
     PEN_STOCK_TRANSPARENT = "expwxPEN_STOCK_TRANSPARENT",
     PEN_STOCK_WHITE = "expwxPEN_STOCK_WHITE",
+    PGEditor_CheckBox = "expwxPGEditor_CheckBox",
+    PGEditor_Choice = "expwxPGEditor_Choice",
+    PGEditor_ChoiceAndButton = "expwxPGEditor_ChoiceAndButton",
+    PGEditor_ComboBox = "expwxPGEditor_ComboBox",
+    PGEditor_DatePickerCtrl = "expwxPGEditor_DatePickerCtrl",
+    PGEditor_SpinCtrl = "expwxPGEditor_SpinCtrl",
+    PGEditor_TextCtrl = "expwxPGEditor_TextCtrl",
+    PGEditor_TextCtrlAndButton = "expwxPGEditor_TextCtrlAndButton",
     PGMAN_DEFAULT_STYLE = "expPGMAN_DEFAULT_STYLE",
     PG_ARRAY_DELIMITER = "expwxPG_ARRAY_DELIMITER",
     PG_ATTR_AUTOCOMPLETE = "expwxPG_ATTR_AUTOCOMPLETE",
@@ -6005,8 +6021,33 @@ local _symbols = {
     ZIP_FORMAT_ZIP64 = "expwxZIP_FORMAT_ZIP64",
 }
 
+local _enum_values = {
+    PGPropertyValuesFlags_DontRecurse = 0,
+    PGPropertyValuesFlags_KeepStructure = 16,
+    PGPropertyValuesFlags_Recurse = 32,
+    PGPropertyValuesFlags_IncAttributes = 64,
+    PGPropertyValuesFlags_RecurseStarts = 128,
+    PGPropertyValuesFlags_Force = 256,
+    PGPropertyValuesFlags_SortTopLevelOnly = 512,
+    PGKeyboardAction_Invalid = 0,
+    PGKeyboardAction_NextProperty = 1,
+    PGKeyboardAction_PrevProperty = 2,
+    PGKeyboardAction_ExpandProperty = 3,
+    PGKeyboardAction_CollapseProperty = 4,
+    PGKeyboardAction_CancelEdit = 5,
+    PGKeyboardAction_Edit = 6,
+    PGKeyboardAction_PressButton = 7,
+    Kind_General = 0,
+    Kind_Advanced = 1,
+}
+
 local M = setmetatable({}, {
     __index = function(self, name)
+        local literal = _enum_values[name]
+        if literal ~= nil then
+            rawset(self, name, literal)
+            return literal
+        end
         local symbol = _symbols[name]
         if symbol == nil then
             return nil

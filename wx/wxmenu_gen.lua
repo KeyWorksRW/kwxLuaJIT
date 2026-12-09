@@ -275,10 +275,6 @@ function M:PrependSub(id, text, submenu, help)
     _H.wxs_free(_ws_help)
 end
 
-function M:RemoveById(id, item)
-    C.wxMenu_RemoveById(self._ptr, id, _H.ptr(item))
-end
-
 function M:RemoveByItem(item)
     C.wxMenu_RemoveByItem(self._ptr, _H.ptr(item))
 end

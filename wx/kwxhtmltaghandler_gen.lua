@@ -33,6 +33,10 @@ function M:SetOnHandleTag(pFunction)
     C.kwxHtmlTagHandler_SetOnHandleTag(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxHtmlTagHandler_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetSupportedTags(tags)
     local _ws_tags = _H.wxs(tags)
     C.kwxHtmlTagHandler_SetSupportedTags(self._ptr, _ws_tags)

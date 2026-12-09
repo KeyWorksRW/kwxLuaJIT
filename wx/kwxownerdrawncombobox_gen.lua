@@ -57,6 +57,10 @@ function M:SetOnMeasureItemWidth(pFunction)
     C.kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxOwnerDrawnComboBox_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnDrawItemWithData(pFunction, data)
     C.kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self._ptr, _H.ptr(pFunction), _H.ptr(data))
 end

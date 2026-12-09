@@ -73,6 +73,10 @@ function M:SetOnRethrowStoredException(pFunction)
     C.kwxAppConsole_SetOnRethrowStoredException(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxAppConsole_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnCreateTraits(pFunction)
     C.kwxAppConsole_SetOnCreateTraits(self._ptr, _H.ptr(pFunction))
 end

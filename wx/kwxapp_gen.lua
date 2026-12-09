@@ -81,6 +81,10 @@ function M:SetOnRethrowStoredException(pFunction)
     C.kwxApp_SetOnRethrowStoredException(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxApp_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

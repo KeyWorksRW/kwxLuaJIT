@@ -33,6 +33,10 @@ function M:SetOnTransferDataToWindow(pFunction)
     C.kwxPanel_SetOnTransferDataToWindow(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxPanel_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnDoGetBestClientSize(pFunction)
     C.kwxPanel_SetOnDoGetBestClientSize(self._ptr, _H.ptr(pFunction))
 end

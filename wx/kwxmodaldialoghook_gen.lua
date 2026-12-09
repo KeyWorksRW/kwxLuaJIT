@@ -33,6 +33,10 @@ function M:SetOnExit(pFunction)
     C.kwxModalDialogHook_SetOnExit(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxModalDialogHook_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:CaptureEnterDialog(capture)
     C.kwxModalDialogHook_CaptureEnterDialog(self._ptr, _H.from_bool(capture))
 end

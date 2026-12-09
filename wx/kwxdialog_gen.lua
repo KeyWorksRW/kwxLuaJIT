@@ -35,4 +35,8 @@ function M:SetOnTransferDataToWindow(pFunction)
     C.kwxDialog_SetOnTransferDataToWindow(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxDialog_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 return M

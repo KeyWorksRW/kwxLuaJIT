@@ -297,8 +297,8 @@ ffi.cdef[[
 -- wxDatagramSocket
 ffi.cdef[[
     void* wxDatagramSocket_Create(void* addr, int flags);
-    void* wxDatagramSocket_RecvFrom(void* pObject, void* addr, void* buf, int nBytes);
-    void* wxDatagramSocket_SendTo(void* pObject, void* addr, void* buf, int nBytes);
+    void* wxDatagramSocket_RecvFrom(void* pObject, void* addr, void* buf, uint32_t nBytes);
+    void* wxDatagramSocket_SendTo(void* pObject, void* addr, void* buf, uint32_t nBytes);
 ]]
 
 -- wxDatePickerCtrlGeneric
@@ -914,10 +914,10 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxLongLong_CreateDefault();
     void* wxLongLong_Create(int ll);
-    void* wxLongLong_Create2(int hi, int lo);
+    void* wxLongLong_Create2(int hi, uint32_t lo);
     int64_t wxLongLong_Assign(void* pObject, double d);
     void* wxLongLong_GetHi(void* pObject);
-    int wxLongLong_GetLo(void* pObject);
+    uint32_t wxLongLong_GetLo(void* pObject);
     int64_t wxLongLong_Abs(void* pObject);
     int64_t wxLongLong_Abs2(void* pObject);
     void* wxLongLong_GetValue(void* pObject);
@@ -1668,9 +1668,9 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxULongLong_CreateDefault();
     void* wxULongLong_Create(int ll);
-    void* wxULongLong_Create2(int hi, int lo);
-    int wxULongLong_GetHi(void* pObject);
-    int wxULongLong_GetLo(void* pObject);
+    void* wxULongLong_Create2(uint32_t hi, uint32_t lo);
+    uint32_t wxULongLong_GetHi(void* pObject);
+    uint32_t wxULongLong_GetLo(void* pObject);
     void* wxULongLong_GetValue(void* pObject);
     unsigned long wxULongLong_ToULong(void* pObject);
     double wxULongLong_ToDouble(void* pObject);
@@ -1688,14 +1688,14 @@ ffi.cdef[[
     int wxUniChar_GetValue(void* pObject);
     int wxUniChar_IsAscii(void* pObject);
     int wxUniChar_GetAsChar(void* pObject, char* c);
-    int wxUniChar_IsBMP(int value);
-    int wxUniChar_IsSupplementary(int value);
-    int wxUniChar_HighSurrogate(int value);
-    int wxUniChar_LowSurrogate(int value);
+    int wxUniChar_IsBMP(uint32_t value);
+    int wxUniChar_IsSupplementary(uint32_t value);
+    uint16_t wxUniChar_HighSurrogate(uint32_t value);
+    uint16_t wxUniChar_LowSurrogate(uint32_t value);
     int wxUniChar_IsBMP2(void* pObject);
     int wxUniChar_IsSupplementary2(void* pObject);
-    int wxUniChar_HighSurrogate2(void* pObject);
-    int wxUniChar_LowSurrogate2(void* pObject);
+    uint16_t wxUniChar_HighSurrogate2(void* pObject);
+    uint16_t wxUniChar_LowSurrogate2(void* pObject);
 ]]
 
 -- wxWebAuthChallenge
@@ -2606,7 +2606,7 @@ ffi.cdef[[
     unsigned int wxColour_GetUnsignedInt(void* pObject);
     unsigned char wxColour_Alpha(void* pObject);
     void* wxColour_GetAsString(void* pObject, long flags);
-    void wxColour_MakeDisabled(void* r, void* g, void* b, int brightness);
+    void wxColour_MakeDisabled(void* r, void* g, void* b, unsigned char brightness);
     void wxColour_Assign(void* pObject, void* other);
     unsigned char wxColour_Blue(void* pObject);
     void wxColour_Copy(void* pObject, void* other);
@@ -2623,13 +2623,13 @@ ffi.cdef[[
     int wxColour_ValidName(void* name);
     void* wxColour_CreateUTF8(const char* colourName);
     void* wxColour_ChangeLightness(void* pObject, int alpha);
-    int wxColour_GetRed(void* pObject);
-    int wxColour_GetGreen(void* pObject);
-    int wxColour_GetBlue(void* pObject);
-    int wxColour_GetAlpha(void* pObject);
+    uint32_t wxColour_GetRed(void* pObject);
+    uint32_t wxColour_GetGreen(void* pObject);
+    uint32_t wxColour_GetBlue(void* pObject);
+    uint32_t wxColour_GetAlpha(void* pObject);
     double wxColour_GetLuminance(void* pObject);
-    int wxColour_GetRGB(void* pObject);
-    int wxColour_GetRGBA(void* pObject);
+    uint32_t wxColour_GetRGB(void* pObject);
+    uint32_t wxColour_GetRGBA(void* pObject);
     int wxColour_IsOpaque(void* pObject);
     int wxColour_IsTranslucent(void* pObject);
     int wxColour_IsTransparent(void* pObject);
@@ -2829,8 +2829,8 @@ ffi.cdef[[
     int wxDateTime_ParseISOTime(void* pObject, void* text);
     int wxDateTime_ParseISOCombined(void* pObject, void* text, char separator);
     void wxDateTime_DiffAsDateSpan(void* pObject, void* datetime, void* ref);
-    void wxDateTime_SetFromDOS(void* pObject, int dos_date_time);
-    int wxDateTime_GetAsDOS(void* pObject);
+    void wxDateTime_SetFromDOS(void* pObject, uint32_t dos_date_time);
+    uint32_t wxDateTime_GetAsDOS(void* pObject);
     void wxDateTime_AddDate(void* pObject, void* diff, void* ref);
     void wxDateTime_AddDateValues(void* pObject, int years, int month, int week, int day);
     void wxDateTime_AddTime(void* pObject, void* diff, void* ref);
@@ -2928,7 +2928,7 @@ ffi.cdef[[
     void* wxDateTime_ParseRfc822DateStr(void* pObject, const char* date);
     void* wxDateTime_ParseTimeStr(void* pObject, const char* time);
     void wxDateTime_GetAmPmStrings(void* am_string, void* pm_string);
-    void* wxDateTime_SetToWeekOfYear(int year, int num_week, int weekday);
+    void* wxDateTime_SetToWeekOfYear(int year, uint16_t num_week, int weekday);
 ]]
 
 -- wxDC
@@ -3810,7 +3810,7 @@ ffi.cdef[[
     void* wxImage_CreateFromDataEx(int width, int height, void* data, int isStaticData);
     void wxImage_Delete(void* pObject);
     int wxImage_CreateFromXPMData(void* pObject, void* data);
-    int wxImage_GetAlpha(void* pObject, int x, int y);
+    unsigned char wxImage_GetAlpha(void* pObject, int x, int y);
     void wxImage_Clear(void* pObject, int value);
     void* wxImage_Size(void* pObject, int width, int height, int x, int y, int r, int g, int b);
     void* wxImage_ResampleNearest(void* pObject, int width, int height);
@@ -3969,9 +3969,9 @@ ffi.cdef[[
     void* wxIPaddress_IPAddress(void* pObject);
     int wxIPaddress_IsLocalHost(void* pObject);
     int wxIPaddress_LocalHost(void* pObject);
-    int wxIPaddress_Service(void* pObject);
+    uint16_t wxIPaddress_Service(void* pObject);
     int wxIPaddress_ServiceSet(void* pObject, void* service);
-    int wxIPaddress_ServiceSetPort(void* pObject, int service);
+    int wxIPaddress_ServiceSetPort(void* pObject, uint16_t service);
     void* wxIPaddress_OrigHostname(void* pObject);
 ]]
 
@@ -3979,12 +3979,12 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxIPV4address_Create();
     void wxIPV4address_Delete(void* pObject);
-    int wxIPV4address_HostnameAddr(void* pObject, int address);
+    int wxIPV4address_HostnameAddr(void* pObject, uint32_t address);
     int wxIPV4address_BroadcastAddress(void* pObject);
     void* wxIPV4address_Hostname(void* pObject);
     int wxIPV4address_HostnameSet(void* pObject, void* hostname);
-    int wxIPV4address_Service(void* pObject);
-    int wxIPV4address_ServiceSetPort(void* pObject, int service);
+    uint16_t wxIPV4address_Service(void* pObject);
+    int wxIPV4address_ServiceSetPort(void* pObject, uint16_t service);
     void* wxIPV4address_IPAddress(void* pObject);
     int wxIPV4address_AnyAddress(void* pObject);
     int wxIPV4address_LocalHost(void* pObject);
@@ -4214,7 +4214,6 @@ ffi.cdef[[
     void wxMenu_Prepend(void* pObject, int id, void* text, void* help, int isCheckable);
     void wxMenu_PrependItem(void* pObject, void* item);
     void wxMenu_PrependSub(void* pObject, int id, void* text, void* submenu, void* help);
-    void wxMenu_RemoveById(void* pObject, int id, void* item);
     void wxMenu_RemoveByItem(void* pObject, void* item);
     void wxMenu_SetClientData(void* pObject, void* clientData);
     void wxMenu_SetEventHandler(void* pObject, void* handler);
@@ -4716,12 +4715,12 @@ ffi.cdef[[
     int wxSocketBase_IsData(void* pObject);
     int wxSocketBase_IsDisconnected(void* pObject);
     int wxSocketBase_IsOk(void* pObject);
-    int wxSocketBase_LastCount(void* pObject);
+    uint32_t wxSocketBase_LastCount(void* pObject);
     int wxSocketBase_LastError(void* pObject);
     void wxSocketBase_Notify(void* pObject, int notify);
-    void* wxSocketBase_Peek(void* pObject, void* buffer, int nbytes);
-    void* wxSocketBase_Read(void* pObject, void* buffer, int nbytes);
-    void* wxSocketBase_ReadMsg(void* pObject, void* buffer, int nbytes);
+    void* wxSocketBase_Peek(void* pObject, void* buffer, uint32_t nbytes);
+    void* wxSocketBase_Read(void* pObject, void* buffer, uint32_t nbytes);
+    void* wxSocketBase_ReadMsg(void* pObject, void* buffer, uint32_t nbytes);
     void wxSocketBase_RestoreState(void* pObject);
     void wxSocketBase_SaveState(void* pObject);
     void wxSocketBase_SetClientData(void* pObject, void* data);
@@ -4730,20 +4729,20 @@ ffi.cdef[[
     int wxSocketBase_SetLocal(void* pObject, void* local_);
     void wxSocketBase_SetNotify(void* pObject, int flags);
     void wxSocketBase_SetTimeout(void* pObject, int seconds);
-    void* wxSocketBase_Unread(void* pObject, void* buffer, int nbytes);
+    void* wxSocketBase_Unread(void* pObject, void* buffer, uint32_t nbytes);
     int wxSocketBase_Wait(void* pObject, long seconds, long millisecond);
     int wxSocketBase_WaitForLost(void* pObject, long seconds, long millisecond);
     int wxSocketBase_WaitForRead(void* pObject, long seconds, long millisecond);
     int wxSocketBase_WaitForWrite(void* pObject, long seconds, long millisecond);
-    void* wxSocketBase_Write(void* pObject, void* buffer, int nbytes);
-    void* wxSocketBase_WriteMsg(void* pObject, void* buffer, int nbytes);
+    void* wxSocketBase_Write(void* pObject, void* buffer, uint32_t nbytes);
+    void* wxSocketBase_WriteMsg(void* pObject, void* buffer, uint32_t nbytes);
     int wxSocketBase_GetTimeout(void* pObject);
     int wxSocketBase_IsClosed(void* pObject);
-    int wxSocketBase_LastReadCount(void* pObject);
-    int wxSocketBase_LastWriteCount(void* pObject);
-    int wxSocketBase_GetLastIOSize(void* pObject);
-    int wxSocketBase_GetLastIOReadSize(void* pObject);
-    int wxSocketBase_GetLastIOWriteSize(void* pObject);
+    uint32_t wxSocketBase_LastReadCount(void* pObject);
+    uint32_t wxSocketBase_LastWriteCount(void* pObject);
+    uint32_t wxSocketBase_GetLastIOSize(void* pObject);
+    uint32_t wxSocketBase_GetLastIOReadSize(void* pObject);
+    uint32_t wxSocketBase_GetLastIOWriteSize(void* pObject);
     void wxSocketBase_ShutdownOutput(void* pObject);
     int wxSocketBase_GetOption(void* pObject, int level, int option_name, void* option_value, int* option_length);
     int wxSocketBase_SetOption(void* pObject, int level, int option_name, void* option_value, int option_length);
@@ -5807,14 +5806,14 @@ ffi.cdef[[
     void* wxTextInputStream_GetInputStream(void* pObject);
     void* wxTextInputStream_GetStringSeparators(void* pObject);
     void wxTextInputStream_SetStringSeparators(void* pObject, void* separators);
-    int wxTextInputStream_Read16(void* pObject, int base);
-    int wxTextInputStream_Read16S(void* pObject, int base);
-    int wxTextInputStream_Read32(void* pObject, int base);
-    int wxTextInputStream_Read32S(void* pObject, int base);
+    uint16_t wxTextInputStream_Read16(void* pObject, int base);
+    int16_t wxTextInputStream_Read16S(void* pObject, int base);
+    uint32_t wxTextInputStream_Read32(void* pObject, int base);
+    int32_t wxTextInputStream_Read32S(void* pObject, int base);
     int64_t wxTextInputStream_Read64(void* pObject, int base);
     int64_t wxTextInputStream_Read64S(void* pObject, int base);
     unsigned char wxTextInputStream_Read8(void* pObject, int base);
-    int wxTextInputStream_Read8S(void* pObject, int base);
+    int8_t wxTextInputStream_Read8S(void* pObject, int base);
     double wxTextInputStream_ReadDouble(void* pObject);
     void* wxTextInputStream_ReadWord(void* pObject);
 ]]
@@ -6043,8 +6042,8 @@ ffi.cdef[[
 -- wxTreeItemId
 ffi.cdef[[
     void* wxTreeItemId_Clone(void* pObject);
-    void* wxTreeItemId_CreateFromValue(int value);
-    int wxTreeItemId_GetValue(void* pObject);
+    void* wxTreeItemId_CreateFromValue(intptr_t value);
+    intptr_t wxTreeItemId_GetValue(void* pObject);
     void* wxTreeItemId_Create();
     void wxTreeItemId_Unset(void* pObject);
     void wxTreeItemId_Delete(void* pObject);
@@ -6290,6 +6289,7 @@ ffi.cdef[[
     void kwxComboCtrl_SetOnAnimateShow(void* pObject, void* pFunction);
     void kwxComboCtrl_SetOnDoSetPopupControl(void* pObject, void* pFunction);
     void kwxComboCtrl_SetOnDoShowPopup(void* pObject, void* pFunction);
+    void kwxComboCtrl_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxOwnerDrawnComboBox
@@ -6301,6 +6301,7 @@ ffi.cdef[[
     void kwxOwnerDrawnComboBox_SetOnDrawBackground(void* pObject, void* pFunction);
     void kwxOwnerDrawnComboBox_SetOnMeasureItem(void* pObject, void* pFunction);
     void kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(void* pObject, void* pFunction);
+    void kwxOwnerDrawnComboBox_SetHookResult(void* pObject, void* result);
     void kwxOwnerDrawnComboBox_SetOnDrawItemWithData(void* pObject, void* pFunction, void* data);
     void kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(void* pObject, void* pFunction, void* data);
     int kwxOwnerDrawnComboBox_GetPendingItem(void* pObject);
@@ -6657,7 +6658,7 @@ ffi.cdef[[
     void* wxFileName_GetLongPath(void* pObject);
     int wxFileName_GetShortcutTarget(void* pObject, void* shortcut_path, void* target_filename, void* arguments);
     int64_t wxFileName_GetSizeForPath(void* file);
-    void* wxFileName_GetVolumeString(int drive, int flags);
+    void* wxFileName_GetVolumeString(char drive, int flags);
     int wxFileName_SetCwd(void* cwd_path);
 ]]
 
@@ -7345,16 +7346,16 @@ ffi.cdef[[
 
 -- wxIntegerValidator
 ffi.cdef[[
-    void* wxIntegerValidator_Create(int min_value, int max_value, int style);
-    void* wxIntegerValidator_CreateWithValue(unsigned int* value, int min_value, int max_value, int style);
+    void* wxIntegerValidator_Create(uint32_t min_value, uint32_t max_value, int style);
+    void* wxIntegerValidator_CreateWithValue(unsigned int* value, uint32_t min_value, uint32_t max_value, int style);
     void* wxIntegerValidator_CreateWithInt(int* value, int min_value, int max_value, int style);
-    void* wxIntegerValidator_CreateWithUShort(void* value, int min_value, int max_value, int style);
+    void* wxIntegerValidator_CreateWithUShort(void* value, uint16_t min_value, uint16_t max_value, int style);
     void wxIntegerValidator_Delete(void* pObject);
     int wxIntegerValidator_GetStyle(void* pObject);
-    int wxIntegerValidator_GetValue(void* pObject);
-    void wxIntegerValidator_SetRange(void* pObject, int min_value, int max_value);
+    uint32_t wxIntegerValidator_GetValue(void* pObject);
+    void wxIntegerValidator_SetRange(void* pObject, uint32_t min_value, uint32_t max_value);
     void wxIntegerValidator_SetStyle(void* pObject, int style);
-    void wxIntegerValidator_SetValue(void* pObject, int value);
+    void wxIntegerValidator_SetValue(void* pObject, uint32_t value);
 ]]
 
 -- wxRichToolTip
@@ -7765,9 +7766,9 @@ ffi.cdef[[
     void* wxZipEntry_GetInternalName(void* pObject);
     int wxZipEntry_GetMethod(void* pObject);
     int wxZipEntry_GetFlags(void* pObject);
-    int wxZipEntry_GetCrc(void* pObject);
+    uint32_t wxZipEntry_GetCrc(void* pObject);
     int wxZipEntry_GetSystemMadeBy(void* pObject);
-    int wxZipEntry_GetExternalAttributes(void* pObject);
+    uint32_t wxZipEntry_GetExternalAttributes(void* pObject);
     int wxZipEntry_GetMode(void* pObject);
     void* wxZipEntry_GetComment(void* pObject);
     int wxZipEntry_IsDir(void* pObject);
@@ -7777,7 +7778,7 @@ ffi.cdef[[
     void wxZipEntry_SetSize(void* pObject, int64_t size);
     void wxZipEntry_SetMethod(void* pObject, int method);
     void wxZipEntry_SetComment(void* pObject, void* comment);
-    void wxZipEntry_SetExternalAttributes(void* pObject, int attributes);
+    void wxZipEntry_SetExternalAttributes(void* pObject, uint32_t attributes);
     void wxZipEntry_SetSystemMadeBy(void* pObject, int system);
     void wxZipEntry_SetMode(void* pObject, int mode);
     void wxZipEntry_SetName(void* pObject, void* entry_name, int path_format);
@@ -8107,6 +8108,7 @@ ffi.cdef[[
     void kwxAppConsole_SetOnOnUnhandledException(void* pObject, void* pFunction);
     void kwxAppConsole_SetOnStoreCurrentException(void* pObject, void* pFunction);
     void kwxAppConsole_SetOnRethrowStoredException(void* pObject, void* pFunction);
+    void kwxAppConsole_SetHookResult(void* pObject, void* result);
     void kwxAppConsole_SetOnCreateTraits(void* pObject, void* pFunction);
 ]]
 
@@ -8161,6 +8163,7 @@ ffi.cdef[[
     void kwxApp_SetOnStoreCurrentException(void* pObject, void* pFunction);
     void kwxApp_SetOnOnExceptionInMainLoop(void* pObject, void* pFunction);
     void kwxApp_SetOnRethrowStoredException(void* pObject, void* pFunction);
+    void kwxApp_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxDebugReportUpload
@@ -8176,6 +8179,7 @@ ffi.cdef[[
     void* kwxObject_Create(void* pObject);
     void kwxObject_Delete(void* pObject);
     void kwxObject_SetOnGetClassInfo(void* pObject, void* pFunction);
+    void kwxObject_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxWindow
@@ -8191,6 +8195,7 @@ ffi.cdef[[
     void kwxPanel_Delete(void* pObject);
     void kwxPanel_SetOnTransferDataFromWindow(void* pObject, void* pFunction);
     void kwxPanel_SetOnTransferDataToWindow(void* pObject, void* pFunction);
+    void kwxPanel_SetHookResult(void* pObject, void* result);
     void kwxPanel_SetOnDoGetBestClientSize(void* pObject, void* pFunction);
     void kwxPanel_SetOnScrollWindow(void* pObject, void* pFunction);
 ]]
@@ -8203,6 +8208,7 @@ ffi.cdef[[
     void kwxScrolledWindow_SetOnOnDraw(void* pObject, void* pFunction);
     void kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget(void* pObject, void* pFunction);
     void kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(void* pObject, void* pFunction);
+    void kwxScrolledWindow_SetHookResult(void* pObject, void* result);
     void kwxScrolledWindow_SetOnScrollWindow(void* pObject, void* pFunction);
 ]]
 
@@ -8211,6 +8217,7 @@ ffi.cdef[[
     void* kwxDialog_Create(void* pObject, void* parent, int id, void* title, int x, int y, int width, int height, long style);
     void kwxDialog_SetOnTransferDataFromWindow(void* pObject, void* pFunction);
     void kwxDialog_SetOnTransferDataToWindow(void* pObject, void* pFunction);
+    void kwxDialog_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxNativeWindow
@@ -8224,6 +8231,7 @@ ffi.cdef[[
     int kwxNativeWindow_GetNotifyCode(void* pObject, void* lParam);
     void kwxNativeWindow_GetNotifyButtonRect(void* pObject, void* lParam, int* x, int* y, int* width, int* height);
     void kwxNativeWindow_SetNotifyResult(void* pObject, void* result, uintptr_t value);
+    void kwxNativeWindow_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxEvtHandler
@@ -8231,6 +8239,7 @@ ffi.cdef[[
     void* kwxEvtHandler_Create(void* pObject);
     void kwxEvtHandler_Delete(void* pObject);
     void kwxEvtHandler_SetOnProcessEvent(void* pObject, void* pFunction);
+    void kwxEvtHandler_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxFrame
@@ -8316,6 +8325,10 @@ ffi.cdef[[
     void kwxValidator_SetOnValidate(void* pObject, void* pFunction);
     void kwxValidator_SetOnTransferFromWindow(void* pObject, void* pFunction);
     void kwxValidator_SetOnTransferToWindow(void* pObject, void* pFunction);
+    void kwxValidator_SetCloneResult(void* pObject, void* object);
+    void kwxValidator_SetValidateResult(void* pObject, int result);
+    void kwxValidator_SetTransferFromWindowResult(void* pObject, int result);
+    void kwxValidator_SetTransferToWindowResult(void* pObject, int result);
 ]]
 
 -- kwxPreferencesPage
@@ -8371,6 +8384,7 @@ ffi.cdef[[
     void kwxHtmlListBox_Delete(void* pObject);
     void kwxHtmlListBox_SetOnOnGetItem(void* pObject, void* pFunction);
     void kwxHtmlListBox_SetOnGetSelectedTextColour(void* pObject, void* pFunction);
+    void kwxHtmlListBox_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxVListBox
@@ -8380,6 +8394,7 @@ ffi.cdef[[
     void kwxVListBox_SetOnOnDrawItem(void* pObject, void* pFunction);
     void kwxVListBox_SetOnOnDrawSeparator(void* pObject, void* pFunction);
     void kwxVListBox_SetOnOnMeasureItem(void* pObject, void* pFunction);
+    void kwxVListBox_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxRendererNative
@@ -8388,6 +8403,7 @@ ffi.cdef[[
     void kwxRendererNative_Delete(void* pObject);
     void kwxRendererNative_SetOnDrawHeaderButton(void* pObject, void* pFunction);
     void kwxRendererNative_SetOnGetVersion(void* pObject, void* pFunction);
+    void kwxRendererNative_SetHookResult(void* pObject, void* result);
 ]]
 
 -- wxRendererNative
@@ -8426,6 +8442,7 @@ ffi.cdef[[
     void kwxModalDialogHook_Delete(void* pObject);
     void kwxModalDialogHook_SetOnEnter(void* pObject, void* pFunction);
     void kwxModalDialogHook_SetOnExit(void* pObject, void* pFunction);
+    void kwxModalDialogHook_SetHookResult(void* pObject, void* result);
     void kwxModalDialogHook_CaptureEnterDialog(void* pObject, int capture);
 ]]
 
@@ -8448,6 +8465,7 @@ ffi.cdef[[
     void kwxAddRemoveAdaptor_SetOnCanRemove(void* pObject, void* pFunction);
     void kwxAddRemoveAdaptor_SetOnAdd(void* pObject, void* pFunction);
     void kwxAddRemoveAdaptor_SetOnRemove(void* pObject, void* pFunction);
+    void kwxAddRemoveAdaptor_SetHookResult(void* pObject, void* result);
     void kwxAddRemoveAdaptor_SetItemsCtrl(void* pObject, void* ctrl);
     void kwxAddRemoveAdaptor_SetCanAdd(void* pObject, int value);
     void kwxAddRemoveAdaptor_SetCanRemove(void* pObject, int value);
@@ -8500,6 +8518,7 @@ ffi.cdef[[
     void kwxAppTraits_Delete(void* pObject);
     void kwxAppTraits_SetOnCreateLogTarget(void* pObject, void* pFunction);
     void kwxAppTraits_SetOnCreateRenderer(void* pObject, void* pFunction);
+    void kwxAppTraits_SetHookResult(void* pObject, void* result);
     void* kwxAppTraits_SetLogTarget(void* pObject, void* target);
 ]]
 
@@ -8517,6 +8536,7 @@ ffi.cdef[[
     void kwxDocument_SetOnDoOpenDocument(void* pObject, void* pFunction);
     void kwxDocument_SetOnDoSaveDocument(void* pObject, void* pFunction);
     void kwxDocument_SetOnGetClassInfo(void* pObject, void* pFunction);
+    void kwxDocument_SetHookResult(void* pObject, void* result);
     void kwxDocument_SetOnIsModified(void* pObject, void* pFunction);
     void kwxDocument_SetOnModify(void* pObject, void* pFunction);
     void kwxDocument_SetOnOnCreate(void* pObject, void* pFunction);
@@ -8584,6 +8604,7 @@ ffi.cdef[[
     void kwxFileSystemHandler_Delete(void* pObject);
     void kwxFileSystemHandler_SetOnCanOpen(void* pObject, void* pFunction);
     void kwxFileSystemHandler_SetOnOpenFile(void* pObject, void* pFunction);
+    void kwxFileSystemHandler_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxHtmlTagHandler
@@ -8592,6 +8613,7 @@ ffi.cdef[[
     void kwxHtmlTagHandler_Delete(void* pObject);
     void kwxHtmlTagHandler_SetOnGetSupportedTags(void* pObject, void* pFunction);
     void kwxHtmlTagHandler_SetOnHandleTag(void* pObject, void* pFunction);
+    void kwxHtmlTagHandler_SetHookResult(void* pObject, void* result);
     void kwxHtmlTagHandler_SetSupportedTags(void* pObject, void* tags);
     void kwxHtmlTagHandler_SetOnHandleTagWithData(void* pObject, void* pFunction, void* data);
     void kwxHtmlTagHandler_SetHandleTagResult(void* pObject, int result);
@@ -8603,6 +8625,7 @@ ffi.cdef[[
     void* kwxEvent_Create(void* pObject);
     void kwxEvent_Delete(void* pObject);
     void kwxEvent_SetOnClone(void* pObject, void* pFunction);
+    void kwxEvent_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxVariantData
@@ -8611,6 +8634,7 @@ ffi.cdef[[
     void kwxVariantData_Delete(void* pObject);
     void kwxVariantData_SetOnEq(void* pObject, void* pFunction);
     void kwxVariantData_SetOnGetType(void* pObject, void* pFunction);
+    void kwxVariantData_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxWizardPage
@@ -8626,6 +8650,7 @@ ffi.cdef[[
     void kwxWizardPage_SetOnGetPrevOut(void* pObject, void* pFunction);
     void kwxWizardPage_SetOnTransferDataFromWindowOut(void* pObject, void* pFunction);
     void kwxWizardPage_SetOnTransferDataToWindowOut(void* pObject, void* pFunction);
+    void kwxWizardPage_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxWizardPageSimple
@@ -8640,6 +8665,7 @@ ffi.cdef[[
     void kwxWizardPageSimple_SetOnGetPrevOut(void* pObject, void* pFunction);
     void kwxWizardPageSimple_SetOnTransferDataFromWindowOut(void* pObject, void* pFunction);
     void kwxWizardPageSimple_SetOnTransferDataToWindowOut(void* pObject, void* pFunction);
+    void kwxWizardPageSimple_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxPopupTransientWindow
@@ -8650,6 +8676,7 @@ ffi.cdef[[
     void kwxPopupTransientWindow_SetOnShow(void* pObject, void* pFunction);
     void kwxPopupTransientWindow_SetOnProcessLeftDown(void* pObject, void* pFunction);
     void kwxPopupTransientWindow_SetOnOnDismiss(void* pObject, void* pFunction);
+    void kwxPopupTransientWindow_SetHookResult(void* pObject, void* result);
     void kwxPopupTransientWindow_CallBasePopup(void* pObject, void* focus);
     int kwxPopupTransientWindow_CallBaseShow(void* pObject, int show);
     int kwxPopupTransientWindow_CallBaseProcessLeftDown(void* pObject, void* event);
@@ -11509,7 +11536,7 @@ ffi.cdef[[
     int wxProtocol_GetError(void* pObject);
     void wxProtocol_SetUser(void* pObject, void* user);
     void wxProtocol_SetPassword(void* pObject, void* password);
-    void wxProtocol_SetDefaultTimeout(void* pObject, int seconds);
+    void wxProtocol_SetDefaultTimeout(void* pObject, uint32_t seconds);
     void wxProtocol_LogRequest(void* pObject, void* text);
     void wxProtocol_LogResponse(void* pObject, void* text);
 ]]
@@ -11519,7 +11546,7 @@ ffi.cdef[[
     void* wxHTTP_Create();
     void wxHTTP_Delete(void* pObject);
     int wxHTTP_Connect(void* pObject, void* host);
-    int wxHTTP_ConnectPort(void* pObject, void* host, int port);
+    int wxHTTP_ConnectPort(void* pObject, void* host, uint16_t port);
     int wxHTTP_ConnectAddr(void* pObject, void* address, int wait);
     int wxHTTP_Abort(void* pObject);
     void* wxHTTP_GetInputStream(void* pObject, void* path);
@@ -11540,7 +11567,7 @@ ffi.cdef[[
     void* wxFTP_Create();
     void wxFTP_Delete(void* pObject);
     int wxFTP_Connect(void* pObject, void* host);
-    int wxFTP_ConnectPort(void* pObject, void* host, int port);
+    int wxFTP_ConnectPort(void* pObject, void* host, uint16_t port);
     int wxFTP_ConnectAddr(void* pObject, void* address, int wait);
     int wxFTP_Close(void* pObject);
     void wxFTP_SetPassive(void* pObject, int passive);
@@ -12079,7 +12106,7 @@ ffi.cdef[[
 
 -- wxUIntProperty
 ffi.cdef[[
-    void* wxUIntProperty_Create(void* label, void* name, unsigned long value);
+    void* wxUIntProperty_Create(void* label, void* name, uint64_t value);
     void wxUIntProperty_Delete(void* pObject);
     void* wxUIntProperty_AddSpinStepValue(void* pObject, long step_scale);
     int wxUIntProperty_UseSpinMotion(void* pObject);
@@ -15148,11 +15175,12 @@ ffi.cdef[[
     int wxThread_IsAlive(void* pObject);
     int wxThread_IsRunning(void* pObject);
     int wxThread_TestDestroy(void* pObject);
-    int wxThread_GetId(void* pObject);
+    uint32_t wxThread_GetId(void* pObject);
     void wxThread_SetPriority(void* pObject, int priority);
     int wxThread_GetPriority(void* pObject);
     void wxThread_SetOnTestDestroy(void* pObject, void* pFunction);
     void wxThread_SetOnExit(void* pObject, void* pFunction);
+    void wxThread_SetHookResult(void* pObject, void* result);
     int wxThread_GetKind(void* pObject);
     int wxThread_IsDetached(void* pObject);
     int wxThread_Kill(void* pObject);
@@ -15336,6 +15364,7 @@ ffi.cdef[[
     void kwxConnection_SetOnRequest(void* pObject, void* pFunction);
     void kwxConnection_SetOnStartAdvise(void* pObject, void* pFunction);
     void kwxConnection_SetOnStopAdvise(void* pObject, void* pFunction);
+    void kwxConnection_SetHookResult(void* pObject, void* result);
     int kwxConnection_StartAdvise(void* pObject, void* item);
     int kwxConnection_StopAdvise(void* pObject, void* item);
 ]]
@@ -15397,6 +15426,7 @@ ffi.cdef[[
     void kwxGridTable_Delete(void* pObject);
     void* kwxGridTable_GetView(void* pObject);
     void* kwxGridTable_SendTableMessage(void* pObject, int id, int val1, int val2);
+    void kwxGridTable_SetHookResult(void* pObject, void* result);
     void kwxGridTable_SetOnGetTypeName(void* pObject, void* pFunction);
     void kwxGridTable_SetOnCanGetValueAs(void* pObject, void* pFunction);
     void kwxGridTable_SetOnCanSetValueAs(void* pObject, void* pFunction);
@@ -15429,6 +15459,7 @@ ffi.cdef[[
     void kwxGridTableBase_SetOnGetValueAsBool(void* pObject, void* pFunction);
     void kwxGridTableBase_SetOnSetValueAsLong(void* pObject, void* pFunction);
     void kwxGridTableBase_SetOnSetValueAsBool(void* pObject, void* pFunction);
+    void kwxGridTableBase_SetHookResult(void* pObject, void* result);
 ]]
 
 -- kwxLog
@@ -15555,7 +15586,7 @@ ffi.cdef[[
 ffi.cdef[[
     void* wxArrayString_Create();
     void* wxArrayString_CreateFromStrings(int count, void* strings);
-    void* wxArrayString_CreateFromArray(int arg);
+    void* wxArrayString_CreateFromArray(int count, void* strings);
     void* wxArrayString_CreateCount(int count);
     void wxArrayString_Add(void* pObject, void* str);
     int wxArrayString_GetCount(void* pObject);
@@ -16866,20 +16897,20 @@ ffi.cdef[[
     int wxDataFormat_IsEqual(void* pObject, void* other);
     void wxDataFormat_SetId(void* pObject, void* id);
     void wxDataFormat_SetType(void* pObject, int typ);
-    int wxDataFormat_GetFormatId(void* pObject);
+    uint32_t wxDataFormat_GetFormatId(void* pObject);
     int wxDataFormat_IsStandard(void* pObject);
 ]]
 
 -- wxDataInputStream
 ffi.cdef[[
-    int wxDataInputStream_Read16(void* pObject);
+    uint16_t wxDataInputStream_Read16(void* pObject);
     double wxDataInputStream_ReadDouble(void* pObject);
     void* wxDataInputStream_ReadString(void* pObject);
     void wxDataInputStream_BigEndianOrdered(void* pObject, int beOrder);
     int wxDataInputStream_IsOk(void* pObject);
     void wxDataInputStream_UseBasicPrecisions(void* pObject);
     void wxDataInputStream_Read16Buffer(void* pObject, void* buffer, size_t size);
-    int wxDataInputStream_Read32(void* pObject);
+    uint32_t wxDataInputStream_Read32(void* pObject);
     void wxDataInputStream_Read32Buffer(void* pObject, void* buffer, size_t size);
     int64_t wxDataInputStream_Read64(void* pObject);
     void wxDataInputStream_Read64Buffer(void* pObject, void* buffer, size_t size);
@@ -16920,7 +16951,7 @@ ffi.cdef[[
 
 -- wxDataOutputStream
 ffi.cdef[[
-    void wxDataOutputStream_Write16(void* pObject, int i);
+    void wxDataOutputStream_Write16(void* pObject, uint16_t i);
     void wxDataOutputStream_WriteDouble(void* pObject, double d);
     void wxDataOutputStream_WriteString(void* pObject, void* string);
     void wxDataOutputStream_BigEndianOrdered(void* pObject, int beOrder);
@@ -17692,8 +17723,8 @@ ffi.cdef[[
 -- wxKeyEvent
 ffi.cdef[[
     int wxKeyEvent_AltDown(void* pObject);
-    int wxKeyEvent_GetRawKeyCode(void* pObject);
-    int wxKeyEvent_GetRawKeyFlags(void* pObject);
+    uint32_t wxKeyEvent_GetRawKeyCode(void* pObject);
+    uint32_t wxKeyEvent_GetRawKeyFlags(void* pObject);
     int wxKeyEvent_GetUnicodeChar(void* pObject);
     int wxKeyEvent_IsAutoRepeat(void* pObject);
     int wxKeyEvent_IsKeyInCategory(void* pObject, int category);
@@ -19038,4 +19069,3 @@ ffi.cdef[[
     void wxBitmapBundleImplCallbacks_SetGetBitmap(void* pObject, void* pFunction);
     void wxBitmapBundleImplCallbacks_SetDestroy(void* pObject, void* pFunction);
 ]]
-

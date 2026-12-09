@@ -96,6 +96,10 @@ function M:SetOnExit(pFunction)
     C.wxThread_SetOnExit(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.wxThread_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:GetKind()
     return C.wxThread_GetKind(self._ptr)
 end

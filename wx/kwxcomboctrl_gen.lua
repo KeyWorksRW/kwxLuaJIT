@@ -57,4 +57,8 @@ function M:SetOnDoShowPopup(pFunction)
     C.kwxComboCtrl_SetOnDoShowPopup(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxComboCtrl_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 return M

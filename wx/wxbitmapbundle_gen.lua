@@ -118,7 +118,7 @@ function M:MakeDisabled()
 end
 
 function M.FromImplFactory(callbacks, userData)
-    return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromImplFactory(callbacks, _H.ptr(userData)))
+    return _H.wrap("wxbitmapbundle_gen", C.wxBitmapBundle_FromImplFactory(_H.ptr(callbacks), _H.ptr(userData)))
 end
 
 --- Delete the underlying C++ object.

@@ -33,6 +33,10 @@ function M:SetOnCreateRenderer(pFunction)
     C.kwxAppTraits_SetOnCreateRenderer(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxAppTraits_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetLogTarget(target)
     return _H.wrap("wxlog_gen", C.kwxAppTraits_SetLogTarget(self._ptr, _H.ptr(target)))
 end

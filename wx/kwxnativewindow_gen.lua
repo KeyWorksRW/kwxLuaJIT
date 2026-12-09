@@ -63,6 +63,10 @@ function M:SetNotifyResult(result, value)
     C.kwxNativeWindow_SetNotifyResult(self._ptr, _H.ptr(result), value)
 end
 
+function M:SetHookResult(result)
+    C.kwxNativeWindow_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

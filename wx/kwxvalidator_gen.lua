@@ -41,6 +41,22 @@ function M:SetOnTransferToWindow(pFunction)
     C.kwxValidator_SetOnTransferToWindow(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetCloneResult(object)
+    C.kwxValidator_SetCloneResult(self._ptr, _H.ptr(object))
+end
+
+function M:SetValidateResult(result)
+    C.kwxValidator_SetValidateResult(self._ptr, _H.from_bool(result))
+end
+
+function M:SetTransferFromWindowResult(result)
+    C.kwxValidator_SetTransferFromWindowResult(self._ptr, _H.from_bool(result))
+end
+
+function M:SetTransferToWindowResult(result)
+    C.kwxValidator_SetTransferToWindowResult(self._ptr, _H.from_bool(result))
+end
+
 --- Delete the underlying C++ object.
 function M:Delete()
     if self._ptr ~= nil and not self._borrowed then

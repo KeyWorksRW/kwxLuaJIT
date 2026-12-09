@@ -33,6 +33,10 @@ function M:SendTableMessage(id, val1, val2)
     return C.kwxGridTable_SendTableMessage(self._ptr, id, val1, val2)
 end
 
+function M:SetHookResult(result)
+    C.kwxGridTable_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnGetTypeName(pFunction)
     C.kwxGridTable_SetOnGetTypeName(self._ptr, _H.ptr(pFunction))
 end

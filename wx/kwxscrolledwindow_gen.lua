@@ -44,6 +44,10 @@ function M:SetOnShouldScrollToChildOnFocus(pFunction)
     C.kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxScrolledWindow_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:SetOnScrollWindow(pFunction)
     C.kwxScrolledWindow_SetOnScrollWindow(self._ptr, _H.ptr(pFunction))
 end

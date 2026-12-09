@@ -93,6 +93,10 @@ function M:SetOnStopAdvise(pFunction)
     C.kwxConnection_SetOnStopAdvise(self._ptr, _H.ptr(pFunction))
 end
 
+function M:SetHookResult(result)
+    C.kwxConnection_SetHookResult(self._ptr, _H.ptr(result))
+end
+
 function M:StartAdvise(item)
     local _ws_item = _H.wxs(item)
     local _result = _H.to_bool(C.kwxConnection_StartAdvise(self._ptr, _ws_item))
