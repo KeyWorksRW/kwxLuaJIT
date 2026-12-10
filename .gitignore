@@ -3,7 +3,6 @@ bin/
 .cache
 .local
 .private
-.serena
 .shared
 
 *.exe
@@ -14,7 +13,7 @@ bin/
 src/version.h
 src/version.rc
 
-tests/
+/tests/
 samples/
 kwxSamples/
 
@@ -39,3 +38,9 @@ external/lua/lua-5.*/
 # here; Git needs the directory unignored before its contents can be.
 !crates/kwxlua/tests/
 !crates/kwxlua/tests/**
+
+# Phase 5: crates/kwx-ffi/tests holds the `ffi` compatibility matrix, which is
+# the only coverage of the callback trampolines and the cdata representation.
+# Same reason as above: the bare `tests/` rule would silently drop it.
+!crates/kwx-ffi/tests/
+!crates/kwx-ffi/tests/**

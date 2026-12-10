@@ -1098,8 +1098,27 @@ pub(crate) fn call(api: StackApi) -> Result<c_int, String> {
 }
 
 /// Calls a resolved C symbol with the arguments after the callee.
+///
+/// # Why the native call runs outside the state borrow
+///
+/// A C call can do two things that break a live [`with_state`] guard:
+///
+/// * **re-enter this module** — an event handler, a comparator, any callback
+///   cast with `ffi.cast` runs Lua code while the C call is still on the stack,
+///   and that Lua code calls `ffi.*` again;
+/// * **raise a Lua error** — `lua_error` `longjmp`s straight back to the nearest
+///   protected Lua boundary, crossing this Rust frame without running its
+///   destructors.
+///
+/// Either one would leave the thread-local `RefCell` permanently borrowed (the
+/// first panics with "already borrowed", the second strands the guard and every
+/// later `ffi` call fails), so the state is borrowed twice, briefly: once to
+/// resolve and prepare, once to publish the result.  Nothing between the two
+/// borrows touches `FfiState`.
 fn call_c_symbol(api: StackApi, name: &str) -> Result<c_int, String> {
-    with_state(api, |state, api| {
+    // Borrow 1: resolve the signature and symbol, check the arity, prepare the
+    // call site.  All of it is pure bookkeeping; no native code runs here.
+    let (signature, symbol, mut site) = with_state(api, |state, api| {
         let signature = state.cdefs.function(name).cloned().ok_or_else(|| {
             format!("ffi: no cdef signature for '{name}'; declare it before calling it")
         })?;
@@ -1119,24 +1138,34 @@ fn call_c_symbol(api: StackApi, name: &str) -> Result<c_int, String> {
                 "ffi: '{name}' expects {arg_count} arguments, got {supplied}"
             ));
         }
-        let mut slots = vec![0u128; arg_count.max(1)];
-        let mut slot_pointers: Vec<*mut std::os::raw::c_void> = Vec::with_capacity(arg_count);
-        for (position, argument) in signature.args.iter().enumerate() {
-            let value_index = 2 + position as c_int;
-            write_argument_word(api, value_index, argument, &mut slots[position]);
-            slot_pointers.push(&mut slots[position] as *mut u128 as *mut std::os::raw::c_void);
-        }
-        let mut site = crate::dynlib::CallSite::new(signature.ret.clone(), signature.args.clone())?;
-        let mut result = 0u128;
-        // SAFETY: each slot holds an argument of the prepared type; `result` is
-        // 16 bytes and 8-aligned.
-        unsafe {
-            site.call(
-                symbol,
-                &mut result as *mut u128 as *mut std::os::raw::c_void,
-                &mut slot_pointers,
-            );
-        }
+        let site = crate::dynlib::CallSite::new(signature.ret.clone(), signature.args.clone())?;
+        Ok((signature, symbol, site))
+    })?;
+
+    // Borrow-free: marshal the arguments and invoke.  No `RefCell` guard is live
+    // across this block, so a re-entrant or raising callback cannot strand it.
+    let arg_count = signature.args.len();
+    let mut slots = vec![0u128; arg_count.max(1)];
+    let mut slot_pointers: Vec<*mut std::os::raw::c_void> = Vec::with_capacity(arg_count);
+    for (position, argument) in signature.args.iter().enumerate() {
+        let value_index = 2 + position as c_int;
+        write_argument_word(api, value_index, argument, &mut slots[position]);
+        slot_pointers.push(&mut slots[position] as *mut u128 as *mut std::os::raw::c_void);
+    }
+    let mut result = 0u128;
+    // SAFETY: each slot holds an argument of the prepared type; `result` is
+    // 16 bytes and 8-aligned.
+    unsafe {
+        site.call(
+            symbol,
+            &mut result as *mut u128 as *mut std::os::raw::c_void,
+            &mut slot_pointers,
+        );
+    }
+
+    // Borrow 2: publish the result.  `push_call_result` interns the return type,
+    // which is the only state it needs.
+    with_state(api, |state, api| {
         push_call_result(api, state, &signature.ret, &result);
         Ok(1)
     })
@@ -1273,14 +1302,20 @@ pub(crate) fn run_callback(
     })?;
 
     let registry = api.registry_index();
+    // The trampoline fires from *inside* a C call made by `call_c_symbol`, so this
+    // frame is not a Lua C-function boundary: `set_top(0)` would discard the
+    // arguments and locals of the enclosing `ffi_dispatch`.  Save the entry top
+    // and restore exactly it, which is the only stack discipline Lua allows here.
+    let base = api.get_top();
     api.raw_get_i(registry, i64::from(reference));
     if !api.is_function(-1) {
-        api.set_top(0);
+        api.set_top(base);
         return Err(String::from(
             "ffi: callback closure is no longer a function",
         ));
     }
     let Type::FunctionPointer { args, .. } = &ty else {
+        api.set_top(base);
         return Err(String::from("ffi: callback has a non-function type"));
     };
     let arity = family_arity(family).min(args.len());
@@ -1299,11 +1334,11 @@ pub(crate) fn run_callback(
             .to_bytes(-1)
             .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
             .unwrap_or_else(|| String::from("(callback raised a non-string error)"));
-        api.set_top(0);
+        api.set_top(base);
         return Err(message);
     }
     let word = return_word(api, &ty);
-    api.set_top(0);
+    api.set_top(base);
     Ok(word)
 }
 
