@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Bytecode fixtures are compared byte-for-byte against a chunk header; a
+# line-ending conversion would destroy them.
+crates/kwxlua/tests/fixtures/*.luac binary

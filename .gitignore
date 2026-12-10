@@ -22,7 +22,20 @@ kwxSamples/
 CMakeFiles/
 build/
 
+# cargo
+/target/
+
 # VSCode files
 .vscode/
 *.code-workspace
 *.code-search
+
+# vendored upstream Lua release trees (tools/fetch-lua-sources.ps1)
+external/lua/dl/
+external/lua/lua-5.*/
+
+# Phase 7: crates/kwxlua/tests holds the hand-written detection suite. The
+# `tests/` rule above ignores every directory of that name, so it is re-included
+# here; Git needs the directory unignored before its contents can be.
+!crates/kwxlua/tests/
+!crates/kwxlua/tests/**

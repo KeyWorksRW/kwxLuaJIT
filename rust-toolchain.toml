@@ -1,0 +1,9 @@
+# The native libraries this workspace links (libkwxlua_rt_static.a, libkwxFFI.a and
+# the wxWidgets static modules) are compiled by CMake with clang64 (LLVM-MinGW),
+# so Rust must use the matching ABI. An MSVC-target binary cannot link them.
+#
+# Do not add `[build] target` to .cargo/config.toml: naming a target triple there
+# redirects artifacts to target/<triple>/ and breaks the plain target/debug path.
+[toolchain]
+channel = "stable-x86_64-pc-windows-gnullvm"
+components = ["rustfmt", "clippy"]

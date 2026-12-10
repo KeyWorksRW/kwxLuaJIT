@@ -1,0 +1,18 @@
+# Rust side of kwxLuaJIT.
+#
+# Only the crates that exist are members. Phase 5 adds crates/kwx-ffi and
+# Phase 6 adds crates/kwx-stubs; both are appended to `members` when created,
+# in that order, because kwxlua will depend on them.
+[workspace]
+resolver = "2"
+members = [
+    "crates/lua-host",
+    "crates/kwx-ffi",
+    "crates/kwxlua",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false

@@ -1,0 +1,8 @@
+# The native libraries (libkwxlua_rt_static.a, libkwxFFI.a and the wxWidgets
+# static modules) are built by CMake with the clang64 (LLVM-MinGW) toolchain, so
+# Rust must use the matching ABI. That is supplied by rust-toolchain.toml, which
+# pins the gnullvm-hosted toolchain.
+#
+# Do not set `[build] target` here: naming a target triple that differs from the
+# host makes cargo build into target/<triple>/debug and target/<triple>/release
+# instead of target/debug and target/release.
