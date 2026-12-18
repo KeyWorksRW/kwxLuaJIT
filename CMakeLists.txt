@@ -59,6 +59,10 @@ else()
     option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" OFF)
 endif()
 
+# Download missing upstream Lua release trees (external/lua/lua-5.x/) at
+# configure time using the portable tools/fetch-lua-sources.cmake script.
+option(KWXLUA_FETCH_LUA_SOURCES "Fetch missing upstream Lua sources automatically" ON)
+
 # Only generate compile_commands.json for local development
 if(NOT DEFINED ENV{CI})
     # creates a compile_commands.json file in the build directory, suitable for clangd

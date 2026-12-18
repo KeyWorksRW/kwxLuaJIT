@@ -348,7 +348,7 @@ Lua is widely used for scripting, configuration, and rapid prototyping, but nati
 | MinGW (Windows) | ✅ Supported |
 | GCC (Linux / macOS) | 🔧 Planned |
 
-LuaJIT is built automatically from source by CMake — no separate installation needed. The five upstream releases are compiled into the same executable as additional objects when `KWXLUA_LUA_IMPL` selects them.
+LuaJIT is built automatically from source by CMake — no separate installation needed. The five upstream releases are compiled into the same executable as additional objects when `KWXLUA_LUA_IMPL` selects them. Missing upstream trees under `external/lua/` are downloaded and checksum-verified automatically at configure time by the portable `tools/fetch-lua-sources.cmake` script; pass `-DKWXLUA_FETCH_LUA_SOURCES=OFF` to disable this, or fetch manually with `cmake -P tools/fetch-lua-sources.cmake`.
 
 ## Building
 

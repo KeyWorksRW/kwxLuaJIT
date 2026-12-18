@@ -92,9 +92,29 @@ function(kwx_add_lua_upstream version dir tag)
     endif()
 
     set(source_dir "${KWXLUA_LUA_UPSTREAM_ROOT}/${dir}/src")
+    if(NOT EXISTS "${source_dir}/lua.h" AND KWXLUA_FETCH_LUA_SOURCES)
+        message(STATUS "lua_upstream: ${dir} sources missing; fetching")
+        get_filename_component(repo_root "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/.." ABSOLUTE)
+        execute_process(
+            COMMAND "${CMAKE_COMMAND}"
+                    "-DROOT=${repo_root}"
+                    "-DVERSION=${version}"
+                    -P "${repo_root}/tools/fetch-lua-sources.cmake"
+            RESULT_VARIABLE fetch_result
+            OUTPUT_VARIABLE fetch_output
+            ERROR_VARIABLE fetch_output
+        )
+        message(STATUS "lua_upstream: ${fetch_output}")
+        if(NOT fetch_result EQUAL 0)
+            message(FATAL_ERROR
+                "lua_upstream: fetching ${dir} failed (exit ${fetch_result})")
+        endif()
+    endif()
     if(NOT EXISTS "${source_dir}/lua.h")
         message(FATAL_ERROR
-            "lua_upstream: ${source_dir}/lua.h is missing; run tools/fetch-lua-sources.ps1")
+            "lua_upstream: ${source_dir}/lua.h is missing; run "
+            "'cmake -P tools/fetch-lua-sources.cmake' or configure with "
+            "-DKWXLUA_FETCH_LUA_SOURCES=ON")
     endif()
 
     # The vendored trees are never edited, so the source list is globbed at

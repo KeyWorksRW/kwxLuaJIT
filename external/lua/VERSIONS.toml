@@ -1,8 +1,9 @@
 # Vendored upstream Lua release trees.
 #
 # Each entry is an unmodified copy of the release tarball published at
-# https://www.lua.org/ftp/. The trees are extracted by tools/fetch-lua-sources.ps1,
-# verified by tools/verify-lua-sources.ps1, and are never edited: all per-version
+# https://www.lua.org/ftp/. The trees are extracted by tools/fetch-lua-sources.cmake
+# (or tools/fetch-lua-sources.ps1 on Windows), verified by
+# tools/verify-lua-sources.ps1, and are never edited: all per-version
 # differences live in src/rt_shim.c and the generated lua_<tag>_rename.h.
 #
 #   dir        path under external/lua/

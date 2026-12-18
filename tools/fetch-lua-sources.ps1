@@ -16,6 +16,11 @@
 
     This script does not touch external/LuaJIT/. Upstream sources are never edited.
 
+    NOTE: this is a Windows convenience wrapper; the build uses the portable
+    tools/fetch-lua-sources.cmake implementation (cmake -P), which works on
+    Windows, macOS, and Linux and is run automatically by CMake configure
+    when a selected release tree is missing.
+
 .PARAMETER Root
     Repository root. Defaults to the parent of this script's directory.
 
