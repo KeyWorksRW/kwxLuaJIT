@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxHelpController_Create
+function M.Create(parentWindow)
+    local ptr = C.wxHelpController_Create(_H.ptr(parentWindow))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxHelpController_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxHelpController_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Initialize(file)
     local _ws_file = _H.wxs(file)
     local _result = _H.to_bool(C.wxHelpController_Initialize(self._ptr, _ws_file))
@@ -68,6 +82,14 @@ end
 
 function M:SetParentWindow(window)
     C.wxHelpController_SetParentWindow(self._ptr, _H.ptr(window))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxHelpController_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRibbonGalleryEvent_Create
+function M.Create(command_type, win_id, gallery, item)
+    local ptr = C.wxRibbonGalleryEvent_Create(command_type, win_id, _H.ptr(gallery), _H.ptr(item))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetGallery()
     return _H.wrap("wxribbongallery_gen", C.wxRibbonGalleryEvent_GetGallery(self._ptr))
 end
@@ -32,6 +39,14 @@ end
 
 function M:SetGalleryItem(item)
     C.wxRibbonGalleryEvent_SetGalleryItem(self._ptr, _H.ptr(item))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRibbonGalleryEvent_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

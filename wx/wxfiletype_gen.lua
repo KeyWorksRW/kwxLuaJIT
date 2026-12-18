@@ -28,8 +28,13 @@ function M:GetExpandedCommand(verb, filename, mime_type)
     return _result
 end
 
-function M:ExpandCommand(command, params)
-    return _H.wxs_to_str(C.wxFileType_ExpandCommand(self._ptr, _H.ptr(command), _H.ptr(params)))
+function M:ExpandCommand(command, filename, mime_type)
+    local _ws_filename = _H.wxs(filename)
+    local _ws_mime_type = _H.wxs(mime_type)
+    local _result = _H.wxs_to_str(C.wxFileType_ExpandCommand(self._ptr, _H.ptr(command), _ws_filename, _ws_mime_type))
+    _H.wxs_free(_ws_filename)
+    _H.wxs_free(_ws_mime_type)
+    return _result
 end
 
 function M:GetDescription()
@@ -52,12 +57,22 @@ function M:GetMimeTypes(list)
     return C.wxFileType_GetMimeTypes(self._ptr, _H.ptr(list))
 end
 
-function M:GetOpenCommand(buffer, params)
-    return C.wxFileType_GetOpenCommand(self._ptr, _H.ptr(buffer), _H.ptr(params))
+function M:GetOpenCommand(filename, mime_type)
+    local _ws_filename = _H.wxs(filename)
+    local _ws_mime_type = _H.wxs(mime_type)
+    local _result = _H.wxs_to_str(C.wxFileType_GetOpenCommand(self._ptr, _ws_filename, _ws_mime_type))
+    _H.wxs_free(_ws_filename)
+    _H.wxs_free(_ws_mime_type)
+    return _result
 end
 
-function M:GetPrintCommand(buffer, params)
-    return C.wxFileType_GetPrintCommand(self._ptr, _H.ptr(buffer), _H.ptr(params))
+function M:GetPrintCommand(filename, mime_type)
+    local _ws_filename = _H.wxs(filename)
+    local _ws_mime_type = _H.wxs(mime_type)
+    local _result = _H.wxs_to_str(C.wxFileType_GetPrintCommand(self._ptr, _ws_filename, _ws_mime_type))
+    _H.wxs_free(_ws_filename)
+    _H.wxs_free(_ws_mime_type)
+    return _result
 end
 
 function M:SetCommand(cmd, verb, overwriteprompt)

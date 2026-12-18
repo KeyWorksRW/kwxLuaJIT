@@ -293,4 +293,12 @@ function M:SetDeviceLocalOrigin(x, y)
     C.wxInfoDC_SetDeviceLocalOrigin(self._ptr, x, y)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxInfoDC_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

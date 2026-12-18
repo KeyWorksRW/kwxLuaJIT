@@ -26,10 +26,7 @@ function M:IsOk()
 end
 
 function M:IsOkWithError(error_message)
-    local _ws_error_message = _H.wxs(error_message)
-    local _result = _H.to_bool(C.wxSecretStore_IsOkWithError(self._ptr, _ws_error_message))
-    _H.wxs_free(_ws_error_message)
-    return _result
+    return _H.to_bool(C.wxSecretStore_IsOkWithError(self._ptr, _H.ptr(error_message)))
 end
 
 function M:Save(service, username, password)
@@ -43,10 +40,8 @@ end
 
 function M:Load(service, username, password)
     local _ws_service = _H.wxs(service)
-    local _ws_username = _H.wxs(username)
-    local _result = _H.to_bool(C.wxSecretStore_Load(self._ptr, _ws_service, _ws_username, _H.ptr(password)))
+    local _result = _H.to_bool(C.wxSecretStore_Load(self._ptr, _ws_service, _H.ptr(username), _H.ptr(password)))
     _H.wxs_free(_ws_service)
-    _H.wxs_free(_ws_username)
     return _result
 end
 

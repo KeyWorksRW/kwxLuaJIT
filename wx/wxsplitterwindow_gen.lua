@@ -81,6 +81,10 @@ function M:SetBorderSize(width)
     C.wxSplitterWindow_SetBorderSize(self._ptr, width)
 end
 
+function M:SetSashSize(width)
+    C.wxSplitterWindow_SetSashSize(self._ptr, width)
+end
+
 function M:SetMinimumPaneSize(min)
     C.wxSplitterWindow_SetMinimumPaneSize(self._ptr, min)
 end

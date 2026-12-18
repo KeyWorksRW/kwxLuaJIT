@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxStylusEvent_CreateDefault
+function M.CreateDefault(winid, type)
+    local ptr = C.wxStylusEvent_CreateDefault(winid, type)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxStylusEvent_Create
+function M.Create(event)
+    local ptr = C.wxStylusEvent_Create(_H.ptr(event))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetPressure()
     return C.wxStylusEvent_GetPressure(self._ptr)
 end

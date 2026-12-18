@@ -477,8 +477,8 @@ function M:DisableDragRowSize()
     C.wxGrid_DisableDragRowSize(self._ptr)
 end
 
-function M:DrawAllGridLines(dc, reg)
-    C.wxGrid_DrawAllGridLines(self._ptr, _H.ptr(dc), _H.ptr(reg))
+function M:DrawAllGridLines()
+    C.wxGrid_DrawAllGridLines(self._ptr)
 end
 
 function M:DrawCell(dc, row, col)
@@ -501,8 +501,8 @@ function M:DrawColLabels(dc)
     C.wxGrid_DrawColLabels(self._ptr, _H.ptr(dc))
 end
 
-function M:DrawGridSpace(dc)
-    C.wxGrid_DrawGridSpace(self._ptr, _H.ptr(dc))
+function M:DrawGridSpace(dc, gridWindow)
+    C.wxGrid_DrawGridSpace(self._ptr, _H.ptr(dc), _H.ptr(gridWindow))
 end
 
 function M:DrawRowLabel(dc, row)

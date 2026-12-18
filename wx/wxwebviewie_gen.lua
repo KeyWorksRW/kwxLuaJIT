@@ -18,10 +18,28 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
-function M:Create(parent, id, url, x, y, width, height, style, name)
+--- Constructor: wxWebViewIE_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxWebViewIE_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxWebViewIE_Create
+function M.Create(parent, id, url, x, y, width, height, style, name)
     local _ws_url = _H.wxs(url)
     local _ws_name = _H.wxs(name)
-    local _result = _H.to_bool(C.wxWebViewIE_Create(self._ptr, _H.ptr(parent), id, _ws_url, x, y, width, height, style, _ws_name))
+    local ptr = C.wxWebViewIE_Create(_H.ptr(parent), id, _ws_url, x, y, width, height, style, _ws_name)
+    _H.wxs_free(_ws_url)
+    _H.wxs_free(_ws_name)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:CreateOnExisting(parent, id, url, x, y, width, height, style, name)
+    local _ws_url = _H.wxs(url)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxWebViewIE_CreateOnExisting(self._ptr, _H.ptr(parent), id, _ws_url, x, y, width, height, style, _ws_name))
     _H.wxs_free(_ws_url)
     _H.wxs_free(_ws_name)
     return _result

@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxCHMHelpController_CreateDefault
+function M.CreateDefault(parentWindow)
+    local ptr = C.wxCHMHelpController_CreateDefault(_H.ptr(parentWindow))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Initialize(file)
     local _ws_file = _H.wxs(file)
     local _result = _H.to_bool(C.wxCHMHelpController_Initialize(self._ptr, _ws_file))

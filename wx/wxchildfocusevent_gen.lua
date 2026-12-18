@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxChildFocusEvent_CreateDefault
+function M.CreateDefault(win)
+    local ptr = C.wxChildFocusEvent_CreateDefault(_H.ptr(win))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetWindow()
     return _H.wrap("wxwindow_gen", C.wxChildFocusEvent_GetWindow(self._ptr))
 end

@@ -5,5 +5,10 @@
     "lang":        "lua",
     "out_path":    "./wx/",
     "app_out_path": "./wx",
-    "exports":     true
+    "exports":     true,
+    "lua_capi": {
+        "lang":        "lua_capi",
+        "out_path":    "./wx_capi/",
+        "app_out_path": "./wx_capi"
+    }
 }

@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxMultiTouchEvent_CreateDefault
+function M.CreateDefault(winid, type)
+    local ptr = C.wxMultiTouchEvent_CreateDefault(winid, type)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxMultiTouchEvent_Create
+function M.Create(event)
+    local ptr = C.wxMultiTouchEvent_Create(_H.ptr(event))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetPosition()
     return _H.wrap("wxpoint2ddouble_gen", C.wxMultiTouchEvent_GetPosition(self._ptr))
 end

@@ -36,4 +36,12 @@ function M:GetTitle()
     return _H.wxs_to_str(C.wxWebViewHistoryItem_GetTitle(self._ptr))
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxWebViewHistoryItem_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

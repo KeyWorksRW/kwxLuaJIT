@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxDelegateRendererNative_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxDelegateRendererNative_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxDelegateRendererNative_Create
 function M.Create()
     local ptr = C.wxDelegateRendererNative_Create()

@@ -214,4 +214,12 @@ function M:ElseIfNotStr(platform, value)
     return _result
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxPlatform_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

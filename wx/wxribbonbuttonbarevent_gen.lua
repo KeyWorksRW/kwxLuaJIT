@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRibbonButtonBarEvent_Create
+function M.Create(command_type, win_id, bar, button)
+    local ptr = C.wxRibbonButtonBarEvent_Create(command_type, win_id, _H.ptr(bar), _H.ptr(button))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetBar()
     return _H.wrap("wxribbonbuttonbar_gen", C.wxRibbonButtonBarEvent_GetBar(self._ptr))
 end
@@ -36,6 +43,14 @@ end
 
 function M:SetButton(button)
     C.wxRibbonButtonBarEvent_SetButton(self._ptr, _H.ptr(button))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRibbonButtonBarEvent_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

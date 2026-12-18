@@ -1,0 +1,19 @@
+[package]
+name = "kwxlua"
+description = "The kwxLuaJIT command-line host, replacing src/main.cpp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "kwxlua"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kwxlua"
+path = "src/main.rs"
+
+[dependencies]
+lua-host = { path = "../lua-host" }
+kwx-ffi = { path = "../kwx-ffi" }

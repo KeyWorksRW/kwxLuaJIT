@@ -53,6 +53,23 @@ function M:ActivateFocusedItem(dropdown)
     C.wxRibbonGallery_ActivateFocusedItem(self._ptr, _H.from_bool(dropdown))
 end
 
+function M:AppendWithLabel(bitmap, id, label)
+    local _ws_label = _H.wxs(label)
+    local _result = _H.wrap("wxribbongalleryitem_gen", C.wxRibbonGallery_AppendWithLabel(self._ptr, _H.ptr(bitmap), id, _ws_label))
+    _H.wxs_free(_ws_label)
+    return _result
+end
+
+function M:GetItemLabel(item)
+    return _H.wxs_to_str(C.wxRibbonGallery_GetItemLabel(self._ptr, _H.ptr(item)))
+end
+
+function M:SetItemLabel(item, label)
+    local _ws_label = _H.wxs(label)
+    C.wxRibbonGallery_SetItemLabel(self._ptr, _H.ptr(item), _ws_label)
+    _H.wxs_free(_ws_label)
+end
+
 function M:GetItemClientObject(item)
     return C.wxRibbonGallery_GetItemClientObject(self._ptr, _H.ptr(item))
 end

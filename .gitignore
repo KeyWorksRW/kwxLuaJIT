@@ -3,7 +3,6 @@ bin/
 .cache
 .local
 .private
-.serena
 .shared
 
 *.exe
@@ -14,7 +13,7 @@ bin/
 src/version.h
 src/version.rc
 
-tests/
+/tests/
 samples/
 kwxSamples/
 
@@ -22,7 +21,30 @@ kwxSamples/
 CMakeFiles/
 build/
 
+# cargo
+/target/
+
 # VSCode files
 .vscode/
 *.code-workspace
 *.code-search
+
+# vendored upstream Lua release trees (tools/fetch-lua-sources.ps1)
+external/lua/dl/
+external/lua/lua-5.*/
+
+# upstream test suites (tools/fetch-lua-tests.ps1): downloaded, never edited
+# and never committed, exactly like the release trees above.
+external/lua/tests/
+
+# Phase 7: crates/kwxlua/tests holds the hand-written detection suite. The
+# `tests/` rule above ignores every directory of that name, so it is re-included
+# here; Git needs the directory unignored before its contents can be.
+!crates/kwxlua/tests/
+!crates/kwxlua/tests/**
+
+# Phase 5: crates/kwx-ffi/tests holds the `ffi` compatibility matrix, which is
+# the only coverage of the callback trampolines and the cdata representation.
+# Same reason as above: the bare `tests/` rule would silently drop it.
+!crates/kwx-ffi/tests/
+!crates/kwx-ffi/tests/**

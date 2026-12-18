@@ -18,6 +18,22 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxColourPickerCtrl_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxColourPickerCtrl_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxColourPickerCtrl_Create
+function M.Create(parent, id, col, x, y, width, height, style, validator, name)
+    local _ws_name = _H.wxs(name)
+    local ptr = C.wxColourPickerCtrl_Create(_H.ptr(parent), id, _H.ptr(col), x, y, width, height, style, _H.ptr(validator), _ws_name)
+    _H.wxs_free(_ws_name)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxColourPickerCtrl_New
 function M.New(parent, id, col, x, y, width, height, style)
     local ptr = C.wxColourPickerCtrl_New(_H.ptr(parent), id, _H.ptr(col), x, y, width, height, style)
@@ -25,9 +41,9 @@ function M.New(parent, id, col, x, y, width, height, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
-function M:Create(parent, id, col, x, y, width, height, style, validator, name)
+function M:CreateOnExisting(parent, id, col, x, y, width, height, style, validator, name)
     local _ws_name = _H.wxs(name)
-    local _result = _H.to_bool(C.wxColourPickerCtrl_Create(self._ptr, _H.ptr(parent), id, _H.ptr(col), x, y, width, height, style, _H.ptr(validator), _ws_name))
+    local _result = _H.to_bool(C.wxColourPickerCtrl_CreateOnExisting(self._ptr, _H.ptr(parent), id, _H.ptr(col), x, y, width, height, style, _H.ptr(validator), _ws_name))
     _H.wxs_free(_ws_name)
     return _result
 end

@@ -18,6 +18,22 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxGenericAnimationCtrl_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxGenericAnimationCtrl_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxGenericAnimationCtrl_Create
+function M.Create(parent, id, anim, x, y, width, height, style, name)
+    local _ws_name = _H.wxs(name)
+    local ptr = C.wxGenericAnimationCtrl_Create(_H.ptr(parent), id, _H.ptr(anim), x, y, width, height, style, _ws_name)
+    _H.wxs_free(_ws_name)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxGenericAnimationCtrl_CreateCompatibleAnimation
 function M.CreateCompatibleAnimation()
     local ptr = C.wxGenericAnimationCtrl_CreateCompatibleAnimation()
@@ -38,9 +54,9 @@ function M:Init()
     C.wxGenericAnimationCtrl_Init(self._ptr)
 end
 
-function M:Create(parent, id, anim, x, y, width, height, style, name)
+function M:CreateOnExisting(parent, id, anim, x, y, width, height, style, name)
     local _ws_name = _H.wxs(name)
-    local _result = _H.to_bool(C.wxGenericAnimationCtrl_Create(self._ptr, _H.ptr(parent), id, _H.ptr(anim), x, y, width, height, style, _ws_name))
+    local _result = _H.to_bool(C.wxGenericAnimationCtrl_CreateOnExisting(self._ptr, _H.ptr(parent), id, _H.ptr(anim), x, y, width, height, style, _ws_name))
     _H.wxs_free(_ws_name)
     return _result
 end

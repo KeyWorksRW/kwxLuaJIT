@@ -17,6 +17,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxPostScriptPrinter_CreateDefault
+function M.CreateDefault(data)
+    local ptr = C.wxPostScriptPrinter_CreateDefault(_H.ptr(data))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Print(parent, printout, prompt)
     return _H.to_bool(C.wxPostScriptPrinter_Print(self._ptr, _H.ptr(parent), _H.ptr(printout), _H.from_bool(prompt)))
 end

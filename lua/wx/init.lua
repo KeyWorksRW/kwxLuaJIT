@@ -17,17 +17,45 @@
         frame:Show()
 ]]
 
-local ffi = require("ffi")
+-- The host installs the `ffi` module in `package.preload` before any user chunk
+-- runs: crates/kwx-ffi on the five upstream releases, LuaJIT's own luaopen_ffi on
+-- the LuaJIT backend.  Reading it from `package.loaded`/`package.preload` rather
+-- than through the module search path is what keeps a stray `ffi.lua` on disk
+-- from shadowing the real module.
+local ffi = package.loaded["ffi"]
+if ffi == nil then
+    local loader = package.preload["ffi"]
+    if loader == nil then
+        error("wx: the host installed no 'ffi' module in package.preload", 0)
+    end
+    ffi = loader()
+    package.loaded["ffi"] = ffi
+end
 
--- Bootstrap: load all kwxgen-generated FFI declarations and the kwxFFI DLL.
--- This loads kwxffi_events_gen, kwxffi_keys_gen, kwxffi_constants_gen,
--- kwxffi_classes_gen, and kwxffi_freefuncs_gen via their ffi.cdef blocks,
--- then returns the library handle from ffi.load("kwxFFI").
-require("kwxffi_gen")
+-- Ships no upstream release: `bit`, `loadstring`, `setfenv`/`getfenv` and the
+-- `unpack` aliases.  `crates/kwxlua/build.rs` embeds this module for the Rust
+-- host; the LuaJIT host's bytecode build (cmake/compile_lua_bytecode.cmake)
+-- lists only wx, wx.events, wx.app and wx.debug_agent, so there the require
+-- fails — which is correct, because LuaJIT's VM already has all four.
+local compat_ok, compat_error = pcall(require, "wx.compat")
+if not compat_ok and bit == nil then
+    error("wx: could not load wx.compat: " .. tostring(compat_error), 0)
+end
+
+-- Bootstrap: load all kwxgen-generated declarations.  On the LuaJIT backend this
+-- cdefs kwxffi_events_gen, kwxffi_keys_gen, kwxffi_constants_gen,
+-- kwxffi_classes_gen and kwxffi_freefuncs_gen, then returns the kwxFFI library
+-- handle.  On the portable tree it returns the host's typed-stub table, whose
+-- entries are the same export names and whose handles are plain numbers.
+local C = require("kwxffi_gen")
 
 -- kwxApp functions come from the kwxFFI bridge (include/kwxapp_host.h), which
--- is linked into the wxLuaJit executable.  kwxgen does not generate bindings for
--- these — declare them here.
+-- is linked into the host executable.  On the LuaJIT backend `kwxffi_gen` returns
+-- `ffi.C`, so these declarations fill in a namespace that already exists and
+-- needs one entry per symbol.  On the portable tree `C` is the host's stub table,
+-- which carries every one of these entries already; re-declaring them is neither
+-- possible nor needed.
+if C == ffi.C then
 ffi.cdef[[
     int   kwxApp_MainLoop(void);
     void  kwxApp_ExitMainLoop(void);
@@ -67,10 +95,7 @@ ffi.cdef[[
     void* kwxApp_FindWindowByName(const char* name, void* parent);
     void  kwxApp_FreeString(char* str);
 ]]
-
--- Default C namespace — includes exe symbols + all loaded DLLs (Windows).
--- kwxFFI DLL symbols are available here after kwxffi_gen loads the DLL.
-local C = ffi.C
+end
 
 -- Generated helpers: wxs(), wxs_free(), wxs_to_str(), borrow_wxs(), ptr(), to_bool(), from_bool()
 local _H = require("kwxffi_helpers_gen")

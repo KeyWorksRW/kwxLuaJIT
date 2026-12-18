@@ -16,7 +16,7 @@ set(PROJECT_VERSION_YEAR ${PROJECT_YEAR})
 project(kwxlua
     LANGUAGES C CXX
     VERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}.${PROJECT_VERSION_BUILD}
-    DESCRIPTION "LuaJIT-based wxWidgets scripting"
+    DESCRIPTION "Lua scripting for wxWidgets: LuaJIT or upstream Lua 5.1-5.5 backends"
     HOMEPAGE_URL "https://github.com/Randalphwa/wxLuaJit-dev"
 )
 
@@ -37,6 +37,32 @@ endif()
 
 # ###################### Options #######################
 
+# Which Lua implementation the executable embeds.
+#
+#   luajit  the vendored LuaJIT tree (external/luaJIT), unchanged behaviour
+#   5.1 .. 5.5  exactly one vendored upstream release
+#   all     all five upstream releases, each with renamed symbols (default)
+#
+# Every non-luajit choice still produces exactly one executable with no .dll.
+set(KWXLUA_LUA_IMPL "all" CACHE STRING
+    "Lua implementation to embed: luajit | 5.1 | 5.2 | 5.3 | 5.4 | 5.5 | all")
+set_property(CACHE KWXLUA_LUA_IMPL PROPERTY STRINGS
+    luajit 5.1 5.2 5.3 5.4 5.5 all)
+
+# Use the published prebuilt kwxFFI + wxWidgets bundle instead of fetching and
+# compiling them from source. Set to OFF to build from source, or to the path
+# of an already-extracted bundle to skip the download. kwxFFI publishes no
+# macOS or Linux bundle, so the default is OFF on those platforms.
+if(WIN32)
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" ON)
+else()
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" OFF)
+endif()
+
+# Download missing upstream Lua release trees (external/lua/lua-5.x/) at
+# configure time using the portable tools/fetch-lua-sources.cmake script.
+option(KWXLUA_FETCH_LUA_SOURCES "Fetch missing upstream Lua sources automatically" ON)
+
 # Only generate compile_commands.json for local development
 if(NOT DEFINED ENV{CI})
     # creates a compile_commands.json file in the build directory, suitable for clangd
@@ -55,11 +81,76 @@ endif()
 # ###################### LuaJIT #######################
 add_subdirectory(external)
 
+# ###################### Vendored upstream Lua 5.1-5.5 #######################
+# cmake/lua_upstream.cmake builds the selected upstream releases with every
+# global symbol renamed to <tag>_<sym>, plus one compilation of src/rt_shim.c
+# per release exposing the version-neutral kwxlua_rt_* surface.  Everything is
+# static: one executable, no Lua DLL.
+set(KWXLUA_LUA_UPSTREAM_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/external/lua")
+set(KWXLUA_RT_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
+set(KWXLUA_RT_SHIM_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/rt_shim.c")
+include(cmake/lua_upstream.cmake)
+
+# Translate KWXLUA_LUA_IMPL into the list of version tags to build.  An empty
+# list means the vendored LuaJIT tree is the only implementation.
+set(KWXLUA_IMPL_TAGS "")
+if(KWXLUA_LUA_IMPL STREQUAL "all")
+    set(KWXLUA_IMPL_TAGS v51 v52 v53 v54 v55)
+elseif(KWXLUA_LUA_IMPL STREQUAL "5.1")
+    set(KWXLUA_IMPL_TAGS v51)
+elseif(KWXLUA_LUA_IMPL STREQUAL "5.2")
+    set(KWXLUA_IMPL_TAGS v52)
+elseif(KWXLUA_LUA_IMPL STREQUAL "5.3")
+    set(KWXLUA_IMPL_TAGS v53)
+elseif(KWXLUA_LUA_IMPL STREQUAL "5.4")
+    set(KWXLUA_IMPL_TAGS v54)
+elseif(KWXLUA_LUA_IMPL STREQUAL "5.5")
+    set(KWXLUA_IMPL_TAGS v55)
+elseif(KWXLUA_LUA_IMPL STREQUAL "luajit")
+    # Nothing to add: external/ already provides the luajit target.
+else()
+    message(FATAL_ERROR
+        "KWXLUA_LUA_IMPL='${KWXLUA_LUA_IMPL}' is not one of luajit 5.1 5.2 5.3 5.4 5.5 all")
+endif()
+
+foreach(tag IN LISTS KWXLUA_IMPL_TAGS)
+    _kwxlua_upstream_meta(${tag} meta)
+    list(GET meta 0 impl_dir)
+    # <version> carries the release string, <dir> the extracted directory name.
+    set(impl_release "${KWXLUA_UPSTREAM_RELEASE_${tag}}")
+    kwx_add_lua_upstream("${impl_release}" "${impl_dir}" "${tag}")
+endforeach()
+
+if(KWXLUA_IMPL_TAGS)
+    kwx_add_lua_rt_static(${KWXLUA_IMPL_TAGS})
+    message(STATUS "kwxlua: upstream Lua ABIs compiled in: ${KWXLUA_IMPL_TAGS}")
+endif()
+
 # ###################### kwxFFI/wxWidgets via FetchContent #######################
 include(FetchContent)
 
 # Suppress verbose FetchContent git output (CMake 3.30+)
 set(FETCHCONTENT_QUIET ON)
+
+#-----------------------------------------------------------------------------
+# Download the prebuilt bundle for this toolchain lane when KWXFFI_USE_PREBUILT
+# is the boolean ON (the default) rather than a path to an extracted bundle.
+#-----------------------------------------------------------------------------
+if(KWXFFI_USE_PREBUILT MATCHES "^([Oo][Nn]|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|1)$")
+    if(MSVC OR CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
+        set(kwxffi_prebuilt_lane win-msvc)
+    else()
+        set(kwxffi_prebuilt_lane win-clang)
+    endif()
+    message(STATUS "Downloading prebuilt kwxFFI bundle (${kwxffi_prebuilt_lane}) ...")
+    FetchContent_Declare(kwxffi_prebuilt
+        URL https://github.com/KeyWorksRW/kwxFFI/releases/download/kwxffi-${kwxffi_prebuilt_lane}-latest/kwxffi-${kwxffi_prebuilt_lane}-Release.tar.xz
+        DOWNLOAD_NO_PROGRESS TRUE
+    )
+    FetchContent_MakeAvailable(kwxffi_prebuilt)
+    set(KWXFFI_USE_PREBUILT "${kwxffi_prebuilt_SOURCE_DIR}" CACHE PATH
+        "Extracted prebuilt kwxFFI + wxWidgets tree" FORCE)
+endif()
 
 # kwxFFI must be built as a STATIC library for the WHOLE_ARCHIVE approach.
 # Force OFF to prevent stale cache from overriding.
@@ -89,8 +180,16 @@ message(STATUS "kwxFFI sources: ${kwxFFI_SOURCE_DIR}")
 # include (cmake/kwxgen.cmake)
 
 # Define wxWidgets paths (kwxFFI fetches wxWidgets as a subdependency)
-set(WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src)
-set(WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build)
+if(KWXFFI_USE_PREBUILT)
+    set(WX_SRC_DIR "${wxWidgets_SOURCE_DIR}")
+    set(WX_BUILD_DIR "${wxWidgets_BUILD_DIR}")
+else()
+    set(WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src)
+    set(WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build)
+    if(WIN32)
+        set(WX_LIB_DIR "${WX_BUILD_DIR}/lib/vc_x64_lib")
+    endif()
+endif()
 message(STATUS "wxWidgets sources: ${WX_SRC_DIR}")
 message(STATUS "wxWidgets build: ${WX_BUILD_DIR}")
 
@@ -182,7 +281,7 @@ target_include_directories(kwxlua PRIVATE
 # Platform-specific wxWidgets setup.h include
 if(WIN32)
     target_include_directories(kwxlua PRIVATE
-        ${WX_BUILD_DIR}/lib/vc_x64_lib/mswu
+        ${WX_LIB_DIR}/mswu
     )
 elseif(APPLE)
     target_include_directories(kwxlua PRIVATE
@@ -205,6 +304,31 @@ target_link_libraries(kwxlua PRIVATE
     luajit
     $<LINK_LIBRARY:WHOLE_ARCHIVE,kwxFFI>
 )
+
+# In prebuilt mode the imported kwxFFI target only carries oleacc and uuid from
+# the Windows system libraries; a source build gets the rest from wxWidgets'
+# own PUBLIC link interface, so list the system libraries wxWidgets calls into
+# here to keep the clang-lane bundle linkable.
+if(WIN32 AND KWXFFI_USE_PREBUILT)
+    target_link_libraries(kwxlua PRIVATE
+        gdiplus msimg32 comctl32 uxtheme winspool winmm shell32 comdlg32
+        advapi32 ws2_32 shlwapi version opengl32 rpcrt4 winhttp windowscodecs
+        wininet gdi32 user32 ole32 oleaut32
+    )
+endif()
+
+# The upstream ABIs are additional content of the same executable, never a
+# replacement for the LuaJIT entry point yet: src/main.cpp still hosts the CLI
+# and is only replaced in Phase 4.  Adding the renamed upstream objects cannot
+# collide with LuaJIT, whose lua_* exports are unrenamed and untouched here.
+# WHOLE_ARCHIVE keeps every ABI's kwxlua_rt_* entries in the image so
+# kwxlua_rt_all[] is fully populated even though src/main.cpp does not call it.
+if(KWXLUA_IMPL_TAGS)
+    target_link_libraries(kwxlua PRIVATE
+        $<LINK_LIBRARY:WHOLE_ARCHIVE,kwxlua_rt_static>
+    )
+    # rt_shim.h / rt_table.h live in src/, already an include dir for kwxlua.
+endif()
 
 # ENABLE_EXPORTS: causes CMake to generate an import lib alongside the exe
 # (Windows) and ensures the dynamic export table is populated — required for

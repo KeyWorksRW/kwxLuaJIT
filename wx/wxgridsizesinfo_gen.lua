@@ -17,6 +17,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxGridSizesInfo_Create
+function M.Create(defSize, allSizes)
+    local ptr = C.wxGridSizesInfo_Create(defSize, _H.ptr(allSizes))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxGridSizesInfo_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxGridSizesInfo_CreateDefault()

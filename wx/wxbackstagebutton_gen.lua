@@ -18,10 +18,28 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
-function M:Create(parent, id, label, icon, style, description)
+--- Constructor: wxBackstageButton_Create
+function M.Create(parent, id, label, icon, style, description)
     local _ws_label = _H.wxs(label)
     local _ws_description = _H.wxs(description)
-    local _result = _H.to_bool(C.wxBackstageButton_Create(self._ptr, _H.ptr(parent), id, _ws_label, _H.ptr(icon), style, _ws_description))
+    local ptr = C.wxBackstageButton_Create(_H.ptr(parent), id, _ws_label, _H.ptr(icon), style, _ws_description)
+    _H.wxs_free(_ws_label)
+    _H.wxs_free(_ws_description)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxBackstageButton_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxBackstageButton_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:CreateOnExisting(parent, id, label, icon, style, description)
+    local _ws_label = _H.wxs(label)
+    local _ws_description = _H.wxs(description)
+    local _result = _H.to_bool(C.wxBackstageButton_CreateOnExisting(self._ptr, _H.ptr(parent), id, _ws_label, _H.ptr(icon), style, _ws_description))
     _H.wxs_free(_ws_label)
     _H.wxs_free(_ws_description)
     return _result

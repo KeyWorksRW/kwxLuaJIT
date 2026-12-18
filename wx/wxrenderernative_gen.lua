@@ -29,6 +29,10 @@ function M:DrawHeaderButton(win, dc, left, top, width, height, flags, sortArrow,
     return C.wxRendererNative_DrawHeaderButton(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags, sortArrow, _H.ptr(params))
 end
 
+function M:DrawHeaderButtonContents(win, dc, left, top, width, height, flags, sortArrow, params)
+    return C.wxRendererNative_DrawHeaderButtonContents(self._ptr, _H.ptr(win), _H.ptr(dc), left, top, width, height, flags, sortArrow, _H.ptr(params))
+end
+
 function M:GetHeaderButtonHeight(win)
     return C.wxRendererNative_GetHeaderButtonHeight(self._ptr, _H.ptr(win))
 end

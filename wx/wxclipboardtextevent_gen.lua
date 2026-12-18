@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxClipboardTextEvent_CreateDefault
+function M.CreateDefault(type, winid)
+    local ptr = C.wxClipboardTextEvent_CreateDefault(type, winid)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxClipboardTextEvent_Create
+function M.Create(event)
+    local ptr = C.wxClipboardTextEvent_Create(_H.ptr(event))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Clone()
     return _H.wrap("wxevent_gen", C.wxClipboardTextEvent_Clone(self._ptr))
 end

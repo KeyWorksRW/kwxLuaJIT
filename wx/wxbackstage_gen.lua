@@ -18,8 +18,22 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
-function M:Create(parent, id)
-    return _H.to_bool(C.wxBackstage_Create(self._ptr, _H.ptr(parent), id))
+--- Constructor: wxBackstage_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxBackstage_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxBackstage_Create
+function M.Create(parent, id)
+    local ptr = C.wxBackstage_Create(_H.ptr(parent), id)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:CreateOnExisting(parent, id)
+    return _H.to_bool(C.wxBackstage_CreateOnExisting(self._ptr, _H.ptr(parent), id))
 end
 
 function M:AddButton(id, label, icon)

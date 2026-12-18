@@ -107,9 +107,9 @@ function M:Initialize(file)
     return _result
 end
 
-function M:KeywordSearch(keyword)
+function M:KeywordSearch(keyword, mode)
     local _ws_keyword = _H.wxs(keyword)
-    local _result = _H.to_bool(C.wxHtmlHelpController_KeywordSearch(self._ptr, _ws_keyword))
+    local _result = _H.to_bool(C.wxHtmlHelpController_KeywordSearch(self._ptr, _ws_keyword, mode))
     _H.wxs_free(_ws_keyword)
     return _result
 end

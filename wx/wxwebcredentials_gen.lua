@@ -38,4 +38,12 @@ function M:GetPassword()
     return _H.wrap("wxsecretvalue_gen", C.wxWebCredentials_GetPassword(self._ptr))
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxWebCredentials_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

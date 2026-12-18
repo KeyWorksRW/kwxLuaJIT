@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRibbonToolBarEvent_Create
+function M.Create(command_type, win_id, bar)
+    local ptr = C.wxRibbonToolBarEvent_Create(command_type, win_id, _H.ptr(bar))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetBar()
     return _H.wrap("wxribbontoolbar_gen", C.wxRibbonToolBarEvent_GetBar(self._ptr))
 end
@@ -28,6 +35,14 @@ end
 
 function M:SetBar(bar)
     C.wxRibbonToolBarEvent_SetBar(self._ptr, _H.ptr(bar))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRibbonToolBarEvent_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

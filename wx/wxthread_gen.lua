@@ -100,6 +100,13 @@ function M:SetHookResult(result)
     C.wxThread_SetHookResult(self._ptr, _H.ptr(result))
 end
 
+function M:SetName(name)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxThread_SetName(self._ptr, _ws_name))
+    _H.wxs_free(_ws_name)
+    return _result
+end
+
 function M:GetKind()
     return C.wxThread_GetKind(self._ptr)
 end
