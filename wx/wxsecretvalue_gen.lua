@@ -26,6 +26,13 @@ function M.Create(secret)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxSecretValue_CreateFromData
+function M.CreateFromData(size, data)
+    local ptr = C.wxSecretValue_CreateFromData(size, data)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxSecretValue_CreateDefault
 function M.CreateDefault()
     local ptr = C.wxSecretValue_CreateDefault()
@@ -33,14 +40,16 @@ function M.CreateDefault()
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+function M:CopyData(data)
+    return C.wxSecretValue_CopyData(self._ptr, data)
+end
+
 function M:GetSize()
     return C.wxSecretValue_GetSize(self._ptr)
 end
 
 function M.WipeString(str)
-    local _ws_str = _H.wxs(str)
-    C.wxSecretValue_WipeString(_ws_str)
-    _H.wxs_free(_ws_str)
+    C.wxSecretValue_WipeString(_H.ptr(str))
 end
 
 function M:IsOk()
@@ -49,6 +58,10 @@ end
 
 function M:GetAsString()
     return _H.wxs_to_str(C.wxSecretValue_GetAsString(self._ptr))
+end
+
+function M:IsEqual(other)
+    return _H.to_bool(C.wxSecretValue_IsEqual(self._ptr, _H.ptr(other)))
 end
 
 function M.Wipe(size, data)

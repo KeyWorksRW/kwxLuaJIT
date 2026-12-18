@@ -116,4 +116,12 @@ function M:GetIconIndex()
     return C.wxFileTypeInfo_GetIconIndex(self._ptr)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxFileTypeInfo_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

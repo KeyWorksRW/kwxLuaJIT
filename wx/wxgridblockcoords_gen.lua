@@ -95,4 +95,12 @@ function M:SymDifference(other)
     return C.wxGridBlockCoords_SymDifference(self._ptr, _H.ptr(other))
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxGridBlockCoords_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

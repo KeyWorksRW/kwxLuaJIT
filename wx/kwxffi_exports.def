@@ -230,9 +230,12 @@ EXPORTS
     expPU_CONTAINS_CONTROLS
     expRIBBON_BAR_ALWAYS_SHOW_TABS
     expRIBBON_BAR_DEFAULT_STYLE
+    expRIBBON_BAR_EXPANDED
     expRIBBON_BAR_FLOW_HORIZONTAL
     expRIBBON_BAR_FLOW_VERTICAL
     expRIBBON_BAR_FOLDBAR_STYLE
+    expRIBBON_BAR_MINIMIZED
+    expRIBBON_BAR_PINNED
     expRIBBON_BAR_SHOW_HELP_BUTTON
     expRIBBON_BAR_SHOW_PAGE_ICONS
     expRIBBON_BAR_SHOW_PAGE_LABELS
@@ -983,6 +986,13 @@ EXPORTS
     expwxApp_Appearance_Light
     expwxApp_Appearance_System
     expwxBACKINGSTORE
+    expwxBACKSTAGE_BUTTON_CARD
+    expwxBACKSTAGE_BUTTON_TILE
+    expwxBACKSTAGE_BUTTON_WIDE
+    expwxBACKSTAGE_HEADING_SECTION
+    expwxBACKSTAGE_HEADING_TITLE
+    expwxBACKSTAGE_HIGHLIGHT_FLAT
+    expwxBACKSTAGE_HIGHLIGHT_GLOSSY
     expwxBACKWARD
     expwxBATTERY_CRITICAL_STATE
     expwxBATTERY_LOW_STATE
@@ -1730,6 +1740,8 @@ EXPORTS
     expwxHD_DEFAULT_STYLE
     expwxHELP
     expwxHELP_NETSCAPE
+    expwxHELP_SEARCH_ALL
+    expwxHELP_SEARCH_INDEX
     expwxHF_BOOKMARKS
     expwxHF_CONTENTS
     expwxHF_DEFAULTSTYLE
@@ -2855,6 +2867,8 @@ EXPORTS
     expwxROLE_SYSTEM_TOOLTIP
     expwxROLE_SYSTEM_WHITESPACE
     expwxROLE_SYSTEM_WINDOW
+    expwxRendererVersion_Current_Age
+    expwxRendererVersion_Current_Version
     expwxRichTextFormattingDialog_Option_AllowPixelFontSize
     expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG
     expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY
@@ -4309,6 +4323,10 @@ EXPORTS
     kwxTreeItemData_Create
     kwxTreeItemData_GetClientClosure
     kwxTreeItemData_SetClientClosure
+    kwxTreeListItemComparator_Create
+    kwxTreeListItemComparator_Delete
+    kwxTreeListItemComparator_SetCompareResult
+    kwxTreeListItemComparator_SetOnCompare
     kwxUtf8Buffer_Create
     kwxUtf8Buffer_Data
     kwxUtf8Buffer_Delete
@@ -4451,6 +4469,7 @@ EXPORTS
     wxAcceleratorEntry_ToRawString
     wxAcceleratorEntry_ToString
     wxAcceleratorKeyEvent_Clone
+    wxAcceleratorKeyEvent_Create
     wxAcceleratorKeyEvent_CreateDefault
     wxAcceleratorKeyEvent_GetCommand
     wxAcceleratorKeyEvent_GetMenuItem
@@ -5629,6 +5648,8 @@ EXPORTS
     wxAutomationObject_SetLCID
     wxBackstageButton_AcceptsFocus
     wxBackstageButton_Create
+    wxBackstageButton_CreateDefault
+    wxBackstageButton_CreateOnExisting
     wxBackstageButton_GetDescription
     wxBackstageButton_SetCalloutColour
     wxBackstageButton_SetDescription
@@ -5642,6 +5663,8 @@ EXPORTS
     wxBackstageCallout_SetAction
     wxBackstageCallout_SetTile
     wxBackstageHeading_Create
+    wxBackstageHeading_CreateDefault
+    wxBackstageHeading_CreateOnExisting
     wxBackstageItemList_AddHeader
     wxBackstageItemList_AddItem
     wxBackstageItemList_Clear
@@ -5663,11 +5686,14 @@ EXPORTS
     wxBackstageMRUList_SetFiles2
     wxBackstageMRUList_SetMaxFiles
     wxBackstageMRUList_ShowSectionHeaders
+    wxBackstagePage_Create
     wxBackstage_AddButton
     wxBackstage_AddFlexibleSpace
     wxBackstage_AddPage
     wxBackstage_AddSeparator
     wxBackstage_Create
+    wxBackstage_CreateDefault
+    wxBackstage_CreateOnExisting
     wxBackstage_EnableButton
     wxBackstage_GetCurrentPageId
     wxBackstage_GetHighlightColour
@@ -5696,6 +5722,7 @@ EXPORTS
     wxBase64EncodedSizeOf
     wxBeginBusyCursor
     wxBell
+    wxBestHelpController_CreateDefault
     wxBestHelpController_DisplayBlock
     wxBestHelpController_DisplayContents
     wxBestHelpController_DisplayContextPopup
@@ -5952,6 +5979,7 @@ EXPORTS
     wxButton_SetBackgroundColour
     wxButton_SetDefault
     wxCFree
+    wxCHMHelpController_CreateDefault
     wxCHMHelpController_DisplayBlock
     wxCHMHelpController_DisplayContents
     wxCHMHelpController_DisplayContextPopup
@@ -6084,6 +6112,7 @@ EXPORTS
     wxCheckListBox_IsChecked
     wxCheckOsVersion
     wxChildFocusEvent_Clone
+    wxChildFocusEvent_CreateDefault
     wxChildFocusEvent_GetWindow
     wxChoice_Append
     wxChoice_AppendWithClientData
@@ -6144,6 +6173,8 @@ EXPORTS
     wxClipboardLocker_CreateDefault
     wxClipboardLocker_Delete
     wxClipboardTextEvent_Clone
+    wxClipboardTextEvent_Create
+    wxClipboardTextEvent_CreateDefault
     wxClipboard_AddData
     wxClipboard_Clear
     wxClipboard_Close
@@ -6246,6 +6277,8 @@ EXPORTS
     wxColourDialog_Delete
     wxColourDialog_GetColourData
     wxColourPickerCtrl_Create
+    wxColourPickerCtrl_CreateDefault
+    wxColourPickerCtrl_CreateOnExisting
     wxColourPickerCtrl_GetColour
     wxColourPickerCtrl_New
     wxColourPickerCtrl_OnColourChange
@@ -7592,6 +7625,7 @@ EXPORTS
     wxDecToHex
     wxDegToRad
     wxDelegateRendererNative_Create
+    wxDelegateRendererNative_CreateDefault
     wxDelegateRendererNative_DrawCheckBox
     wxDelegateRendererNative_DrawCheckMark
     wxDelegateRendererNative_DrawChoice
@@ -8125,6 +8159,8 @@ EXPORTS
     wxFileDialogBase_AddShortcut
     wxFileDialogBase_AppendExtension
     wxFileDialogBase_Create
+    wxFileDialogBase_CreateDefault
+    wxFileDialogBase_CreateOnExisting
     wxFileDialogBase_GetCurrentlySelectedFilename
     wxFileDialogBase_GetCurrentlySelectedFilterIndex
     wxFileDialogBase_GetDirectory
@@ -8366,6 +8402,8 @@ EXPORTS
     wxFileSystemWatcherBase_RemoveTree
     wxFileSystemWatcherEvent_Clone
     wxFileSystemWatcherEvent_Create
+    wxFileSystemWatcherEvent_Create2
+    wxFileSystemWatcherEvent_CreateDefault
     wxFileSystemWatcherEvent_Delete
     wxFileSystemWatcherEvent_GetChangeType
     wxFileSystemWatcherEvent_GetErrorDescription
@@ -8396,6 +8434,7 @@ EXPORTS
     wxFileTypeInfo_Create
     wxFileTypeInfo_Create2
     wxFileTypeInfo_CreateDefault
+    wxFileTypeInfo_Delete
     wxFileTypeInfo_GetDescription
     wxFileTypeInfo_GetExtensions
     wxFileTypeInfo_GetExtensionsCount
@@ -8758,6 +8797,7 @@ EXPORTS
     wxFrame_UsesNativeStatusBar
     wxGBPosition_Create
     wxGBPosition_CreateDefault
+    wxGBPosition_Delete
     wxGBPosition_GetCol
     wxGBPosition_GetRow
     wxGBPosition_SetCol
@@ -8776,6 +8816,7 @@ EXPORTS
     wxGBSizerItem_SetSpan
     wxGBSpan_Create
     wxGBSpan_CreateDefault
+    wxGBSpan_Delete
     wxGBSpan_GetColspan
     wxGBSpan_GetRowspan
     wxGBSpan_Invalid
@@ -8890,6 +8931,8 @@ EXPORTS
     wxGenericAboutDialog_ShowModal
     wxGenericAnimationCtrl_Create
     wxGenericAnimationCtrl_CreateCompatibleAnimation
+    wxGenericAnimationCtrl_CreateDefault
+    wxGenericAnimationCtrl_CreateOnExisting
     wxGenericAnimationCtrl_CreateWithAnimation
     wxGenericAnimationCtrl_DrawCurrentFrame
     wxGenericAnimationCtrl_GetBackingStore
@@ -9018,6 +9061,7 @@ EXPORTS
     wxGenericHyperlinkCtrl_SetVisitedColour
     wxGenericNotificationMessage_Create
     wxGenericNotificationMessage_SetDefaultTimeout
+    wxGenericPageSetupDialog_CreateDefault
     wxGenericPageSetupDialog_CreatePaperTypeChoice
     wxGenericPageSetupDialog_GetPageSetupDialogData
     wxGenericPageSetupDialog_OnPrinter
@@ -9055,6 +9099,8 @@ EXPORTS
     wxGenericTreeCtrl_Collapse
     wxGenericTreeCtrl_CollapseAndReset
     wxGenericTreeCtrl_Create
+    wxGenericTreeCtrl_CreateDefault
+    wxGenericTreeCtrl_CreateOnExisting
     wxGenericTreeCtrl_Delete
     wxGenericTreeCtrl_DeleteAllItems
     wxGenericTreeCtrl_DeleteChildren
@@ -9466,6 +9512,7 @@ EXPORTS
     wxGridBlockCoords_Contains2
     wxGridBlockCoords_Create
     wxGridBlockCoords_CreateDefault
+    wxGridBlockCoords_Delete
     wxGridBlockCoords_Difference
     wxGridBlockCoords_GetBottomRight
     wxGridBlockCoords_GetBottomRow
@@ -9705,6 +9752,7 @@ EXPORTS
     wxGridSizer_SetHGap
     wxGridSizer_SetRows
     wxGridSizer_SetVGap
+    wxGridSizesInfo_Create
     wxGridSizesInfo_CreateDefault
     wxGridSizesInfo_Delete
     wxGridSizesInfo_GetDefaultSize
@@ -10199,6 +10247,22 @@ EXPORTS
     wxHVScrolledWindow_SetRowCount
     wxHVScrolledWindow_UpdateScrollbar
     wxHandleFatalExceptions
+    wxHeaderButtonParams_CreateDefault
+    wxHeaderButtonParams_Delete
+    wxHeaderButtonParams_GetArrowColour
+    wxHeaderButtonParams_GetLabelAlignment
+    wxHeaderButtonParams_GetLabelBitmap
+    wxHeaderButtonParams_GetLabelColour
+    wxHeaderButtonParams_GetLabelFont
+    wxHeaderButtonParams_GetLabelText
+    wxHeaderButtonParams_GetSelectionColour
+    wxHeaderButtonParams_SetArrowColour
+    wxHeaderButtonParams_SetLabelAlignment
+    wxHeaderButtonParams_SetLabelBitmap
+    wxHeaderButtonParams_SetLabelColour
+    wxHeaderButtonParams_SetLabelFont
+    wxHeaderButtonParams_SetLabelText
+    wxHeaderButtonParams_SetSelectionColour
     wxHeaderColumnSimple_ChangeFlag
     wxHeaderColumnSimple_ClearFlag
     wxHeaderColumnSimple_Create
@@ -10280,6 +10344,9 @@ EXPORTS
     wxHelpControllerHelpProvider_Create
     wxHelpControllerHelpProvider_GetHelpController
     wxHelpControllerHelpProvider_SetHelpController
+    wxHelpController_Create
+    wxHelpController_CreateDefault
+    wxHelpController_Delete
     wxHelpController_DisplayBlock
     wxHelpController_DisplayContents
     wxHelpController_DisplaySection
@@ -10472,6 +10539,7 @@ EXPORTS
     wxHtmlListBox_SetOnOnGetItem
     wxHtmlListBox_SetRowCount
     wxHtmlModalHelp_Create
+    wxHtmlModalHelp_Delete
     wxHtmlParser_AddTagHandler
     wxHtmlPrintout_Create
     wxHtmlPrintout_Delete
@@ -10799,6 +10867,7 @@ EXPORTS
     wxInfoDC_CanGetTextExtent
     wxInfoDC_CanUseTransformMatrix
     wxInfoDC_Create
+    wxInfoDC_Delete
     wxInfoDC_DeviceToLogical
     wxInfoDC_DeviceToLogical2
     wxInfoDC_DeviceToLogicalRel
@@ -11692,6 +11761,8 @@ EXPORTS
     wxMenu_SetParent
     wxMenu_SetTitle
     wxMenu_UpdateUI
+    wxMessageDialogBase_Create
+    wxMessageDialogBase_CreateDefault
     wxMessageDialogBase_GetCancelLabel
     wxMessageDialogBase_GetCaption
     wxMessageDialogBase_GetEffectiveIcon
@@ -11783,6 +11854,8 @@ EXPORTS
     wxMouseCaptureChangedEvent_Delete
     wxMouseCaptureChangedEvent_GetCapturedWindow
     wxMouseCaptureLostEvent_Clone
+    wxMouseCaptureLostEvent_Create
+    wxMouseCaptureLostEvent_CreateDefault
     wxMouseEvent_AltDown
     wxMouseEvent_Aux1DClick
     wxMouseEvent_Aux1Down
@@ -11863,6 +11936,8 @@ EXPORTS
     wxMultiChoiceProperty_Delete
     wxMultiChoiceProperty_GetValueAsArrayInt
     wxMultiTouchEvent_Clone
+    wxMultiTouchEvent_Create
+    wxMultiTouchEvent_CreateDefault
     wxMultiTouchEvent_GetPosition
     wxMultiTouchEvent_GetSequenceId
     wxMultiTouchEvent_IsPrimary
@@ -12234,6 +12309,7 @@ EXPORTS
     wxPGValidationInfo_SetFailureBehavior
     wxPGValidationInfo_SetFailureMessage
     wxPGWindowList_Create
+    wxPGWindowList_Delete
     wxPGWindowList_GetPrimary
     wxPGWindowList_GetSecondary
     wxPGWindowList_SetSecondary
@@ -12454,6 +12530,7 @@ EXPORTS
     wxPlatform_Create4
     wxPlatform_Create5
     wxPlatform_CreateDefault
+    wxPlatform_Delete
     wxPlatform_Else
     wxPlatform_Else2
     wxPlatform_Else3
@@ -12526,10 +12603,12 @@ EXPORTS
     wxPostScriptDC_SetResolution
     wxPostScriptPrintNativeData_Create
     wxPostScriptPrintNativeData_Delete
+    wxPostScriptPrinter_CreateDefault
     wxPostScriptPrinter_Print
     wxPostScriptPrinter_PrintDialog
     wxPostScriptPrinter_Setup
     wxPowerEvent_Clone
+    wxPowerEvent_Create
     wxPowerEvent_CreateDefault
     wxPowerEvent_IsVetoed
     wxPowerEvent_Veto
@@ -12668,6 +12747,7 @@ EXPORTS
     wxPrintDialog_GetPrintDialogData
     wxPrintPageRange_Create
     wxPrintPageRange_CreateDefault
+    wxPrintPageRange_Delete
     wxPrintPageRange_GetFromPage
     wxPrintPageRange_GetNumberOfPages
     wxPrintPageRange_GetToPage
@@ -13363,6 +13443,7 @@ EXPORTS
     wxRendererNative_DrawCollapseButton
     wxRendererNative_DrawGauge
     wxRendererNative_DrawHeaderButton
+    wxRendererNative_DrawHeaderButtonContents
     wxRendererNative_DrawItemSelectionRect
     wxRendererNative_DrawItemText
     wxRendererNative_DrawRadioBitmap
@@ -13382,7 +13463,13 @@ EXPORTS
     wxRendererNative_Set
     wxRendererNative_SetOnDrawHeaderButton
     wxRendererNative_SetOnGetVersion
+    wxRendererVersion_Create
+    wxRendererVersion_Delete
+    wxRendererVersion_GetAge
+    wxRendererVersion_GetVersion
+    wxRendererVersion_IsCompatible
     wxRibbonAUIArtProvider_Clone
+    wxRibbonAUIArtProvider_CreateDefault
     wxRibbonAUIArtProvider_DrawButtonBarBackground
     wxRibbonAUIArtProvider_DrawButtonBarButton
     wxRibbonAUIArtProvider_DrawGalleryBackground
@@ -13422,6 +13509,8 @@ EXPORTS
     wxRibbonArtProvider_SetFont
     wxRibbonArtProvider_SetMetric
     wxRibbonArtProvider_UpdateColoursFromSystem
+    wxRibbonBarEvent_Create
+    wxRibbonBarEvent_Delete
     wxRibbonBarEvent_GetPage
     wxRibbonBarEvent_SetPage
     wxRibbonBar_AddKeyTipsTriggerKey
@@ -13474,6 +13563,8 @@ EXPORTS
     wxRibbonBar_ShowPanels
     wxRibbonBar_StyleBackstageTab
     wxRibbonBar_UpdateBackstageColours
+    wxRibbonButtonBarEvent_Create
+    wxRibbonButtonBarEvent_Delete
     wxRibbonButtonBarEvent_GetBar
     wxRibbonButtonBarEvent_GetButton
     wxRibbonButtonBarEvent_PopupMenu
@@ -13537,12 +13628,15 @@ EXPORTS
     wxRibbonControl_Realise
     wxRibbonControl_Realize
     wxRibbonControl_SetArtProvider
+    wxRibbonGalleryEvent_Create
+    wxRibbonGalleryEvent_Delete
     wxRibbonGalleryEvent_GetGallery
     wxRibbonGalleryEvent_GetGalleryItem
     wxRibbonGalleryEvent_SetGallery
     wxRibbonGalleryEvent_SetGalleryItem
     wxRibbonGallery_ActivateFocusedItem
     wxRibbonGallery_Append
+    wxRibbonGallery_AppendWithLabel
     wxRibbonGallery_Append_WithClientData
     wxRibbonGallery_Clear
     wxRibbonGallery_ClearFocusedItem
@@ -13560,6 +13654,7 @@ EXPORTS
     wxRibbonGallery_GetItem
     wxRibbonGallery_GetItemClientData
     wxRibbonGallery_GetItemClientObject
+    wxRibbonGallery_GetItemLabel
     wxRibbonGallery_GetKeyTip
     wxRibbonGallery_GetSelection
     wxRibbonGallery_GetUpButtonState
@@ -13572,9 +13667,11 @@ EXPORTS
     wxRibbonGallery_SetArtProvider
     wxRibbonGallery_SetItemClientData
     wxRibbonGallery_SetItemClientObject
+    wxRibbonGallery_SetItemLabel
     wxRibbonGallery_SetKeyTip
     wxRibbonGallery_SetSelection
     wxRibbonMSWArtProvider_Clone
+    wxRibbonMSWArtProvider_CreateDefault
     wxRibbonMSWArtProvider_DrawButtonBarBackground
     wxRibbonMSWArtProvider_DrawButtonBarButton
     wxRibbonMSWArtProvider_DrawGalleryBackground
@@ -13619,6 +13716,7 @@ EXPORTS
     wxRibbonMSWArtProvider_SetMetric
     wxRibbonMSWArtProvider_UpdateColoursFromSystem
     wxRibbonMSWFlatArtProvider_Clone
+    wxRibbonMSWFlatArtProvider_CreateDefault
     wxRibbonMSWFlatArtProvider_DrawButtonBarBackground
     wxRibbonMSWFlatArtProvider_DrawButtonBarButton
     wxRibbonMSWFlatArtProvider_DrawGalleryBackground
@@ -13654,6 +13752,8 @@ EXPORTS
     wxRibbonPage_ScrollSections
     wxRibbonPage_SetArtProvider
     wxRibbonPage_SetSizeWithScrollButtonAdjustment
+    wxRibbonPanelEvent_Create
+    wxRibbonPanelEvent_Delete
     wxRibbonPanelEvent_GetPanel
     wxRibbonPanelEvent_SetPanel
     wxRibbonPanel_ActivateFocusedItem
@@ -13686,6 +13786,8 @@ EXPORTS
     wxRibbonPanel_SetExtButtonKeyTip
     wxRibbonPanel_SetKeyTip
     wxRibbonPanel_ShowExpanded
+    wxRibbonToolBarEvent_Create
+    wxRibbonToolBarEvent_Delete
     wxRibbonToolBarEvent_GetBar
     wxRibbonToolBarEvent_PopupMenu
     wxRibbonToolBarEvent_SetBar
@@ -14816,17 +14918,21 @@ EXPORTS
     wxSecretString_Create
     wxSecretString_Create2
     wxSecretString_CreateDefault
+    wxSecretValue_CopyData
     wxSecretValue_Create
     wxSecretValue_CreateDefault
+    wxSecretValue_CreateFromData
     wxSecretValue_Delete
     wxSecretValue_GetAsString
     wxSecretValue_GetSize
+    wxSecretValue_IsEqual
     wxSecretValue_IsOk
     wxSecretValue_Wipe
     wxSecretValue_WipeString
     wxSecureZeroMemory
     wxSelectionStore_Clear
     wxSelectionStore_CreateDefault
+    wxSelectionStore_Delete
     wxSelectionStore_GetSelectedCount
     wxSelectionStore_IsEmpty
     wxSelectionStore_IsSelected
@@ -15177,6 +15283,7 @@ EXPORTS
     wxSortedArrayString_CreateDefault
     wxSortedArrayString_Index
     wxSound_Create
+    wxSound_CreateFromData
     wxSound_Delete
     wxSound_IsOk
     wxSound_Play
@@ -15272,6 +15379,7 @@ EXPORTS
     wxSplitterWindow_SetSashGravity
     wxSplitterWindow_SetSashInvisible
     wxSplitterWindow_SetSashPosition
+    wxSplitterWindow_SetSashSize
     wxSplitterWindow_SetSplitMode
     wxSplitterWindow_SizeWindows
     wxSplitterWindow_SplitHorizontally
@@ -15591,6 +15699,7 @@ EXPORTS
     wxStrtol
     wxStyledTextCtrlMiniMap_Create
     wxStyledTextCtrlMiniMap_CreateDefault
+    wxStyledTextCtrlMiniMap_CreateOnExisting
     wxStyledTextCtrlMiniMap_SetEdit
     wxStyledTextCtrlMiniMap_SetThumbColours
     wxStyledTextCtrl_AddRefDocument
@@ -16397,6 +16506,8 @@ EXPORTS
     wxStyledTextEvent_SetX
     wxStyledTextEvent_SetY
     wxStylusEvent_Clone
+    wxStylusEvent_Create
+    wxStylusEvent_CreateDefault
     wxStylusEvent_GetPosition
     wxStylusEvent_GetPressure
     wxStylusEvent_GetRotation
@@ -16558,6 +16669,7 @@ EXPORTS
     wxTaskBarJumpListCategory_Remove
     wxTaskBarJumpListCategory_SetTitle
     wxTaskBarJumpListItem_CreateDefault
+    wxTaskBarJumpListItem_Delete
     wxTaskBarJumpListItem_GetArguments
     wxTaskBarJumpListItem_GetCategory
     wxTaskBarJumpListItem_GetFilePath
@@ -17082,6 +17194,7 @@ EXPORTS
     wxThread_Run
     wxThread_SetConcurrency
     wxThread_SetHookResult
+    wxThread_SetName
     wxThread_SetNameForCurrent
     wxThread_SetOnExit
     wxThread_SetOnTestDestroy
@@ -17646,6 +17759,7 @@ EXPORTS
     wxTreeListCtrl_AppendColumn
     wxTreeListCtrl_AppendItem
     wxTreeListCtrl_AreAllChildrenInState
+    wxTreeListCtrl_AssignImageList
     wxTreeListCtrl_CheckItem
     wxTreeListCtrl_CheckItemRecursively
     wxTreeListCtrl_ClearColumns
@@ -17671,6 +17785,7 @@ EXPORTS
     wxTreeListCtrl_GetNextSibling
     wxTreeListCtrl_GetRootItem
     wxTreeListCtrl_GetSelection
+    wxTreeListCtrl_GetSelections
     wxTreeListCtrl_GetSortColumn
     wxTreeListCtrl_GetView
     wxTreeListCtrl_HasImages
@@ -17681,6 +17796,7 @@ EXPORTS
     wxTreeListCtrl_Select
     wxTreeListCtrl_SelectAll
     wxTreeListCtrl_SetColumnWidth
+    wxTreeListCtrl_SetImageList
     wxTreeListCtrl_SetItemComparator
     wxTreeListCtrl_SetItemData
     wxTreeListCtrl_SetItemImage
@@ -17706,6 +17822,10 @@ EXPORTS
     wxTreeListItem_Delete
     wxTreeListItem_IsOk
     wxTreeListItem_Unset
+    wxTreeListItems_Create
+    wxTreeListItems_Delete
+    wxTreeListItems_GetCount
+    wxTreeListItems_Item
     wxTreebook_AddPage
     wxTreebook_AddSubPage
     wxTreebook_AdvanceSelection
@@ -17854,6 +17974,7 @@ EXPORTS
     wxURL_SetURL
     wxUniChar_Create2
     wxUniChar_CreateDefault
+    wxUniChar_Delete
     wxUniChar_GetAsChar
     wxUniChar_GetValue
     wxUniChar_HighSurrogate
@@ -18173,6 +18294,7 @@ EXPORTS
     wxWebAuthChallenge_IsOk
     wxWebAuthChallenge_SetCredentials
     wxWebCredentials_CreateDefault
+    wxWebCredentials_Delete
     wxWebCredentials_GetPassword
     wxWebCredentials_GetUser
     wxWebCredentials_IsOk
@@ -18266,6 +18388,7 @@ EXPORTS
     wxWebViewHandler_SetSecurityURL
     wxWebViewHandler_SetVirtualHost
     wxWebViewHistoryItem_Create
+    wxWebViewHistoryItem_Delete
     wxWebViewHistoryItem_GetTitle
     wxWebViewHistoryItem_GetUrl
     wxWebViewIE_CanCopy
@@ -18280,6 +18403,8 @@ EXPORTS
     wxWebViewIE_ClearSelection
     wxWebViewIE_Copy
     wxWebViewIE_Create
+    wxWebViewIE_CreateDefault
+    wxWebViewIE_CreateOnExisting
     wxWebViewIE_Cut
     wxWebViewIE_DeleteSelection
     wxWebViewIE_EnableHistory

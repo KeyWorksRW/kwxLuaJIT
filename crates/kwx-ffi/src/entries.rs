@@ -90,6 +90,7 @@ pub(crate) fn dispatch(api: StackApi, op: Op) -> Result<c_int, String> {
         Op::Metatype => Err(String::from(
             "ffi: metatype is not supported by this runtime",
         )),
+        Op::Limits => limits_op(api),
         // `__eq`, `__tonumber` and the callable cotype are not dispatched:
         // `__eq` and `__tonumber` are not installed on the cdata metatable (the
         // representation avoids them), so these ops are never pushed as closures.
@@ -112,6 +113,10 @@ fn type_argument(api: StackApi, index: c_int) -> Result<String, String> {
 }
 
 /// The `Type` a `ffi.*` first argument names: a type string, or a ctype value.
+///
+/// A number is rejected rather than converted: `lua_tolstring` would turn `42`
+/// into `"42"` and the failure would then be reported as "unknown C type '42'"
+/// instead of naming the actual mistake.
 fn ctype_argument(
     state: &mut crate::FfiState,
     api: StackApi,
@@ -126,6 +131,9 @@ fn ctype_argument(
                 return Ok((*ty).clone());
             }
         }
+        return Err(String::from("ffi: expected a ctype or a C type string"));
+    }
+    if api.type_of(index) != lua_type::STRING {
         return Err(String::from("ffi: expected a ctype or a C type string"));
     }
     let text = type_argument(api, index)?;
@@ -166,7 +174,7 @@ pub(crate) fn new_(api: StackApi) -> Result<c_int, String> {
         // Capture the argument count before `allocate` pushes the userdata, so the
         // initializer walk knows which stack slots are arguments.
         let arg_top = api.get_top();
-        allocate(api, type_id, &ty, count)?;
+        allocate(api, type_id, &ty, count, state.limits.max_allocation)?;
         attach_cdata_metatable(api);
         apply_initializer(state, api, &ty, count, arg_top)?;
         Ok(1)
@@ -408,7 +416,7 @@ pub(crate) fn cast(api: StackApi) -> Result<c_int, String> {
                 .acquire(api, &ty, state.limits.max_callbacks)?;
             let address = api.callback_addr(handle.family, handle.slot);
             let type_id = state.types.intern(ty.clone());
-            allocate(api, type_id, &ty, None)?;
+            allocate(api, type_id, &ty, None, state.limits.max_allocation)?;
             if let Some(payload) = non_null(api.to_user_data(-1)) {
                 // SAFETY: the fresh pointer-typed cdata has 8 bytes of storage.
                 unsafe {
@@ -464,7 +472,7 @@ pub(crate) fn cast(api: StackApi) -> Result<c_int, String> {
 
         // Everything else is a userdata holding the word as a pointer.
         let type_id = state.types.intern(ty.clone());
-        allocate(api, type_id, &ty, None)?;
+        allocate(api, type_id, &ty, None, state.limits.max_allocation)?;
         // SAFETY: the fresh cdata has room for a pointer.
         unsafe {
             if let Some(payload) = non_null(api.to_user_data(-1)) {
@@ -570,46 +578,72 @@ pub(crate) fn offsetof(api: StackApi) -> Result<c_int, String> {
 // ---------------------------------------------------------------------------
 
 /// `ffi.string(p[, n])`.
+///
+/// A cdata knows how many bytes it owns, so a read that would run past that is
+/// rejected instead of walking into whatever follows the allocation.  A raw
+/// pointer read is the caller's contract, exactly as in LuaJIT: an explicit `n`
+/// is honoured, and an unbounded read stops at the first NUL or the byte cap,
+/// whichever comes first.
 pub(crate) fn string(api: StackApi) -> Result<c_int, String> {
     with_state(api, |state, api| {
-        let address = data_address(state, api, 1)?;
+        let (address, extent) = data_address_and_extent(state, api, 1)?;
         if address == 0 {
             return Err(String::from("ffi: ffi.string on a NULL pointer"));
         }
-        let bound = api.to_integer(2).map(|value| value as usize);
-        // SAFETY: the caller supplies a readable address; a string cdata's own
-        // bytes are guaranteed readable up to its length.
-        let bytes = unsafe { read_c_string(address, bound) };
+        let requested = api.to_integer(2).map(|value| value as usize);
+        if let (Some(requested), Some(extent)) = (requested, extent) {
+            if requested > extent {
+                return Err(format!(
+                    "ffi: ffi.string of {requested} bytes exceeds the {extent} bytes this cdata \
+                     declares"
+                ));
+            }
+        }
+        let scan_cap = if crate::limits::Limits::is_unlimited(state.limits.max_allocation) {
+            crate::limits::Limits::MAX_ALLOCATION
+        } else {
+            state.limits.max_allocation
+        };
+        // SAFETY: the caller supplies a readable address.  An address with a known
+        // extent is readable for exactly that many bytes and no further; a raw
+        // pointer is the caller's contract, exactly as in LuaJIT.
+        let bytes = unsafe {
+            match requested {
+                Some(length) => std::slice::from_raw_parts(address as *const u8, length).to_vec(),
+                // An unbounded read stops at the first NUL, never past the bytes
+                // this cdata owns (when that is known) and never past the cap.
+                None => {
+                    let limit = extent.unwrap_or(scan_cap).min(scan_cap);
+                    read_to_nul(address as *const u8, limit)
+                }
+            }
+        };
         api.push_lstring(&bytes);
         Ok(1)
     })
 }
 
-/// Reads `bound` bytes, or up to the first NUL when unbounded.
+/// Scans at most `limit` bytes for a NUL and returns what precedes it.
 ///
 /// # Safety
 ///
-/// `address` must point at readable memory; a caller-supplied bound is trusted,
-/// matching LuaJIT.
-unsafe fn read_c_string(address: u64, bound: Option<usize>) -> Vec<u8> {
-    let pointer = address as *const u8;
-    match bound {
-        Some(length) => std::slice::from_raw_parts(pointer, length).to_vec(),
-        None => {
-            let cap = crate::limits::Limits::MAX_ALLOCATION;
-            let mut length = 0usize;
-            while length < cap && *pointer.add(length) != 0 {
-                length += 1;
-            }
-            std::slice::from_raw_parts(pointer, length).to_vec()
-        }
+/// `pointer` must name at least `limit` readable bytes.
+unsafe fn read_to_nul(pointer: *const u8, limit: usize) -> Vec<u8> {
+    let mut length = 0usize;
+    while length < limit && *pointer.add(length) != 0 {
+        length += 1;
     }
+    std::slice::from_raw_parts(pointer, length).to_vec()
 }
 
 /// `ffi.fill(p, n[, c])`.
+///
+/// A cdata knows how many bytes it owns, so a fill that would run past that is
+/// rejected instead of overwriting whatever follows the allocation.  A raw
+/// pointer is the caller's contract, exactly as in LuaJIT.
 pub(crate) fn fill(api: StackApi) -> Result<c_int, String> {
     with_state(api, |state, api| {
-        let address = data_address(state, api, 1)?;
+        let (address, extent) = data_address_and_extent(state, api, 1)?;
         let length = api
             .to_integer(2)
             .ok_or_else(|| String::from("ffi: ffi.fill expects a byte count"))?;
@@ -617,7 +651,17 @@ pub(crate) fn fill(api: StackApi) -> Result<c_int, String> {
             return Err(String::from("ffi: ffi.fill byte count is negative"));
         }
         let length = length as usize;
-        if length > state.limits.max_allocation {
+        if let Some(extent) = extent {
+            if length > extent {
+                return Err(format!(
+                    "ffi: ffi.fill of {length} bytes exceeds the {extent} bytes this cdata \
+                     declares"
+                ));
+            }
+        }
+        if !crate::limits::Limits::is_unlimited(state.limits.max_allocation)
+            && length > state.limits.max_allocation
+        {
             return Err(format!(
                 "ffi: ffi.fill of {length} bytes exceeds the {} byte cap",
                 state.limits.max_allocation
@@ -648,6 +692,104 @@ pub(crate) fn abi(api: StackApi) -> Result<c_int, String> {
     let value = matches!(flag.as_str(), "le" | "64bit" | "win");
     api.push_boolean(value);
     Ok(1)
+}
+
+/// `ffi.limits([{field = value, ...}])`: report or deliberately raise this
+/// state's resource caps.
+///
+/// No argument (or `nil`) reports the caps as a table, with an uncapped field
+/// shown as the string `"unlimited"`.  A table argument applies every entry and
+/// also returns the resulting caps, so a program can read back what it set.
+///
+/// This entry does not exist in LuaJIT, so no existing program reaches it by
+/// accident: the default stays capped for everyone who never calls it.
+///
+/// Every entry is validated before any is applied, so a misspelt field or a
+/// non-positive number leaves the caps exactly as they were.
+pub(crate) fn limits_op(api: StackApi) -> Result<c_int, String> {
+    with_state(api, |state, api| {
+        // No argument at all is `LUA_TNONE` (-1), not nil (0); both mean
+        // "report the caps".
+        if api.type_of(1) > lua_type::NIL && !api.is_table(1) {
+            return Err(String::from(
+                "ffi: ffi.limits expects a table of limits, or no argument to report them",
+            ));
+        }
+
+        if api.is_table(1) {
+            let requested = collect_limit_entries(api)?;
+            // Both the field name and the value were validated while reading the
+            // table, so this loop cannot fail: the caps are either all applied or
+            // untouched, never half-applied.
+            for (field, setting) in requested {
+                state.limits.set(&field, setting)?;
+            }
+        }
+
+        push_limits_table(api, &state.limits);
+        Ok(1)
+    })
+}
+
+/// Reads `{ field = value, ... }` at stack index 1, validating every entry.
+///
+/// The table is walked with `next`, which also rejects a non-string key: a limit
+/// table keyed by anything but a name is a mistake, not something to ignore.
+/// An unknown field is rejected here rather than at apply time, which is what
+/// keeps a typo from applying half of the table.
+fn collect_limit_entries(api: StackApi) -> Result<Vec<(String, crate::limits::Setting)>, String> {
+    let mut requested = Vec::new();
+    api.push_nil();
+    while api.next(1) {
+        // Stack: [table, key, value].  Check the key's type *before* converting
+        // it: `to_bytes` would turn a numeric key into a string in place, and the
+        // check would then wrongly pass.
+        if api.type_of(-2) != lua_type::STRING {
+            return Err(String::from("ffi: a limit name must be a string"));
+        }
+        let field = api
+            .to_bytes(-2)
+            .and_then(|bytes| String::from_utf8(bytes).ok())
+            .ok_or_else(|| String::from("ffi: a limit name must be a string"))?;
+        if !crate::limits::Limits::FIELDS.contains(&field.as_str()) {
+            return Err(format!(
+                "ffi: unknown limit '{field}'; expected one of {}",
+                crate::limits::Limits::FIELDS.join(", ")
+            ));
+        }
+        // A string value means `"unlimited"`; anything else must convert to an
+        // integer.  Read the two separately: `to_bytes` would also turn a number
+        // into its spelling, which would then fail the string comparison.
+        let (integer, text) = if api.type_of(-1) == lua_type::STRING {
+            (
+                None,
+                api.to_bytes(-1)
+                    .and_then(|bytes| String::from_utf8(bytes).ok()),
+            )
+        } else {
+            (api.to_integer(-1), None)
+        };
+        requested.push((
+            field,
+            crate::limits::Limits::parse_setting(integer, text.as_deref())?,
+        ));
+        // Keep the key, drop the value, for the next `next`.
+        api.set_top(-2);
+    }
+    Ok(requested)
+}
+
+/// Pushes the current caps as a table, leaving it at the stack top.
+fn push_limits_table(api: StackApi, limits: &crate::limits::Limits) {
+    api.create_table(0, crate::limits::Limits::FIELDS.len() as c_int);
+    for field in crate::limits::Limits::FIELDS {
+        match limits.get(field) {
+            Some(value) if crate::limits::Limits::is_unlimited(value) => api.push_str("unlimited"),
+            Some(value) => api.push_integer(value as i64),
+            None => api.push_nil(),
+        }
+        api.set_field(-2, field);
+    }
 }
 
 /// `ffi.istype(ct, v)`.
@@ -934,7 +1076,7 @@ unsafe fn push_typed_value(state: &mut crate::FfiState, api: StackApi, ty: &Type
                 api.push_nil();
             } else {
                 let type_id = state.types.intern(ty.clone());
-                let _ = push_pointer_cdata(api, type_id, word);
+                let _ = push_pointer_cdata(api, type_id, word, state.limits.max_allocation);
             }
         }
         Type::Array { .. } | Type::Record(_) | Type::Void => api.push_nil(),
@@ -942,12 +1084,15 @@ unsafe fn push_typed_value(state: &mut crate::FfiState, api: StackApi, ty: &Type
 }
 
 /// Pushes a pointer-typed cdata holding `word`, with the cdata metatable.
-fn push_pointer_cdata(api: StackApi, type_id: u32, word: u64) -> Option<()> {
+///
+/// `max_allocation` is the state's current cap; a pointer cdata is eight bytes,
+/// so it only fails when the cap was deliberately lowered below that.
+fn push_pointer_cdata(api: StackApi, type_id: u32, word: u64, max_allocation: usize) -> Option<()> {
     let ty = Type::Pointer {
         to: Box::new(Type::Void),
         is_const: false,
     };
-    allocate(api, type_id, &ty, None).ok()?;
+    allocate(api, type_id, &ty, None, max_allocation).ok()?;
     let payload = non_null(api.to_user_data(-1))? as *mut u8;
     // SAFETY: the fresh pointer cdata has 8 bytes of value storage.
     unsafe {
@@ -1021,9 +1166,20 @@ pub(crate) fn newindex(api: StackApi) -> Result<c_int, String> {
     })
 }
 
-/// The address a cdata holds as a buffer: a pointer's target, or an array's first
-/// element.  Zero for anything else.
-fn data_address(state: &mut crate::FfiState, api: StackApi, index: c_int) -> Result<u64, String> {
+/// The address and the known byte extent of what `index` names.
+///
+/// * an array cdata: its first element's address and the bytes it owns;
+/// * a struct cdata: its address and its declared size, which is what LuaJIT
+///   reads when `ffi.string`/`ffi.fill` is handed a record;
+/// * a pointer cdata: the pointed-to address, with `None` because the size is
+///   whatever the pointed-to object is — exactly LuaJIT's contract;
+/// * anything else (a scalar, `void`): a clear error rather than a silent zero,
+///   so `ffi.string(42)` raises instead of reading address 0.
+fn data_address_and_extent(
+    state: &mut crate::FfiState,
+    api: StackApi,
+    index: c_int,
+) -> Result<(u64, Option<usize>), String> {
     let payload =
         non_null(api.to_user_data(index)).ok_or_else(|| String::from("ffi: expected a cdata"))?;
     let payload = payload as *mut u8;
@@ -1032,14 +1188,24 @@ fn data_address(state: &mut crate::FfiState, api: StackApi, index: c_int) -> Res
         .types
         .get(header.type_id)
         .ok_or_else(|| String::from("ffi: cdata type was dropped"))?;
-    Ok(match &*ty {
+    match &*ty {
         Type::Pointer { .. } | Type::FunctionPointer { .. } => {
             let bytes = unsafe { std::slice::from_raw_parts(value_bytes(payload, 0), 8) };
-            read_pointer(bytes)
+            Ok((read_pointer(bytes), None))
         }
-        Type::Array { .. } => unsafe { value_bytes(payload, 0) as usize as u64 },
-        _ => 0,
-    })
+        Type::Array { of, .. } => {
+            let address = unsafe { value_bytes(payload, 0) as usize as u64 };
+            let extent = (header.count as usize).saturating_mul(of.size());
+            Ok((address, Some(extent)))
+        }
+        Type::Record(record) => {
+            let address = unsafe { value_bytes(payload, 0) as usize as u64 };
+            Ok((address, Some(record.size)))
+        }
+        _ => Err(String::from(
+            "ffi: expected a pointer, array or struct cdata; a scalar has no buffer to read",
+        )),
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1217,7 +1383,7 @@ fn push_call_result(api: StackApi, state: &mut crate::FfiState, ty: &Type, slot:
                 api.push_nil();
             } else {
                 let type_id = state.types.intern(ty.clone());
-                let _ = push_pointer_cdata(api, type_id, word);
+                let _ = push_pointer_cdata(api, type_id, word, state.limits.max_allocation);
             }
         }
         _ => api.push_nil(),
@@ -1274,7 +1440,7 @@ pub(crate) fn run_callback(
     // callback may re-enter the module (e.g. `ffi.new` inside the Lua body), and
     // holding the `RefCell` across the `pcall` would panic with "already
     // borrowed".  Only type ids are snapshotted; the pushes happen borrow-free.
-    let (ty, reference, argument_ids) = with_state(api, |state, _api| {
+    let (ty, reference, argument_ids, max_allocation) = with_state(api, |state, _api| {
         if state.callbacks.is_released(family, slot) {
             return Err(String::from(
                 "ffi: callback invoked after release(); the slot is gone",
@@ -1298,7 +1464,7 @@ pub(crate) fn run_callback(
                 .collect::<Vec<_>>(),
             _ => Vec::new(),
         };
-        Ok((ty, reference, argument_ids))
+        Ok((ty, reference, argument_ids, state.limits.max_allocation))
     })?;
 
     let registry = api.registry_index();
@@ -1325,6 +1491,7 @@ pub(crate) fn run_callback(
             argument,
             words[position],
             argument_ids.get(position).copied().flatten(),
+            max_allocation,
         );
     }
     // The borrow is released; the Lua body may call back into the module.
@@ -1344,10 +1511,16 @@ pub(crate) fn run_callback(
 
 /// Pushes one callback argument as a Lua value per its declared type.
 ///
-/// `pointer_type_id` is the pre-interned type id for a pointer-typed argument,
-/// so this function takes no state borrow and the callback may re-enter the
-/// module freely.
-fn push_callback_argument(api: StackApi, ty: &Type, word: u64, pointer_type_id: Option<u32>) {
+/// `pointer_type_id` is the pre-interned type id for a pointer-typed argument and
+/// `max_allocation` the state's cap, so this function takes no state borrow and
+/// the callback may re-enter the module freely.
+fn push_callback_argument(
+    api: StackApi,
+    ty: &Type,
+    word: u64,
+    pointer_type_id: Option<u32>,
+    max_allocation: usize,
+) {
     match ty {
         Type::Scalar(Scalar::Float { bits: 32 }) => {
             api.push_number(f64::from(f32::from_bits(word as u32)))
@@ -1362,7 +1535,7 @@ fn push_callback_argument(api: StackApi, ty: &Type, word: u64, pointer_type_id: 
             if word == 0 {
                 api.push_nil();
             } else if let Some(type_id) = pointer_type_id {
-                let _ = push_pointer_cdata(api, type_id, word);
+                let _ = push_pointer_cdata(api, type_id, word, max_allocation);
             } else {
                 api.push_nil();
             }

@@ -18,6 +18,24 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxMessageDialogBase_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxMessageDialogBase_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxMessageDialogBase_Create
+function M.Create(parent, message, caption, style)
+    local _ws_message = _H.wxs(message)
+    local _ws_caption = _H.wxs(caption)
+    local ptr = C.wxMessageDialogBase_Create(_H.ptr(parent), _ws_message, _ws_caption, style)
+    _H.wxs_free(_ws_message)
+    _H.wxs_free(_ws_caption)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetCaption()
     return _H.wxs_to_str(C.wxMessageDialogBase_GetCaption(self._ptr))
 end

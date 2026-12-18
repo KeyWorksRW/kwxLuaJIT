@@ -47,4 +47,12 @@ function M:SetCol(col)
     C.wxGBPosition_SetCol(self._ptr, col)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxGBPosition_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

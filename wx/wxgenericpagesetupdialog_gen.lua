@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxGenericPageSetupDialog_CreateDefault
+function M.CreateDefault(parent, data)
+    local ptr = C.wxGenericPageSetupDialog_CreateDefault(_H.ptr(parent), _H.ptr(data))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:TransferDataFromWindow()
     return _H.to_bool(C.wxGenericPageSetupDialog_TransferDataFromWindow(self._ptr))
 end

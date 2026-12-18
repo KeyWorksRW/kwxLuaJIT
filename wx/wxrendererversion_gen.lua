@@ -17,4 +17,31 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRendererVersion_Create
+function M.Create(version_, age_)
+    local ptr = C.wxRendererVersion_Create(version_, age_)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M.IsCompatible(ver)
+    return _H.to_bool(C.wxRendererVersion_IsCompatible(_H.ptr(ver)))
+end
+
+function M:GetVersion()
+    return C.wxRendererVersion_GetVersion(self._ptr)
+end
+
+function M:GetAge()
+    return C.wxRendererVersion_GetAge(self._ptr)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRendererVersion_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

@@ -17,4 +17,77 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxHeaderButtonParams_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxHeaderButtonParams_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:SetLabelText(text)
+    local _ws_text = _H.wxs(text)
+    C.wxHeaderButtonParams_SetLabelText(self._ptr, _ws_text)
+    _H.wxs_free(_ws_text)
+end
+
+function M:GetLabelText()
+    return _H.wxs_to_str(C.wxHeaderButtonParams_GetLabelText(self._ptr))
+end
+
+function M:SetLabelBitmap(bitmap)
+    C.wxHeaderButtonParams_SetLabelBitmap(self._ptr, _H.ptr(bitmap))
+end
+
+function M:GetLabelBitmap()
+    return _H.wrap("wxbitmap_gen", C.wxHeaderButtonParams_GetLabelBitmap(self._ptr), true)
+end
+
+function M:SetLabelAlignment(alignment)
+    C.wxHeaderButtonParams_SetLabelAlignment(self._ptr, alignment)
+end
+
+function M:GetLabelAlignment()
+    return C.wxHeaderButtonParams_GetLabelAlignment(self._ptr)
+end
+
+function M:SetLabelFont(font)
+    C.wxHeaderButtonParams_SetLabelFont(self._ptr, _H.ptr(font))
+end
+
+function M:GetLabelFont()
+    return _H.wrap("wxfont_gen", C.wxHeaderButtonParams_GetLabelFont(self._ptr), true)
+end
+
+function M:SetLabelColour(colour)
+    C.wxHeaderButtonParams_SetLabelColour(self._ptr, _H.ptr(colour))
+end
+
+function M:GetLabelColour()
+    return _H.wrap("wxcolour_gen", C.wxHeaderButtonParams_GetLabelColour(self._ptr), true)
+end
+
+function M:SetArrowColour(colour)
+    C.wxHeaderButtonParams_SetArrowColour(self._ptr, _H.ptr(colour))
+end
+
+function M:GetArrowColour()
+    return _H.wrap("wxcolour_gen", C.wxHeaderButtonParams_GetArrowColour(self._ptr), true)
+end
+
+function M:SetSelectionColour(colour)
+    C.wxHeaderButtonParams_SetSelectionColour(self._ptr, _H.ptr(colour))
+end
+
+function M:GetSelectionColour()
+    return _H.wrap("wxcolour_gen", C.wxHeaderButtonParams_GetSelectionColour(self._ptr), true)
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxHeaderButtonParams_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

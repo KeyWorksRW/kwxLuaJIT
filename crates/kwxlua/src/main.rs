@@ -7,6 +7,7 @@
 //! decides, through [`detect::select`].
 
 mod app;
+mod embedded;
 mod paths;
 mod shutdown;
 
@@ -138,6 +139,9 @@ fn run() -> i32 {
     // `require("ffi")` must resolve before any user code runs, and before the
     // debug agent (which uses `ffi.load("ws2_32")`) is started.
     kwx_ffi::install(state.stack());
+    // The embedded `wx/` and `lua/wx/` modules must be in `package.preload`
+    // before any `require` runs, including the debug agent's below.
+    embedded::install(&state);
     paths::setup_lua_paths(&state);
 
     // The debug agent must load before require("wx") so its hooks see all code

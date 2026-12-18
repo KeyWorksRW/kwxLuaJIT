@@ -108,4 +108,12 @@ function M:SetCategory(category)
     C.wxTaskBarJumpListItem_SetCategory(self._ptr, _H.ptr(category))
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxTaskBarJumpListItem_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

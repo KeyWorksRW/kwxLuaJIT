@@ -18,13 +18,37 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
-function M:Create(parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name)
+--- Constructor: wxFileDialogBase_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxFileDialogBase_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxFileDialogBase_Create
+function M.Create(parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name)
     local _ws_message = _H.wxs(message)
     local _ws_defaultDir = _H.wxs(defaultDir)
     local _ws_defaultFile = _H.wxs(defaultFile)
     local _ws_wildCard = _H.wxs(wildCard)
     local _ws_name = _H.wxs(name)
-    local _result = _H.to_bool(C.wxFileDialogBase_Create(self._ptr, _H.ptr(parent), _ws_message, _ws_defaultDir, _ws_defaultFile, _ws_wildCard, style, x, y, width, height, _ws_name))
+    local ptr = C.wxFileDialogBase_Create(_H.ptr(parent), _ws_message, _ws_defaultDir, _ws_defaultFile, _ws_wildCard, style, x, y, width, height, _ws_name)
+    _H.wxs_free(_ws_message)
+    _H.wxs_free(_ws_defaultDir)
+    _H.wxs_free(_ws_defaultFile)
+    _H.wxs_free(_ws_wildCard)
+    _H.wxs_free(_ws_name)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:CreateOnExisting(parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name)
+    local _ws_message = _H.wxs(message)
+    local _ws_defaultDir = _H.wxs(defaultDir)
+    local _ws_defaultFile = _H.wxs(defaultFile)
+    local _ws_wildCard = _H.wxs(wildCard)
+    local _ws_name = _H.wxs(name)
+    local _result = _H.to_bool(C.wxFileDialogBase_CreateOnExisting(self._ptr, _H.ptr(parent), _ws_message, _ws_defaultDir, _ws_defaultFile, _ws_wildCard, style, x, y, width, height, _ws_name))
     _H.wxs_free(_ws_message)
     _H.wxs_free(_ws_defaultDir)
     _H.wxs_free(_ws_defaultFile)

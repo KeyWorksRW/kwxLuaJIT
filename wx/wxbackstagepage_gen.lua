@@ -18,4 +18,11 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxBackstagePage_Create
+function M.Create(parent)
+    local ptr = C.wxBackstagePage_Create(_H.ptr(parent))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 return M

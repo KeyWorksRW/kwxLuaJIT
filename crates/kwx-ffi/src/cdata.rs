@@ -269,10 +269,18 @@ pub fn field_offset(record: &Record, name: &str) -> Option<usize> {
 /// Allocates a cdata of type id `type_id` (bytes `ty`) with `count` elements for
 /// an unbound array, initialised to zero, and leaves it on the Lua stack.
 ///
-/// This is the single allocation chokepoint: [`allocation_size`] enforces the
-/// cap, so a limit change never touches a call site.
-pub fn allocate(api: StackApi, type_id: u32, ty: &Type, count: Option<u64>) -> Result<(), String> {
-    let (size, actual_count) = allocation_size(ty, count)?;
+/// This is the single allocation chokepoint: [`allocation_size`] enforces
+/// `max_allocation`, so a cap change never touches a call site and a state whose
+/// program raised the cap (via `ffi.limits`) is honoured here rather than at the
+/// three callers.
+pub fn allocate(
+    api: StackApi,
+    type_id: u32,
+    ty: &Type,
+    count: Option<u64>,
+    max_allocation: usize,
+) -> Result<(), String> {
+    let (size, actual_count) = allocation_size(ty, count, max_allocation)?;
     let payload = api.new_user_data(HEADER_SIZE + size);
     if payload.is_null() {
         return Err(String::from("ffi: out of memory allocating cdata"));
@@ -304,8 +312,13 @@ pub fn allocate(api: StackApi, type_id: u32, ty: &Type, count: Option<u64>) -> R
 /// The byte size and element count [`allocate`] should use for `ty`.
 ///
 /// An unbound `T[?]` needs an explicit count; a bound array or scalar needs
-/// none.  Sizes are checked against [`limits::Limits::max_allocation`] here.
-pub fn allocation_size(ty: &Type, count: Option<u64>) -> Result<(usize, u64), String> {
+/// none.  `max_allocation` is the state's current cap; [`limits::Limits::UNLIMITED`]
+/// skips the check for a program that opted out.
+pub fn allocation_size(
+    ty: &Type,
+    count: Option<u64>,
+    max_allocation: usize,
+) -> Result<(usize, u64), String> {
     match ty {
         Type::Array { of, len } => {
             let elements = match (len, count) {
@@ -319,20 +332,18 @@ pub fn allocation_size(ty: &Type, count: Option<u64>) -> Result<(usize, u64), St
             };
             let element_size = of.size().max(1);
             let total = (element_size as u128) * (elements as u128);
-            if total > limits::Limits::MAX_ALLOCATION as u128 {
+            if !limits::Limits::is_unlimited(max_allocation) && total > max_allocation as u128 {
                 return Err(format!(
-                    "ffi: allocation of {total} bytes exceeds the {} byte cap",
-                    limits::Limits::MAX_ALLOCATION
+                    "ffi: allocation of {total} bytes exceeds the {max_allocation} byte cap"
                 ));
             }
             Ok((total as usize, elements))
         }
         other => {
             let size = other.size();
-            if size > limits::Limits::MAX_ALLOCATION {
+            if !limits::Limits::is_unlimited(max_allocation) && size > max_allocation {
                 return Err(format!(
-                    "ffi: allocation of {size} bytes exceeds the {} byte cap",
-                    limits::Limits::MAX_ALLOCATION
+                    "ffi: allocation of {size} bytes exceeds the {max_allocation} byte cap"
                 ));
             }
             Ok((size, 1))

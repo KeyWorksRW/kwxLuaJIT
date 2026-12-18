@@ -23,9 +23,31 @@
         -- user script runs with hooks active
 ]]
 
-local ffi = require("ffi")
+-- The host installs `ffi` in `package.preload` before this module loads
+-- (crates/kwx-ffi on the five upstream releases, luaopen_ffi on LuaJIT).  Taking
+-- it from there, rather than through `package.path`, keeps this file free of the
+-- literal that Phase 9 removed from lua/wx/.
+local ffi = package.loaded["ffi"]
+if ffi == nil then
+    local loader = package.preload["ffi"]
+    if loader == nil then
+        error("debug_agent: the host installed no 'ffi' module", 0)
+    end
+    ffi = loader()
+    package.loaded["ffi"] = ffi
+end
+
+-- `loadstring` and `setfenv` (used by eval_expression below) exist only on 5.1.
+-- wx.compat supplies them everywhere else.  It is optional here: the LuaJIT
+-- backend has all of them natively and its bytecode build registers no
+-- `wx.compat` module, so a failed load is not an error.
+pcall(require, "wx.compat")
+
 local debug = debug
-local jit = jit
+-- `jit` is the LuaJIT module and is nil on every upstream release.  Reading the
+-- global directly (rather than `local jit = jit`) keeps this file free of an
+-- identifier that only one backend has.
+local jit = rawget(_G, "jit")
 
 -- ============================================================================
 -- Platform-specific Socket FFI
@@ -1002,8 +1024,10 @@ function _M.start(port)
     port = port or 19820
     agent.port = port
 
-    -- Disable JIT — debug hooks don't fire for JIT-compiled traces
-    if jit then
+    -- `jit.off()`: debug hooks do not fire for JIT-compiled traces.  There is no
+    -- JIT on the five upstream releases, so the call is guarded by the module's
+    -- own presence and is a no-op there.
+    if jit and jit.off then
         jit.off()
     end
 

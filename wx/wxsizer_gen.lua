@@ -302,8 +302,8 @@ function M:ShowSizer(sizer, show, recursive)
     return _H.to_bool(C.wxSizer_ShowSizer(self._ptr, _H.ptr(sizer), _H.from_bool(show), _H.from_bool(recursive)))
 end
 
-function M:Show(sizer, index, show)
-    return _H.to_bool(C.wxSizer_Show(self._ptr, _H.ptr(sizer), index, _H.from_bool(show)))
+function M:Show(index, show)
+    return _H.to_bool(C.wxSizer_Show(self._ptr, index, _H.from_bool(show)))
 end
 
 return M

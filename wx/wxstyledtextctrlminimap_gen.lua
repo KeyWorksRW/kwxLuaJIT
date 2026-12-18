@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxStyledTextCtrlMiniMap_Create
+function M.Create(parent, edit)
+    local ptr = C.wxStyledTextCtrlMiniMap_Create(_H.ptr(parent), _H.ptr(edit))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxStyledTextCtrlMiniMap_CreateDefault
 function M.CreateDefault(parent, edit)
     local ptr = C.wxStyledTextCtrlMiniMap_CreateDefault(_H.ptr(parent), _H.ptr(edit))
@@ -25,8 +32,8 @@ function M.CreateDefault(parent, edit)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
-function M:Create(parent, edit)
-    return _H.to_bool(C.wxStyledTextCtrlMiniMap_Create(self._ptr, _H.ptr(parent), _H.ptr(edit)))
+function M:CreateOnExisting(parent, edit)
+    return _H.to_bool(C.wxStyledTextCtrlMiniMap_CreateOnExisting(self._ptr, _H.ptr(parent), _H.ptr(edit)))
 end
 
 function M:SetEdit(edit)

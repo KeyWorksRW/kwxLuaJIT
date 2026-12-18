@@ -141,6 +141,14 @@ function M:SetItemImage(item, closed, opened)
     C.wxTreeListCtrl_SetItemImage(self._ptr, _H.ptr(item), closed, opened)
 end
 
+function M:SetImageList(imageList)
+    C.wxTreeListCtrl_SetImageList(self._ptr, _H.ptr(imageList))
+end
+
+function M:AssignImageList(imageList)
+    C.wxTreeListCtrl_AssignImageList(self._ptr, _H.ptr(imageList))
+end
+
 function M:Expand(item)
     C.wxTreeListCtrl_Expand(self._ptr, _H.ptr(item))
 end
@@ -155,6 +163,10 @@ end
 
 function M:GetSelection(result)
     C.wxTreeListCtrl_GetSelection(self._ptr, _H.ptr(result))
+end
+
+function M:GetSelections(selections)
+    return C.wxTreeListCtrl_GetSelections(self._ptr, _H.ptr(selections))
 end
 
 function M:Select(item)

@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxFileSystemWatcherEvent_CreateDefault
+function M.CreateDefault(changeType, watchid)
+    local ptr = C.wxFileSystemWatcherEvent_CreateDefault(changeType, watchid)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxFileSystemWatcherEvent_Create2
+function M.Create2(changeType, path, newPath, watchid)
+    local ptr = C.wxFileSystemWatcherEvent_Create2(changeType, _H.ptr(path), _H.ptr(newPath), watchid)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 --- Constructor: wxFileSystemWatcherEvent_Create
 function M.Create(changeType, watchid)
     local ptr = C.wxFileSystemWatcherEvent_Create(changeType, watchid)

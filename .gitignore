@@ -33,6 +33,10 @@ build/
 external/lua/dl/
 external/lua/lua-5.*/
 
+# upstream test suites (tools/fetch-lua-tests.ps1): downloaded, never edited
+# and never committed, exactly like the release trees above.
+external/lua/tests/
+
 # Phase 7: crates/kwxlua/tests holds the hand-written detection suite. The
 # `tests/` rule above ignores every directory of that name, so it is re-included
 # here; Git needs the directory unignored before its contents can be.

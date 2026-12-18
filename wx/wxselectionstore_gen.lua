@@ -64,4 +64,12 @@ function M:GetSelectedCount()
     return C.wxSelectionStore_GetSelectedCount(self._ptr)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxSelectionStore_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

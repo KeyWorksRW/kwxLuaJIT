@@ -25,6 +25,13 @@ function M.Create(pObject, buffer, size)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: kwxConnection_CreateDefault
+function M.CreateDefault()
+    local ptr = C.kwxConnection_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Advise(item, data, size, format)
     local _ws_item = _H.wxs(item)
     local _result = C.kwxConnection_Advise(self._ptr, _ws_item, _H.ptr(data), size, format)
@@ -34,10 +41,6 @@ end
 
 function M:Compress(enable)
     C.kwxConnection_Compress(self._ptr, enable)
-end
-
-function M:CreateDefault()
-    return _H.wrap("kwxconnection_gen", C.kwxConnection_CreateDefault(self._ptr))
 end
 
 function M:Disconnect()

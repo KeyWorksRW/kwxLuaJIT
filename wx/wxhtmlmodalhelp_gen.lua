@@ -28,4 +28,12 @@ function M.Create(parent, helpFile, topic, style)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxHtmlModalHelp_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

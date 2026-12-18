@@ -36,4 +36,12 @@ function M:GetSecondary()
     return _H.wrap("wxwindow_gen", C.wxPGWindowList_GetSecondary(self._ptr))
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxPGWindowList_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

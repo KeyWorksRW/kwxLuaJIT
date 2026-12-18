@@ -25,9 +25,12 @@ ffi.cdef[[
     int expPU_CONTAINS_CONTROLS();
     int expRIBBON_BAR_ALWAYS_SHOW_TABS();
     int expRIBBON_BAR_DEFAULT_STYLE();
+    int expRIBBON_BAR_EXPANDED();
     int expRIBBON_BAR_FLOW_HORIZONTAL();
     int expRIBBON_BAR_FLOW_VERTICAL();
     int expRIBBON_BAR_FOLDBAR_STYLE();
+    int expRIBBON_BAR_MINIMIZED();
+    int expRIBBON_BAR_PINNED();
     int expRIBBON_BAR_SHOW_HELP_BUTTON();
     int expRIBBON_BAR_SHOW_PAGE_ICONS();
     int expRIBBON_BAR_SHOW_PAGE_LABELS();
@@ -330,6 +333,13 @@ ffi.cdef[[
     int expwxApp_Appearance_Light();
     int expwxApp_Appearance_System();
     int expwxBACKINGSTORE();
+    int expwxBACKSTAGE_BUTTON_CARD();
+    int expwxBACKSTAGE_BUTTON_TILE();
+    int expwxBACKSTAGE_BUTTON_WIDE();
+    int expwxBACKSTAGE_HEADING_SECTION();
+    int expwxBACKSTAGE_HEADING_TITLE();
+    int expwxBACKSTAGE_HIGHLIGHT_FLAT();
+    int expwxBACKSTAGE_HIGHLIGHT_GLOSSY();
     int expwxBACKWARD();
     int expwxBATTERY_CRITICAL_STATE();
     int expwxBATTERY_LOW_STATE();
@@ -1077,6 +1087,8 @@ ffi.cdef[[
     int expwxHD_DEFAULT_STYLE();
     int expwxHELP();
     int expwxHELP_NETSCAPE();
+    int expwxHELP_SEARCH_ALL();
+    int expwxHELP_SEARCH_INDEX();
     int expwxHF_BOOKMARKS();
     int expwxHF_CONTENTS();
     int expwxHF_DEFAULTSTYLE();
@@ -2202,6 +2214,8 @@ ffi.cdef[[
     int expwxROLE_SYSTEM_TOOLTIP();
     int expwxROLE_SYSTEM_WHITESPACE();
     int expwxROLE_SYSTEM_WINDOW();
+    int expwxRendererVersion_Current_Age();
+    int expwxRendererVersion_Current_Version();
     int expwxRichTextFormattingDialog_Option_AllowPixelFontSize();
     int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG();
     int expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY();
@@ -3373,6 +3387,13 @@ local _symbols = {
     App_Appearance_Light = "expwxApp_Appearance_Light",
     App_Appearance_System = "expwxApp_Appearance_System",
     BACKINGSTORE = "expwxBACKINGSTORE",
+    BACKSTAGE_BUTTON_CARD = "expwxBACKSTAGE_BUTTON_CARD",
+    BACKSTAGE_BUTTON_TILE = "expwxBACKSTAGE_BUTTON_TILE",
+    BACKSTAGE_BUTTON_WIDE = "expwxBACKSTAGE_BUTTON_WIDE",
+    BACKSTAGE_HEADING_SECTION = "expwxBACKSTAGE_HEADING_SECTION",
+    BACKSTAGE_HEADING_TITLE = "expwxBACKSTAGE_HEADING_TITLE",
+    BACKSTAGE_HIGHLIGHT_FLAT = "expwxBACKSTAGE_HIGHLIGHT_FLAT",
+    BACKSTAGE_HIGHLIGHT_GLOSSY = "expwxBACKSTAGE_HIGHLIGHT_GLOSSY",
     BACKWARD = "expwxBACKWARD",
     BATTERY_CRITICAL_STATE = "expwxBATTERY_CRITICAL_STATE",
     BATTERY_LOW_STATE = "expwxBATTERY_LOW_STATE",
@@ -4129,6 +4150,8 @@ local _symbols = {
     HD_DEFAULT_STYLE = "expwxHD_DEFAULT_STYLE",
     HELP = "expwxHELP",
     HELP_NETSCAPE = "expwxHELP_NETSCAPE",
+    HELP_SEARCH_ALL = "expwxHELP_SEARCH_ALL",
+    HELP_SEARCH_INDEX = "expwxHELP_SEARCH_INDEX",
     HF_BOOKMARKS = "expwxHF_BOOKMARKS",
     HF_CONTENTS = "expwxHF_CONTENTS",
     HF_DEFAULTSTYLE = "expwxHF_DEFAULTSTYLE",
@@ -5137,9 +5160,12 @@ local _symbols = {
     RIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR = "expwxRIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR",
     RIBBON_BAR_ALWAYS_SHOW_TABS = "expRIBBON_BAR_ALWAYS_SHOW_TABS",
     RIBBON_BAR_DEFAULT_STYLE = "expRIBBON_BAR_DEFAULT_STYLE",
+    RIBBON_BAR_EXPANDED = "expRIBBON_BAR_EXPANDED",
     RIBBON_BAR_FLOW_HORIZONTAL = "expRIBBON_BAR_FLOW_HORIZONTAL",
     RIBBON_BAR_FLOW_VERTICAL = "expRIBBON_BAR_FLOW_VERTICAL",
     RIBBON_BAR_FOLDBAR_STYLE = "expRIBBON_BAR_FOLDBAR_STYLE",
+    RIBBON_BAR_MINIMIZED = "expRIBBON_BAR_MINIMIZED",
+    RIBBON_BAR_PINNED = "expRIBBON_BAR_PINNED",
     RIBBON_BAR_SHOW_HELP_BUTTON = "expRIBBON_BAR_SHOW_HELP_BUTTON",
     RIBBON_BAR_SHOW_PAGE_ICONS = "expRIBBON_BAR_SHOW_PAGE_ICONS",
     RIBBON_BAR_SHOW_PAGE_LABELS = "expRIBBON_BAR_SHOW_PAGE_LABELS",
@@ -5284,6 +5310,8 @@ local _symbols = {
     ROLE_SYSTEM_TOOLTIP = "expwxROLE_SYSTEM_TOOLTIP",
     ROLE_SYSTEM_WHITESPACE = "expwxROLE_SYSTEM_WHITESPACE",
     ROLE_SYSTEM_WINDOW = "expwxROLE_SYSTEM_WINDOW",
+    RendererVersion_Current_Age = "expwxRendererVersion_Current_Age",
+    RendererVersion_Current_Version = "expwxRendererVersion_Current_Version",
     RichTextFormattingDialog_Option_AllowPixelFontSize = "expwxRichTextFormattingDialog_Option_AllowPixelFontSize",
     RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG",
     RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY = "expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY",

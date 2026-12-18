@@ -18,6 +18,20 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxMouseCaptureLostEvent_CreateDefault
+function M.CreateDefault(winid)
+    local ptr = C.wxMouseCaptureLostEvent_CreateDefault(winid)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxMouseCaptureLostEvent_Create
+function M.Create(event)
+    local ptr = C.wxMouseCaptureLostEvent_Create(_H.ptr(event))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Clone()
     return _H.wrap("wxevent_gen", C.wxMouseCaptureLostEvent_Clone(self._ptr))
 end

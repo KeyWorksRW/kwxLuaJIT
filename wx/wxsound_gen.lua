@@ -27,6 +27,13 @@ function M.Create(fileName, isResource)
     return setmetatable({ _ptr = ptr }, MT)
 end
 
+--- Constructor: wxSound_CreateFromData
+function M.CreateFromData(size, data)
+    local ptr = C.wxSound_CreateFromData(size, data)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:IsOk()
     return _H.to_bool(C.wxSound_IsOk(self._ptr))
 end

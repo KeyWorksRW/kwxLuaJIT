@@ -18,9 +18,25 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
-function M:Create(parent, id, label, style)
+--- Constructor: wxBackstageHeading_Create
+function M.Create(parent, id, label, style)
     local _ws_label = _H.wxs(label)
-    local _result = _H.to_bool(C.wxBackstageHeading_Create(self._ptr, _H.ptr(parent), id, _ws_label, style))
+    local ptr = C.wxBackstageHeading_Create(_H.ptr(parent), id, _ws_label, style)
+    _H.wxs_free(_ws_label)
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+--- Constructor: wxBackstageHeading_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxBackstageHeading_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
+function M:CreateOnExisting(parent, id, label, style)
+    local _ws_label = _H.wxs(label)
+    local _result = _H.to_bool(C.wxBackstageHeading_CreateOnExisting(self._ptr, _H.ptr(parent), id, _ws_label, style))
     _H.wxs_free(_ws_label)
     return _result
 end

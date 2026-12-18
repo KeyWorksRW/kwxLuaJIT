@@ -786,12 +786,12 @@ function M:Close(force)
     return _H.to_bool(C.wxWindow_Close(self._ptr, _H.from_bool(force)))
 end
 
-function M:ConvertDialogToPixels()
-    return _H.wrap("wxpoint_gen", C.wxWindow_ConvertDialogToPixels(self._ptr), true)
+function M:ConvertDialogToPixels(x, y)
+    return _H.wrap("wxpoint_gen", C.wxWindow_ConvertDialogToPixels(self._ptr, x, y), true)
 end
 
-function M:ConvertPixelsToDialog()
-    return _H.wrap("wxpoint_gen", C.wxWindow_ConvertPixelsToDialog(self._ptr), true)
+function M:ConvertPixelsToDialog(x, y)
+    return _H.wrap("wxpoint_gen", C.wxWindow_ConvertPixelsToDialog(self._ptr, x, y), true)
 end
 
 function M:Destroy()

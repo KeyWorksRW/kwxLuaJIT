@@ -75,4 +75,12 @@ function M:LowSurrogate2()
     return C.wxUniChar_LowSurrogate2(self._ptr)
 end
 
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxUniChar_Delete(self._ptr)
+        self._ptr = nil
+    end
+end
+
 return M

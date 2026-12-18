@@ -18,12 +18,27 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRibbonBarEvent_Create
+function M.Create(command_type, win_id, page)
+    local ptr = C.wxRibbonBarEvent_Create(command_type, win_id, _H.ptr(page))
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:GetPage()
     return _H.wrap("wxribbonpage_gen", C.wxRibbonBarEvent_GetPage(self._ptr))
 end
 
 function M:SetPage(page)
     C.wxRibbonBarEvent_SetPage(self._ptr, _H.ptr(page))
+end
+
+--- Delete the underlying C++ object.
+function M:Delete()
+    if self._ptr ~= nil and not self._borrowed then
+        C.wxRibbonBarEvent_Delete(self._ptr)
+        self._ptr = nil
+    end
 end
 
 return M

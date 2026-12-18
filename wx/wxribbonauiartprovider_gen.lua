@@ -18,6 +18,13 @@ end
 --- Get the underlying C pointer.
 function M:Ptr() return self._ptr end
 
+--- Constructor: wxRibbonAUIArtProvider_CreateDefault
+function M.CreateDefault()
+    local ptr = C.wxRibbonAUIArtProvider_CreateDefault()
+    if ptr == nil or tonumber(ptr) == 0 then return nil end
+    return setmetatable({ _ptr = ptr }, MT)
+end
+
 function M:Clone()
     return _H.wrap("wxribbonartprovider_gen", C.wxRibbonAUIArtProvider_Clone(self._ptr))
 end

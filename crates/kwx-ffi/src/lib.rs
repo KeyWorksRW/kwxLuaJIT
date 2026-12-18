@@ -66,6 +66,10 @@ pub(crate) enum Op {
     Gc = 11,
     Offsetof = 12,
     Metatype = 13,
+    /// Phase 10 extension: report or raise this state's resource caps.  No
+    /// LuaJIT program can call this (LuaJIT has no such entry), so reaching it
+    /// is always a deliberate opt-in.
+    Limits = 14,
     Index = 20,
     NewIndex = 21,
     Eq = 22,
@@ -92,6 +96,7 @@ impl Op {
             11 => Op::Gc,
             12 => Op::Offsetof,
             13 => Op::Metatype,
+            14 => Op::Limits,
             20 => Op::Index,
             21 => Op::NewIndex,
             22 => Op::Eq,
@@ -190,6 +195,7 @@ pub(crate) fn build_module(api: StackApi) {
         (Op::Gc, "gc"),
         (Op::Offsetof, "offsetof"),
         (Op::Metatype, "metatype"),
+        (Op::Limits, "limits"),
         (Op::Release, "release"),
     ] {
         api.ffi_push_function(op as c_int);
